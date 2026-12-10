@@ -10,6 +10,11 @@ Work through each module: learn the concept, recreate the example, complete the 
 
 ## Course map
 
+```bilm
+course-roadmap
+```
+
+
 | Module | Topic | Practical |
 |---|---|---|
 | 01 | Python fundamentals | Labs 01–02 |
@@ -79,6 +84,11 @@ For the unchanged sample, the counts are Data Science: 2, Networking: 2, Cloud: 
 
 ### Lab 02 — Project Evaluation Engine
 
+```bilm
+weighted-score
+```
+
+
 | Criterion | Weight |
 |---|---:|
 | Technical feasibility | 40% |
@@ -113,6 +123,11 @@ Example: calculate_project_score(80, 70, 90, 60) returns 77.0; classify_project(
 
 ## 02 — NumPy
 
+```bilm
+numpy-array
+```
+
+
 NumPy stores numerical data in arrays and supports efficient vectorized calculations.
 
 [NumPy tutorial](https://youtu.be/zI5ducyfyNc) · [Additional tutorial](https://youtu.be/QUT1VHiLmmI) · [Beginner guide](https://numpy.org/doc/stable/user/absolute_beginners.html) · [User guide](https://numpy.org/doc/stable/user/) · [API reference](https://numpy.org/doc/stable/reference/)
@@ -133,6 +148,11 @@ print(a.mean(axis=1))   # [15. 35.]
 ```
 
 ### Lab 03 — Innovation Project Scores
+
+```bilm
+project-heatmap
+```
+
 
 ```python
 import numpy as np
@@ -178,6 +198,11 @@ Pandas makes it easier to inspect and transform structured tables.
 
 ### Lab 04 — Community Participant Inspection
 
+```bilm
+participant-table
+```
+
+
 Use this synthetic CSV as a reproducible starting point.
 
 ```csv
@@ -210,11 +235,21 @@ def inspect_records(records):
 
 ## 04 — Data cleaning
 
+```bilm
+cleaning-workflow
+```
+
+
 Detect → Document → Decide → Transform → Validate.
 
 [Working with missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html)
 
 ### Lab 05 — Clean the Participant Records
+
+```bilm
+cleaning-log
+```
+
 
 Use the Lab 04 CSV. Preserve the raw file and create a separate cleaned version.
 
@@ -243,6 +278,11 @@ Use a cleaning log:
 **Submit:** normalize_team(value), cleaning code, cleaned records and completed log.
 
 ## 05 — Multiple tables and joins
+
+```bilm
+database-relations
+```
+
 
 Use primary and foreign keys to combine related records. Validate join cardinality before interpreting results.
 
@@ -296,6 +336,11 @@ Expected member counts from the supplied memberships: projects 101, 102 and 103 
 
 ## 06 — Data visualization
 
+```bilm
+chart-selection
+```
+
+
 Choose the chart to match the analytical question.
 
 [Visualization resource](https://www.youtube.com/watch?v=OZOOLe2imFo) · [Matplotlib getting started](https://matplotlib.org/stable/users/getting_started/) · [Quick start](https://matplotlib.org/stable/users/explain/quick_start.html) · [Plot types](https://matplotlib.org/stable/plot_types/index.html)
@@ -329,6 +374,11 @@ For each chart, state the observation, pattern, interpretation and suggested nex
 Investigate patterns, anomalies and relationships before drawing conclusions. Correlation is not evidence of causation.
 
 ### Lab 08 — Community Performance Investigation
+
+```bilm
+eda-scatter
+```
+
 
 Use the cleaned tables or your expanded fictional dataset.
 
@@ -374,6 +424,11 @@ def validate_participant_ids(ids):
 
 ### Competence Assessment — BIH Community Data Investigation
 
+```bilm
+assessment-rubric
+```
+
+
 **Question:** What does the fictional data reveal about participant engagement, project activity and areas for further investigation?
 
 Work independently on the expanded dataset. Preserve raw files and demonstrate the skills from every module.
@@ -407,6 +462,11 @@ BIH-data-foundations/
 Assessment follows the tracker rubric: practical implementation /60, technical defence /30, documentation and modification /10. The 65/100 assessment threshold does not automatically grant Junior classification or unlock a level. Browser practice results are advisory; the assessor verifies the work.
 
 ## Next step
+
+```bilm
+lesson-completion
+```
+
 
 After the common foundation and its competence assessment, proceed to the chosen specialist foundation:
 
