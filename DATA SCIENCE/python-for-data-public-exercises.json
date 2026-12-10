@@ -1,0 +1,322 @@
+{
+  "course_path": "DATA SCIENCE/Python For Data.md",
+  "status": "draft_public_configuration",
+  "notes": "Public practice tests only. Configure additional private cases directly in the tracker as an administrator. Labs using libraries require actual browser runtime verification; charts, documentation and defence are assessed manually. Map headings to activity keys after the exact course revision is approved. This file is not automatically imported.",
+  "exercises": [
+    {
+      "heading": "Lab 01 — Participant Registration",
+      "language": "python",
+      "starter": "def count_by_team(records):\n    pass",
+      "public_tests": [
+        {
+          "name": "Mixed teams",
+          "function": "count_by_team",
+          "args": [
+            [
+              {
+                "team": "Data Science"
+              },
+              {
+                "team": "Networking"
+              },
+              {
+                "team": "Data Science"
+              }
+            ]
+          ],
+          "expected": {
+            "Data Science": 2,
+            "Networking": 1
+          }
+        },
+        {
+          "name": "Empty records",
+          "function": "count_by_team",
+          "args": [
+            []
+          ],
+          "expected": {}
+        }
+      ],
+      "rubric": "Practical implementation /60; technical defence /30; documentation and modification /10. Review the full lab deliverables independently. Browser results are advisory."
+    },
+    {
+      "heading": "Lab 02 — Project Evaluation Engine",
+      "language": "python",
+      "starter": "def calculate_project_score(technical, market, impact, presentation):\n    pass\n\ndef classify_project(score):\n    pass",
+      "public_tests": [
+        {
+          "name": "Weighted result",
+          "function": "calculate_project_score",
+          "args": [
+            80,
+            70,
+            90,
+            60
+          ],
+          "expected": 77
+        },
+        {
+          "name": "High boundary",
+          "function": "classify_project",
+          "args": [
+            80
+          ],
+          "expected": "High Potential"
+        },
+        {
+          "name": "Promising boundary",
+          "function": "classify_project",
+          "args": [
+            65
+          ],
+          "expected": "Promising"
+        }
+      ],
+      "rubric": "Practical implementation /60; technical defence /30; documentation and modification /10. Review the full lab deliverables independently. Browser results are advisory."
+    },
+    {
+      "heading": "Lab 03 — Innovation Project Scores",
+      "language": "python",
+      "starter": "import numpy as np\n\ndef project_means(rows):\n    pass",
+      "public_tests": [
+        {
+          "name": "Two rows",
+          "function": "project_means",
+          "args": [
+            [
+              [
+                10,
+                20
+              ],
+              [
+                30,
+                40
+              ]
+            ]
+          ],
+          "expected": [
+            15,
+            35
+          ]
+        }
+      ],
+      "rubric": "Practical implementation /60; technical defence /30; documentation and modification /10. Review the full lab deliverables independently. Browser results are advisory."
+    },
+    {
+      "heading": "Lab 04 — Community Participant Inspection",
+      "language": "python",
+      "starter": "import pandas as pd\n\ndef inspect_records(records):\n    pass",
+      "public_tests": [
+        {
+          "name": "Missing team and duplicate",
+          "function": "inspect_records",
+          "args": [
+            [
+              {
+                "id": 1,
+                "team": "Cloud"
+              },
+              {
+                "id": 1,
+                "team": "Cloud"
+              },
+              {
+                "id": 2,
+                "team": null
+              }
+            ]
+          ],
+          "expected": {
+            "rows": 3,
+            "missing_team": 1,
+            "duplicate_rows": 1
+          }
+        }
+      ],
+      "rubric": "Practical implementation /60; technical defence /30; documentation and modification /10. Review the full lab deliverables independently. Browser results are advisory."
+    },
+    {
+      "heading": "Lab 05 — Clean the Participant Records",
+      "language": "python",
+      "starter": "def normalize_team(value):\n    pass",
+      "public_tests": [
+        {
+          "name": "Case and whitespace",
+          "function": "normalize_team",
+          "args": [
+            " data science "
+          ],
+          "expected": "Data Science"
+        },
+        {
+          "name": "Compact spelling",
+          "function": "normalize_team",
+          "args": [
+            "DataScience"
+          ],
+          "expected": "Data Science"
+        },
+        {
+          "name": "Missing",
+          "function": "normalize_team",
+          "args": [
+            null
+          ],
+          "expected": null
+        }
+      ],
+      "rubric": "Practical implementation /60; technical defence /30; documentation and modification /10. Review the full lab deliverables independently. Browser results are advisory."
+    },
+    {
+      "heading": "Lab 06 — Joining Data",
+      "language": "python",
+      "starter": "def project_member_counts(members):\n    pass",
+      "public_tests": [
+        {
+          "name": "Unique memberships",
+          "function": "project_member_counts",
+          "args": [
+            [
+              {
+                "participant_id": 1,
+                "project_id": 101
+              },
+              {
+                "participant_id": 2,
+                "project_id": 101
+              },
+              {
+                "participant_id": 1,
+                "project_id": 101
+              },
+              {
+                "participant_id": 2,
+                "project_id": 102
+              }
+            ]
+          ],
+          "expected": {
+            "101": 2,
+            "102": 1
+          }
+        }
+      ],
+      "rubric": "Practical implementation /60; technical defence /30; documentation and modification /10. Review the full lab deliverables independently. Browser results are advisory."
+    },
+    {
+      "heading": "Lab 07 — Community Insights",
+      "language": "python",
+      "starter": "def team_chart_data(records):\n    pass",
+      "public_tests": [
+        {
+          "name": "Chart counts",
+          "function": "team_chart_data",
+          "args": [
+            [
+              {
+                "team": "Cloud"
+              },
+              {
+                "team": "Cloud"
+              },
+              {
+                "team": "Networking"
+              },
+              {
+                "team": null
+              }
+            ]
+          ],
+          "expected": {
+            "Cloud": 2,
+            "Networking": 1
+          }
+        }
+      ],
+      "rubric": "Practical implementation /60; technical defence /30; documentation and modification /10. Review the full lab deliverables independently. Browser results are advisory."
+    },
+    {
+      "heading": "Lab 08 — Community Performance Investigation",
+      "language": "python",
+      "starter": "def attendance_summary(values):\n    pass",
+      "public_tests": [
+        {
+          "name": "Missing attendance",
+          "function": "attendance_summary",
+          "args": [
+            [
+              80,
+              null,
+              90
+            ]
+          ],
+          "expected": {
+            "count": 2,
+            "mean": 85
+          }
+        },
+        {
+          "name": "No valid attendance",
+          "function": "attendance_summary",
+          "args": [
+            [
+              null
+            ]
+          ],
+          "expected": {
+            "count": 0,
+            "mean": null
+          }
+        }
+      ],
+      "rubric": "Practical implementation /60; technical defence /30; documentation and modification /10. Review the full lab deliverables independently. Browser results are advisory."
+    },
+    {
+      "heading": "Lab 09 — Validate the Analysis",
+      "language": "python",
+      "starter": "def validate_participant_ids(ids):\n    pass",
+      "public_tests": [
+        {
+          "name": "Unique positive IDs",
+          "function": "validate_participant_ids",
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "name": "Duplicate IDs",
+          "function": "validate_participant_ids",
+          "args": [
+            [
+              1,
+              1
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "name": "Empty list",
+          "function": "validate_participant_ids",
+          "args": [
+            []
+          ],
+          "expected": true
+        }
+      ],
+      "rubric": "Practical implementation /60; technical defence /30; documentation and modification /10. Review the full lab deliverables independently. Browser results are advisory."
+    },
+    {
+      "heading": "Competence Assessment — BIH Community Data Investigation",
+      "language": "manual",
+      "starter": "",
+      "public_tests": [],
+      "rubric": "Practical implementation /60; technical defence /30; documentation and modification /10. Review the full lab deliverables independently. Browser results are advisory."
+    }
+  ]
+}
