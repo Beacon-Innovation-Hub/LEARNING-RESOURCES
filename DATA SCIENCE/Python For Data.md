@@ -1,962 +1,414 @@
-<div align="center">
+# Python for Data — Common Foundations
 
-# 📊 COMMON DATA FOUNDATIONS
+**Beacon Innovation Hub · Beginner → Intermediate**
 
-### Shared Foundations for Data Analytics • Data Science • Data Engineering
+Common prerequisite for Data Analyst, Data Scientist and Data Engineer.
 
-Build the common technical foundation required before specialization.
+[Main guided course: Python for Data Analytics](https://youtu.be/wUSDVGivd-8) · [Python beginner tutorial](https://youtu.be/b093aqAZiPU)
 
-![Level](https://img.shields.io/badge/Level-Beginner%20to%20Intermediate-success)
-![Python](https://img.shields.io/badge/Python-Data%20Fundamentals-blue)
-![Practice](https://img.shields.io/badge/Approach-Project%20Based-orange)
-![BIH](https://img.shields.io/badge/Case%20Studies-Beacon%20Innovation%20Hub-purple)
+Work through each module: learn the concept, recreate the example, complete the lab, validate the result and submit evidence. Use fictional data only. Never upload private participant records.
 
+## Course map
 
+| Module | Topic | Practical |
+|---|---|---|
+| 01 | Python fundamentals | Labs 01–02 |
+| 02 | NumPy | Lab 03 |
+| 03 | Pandas | Lab 04 |
+| 04 | Data cleaning | Lab 05 |
+| 05 | Multiple tables and joins | Lab 06 |
+| 06 | Data visualization | Lab 07 |
+| 07 | Exploratory data analysis | Lab 08 |
+| 08 | Validation and documentation | Lab 09 |
+| 09 | Integrated foundation | Common Data Project |
 
-</div>
+The foundation is complete only after practical work and technical defence, not by watching videos. Junior classification additionally requires the specialist foundation and the applicable BIH assessment.
 
----
+## 01 — Python fundamentals
 
-# 🗺️ Shared Learning Roadmap
+Use Python to represent participant information, calculate values and automate repeated operations.
 
-```text
-🐍 Python Fundamentals
-        ↓
-🔢 NumPy
-        ↓
-🐼 Pandas
-        ↓
-🧹 Data Cleaning
-        ↓
-🔗 Multiple Tables & Joins
-        ↓
-📊 Data Visualization
-        ↓
-🔎 Exploratory Data Analysis
-        ↓
-✅ Validation & Documentation
-        ↓
-🏗️ BIH Common Data Project
-```
+**Learn**
 
-This file contains **only the shared foundation**.
+- [ ] Variables, numbers, strings, booleans and None
+- [ ] Lists, tuples, sets and dictionaries
+- [ ] Operators, comparisons and conditional statements
+- [ ] Loops and list comprehensions
+- [ ] Functions, parameters and return values
+- [ ] Modules and basic classes
+- [ ] Exception handling and input validation
 
-Specialisation begins after this stage.
-
----
-
-# 🚀 Main Beginner Course
-
-<div align="center">
-
-## 🎥 Python for Data Analytics
-
-<a href="https://youtu.be/wUSDVGivd-8">
-<img src="https://img.youtube.com/vi/wUSDVGivd-8/maxresdefault.jpg" width="720" alt="Python for Data Analytics">
-</a>
-
-### [▶ Watch the Full Course](https://youtu.be/wUSDVGivd-8)
-
-**Use this as the main guided resource.**
-
-</div>
-
-Do not watch passively.
-
-```text
-🎥 Watch
-   ↓
-⏸️ Pause
-   ↓
-⌨️ Recreate
-   ↓
-🔧 Modify
-   ↓
-🧩 Solve a BIH Problem
-   ↓
-📚 Consult Documentation
-```
-
----
-
-# 1. Python Fundamentals
-
-**Level:** 🟢 Beginner
-
-Python is the common programming foundation for modern data work.
-
-## 🎥 Additional Beginner Resource
-
-<div align="center">
-
-### Python for Beginners
-
-<a href="https://youtu.be/b093aqAZiPU">
-<img src="https://img.youtube.com/vi/b093aqAZiPU/maxresdefault.jpg" width="680" alt="Python for Beginners">
-</a>
-
-### [▶ Watch Python for Beginners](https://youtu.be/b093aqAZiPU)
-
-Use this if you need extra help with Python fundamentals.
-
-</div>
-
----
-
-## 🎯 Learn
-
-* [ ] Variables
-* [ ] Numbers
-* [ ] Strings
-* [ ] Booleans
-* [ ] `None`
-* [ ] Lists
-* [ ] Tuples
-* [ ] Sets
-* [ ] Dictionaries
-* [ ] Operators
-* [ ] Comparisons
-* [ ] Conditional statements
-* [ ] Loops
-* [ ] Functions
-* [ ] List comprehensions
-* [ ] Modules
-* [ ] Basic classes
-* [ ] Exception handling
-
----
-
-## 📚 Official Python Documentation
-
-| Topic              | Documentation                                                                                |
-| ------------------ | -------------------------------------------------------------------------------------------- |
-| Main Reference     | [Python Documentation](https://docs.python.org/3/)                                           |
-| Beginner Tutorial  | [Official Python Tutorial](https://docs.python.org/3/tutorial/)                              |
-| Data Structures    | [Python Data Structures](https://docs.python.org/3/tutorial/datastructures.html)             |
-| Conditions & Loops | [Control Flow](https://docs.python.org/3/tutorial/controlflow.html)                          |
-| Functions          | [Defining Functions](https://docs.python.org/3/tutorial/controlflow.html#defining-functions) |
-| Classes            | [Python Classes](https://docs.python.org/3/tutorial/classes.html)                            |
-| Errors             | [Errors & Exceptions](https://docs.python.org/3/tutorial/errors.html)                        |
-
----
-
-# 🎮 Interactive Python Learning
-
-## 🏝️ CheckiO
-
-**[🎮 Play Python Coding Missions](https://py.checkio.org/)**
-
-Useful for:
-
-`conditions` • `loops` • `functions` • `strings` • `lists` • `problem solving`
-
-## ⚔️ CodeCombat
-
-**[🎮 Learn Python Through Gameplay](https://codecombat.com/)**
-
-Recommended for basic programming logic.
-
-## 🕹️ CodinGame
-
-**[🎮 Solve Programming Challenges](https://www.codingame.com/)**
-
-Use after becoming comfortable with basic Python.
-
----
-
-# 🏢 BIH Lab 01 — Participant Registration
+**Example**
 
 ```python
-participant = {
-    "name": "Ayanda",
-    "team": "Data Science",
-    "experience": "Beginner",
-    "github": True,
-    "projects_completed": 2
-}
+participant = {"name": "Ayanda", "team": "Data Science", "projects_completed": 2}
+participant["projects_completed"] += 1
+print(participant["name"], participant["projects_completed"])
 ```
 
-### Tasks
+[Python documentation](https://docs.python.org/3/) · [Official tutorial](https://docs.python.org/3/tutorial/) · [Data structures](https://docs.python.org/3/tutorial/datastructures.html) · [Control flow and functions](https://docs.python.org/3/tutorial/controlflow.html) · [Classes](https://docs.python.org/3/tutorial/classes.html) · [Errors and exceptions](https://docs.python.org/3/tutorial/errors.html)
 
-* [ ] Display the participant's name
-* [ ] Display the team
-* [ ] Check whether GitHub exists
-* [ ] Increase `projects_completed`
-* [ ] Add a LinkedIn field
-* [ ] Add technical skills
-* [ ] Display every skill
-* [ ] Create at least five fictional participants
+Optional practice: [CheckiO](https://py.checkio.org/), [CodeCombat](https://codecombat.com/), [CodinGame](https://www.codingame.com/).
 
-### Extension
+### Lab 01 — Participant Registration
 
-Determine:
-
-* [ ] Total number of participants
-* [ ] Number per technical team
-* [ ] Most common team
-* [ ] Average projects completed
-
----
-
-# 🏢 BIH Lab 02 — Project Evaluation Engine
-
-Suppose BIH evaluates projects using:
-
-| Criterion             | Weight |
-| --------------------- | -----: |
-| Technical Feasibility |    40% |
-| Market Potential      |    30% |
-| Impact                |    20% |
-| Presentation          |    10% |
-
-Create:
+Create a list containing fictional participant dictionaries.
 
 ```python
-def calculate_project_score(
-    technical,
-    market,
-    impact,
-    presentation
-):
+participants = [
+    {"name": "Ayanda", "team": "Data Science", "projects_completed": 2, "github": True},
+    {"name": "Lerato", "team": "Networking", "projects_completed": 1, "github": False},
+    {"name": "Sam", "team": "Data Science", "projects_completed": 3, "github": True},
+    {"name": "Thabo", "team": "Cloud", "projects_completed": 0, "github": False},
+    {"name": "Nandi", "team": "Networking", "projects_completed": 4, "github": True}
+]
+
+def count_by_team(records):
+    # Return a dictionary mapping each team to its participant count.
     pass
 ```
 
-Classify results:
+- [ ] Display each participant's name and team; check GitHub availability.
+- [ ] Add LinkedIn and technical-skills fields and display the skills.
+- [ ] Increment a participant's completed projects.
+- [ ] Implement count_by_team; calculate the total, most common team(s) and average projects completed.
 
-```text
-80–100    High Potential
-65–79     Promising
-50–64     Requires Development
-Below 50  Major Revision Required
+For the unchanged sample, the counts are Data Science: 2, Networking: 2, Cloud: 1. The average projects completed is 2. Handle an empty input by returning an empty dictionary from count_by_team.
+
+**Submit:** Python code containing count_by_team(records), plus your extended registration solution. Test the unchanged sample before making mutations.
+
+### Lab 02 — Project Evaluation Engine
+
+| Criterion | Weight |
+|---|---:|
+| Technical feasibility | 40% |
+| Market potential | 30% |
+| Impact | 20% |
+| Presentation | 10% |
+
+```python
+def calculate_project_score(technical, market, impact, presentation):
+    # Return a score from 0 to 100, rounded to 2 decimal places.
+    pass
+
+def classify_project(score):
+    # Return the classification string.
+    pass
 ```
 
-### Tasks
+| Score | Classification |
+|---|---|
+| 80–100 | High Potential |
+| 65 to below 80 | Promising |
+| 50 to below 65 | Requires Development |
+| Below 50 | Major Revision Required |
 
-* [ ] Calculate a weighted result
-* [ ] Evaluate one project
-* [ ] Evaluate five projects
-* [ ] Find the highest score
-* [ ] Calculate the average
-* [ ] Assign classifications automatically
+- [ ] Calculate the weighted score; reject invalid inputs outside 0–100 with ValueError.
+- [ ] Evaluate five fictional projects; find the highest score and average.
+- [ ] Classify results automatically and test the boundaries.
 
----
+Example: calculate_project_score(80, 70, 90, 60) returns 77.0; classify_project(77) returns "Promising".
 
-# 2. NumPy
+**Submit:** Both functions, sample evaluations and evidence of input validation.
 
-**Level:** 🟢 Beginner → 🟡 Intermediate
+## 02 — NumPy
 
-NumPy provides efficient numerical operations for structured numeric data.
+NumPy stores numerical data in arrays and supports efficient vectorized calculations.
 
----
+[NumPy tutorial](https://youtu.be/zI5ducyfyNc) · [Additional tutorial](https://youtu.be/QUT1VHiLmmI) · [Beginner guide](https://numpy.org/doc/stable/user/absolute_beginners.html) · [User guide](https://numpy.org/doc/stable/user/) · [API reference](https://numpy.org/doc/stable/reference/)
 
-## 🎥 NumPy Video Resources
+**Learn**
 
-<table>
-<tr>
-<td width="50%" align="center">
-
-### NumPy Tutorial
-
-<a href="https://youtu.be/zI5ducyfyNc">
-<img src="https://img.youtube.com/vi/zI5ducyfyNc/maxresdefault.jpg" width="100%" alt="NumPy Tutorial">
-</a>
-
-**[▶ Watch Resource 1](https://youtu.be/zI5ducyfyNc)**
-
-</td>
-<td width="50%" align="center">
-
-### Python NumPy Tutorial
-
-<a href="https://youtu.be/QUT1VHiLmmI">
-<img src="https://img.youtube.com/vi/QUT1VHiLmmI/maxresdefault.jpg" width="100%" alt="Python NumPy Tutorial">
-</a>
-
-**[▶ Watch Resource 2](https://youtu.be/QUT1VHiLmmI)**
-
-</td>
-</tr>
-</table>
-
----
-
-## 📚 Documentation
-
-* **[NumPy Beginner Guide](https://numpy.org/doc/stable/user/absolute_beginners.html)**
-* **[NumPy User Guide](https://numpy.org/doc/stable/user/)**
-* **[NumPy API Reference](https://numpy.org/doc/stable/reference/)**
-
----
-
-## 🎯 Learn
-
-* [ ] Arrays
-* [ ] Dimensions
-* [ ] Shape
-* [ ] Data types
-* [ ] Indexing
-* [ ] Slicing
-* [ ] Filtering
-* [ ] Vectorized operations
-* [ ] Aggregation
-* [ ] Broadcasting
-* [ ] Statistical operations
-
----
-
-# 🏢 BIH Lab 03 — Innovation Project Scores
+- [ ] Arrays, dimensions, shape and data types
+- [ ] Indexing, slicing and filtering
+- [ ] Vectorized operations and broadcasting
+- [ ] Aggregation and statistical operations
 
 ```python
 import numpy as np
 
-scores = np.array([
+a = np.array([[10, 20], [30, 40]])
+print(a.shape)          # (2, 2)
+print(a.mean(axis=1))   # [15. 35.]
+```
+
+### Lab 03 — Innovation Project Scores
+
+```python
+import numpy as np
+
+scores = [
     [78, 82, 75, 80],
     [91, 88, 84, 90],
     [65, 71, 69, 74],
     [84, 79, 88, 86],
     [58, 64, 61, 67]
-])
+]
+
+def project_means(rows):
+    # Convert rows to a NumPy array.
+    # Return the mean of each row as a plain Python list.
+    pass
 ```
 
-Columns represent:
+Columns: technical, market, impact, presentation.
 
-```text
-Technical | Market | Impact | Presentation
+- [ ] Find the array shape and project count.
+- [ ] Compute mean per project and criterion, maximum technical score, minimum presentation score and population standard deviation.
+- [ ] Find the highest-performing project and projects averaging above 75.
+- [ ] Use vectorized operations rather than manual loops.
+
+For [[10,20],[30,40]], project_means returns [15.0,35.0].
+
+**Submit:** project_means(rows), analysis and interpretation. Return lists rather than NumPy array objects from the tested function.
+
+## 03 — Pandas
+
+Pandas makes it easier to inspect and transform structured tables.
+
+[Pandas tutorial](https://youtu.be/EXIgjIBu4EU) · [Additional resource](https://youtu.be/2uvysYbKdjM) · [Getting started](https://pandas.pydata.org/docs/getting_started/index.html) · [User guide](https://pandas.pydata.org/docs/user_guide/index.html) · [DataFrame](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html) · [GroupBy](https://pandas.pydata.org/docs/user_guide/groupby.html)
+
+**Learn**
+
+- [ ] Series, DataFrames, CSV and Excel files
+- [ ] head, tail, info and describe
+- [ ] Column selection, filtering and sorting
+- [ ] Missing values and duplicate records
+- [ ] Grouping, aggregation, merging, joining and column transformations
+
+### Lab 04 — Community Participant Inspection
+
+Use this synthetic CSV as a reproducible starting point.
+
+```csv
+participant_id,name,team,experience_level,join_date,github_username,projects_completed,attendance_rate
+1,Ayanda,Data Science,Beginner,2026-01-05,ayanda,2,80
+2,Lerato,Networking,Beginner,2026-02-01,,1,65
+3,Sam,data science,Junior,2026-02-10,sam,3,90
+4,Thabo,Cloud,Beginner,invalid,thabo,0,105
+5,Nandi,Networking,Junior,2026-03-01,nandi,4,95
+5,Nandi,Networking,Junior,2026-03-01,nandi,4,95
+6,Mika,DataScience,Beginner,2026-03-12,mika,unknown,
 ```
 
-### Analyse
+Save as participants.csv locally, or load its text with io.StringIO and pandas.read_csv in a browser Python session.
 
-* [ ] Array shape
-* [ ] Number of projects
-* [ ] Mean score per project
-* [ ] Mean per criterion
-* [ ] Highest technical score
-* [ ] Lowest presentation score
-* [ ] Standard deviation
-* [ ] Highest-performing project
-* [ ] Projects averaging above 75
-
-> Try to use NumPy operations instead of loops.
-
----
-
-# 3. Pandas
-
-**Level:** 🟢 Beginner → 🟡 Intermediate
-
-Pandas is the main shared tool for tabular data manipulation.
-
----
-
-## 🎥 Pandas Video Resources
-
-<table>
-<tr>
-<td width="50%" align="center">
-
-### Pandas Tutorial
-
-<a href="https://youtu.be/EXIgjIBu4EU">
-<img src="https://img.youtube.com/vi/EXIgjIBu4EU/maxresdefault.jpg" width="100%" alt="Pandas Tutorial">
-</a>
-
-**[▶ Watch Pandas Tutorial](https://youtu.be/EXIgjIBu4EU)**
-
-</td>
-<td width="50%" align="center">
-
-### Additional Data Resource
-
-<a href="https://youtu.be/2uvysYbKdjM">
-<img src="https://img.youtube.com/vi/2uvysYbKdjM/maxresdefault.jpg" width="100%" alt="Additional Data Resource">
-</a>
-
-**[▶ Watch Additional Resource](https://youtu.be/2uvysYbKdjM)**
-
-</td>
-</tr>
-</table>
-
----
-
-## 📚 Pandas Documentation
-
-| Topic           | Documentation                                                                             |
-| --------------- | ----------------------------------------------------------------------------------------- |
-| Getting Started | [Pandas Getting Started](https://pandas.pydata.org/docs/getting_started/index.html)       |
-| User Guide      | [Pandas User Guide](https://pandas.pydata.org/docs/user_guide/index.html)                 |
-| DataFrame       | [DataFrame Reference](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html) |
-| Missing Data    | [Working with Missing Data](https://pandas.pydata.org/docs/user_guide/missing_data.html)  |
-| GroupBy         | [GroupBy](https://pandas.pydata.org/docs/user_guide/groupby.html)                         |
-| Joining         | [Merge, Join & Concatenate](https://pandas.pydata.org/docs/user_guide/merging.html)       |
-
----
-
-## 🎯 Learn
-
-* [ ] Series
-* [ ] DataFrames
-* [ ] CSV files
-* [ ] Excel files
-* [ ] `head()`
-* [ ] `tail()`
-* [ ] `info()`
-* [ ] `describe()`
-* [ ] Selecting columns
-* [ ] Filtering
-* [ ] Sorting
-* [ ] Missing values
-* [ ] Duplicate records
-* [ ] Grouping
-* [ ] Aggregation
-* [ ] Merging
-* [ ] Joining
-* [ ] Column transformations
-
----
-
-# 🏢 BIH Lab 04 — Community Participant Dataset
-
-Create:
-
-```text
-participants.csv
+```python
+def inspect_records(records):
+    # Input: list of dictionaries with the same fields.
+    # Return {"rows": ..., "missing_team": ..., "duplicate_rows": ...}
+    # Count None or empty string as a missing team.
+    # Count duplicate rows beyond the first occurrence.
+    pass
 ```
 
-with:
+- [ ] Inspect shape, data types, descriptive statistics, missingness and duplicate counts.
+- [ ] Examine unique categories, invalid dates, unexpected types and attendance outside 0–100.
+- [ ] Expand the sample to at least 30 fictional participants for your extended investigation.
 
-```text
-participant_id
-name
-team
-experience_level
-join_date
-github_username
-projects_completed
-attendance_rate
+**Submit:** inspect_records(records), inspection report and expanded synthetic dataset. Do not clean the raw records yet.
+
+## 04 — Data cleaning
+
+Detect → Document → Decide → Transform → Validate.
+
+[Working with missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html)
+
+### Lab 05 — Clean the Participant Records
+
+Use the Lab 04 CSV. Preserve the raw file and create a separate cleaned version.
+
+```python
+def normalize_team(value):
+    # For Data Science aliases (including DataScience) return "Data Science".
+    # For Networking and Cloud aliases return "Networking" and "Cloud".
+    # Strip surrounding whitespace and ignore capitalization.
+    # Return None for None, blank or unrecognized values.
+    pass
 ```
 
-Create at least **30 fictional participants**.
+- [ ] Detect duplicates and document the chosen removal rule.
+- [ ] Normalize team names and report unknown categories.
+- [ ] Parse dates and mark invalid dates as missing.
+- [ ] Convert projects_completed to numeric; do not assume missing means zero.
+- [ ] Mark impossible attendance values as missing; do not silently clamp them.
+- [ ] Compare raw and cleaned row counts, keys, types and missingness.
 
-Deliberately introduce:
+Use a cleaning log:
 
-* [ ] Missing values
-* [ ] Duplicate records
-* [ ] Incorrect dates
-* [ ] Incorrect data types
-* [ ] Invalid numeric values
-* [ ] Inconsistent capitalization
-* [ ] Inconsistent team names
+| Problem | Evidence | Decision | Transformation | Validation |
+|---|---|---|---|---|
+| Inconsistent team names | data science, DataScience | Standardize known aliases | Normalize text | Check allowed categories |
 
-Example:
+**Submit:** normalize_team(value), cleaning code, cleaned records and completed log.
 
-```text
-Data Science
-data science
-DATA SCIENCE
-DataScience
+## 05 — Multiple tables and joins
+
+Use primary and foreign keys to combine related records. Validate join cardinality before interpreting results.
+
+[Merge, join and concatenate](https://pandas.pydata.org/docs/user_guide/merging.html)
+
+### Lab 06 — Joining Data
+
+Use cleaned participant IDs from Lab 05 with the following small tables. All records are fictional.
+
+```csv
+project_id,category,status
+101,Education,Active
+102,Research,Complete
+103,Education,Active
 ```
 
----
-
-## 🔎 Investigate Before Cleaning
-
-* [ ] Dataset shape
-* [ ] Data types
-* [ ] Descriptive statistics
-* [ ] Missing-value counts
-* [ ] Duplicate counts
-* [ ] Unique categories
-* [ ] Suspicious values
-
----
-
-# 4. Data Cleaning
-
-**Level:** 🟡 Intermediate
-
-Use the following workflow:
-
-```text
-🔎 Detect
-   ↓
-📋 Document
-   ↓
-🧠 Decide
-   ↓
-🛠️ Transform
-   ↓
-✅ Validate
+```csv
+participant_id,project_id
+1,101
+3,101
+5,102
+1,103
+6,103
 ```
 
----
-
-# 🏢 BIH Lab 05 — Clean the Dataset
-
-For every important transformation, record:
-
-### Problem
-
-What is wrong?
-
-### Evidence
-
-How was it identified?
-
-### Decision
-
-What should be done?
-
-### Transformation
-
-How was it changed?
-
-### Validation
-
-How was the result verified?
-
----
-
-### Clean
-
-* [ ] Missing values
-* [ ] Duplicates
-* [ ] Inconsistent categories
-* [ ] Dates
-* [ ] Numeric values
-* [ ] Invalid values
-* [ ] Text inconsistencies
-* [ ] Final dataset
-
-> Never silently clean important data.
-
----
-
-# 5. Multiple Tables & Joins
-
-**Level:** 🟡 Intermediate
-
-Create:
-
-```text
-participants.csv
-projects.csv
-project_members.csv
-reviews.csv
+```csv
+project_id,review_score
+101,78
+102,91
+103,84
 ```
 
----
+Save the three tables as projects.csv, project_members.csv and reviews.csv.
 
-## Relationships
-
-```text
-Participants
-     │
-     ▼
-Project Members
-     │
-     ▼
-Projects
-     │
-     ▼
-Reviews
+```python
+def project_member_counts(members):
+    # Return a dict of project_id -> count of unique participant_ids.
+    # Repeated identical membership records must count only once.
+    pass
 ```
 
----
+- [ ] Identify primary keys, foreign keys and key types.
+- [ ] Join participants, memberships, projects and reviews using explicit cardinality.
+- [ ] Detect unmatched records and unexpected duplication; compare row counts.
+- [ ] Identify the largest teams, most active technical teams, highest review scores and members on multiple projects.
+- [ ] Calculate average score by project category and participation by category.
 
-# 🏢 BIH Lab 06 — Joining Data
+Expected member counts from the supplied memberships: projects 101, 102 and 103 have 2, 1 and 2 members respectively. In the tested function use string project IDs as dictionary keys.
 
-### Tasks
+**Submit:** project_member_counts(members), joined table, answers and join validation evidence.
 
-* [ ] Load all tables
-* [ ] Identify primary keys
-* [ ] Identify foreign keys
-* [ ] Validate key data types
-* [ ] Join participant and project data
-* [ ] Join project reviews
-* [ ] Detect unmatched records
-* [ ] Compare row counts
-* [ ] Detect accidental duplication
-* [ ] Validate the final dataset
+## 06 — Data visualization
 
-### Questions
+Choose the chart to match the analytical question.
 
-1. Which project has the largest team?
-2. Which technical team contributes to the most projects?
-3. Which project has the highest review score?
-4. Which participants work on multiple projects?
-5. What is the average score by project category?
-6. Which categories have the most participants?
+[Visualization resource](https://www.youtube.com/watch?v=OZOOLe2imFo) · [Matplotlib getting started](https://matplotlib.org/stable/users/getting_started/) · [Quick start](https://matplotlib.org/stable/users/explain/quick_start.html) · [Plot types](https://matplotlib.org/stable/plot_types/index.html)
 
----
+**Learn**
 
-# 6. Data Visualization
+- [ ] Bar, line, scatter and histogram charts
+- [ ] Appropriate chart selection, axes, titles, labels and legends
+- [ ] Interpretation and misleading chart avoidance
 
-**Level:** 🟡 Intermediate
+### Lab 07 — Community Insights
 
-Visualization helps communicate patterns clearly.
+Using the cleaned and integrated tables, visualize participants by team, projects by category and status, attendance distribution, review scores, projects completed, mean score by category and attendance versus completion.
 
----
+```python
+import matplotlib.pyplot as plt
 
-## 🎥 Visualization Resource
+def team_chart_data(records):
+    # Return counts by team as a dictionary, excluding missing teams.
+    pass
 
-<div align="center">
-
-### Data Visualization
-
-<a href="https://www.youtube.com/watch?v=OZOOLe2imFo">
-<img src="https://img.youtube.com/vi/OZOOLe2imFo/maxresdefault.jpg" width="680" alt="Data Visualization">
-</a>
-
-### [▶ Watch Visualization Resource](https://www.youtube.com/watch?v=OZOOLe2imFo)
-
-</div>
-
----
-
-## 📚 Matplotlib Documentation
-
-* **[Getting Started](https://matplotlib.org/stable/users/getting_started/)**
-* **[Quick Start](https://matplotlib.org/stable/users/explain/quick_start.html)**
-* **[Plot Types](https://matplotlib.org/stable/plot_types/index.html)**
-
----
-
-## 🎯 Learn
-
-* [ ] Bar charts
-* [ ] Line charts
-* [ ] Scatter plots
-* [ ] Histograms
-* [ ] Titles
-* [ ] Labels
-* [ ] Legends
-* [ ] Axes
-* [ ] Appropriate chart selection
-
----
-
-# 🏢 BIH Lab 07 — Community Insights
-
-Visualize:
-
-* [ ] Participants by team
-* [ ] Projects by category
-* [ ] Projects by status
-* [ ] Attendance distribution
-* [ ] Review scores
-* [ ] Projects completed
-* [ ] Average project score by category
-* [ ] Attendance vs projects completed
-
-For each chart provide:
-
-### 👀 Observation
-
-What does it show?
-
-### 🔎 Analysis
-
-What pattern exists?
-
-### 🧠 Interpretation
-
-What might explain it?
-
-### 🎯 Action
-
-What should BIH investigate?
-
----
-
-# 7. Exploratory Data Analysis
-
-**Level:** 🟡 Intermediate
-
-EDA is used to understand the structure, patterns, anomalies, and relationships in unfamiliar data.
-
----
-
-# 🏢 BIH Case Study — Community Performance
-
-Investigate:
-
-* [ ] Which teams are growing?
-* [ ] Which teams have high participation?
-* [ ] Which teams have low attendance?
-* [ ] Which projects attract more participants?
-* [ ] Which categories perform best?
-* [ ] Is attendance associated with completion?
-* [ ] Which projects may require intervention?
-* [ ] Are some technical teams underrepresented?
-* [ ] Which participants appear highly engaged?
-
----
-
-# 🧠 Analysis Framework
-
-```text
-📊 DATA
-What happened?
-     ↓
-🔎 PATTERN
-What trend or relationship exists?
-     ↓
-🧠 INTERPRETATION
-What might explain it?
-     ↓
-🎯 DECISION
-What should be investigated or done?
+# Use your function to construct a labelled bar chart.
 ```
 
-> Correlation does not automatically imply causation.
+For each chart, state the observation, pattern, interpretation and suggested next action. Use a line chart only for an ordered time series; if no time series is available, explain why.
 
----
+**Submit:** team_chart_data(records), plotting code, figures and brief interpretations. If the in-site terminal cannot display figures, attach repository evidence generated in a local notebook. A numeric test does not verify chart quality.
 
-# 8. Validation & Documentation
+## 07 — Exploratory data analysis
 
-**Level:** 🟡 Intermediate
+Investigate patterns, anomalies and relationships before drawing conclusions. Correlation is not evidence of causation.
 
-A result is not trustworthy merely because the code ran successfully.
+### Lab 08 — Community Performance Investigation
 
----
+Use the cleaned tables or your expanded fictional dataset.
 
-## ✅ Validate
+```python
+def attendance_summary(values):
+    # Ignore None values; return count and mean rounded to 2 decimals.
+    # For no valid values return {"count": 0, "mean": None}.
+    # Input values are valid numeric percentages or None.
+    pass
+```
 
-* [ ] Row counts
-* [ ] Column counts
-* [ ] Data types
-* [ ] Missingness
-* [ ] Unique keys
-* [ ] Join results
-* [ ] Aggregations
-* [ ] Transformation outputs
-* [ ] Unexpected outliers
-* [ ] Impossible values
+- [ ] Compare participation and attendance by team; investigate growth only if dates support it.
+- [ ] Compare project membership, project categories and review scores.
+- [ ] Examine attendance versus project completion.
+- [ ] Identify possible underrepresentation or projects needing investigation.
+- [ ] Record what the sample cannot establish.
 
----
+Example: attendance_summary([80, None, 90]) returns {"count": 2, "mean": 85.0}.
 
-## 📝 Document
+**Submit:** attendance_summary(values), at least three supported findings and limitations. Avoid causal claims from observational data.
 
-Record:
+## 08 — Validation and documentation
 
-* Data source
-* Dataset purpose
-* Data types
-* Missingness
-* Cleaning decisions
-* Transformations
-* Joins
-* Aggregations
-* Validation checks
-* Assumptions
-* Known limitations
+A successful execution is not sufficient evidence of a correct result.
 
----
+### Lab 09 — Validate the Analysis
 
-# 9. BIH Common Data Project
+```python
+def validate_participant_ids(ids):
+    # Return True only if every ID is a positive integer and all IDs are unique.
+    # Booleans are not IDs. An empty list is valid.
+    pass
+```
 
-# 🏗️ BIH Community Data Investigation
+- [ ] Check row and column counts, types, missingness, unique keys and impossible values.
+- [ ] Reconcile join results and aggregations against independently calculated totals.
+- [ ] Re-run your transformations from the raw data and verify reproducibility.
+- [ ] Record data source, purpose, assumptions, transformations, joins, validation and limitations.
 
-### Scenario
+**Submit:** validate_participant_ids(ids), validation report and reproducible instructions.
 
-Beacon Innovation Hub provides multiple messy datasets and asks:
+## 09 — Integrated foundation
 
-> **What does the data reveal about participant engagement, project activity, and areas that may require further investigation?**
+### Competence Assessment — BIH Community Data Investigation
 
----
+**Question:** What does the fictional data reveal about participant engagement, project activity and areas for further investigation?
 
-## Project Requirements
+Work independently on the expanded dataset. Preserve raw files and demonstrate the skills from every module.
 
-### 1. Data Understanding
+- [ ] Describe the datasets, fields, types, keys and relationships.
+- [ ] Identify missingness, duplicates, invalid values and inconsistent categories.
+- [ ] Document cleaning decisions and validate the transformed data.
+- [ ] Join tables safely and validate joins and aggregations.
+- [ ] Apply filtering, sorting, grouping and descriptive statistics.
+- [ ] Produce appropriate, labelled figures and interpret them.
+- [ ] Explain at least five meaningful findings and evidence-based recommendations.
+- [ ] Provide reproducible instructions, assumptions and limitations.
 
-* [ ] Describe every dataset
-* [ ] Identify columns
-* [ ] Identify types
-* [ ] Identify keys
-* [ ] Map relationships
-
-### 2. Data Quality
-
-* [ ] Missingness
-* [ ] Duplicates
-* [ ] Invalid values
-* [ ] Inconsistent categories
-* [ ] Incorrect types
-
-### 3. Cleaning
-
-* [ ] Preserve raw data
-* [ ] Document changes
-* [ ] Validate transformations
-
-### 4. Integration
-
-* [ ] Join tables
-* [ ] Explain join types
-* [ ] Validate joins
-
-### 5. Analysis
-
-* [ ] Filtering
-* [ ] Sorting
-* [ ] Grouping
-* [ ] Aggregation
-* [ ] Descriptive statistics
-
-### 6. Visualization
-
-* [ ] Appropriate chart choice
-* [ ] Clear labels
-* [ ] Interpretation
-
-### 7. Findings
-
-Identify at least five meaningful findings.
-
-### 8. Recommendations
-
-Provide evidence-based recommendations or areas for further investigation.
-
----
-
-# 📁 Recommended Project Structure
+Recommended repository structure:
 
 ```text
 BIH-data-foundations/
-│
-├── data/
-│   ├── raw/
-│   └── cleaned/
-│
-├── notebooks/
-│   └── analysis.ipynb
-│
-├── outputs/
-│   ├── figures/
-│   └── cleaned-data/
-│
-├── src/
-│   └── cleaning.py
-│
-├── README.md
-└── requirements.txt
+  data/raw/
+  data/cleaned/
+  notebooks/analysis.ipynb
+  outputs/figures/
+  src/cleaning.py
+  README.md
+  requirements.txt
 ```
 
-> 🔒 Never overwrite the original raw datasets.
+**Submit:** Repository link, analysis report and validation evidence. Never overwrite the original raw data or use real participant information.
 
----
+**Technical defence:** Explain how you selected data types, handled missingness and duplicates, validated joins, chose charts and justified conclusions. Demonstrate a small modification to your code.
 
-# 10. Progress Checklist
+Assessment follows the tracker rubric: practical implementation /60, technical defence /30, documentation and modification /10. The 65/100 assessment threshold does not automatically grant Junior classification or unlock a level. Browser practice results are advisory; the assessor verifies the work.
 
-## 🐍 Python
+## Next step
 
-* [ ] Main Python for Data course
-* [ ] Beginner Python tutorial
-* [ ] Data types
-* [ ] Conditions
-* [ ] Loops
-* [ ] Collections
-* [ ] Functions
-* [ ] Exceptions
+After the common foundation and its competence assessment, proceed to the chosen specialist foundation:
 
-## 🔢 NumPy
+[Data Analyst](Data%20Analyst/) · [Data Scientist](Data%20Scientist/) · [Data Engineer](Data%20Engineer/)
 
-* [ ] NumPy tutorial 1
-* [ ] NumPy tutorial 2
-* [ ] Arrays
-* [ ] Indexing
-* [ ] Filtering
-* [ ] Aggregation
-* [ ] Broadcasting
-
-## 🐼 Pandas
-
-* [ ] Pandas tutorial
-* [ ] DataFrames
-* [ ] Data inspection
-* [ ] Missing data
-* [ ] Duplicates
-* [ ] Filtering
-* [ ] Sorting
-* [ ] GroupBy
-* [ ] Aggregation
-* [ ] Merge / Join
-
-## 🧹 Data Quality
-
-* [ ] Missing-value analysis
-* [ ] Duplicate detection
-* [ ] Category standardisation
-* [ ] Type conversion
-* [ ] Transformation documentation
-* [ ] Validation
-
-## 📊 Visualization
-
-* [ ] Visualization resource
-* [ ] Matplotlib
-* [ ] Bar charts
-* [ ] Scatter plots
-* [ ] Histograms
-* [ ] Appropriate chart selection
-* [ ] Interpretation
-
-## 🏢 BIH Labs
-
-* [ ] Participant Registration
-* [ ] Project Evaluation
-* [ ] NumPy Project Scores
-* [ ] Community Dataset
-* [ ] Data Cleaning
-* [ ] Multi-Table Analysis
-* [ ] Community Visualization
-* [ ] EDA Case Study
-* [ ] Common Data Project
-
-
-
-# 💡 Learning Principle
-
-<div align="center">
-
-### Do not measure progress by tutorial hours.
-
-</div>
-
-Measure whether you can receive unfamiliar data and:
-
-```text
-📥 Understand
-     ↓
-🔎 Inspect
-     ↓
-🧹 Clean
-     ↓
-✅ Validate
-     ↓
-🔗 Integrate
-     ↓
-📊 Analyse
-     ↓
-📈 Visualize
-     ↓
-🧠 Explain
-```
-
-> **The shared goal is to become capable of turning raw data into reliable, understandable information. Specialisation comes after this foundation.**
-
-
----
-
-<div align="center">
-
-## 📊 COMMON FOUNDATION → SPECIALIZATION
-
-Complete these foundations before progressing into:
-
-**Data Analytics • Data Science • Data Engineering**
-
-**Watch. Recreate. Practice. Validate. Explain. Build.**
-
-</div>
