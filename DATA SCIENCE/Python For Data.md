@@ -1,4 +1,6 @@
-# Python for Data — Common Foundations
+# Python for Data — Common Foundations (legacy reference)
+
+> **Current course:** [Common Data Foundations (CDF)](Common%20Data%20Foundations/README.md) — Beginner to Intermediate Competency Programme. This historical nine-lab guide is supplementary; the current website's official V3 progression uses 34 laboratories, six phase assessments and a capstone. See the linked course version record for the V5 review status.
 
 **Beacon Innovation Hub · Beginner → Intermediate**
 
