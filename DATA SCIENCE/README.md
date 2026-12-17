@@ -26,7 +26,7 @@ The **Beacon Innovation Hub (BIH) Data Department Learning Resources** provide a
 
 The programme is not designed around simply completing courses or watching tutorials. Progress within BIH is determined by **demonstrated technical competence**.
 
-Every learner begins with a shared foundation in **Python for Data** before entering a chosen specialisation. Learners are then assessed through competence projects, technical reviews, technical defence, and real-world problem solving.
+Every learner begins with a shared foundation in **[Common Data Foundations (CDF)](Common%20Data%20Foundations/README.md)** before entering a chosen specialisation. Learners are then assessed through competence projects, technical reviews, technical defence, and real-world problem solving.
 
 Successful progression can lead from foundational learning to participation in **real-world and commercialisable BIH projects**.
 
@@ -39,7 +39,8 @@ DATA SCIENCE/
 │
 ├── README.md
 │
-├── Python For Data.md
+├── Common Data Foundations/    # Current course version and teaching resources
+├── Python For Data.md          # Legacy supplementary guide
 │
 ├── Data Analyst/
 │   ├── README.md
@@ -94,15 +95,17 @@ Previous courses, certificates, tutorials, or personal projects may provide valu
 
 All learners must begin with:
 
-**[`Python For Data.md`](Python%20For%20Data.md)**
+**[Common Data Foundations (CDF)](Common%20Data%20Foundations/README.md)** — Beginner to Intermediate Competency Programme.
+
+Historical supplementary reference: [`Python For Data.md`](Python%20For%20Data.md).
 
 This is the common technical foundation for all three pathways:
 
 | Shared Foundation | Specialisation |
 |---|---|
-| **Python for Data** | 📊 Data Analysis |
-| **Python for Data** | 🧠 Data Science |
-| **Python for Data** | ⚙️ Data Engineering |
+| **Common Data Foundations** | 📊 Data Analysis |
+| **Common Data Foundations** | 🧠 Data Science |
+| **Common Data Foundations** | ⚙️ Data Engineering |
 
 
 The foundation develops competence in areas such as:
@@ -258,7 +261,7 @@ The first required specialist stage is:
 
 # Becoming a BIH Junior
 
-Completing `Python For Data.md` alone does **not** qualify a learner as a Junior.
+Completing Common Data Foundations alone does **not** qualify a learner as a Junior.
 
 To progress from **Beginner → Junior**, a learner must demonstrate competence in two major areas:
 
@@ -267,7 +270,7 @@ To progress from **Beginner → Junior**, a learner must demonstrate competence 
 <td width="50%" align="center">
 
 ### 🐍 Common Foundation
-**Python for Data**
+**Common Data Foundations**
 
 </td>
 <td width="50%" align="center">
