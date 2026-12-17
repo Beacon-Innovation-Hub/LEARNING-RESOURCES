@@ -324,6 +324,30 @@ SELECT product_name, stock FROM products ORDER BY product_id;
 ```
 
 
+
+
+**sql s01 — static default state**
+
+
+
+Inputs: Explore stage: Checkout → sales.
+
+▶ Checkout → sales
+↓
+Warehouse → inventory
+↓
+Supplier → deliveries
+↓
+DBMS → reports
+
+Selected stage **Checkout → sales**
+
+
+```
+SELECT product_name, stock FROM products ORDER BY product_id;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Database type explorer — static teaching guide
@@ -335,6 +359,21 @@ Choose the type that fits the data and workload.
 - Key-value — Unique keys and cached values — Shopping cart
 - Graph — Nodes and edges — Social connections
 - Column-oriented — Analytical column storage — Transaction analysis
+
+
+
+**sql s02 — static default state**
+
+
+
+Inputs: Choose: Relational.
+
+Relational
+↓
+Related tables and SQL
+↓
+University registration
+
 
 *Use the website SQL lesson for interactive controls and execution.*
 
@@ -353,11 +392,65 @@ SELECT COUNT(*) AS products FROM products;
 ```
 
 
+
+
+**sql s03 — static default state**
+
+
+
+Inputs: Explore stage: Application requests information.
+
+▶ Application requests information
+↓
+SQL expresses the instruction
+↓
+DBMS executes the instruction
+↓
+Database stores the records
+
+Selected stage **Application requests information**
+
+
+```
+SELECT COUNT(*) AS products FROM products;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Inventory transaction — static teaching guide
 
 Change quantity sold and the reorder threshold; compare the remaining stock.
+
+
+
+
+**sql s04 — static default state**
+
+
+
+Inputs: Opening stock: 20; Units sold: 6; Reorder point: 10.
+
+Sold **6**
+
+Remaining **14**
+
+Remaining stock **14**
+
+Unfulfilled demand **0**
+
+Decision **Sufficient**
+
+Stock resets to the selected opening quantity; sales cannot exceed available stock.
+
+
+```
+BEGIN;
+UPDATE products SET stock=20 WHERE product_id=101;
+UPDATE products SET stock=stock-6 WHERE product_id=101 AND stock>=6;
+COMMIT;
+SELECT stock AS remaining_stock FROM products WHERE product_id=101;
+```
 
 
 *Use the website SQL lesson for interactive controls and execution.*
@@ -441,6 +534,32 @@ SELECT * FROM products WHERE product_id=104;
 ```
 
 
+
+
+**sql s05 — static default state**
+
+
+
+Inputs: Inspect physical object: Laptop.
+
+Laptop
+↓
+Digital record
+
+
+
+| ID | Product | Price (R) | Stock |
+| --- | --- | --- | --- |
+| 101 | Laptop | 12000 | 3 |
+
+
+
+
+```
+SELECT product_id,product_name,price,stock FROM products WHERE product_id=101;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Table structure and types — static teaching guide
@@ -458,11 +577,71 @@ PRAGMA table_info(products);
 ```
 
 
+
+
+**sql s06 — static default state**
+
+
+
+Inputs: Inspect column: ID.
+
+| ID | Product | Price | Stock |
+| --- | --- | --- | --- |
+| 101 | Laptop | 12000 | 3 |
+| 102 | Mouse | 180 | 30 |
+| 104 | Thermometer | 250 | 8 |
+
+
+
+Selected column **ID**
+
+
+
+| ID |
+| --- |
+| 101 |
+| 102 |
+| 104 |
+
+
+
+
+```
+PRAGMA table_info(products);
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Primary and foreign keys — static teaching guide
 
 Select a department ID to follow matching product records.
+
+
+
+
+**sql s07 — static default state**
+
+
+
+Inputs: Department: Computing.
+
+Department primary key: 1
+↓
+Product foreign keys: 1
+
+
+
+| Product ID | Product | Foreign key |
+| --- | --- | --- |
+| 101 | Laptop | 1 |
+
+
+
+
+```
+SELECT product_id,product_name,department_id FROM products WHERE department_id=1 ORDER BY product_id;
+```
 
 
 *Use the website SQL lesson for interactive controls and execution.*
@@ -475,11 +654,54 @@ The junction table represents many-to-many membership.
 - Enrolments (FK student_id, FK course_id)
 - Courses (PK course_id)
 
+
+
+**sql s08 — static default state**
+
+
+
+Inputs: Explore stage: Students (PK student_id).
+
+▶ Students (PK student_id)
+↓
+Enrolments (FK student_id, FK course_id)
+↓
+Courses (PK course_id)
+
+Selected stage **Students (PK student_id)**
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Fact versus dimension explorer — static teaching guide
 
 Choose a sale event and follow its product and store keys.
+
+
+
+
+**sql s54 — static default state**
+
+
+
+Inputs: Sale line: Sale 1.
+
+| Sale ID | Product key | Store key | Date key | Quantity | Price cents |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 1 | 20270115 | 2 | 18000 |
+
+
+
+Product dimension → Mouse
+↓
+Store dimension → Durban
+
+Revenue in cents **36000**
+
+
+```
+SELECT f.sale_id,p.product_name,s.city,f.quantity*f.unit_price_cents AS revenue_cents FROM dw_fact_sales f JOIN dw_dim_product p ON p.product_key=f.product_key JOIN dw_dim_store s ON s.store_key=f.store_key WHERE f.sale_id=1;
+```
 
 
 *Use the website SQL lesson for interactive controls and execution.*
@@ -491,6 +713,24 @@ Distinguish event count, units and revenue.
 - Number of line items — SELECT COUNT(*) AS line_items FROM dw_fact_sales;
 - Total units — SELECT SUM(quantity) AS units FROM dw_fact_sales;
 - Revenue by product — SELECT p.product_name,SUM(f.quantity*f.unit_price_cents) AS cents FROM dw_fact_sales f JOIN dw_dim_product p ON p.product_key=f.product_key GROUP BY p.product_key,p.product_name ORDER BY p.product_key;
+
+
+
+**sql s55 — static default state**
+
+
+
+Inputs: Query: Number of line items.
+
+Experiment **Number of line items**
+
+Predict the result, then run the query.
+
+
+```
+SELECT COUNT(*) AS line_items FROM dw_fact_sales;
+```
+
 
 *Use the website SQL lesson for interactive controls and execution.*
 
@@ -556,6 +796,20 @@ If department code determines department name, storing both on every participant
 Move repeating information into separate related tables.
 
 
+
+
+**sql s09 — static default state**
+
+
+
+Inputs: Normal form: Before.
+
+| Student | Courses | Lecturers |
+| --- | --- | --- |
+| Ayanda | Python, SQL | Mokoena, Dlamini |
+| Sam | Python | Mokoena |
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Duplication and update anomalies — static teaching guide
@@ -563,11 +817,45 @@ Move repeating information into separate related tables.
 Compare repeated copies of a lecturer phone number against one shared record.
 
 
+
+
+**sql s10 — static default state**
+
+
+
+Inputs: Student records: 40.
+
+Repeated **40**
+
+Normalised **1**
+
+Repeated values avoided **97.5%**
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Star versus snowflake schema — static teaching guide
 
 Switch designs and inspect the relationships and query path.
+
+
+
+
+**sql s56 — static default state**
+
+
+
+Inputs: Warehouse model: Star.
+
+![Star schema: fact linked to three dimensions](diagrams/sql-s56-10.svg)
+
+
+Category join path **Fact → Product**
+
+
+```
+SELECT p.category,SUM(f.quantity*f.unit_price_cents) FROM dw_fact_sales f JOIN dw_dim_product p ON p.product_key=f.product_key GROUP BY p.category ORDER BY p.category;
+```
 
 
 *Use the website SQL lesson for interactive controls and execution.*
@@ -578,6 +866,24 @@ Both designs should yield identical category totals.
 
 - Star — SELECT p.category,SUM(f.quantity*f.unit_price_cents) AS cents FROM dw_fact_sales f JOIN dw_dim_product p ON p.product_key=f.product_key GROUP BY p.category ORDER BY p.category;
 - Snowflake — SELECT c.category,SUM(f.quantity*f.unit_price_cents) AS cents FROM dw_fact_sales f JOIN dw_snow_product p ON p.product_key=f.product_key JOIN dw_category c ON c.category_key=p.category_key GROUP BY c.category ORDER BY c.category;
+
+
+
+**sql s57 — static default state**
+
+
+
+Inputs: Query: Star.
+
+Experiment **Star**
+
+Predict the result, then run the query.
+
+
+```
+SELECT p.category,SUM(f.quantity*f.unit_price_cents) AS cents FROM dw_fact_sales f JOIN dw_dim_product p ON p.product_key=f.product_key GROUP BY p.category ORDER BY p.category;
+```
+
 
 *Use the website SQL lesson for interactive controls and execution.*
 
@@ -630,6 +936,21 @@ Choose a command category.
 - TCL — BEGIN COMMIT ROLLBACK — Transactions
 - DCL — GRANT REVOKE — Permissions in supporting systems
 
+
+
+**sql s11 — static default state**
+
+
+
+Inputs: Choose: DDL.
+
+DDL
+↓
+CREATE ALTER DROP
+↓
+Structure
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Create and modify table — static teaching guide
@@ -638,6 +959,24 @@ Run CREATE first; inspect the resulting schema.
 
 - Create a table — CREATE TABLE IF NOT EXISTS demo_equipment(id INTEGER PRIMARY KEY, name TEXT NOT NULL);
 - Inspect columns — PRAGMA table_info(demo_equipment);
+
+
+
+**sql s12 — static default state**
+
+
+
+Inputs: Query: Create a table.
+
+Experiment **Create a table**
+
+Predict the result, then run the query.
+
+
+```
+CREATE TABLE IF NOT EXISTS demo_equipment(id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+```
+
 
 *Use the website SQL lesson for interactive controls and execution.*
 
@@ -649,6 +988,24 @@ These commands modify only the isolated practice database. Reset before repeatin
 - Update — UPDATE products SET stock=25 WHERE product_id=102;
 - Delete — DELETE FROM products WHERE product_id=103;
 - View — SELECT * FROM products ORDER BY product_id;
+
+
+
+**sql s13 — static default state**
+
+
+
+Inputs: Query: Insert.
+
+Experiment **Insert**
+
+Predict the result, then run the query.
+
+
+```
+INSERT INTO products VALUES(106,'Calculator',250,15,3);
+```
+
 
 *Use the website SQL lesson for interactive controls and execution.*
 
@@ -662,11 +1019,45 @@ Run in sequence; COMMIT and ROLLBACK are alternatives.
 - Undo — ROLLBACK;
 - Commit instead — COMMIT;
 
+
+
+**sql s14 — static default state**
+
+
+
+Inputs: Query: Start transaction.
+
+Experiment **Start transaction**
+
+Predict the result, then run the query.
+
+
+```
+BEGIN;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Constraint validation — static teaching guide
 
 Experiment with product ID, name, price and stock.
+
+
+
+
+**sql s15 — static default state**
+
+
+
+Inputs: Product ID: 106; Name: Calculator; Price: 250; Stock: 15.
+
+Validation **Exercise rules satisfied**
+
+
+```
+INSERT INTO products VALUES(106, 'Calculator',250,15,3);
+```
 
 
 *Use the website SQL lesson for interactive controls and execution.*
@@ -702,6 +1093,31 @@ A price filter price > 100 excludes rows with missing prices. Report missing pri
 Adjust maximum price, in-stock condition and sorting.
 
 
+
+
+**sql s16 — static default state**
+
+
+
+Inputs: Maximum price (R): 500; Availability: All products; Sort: Lowest first.
+
+| Product | Price | Stock |
+| --- | --- | --- |
+| Notebook | 60 | 0 |
+| Mouse | 180 | 30 |
+| Thermometer | 250 | 8 |
+| Keyboard | 450 | 12 |
+
+
+
+Matching rows **4**
+
+
+```
+SELECT product_name,price,stock FROM products WHERE price <= 500 ORDER BY price ASC,product_id;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### NULL filtering — static teaching guide
@@ -712,11 +1128,53 @@ Compare SQL's actual output for NULL.
 - Known department — SELECT product_name FROM products WHERE department_id IS NOT NULL;
 - Incorrect comparison — SELECT product_name FROM products WHERE department_id = NULL;
 
+
+
+**sql s17 — static default state**
+
+
+
+Inputs: Query: Missing department.
+
+Experiment **Missing department**
+
+Predict the result, then run the query.
+
+
+```
+SELECT product_name FROM products WHERE department_id IS NULL;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Rows versus columns — static teaching guide
 
 Choose which rows and columns to retain.
+
+
+
+
+**sql s18 — static default state**
+
+
+
+Inputs: Select: Columns.
+
+| Product | Price |
+| --- | --- |
+| Laptop | 12000 |
+| Mouse | 180 |
+| Keyboard | 450 |
+| Thermometer | 250 |
+| Notebook | 60 |
+
+
+
+
+```
+SELECT product_name,price FROM products;
+```
 
 
 *Use the website SQL lesson for interactive controls and execution.*
@@ -756,6 +1214,30 @@ ORDER BY score DESC, student_id ASC makes a top-ten selection reproducible when 
 Observe how different Boolean operators retain different products.
 
 
+
+
+**sql s19 — static default state**
+
+
+
+Inputs: Operator: AND.
+
+| Product | A: price ≤500 | B: stock >0 | Included |
+| --- | --- | --- | --- |
+| Laptop | false | true | false |
+| Mouse | true | true | true |
+| Keyboard | true | true | true |
+| Thermometer | true | true | true |
+| Notebook | true | false | false |
+
+
+
+
+```
+SELECT product_name FROM products WHERE price<=500 AND stock>0;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Sorting and tie breaking — static teaching guide
@@ -765,6 +1247,24 @@ SQL result order is guaranteed only by ORDER BY.
 - Stock descending — SELECT product_name,stock FROM products ORDER BY stock DESC, product_id;
 - Price ascending — SELECT product_name,price FROM products ORDER BY price, product_id;
 - Distinct departments — SELECT DISTINCT department_id FROM products ORDER BY department_id;
+
+
+
+**sql s20 — static default state**
+
+
+
+Inputs: Query: Stock descending.
+
+Experiment **Stock descending**
+
+Predict the result, then run the query.
+
+
+```
+SELECT product_name,stock FROM products ORDER BY stock DESC, product_id;
+```
+
 
 *Use the website SQL lesson for interactive controls and execution.*
 
@@ -783,6 +1283,30 @@ SELECT product_name FROM products WHERE price <= 500 AND (stock=0 OR department_
 ```
 
 
+
+
+**sql s21 — static default state**
+
+
+
+Inputs: Explore stage: Price at most R500?.
+
+▶ Price at most R500?
+↓
+Out of stock OR Science?
+↓
+Both true → include
+↓
+Otherwise → exclude
+
+Selected stage **Price at most R500?**
+
+
+```
+SELECT product_name FROM products WHERE price <= 500 AND (stock=0 OR department_id=3);
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Three-valued logic — static teaching guide
@@ -793,6 +1317,24 @@ SQLite displays true as 1, false as 0 and unknown as NULL.
 - FALSE — SELECT 5=3 AS result;
 - UNKNOWN — SELECT 5=NULL AS result;
 - IS NULL — SELECT NULL IS NULL AS result;
+
+
+
+**sql s22 — static default state**
+
+
+
+Inputs: Query: TRUE.
+
+Experiment **TRUE**
+
+Predict the result, then run the query.
+
+
+```
+SELECT 5=5 AS result;
+```
+
 
 *Use the website SQL lesson for interactive controls and execution.*
 
@@ -829,6 +1371,32 @@ A report of mean sensor temperature needs both the average and the number of non
 Choose COUNT, SUM, AVG, MIN or MAX on five readings.
 
 
+
+
+**sql s23 — static default state**
+
+
+
+Inputs: Function: COUNT.
+
+S1 **12**
+
+S2 **14**
+
+S3 **13**
+
+S4 **11**
+
+S5 **15**
+
+COUNT **5 samples**
+
+
+```
+SELECT COUNT(*) FROM lab_readings;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### GROUP BY and HAVING — static teaching guide
@@ -836,11 +1404,70 @@ Choose COUNT, SUM, AVG, MIN or MAX on five readings.
 Change the minimum inventory value to filter grouped totals.
 
 
+
+
+**sql s24 — static default state**
+
+
+
+Inputs: Minimum inventory value: 5000.
+
+Computing **36000**
+
+Accessories **10800**
+
+Science **2000**
+
+Unassigned **0**
+
+
+
+| Department | Value |
+| --- | --- |
+| Computing | 36000 |
+| Accessories | 10800 |
+
+
+
+
+```
+SELECT COALESCE(d.department_name,'Unassigned') AS department,SUM(p.price*p.stock) AS value FROM products p LEFT JOIN departments d ON p.department_id=d.id GROUP BY p.department_id HAVING SUM(p.price*p.stock)>=5000 ORDER BY p.department_id IS NULL,p.department_id;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Missing observations — static teaching guide
 
 Compare NULL against a recorded zero.
+
+
+
+
+**sql s25 — static default state**
+
+
+
+Inputs: Third observation: NULL.
+
+| S1 | S2 | S3 | S4 | S5 |
+| --- | --- | --- | --- | --- |
+| 80 | 90 | NULL | 70 | 60 |
+
+
+
+
+
+| COUNT(*) | COUNT(mark) | SUM | AVG |
+| --- | --- | --- | --- |
+| 5 | 4 | 300 | 75 |
+
+
+
+
+```
+WITH marks(mark) AS (VALUES(80),(90),(NULL),(70),(60)) SELECT COUNT(*),COUNT(mark),SUM(mark),AVG(mark) FROM marks;
+```
 
 
 *Use the website SQL lesson for interactive controls and execution.*
@@ -851,6 +1478,24 @@ Compare the denominator of each result.
 
 - Per product — SELECT AVG(price) AS average_price FROM products;
 - Per physical unit — SELECT SUM(price*stock)/NULLIF(SUM(stock),0) AS weighted_average FROM products;
+
+
+
+**sql s26 — static default state**
+
+
+
+Inputs: Query: Per product.
+
+Experiment **Per product**
+
+Predict the result, then run the query.
+
+
+```
+SELECT AVG(price) AS average_price FROM products;
+```
+
 
 *Use the website SQL lesson for interactive controls and execution.*
 
@@ -889,11 +1534,85 @@ Count rows and unique source keys before and after joining. For optional active 
 Switch between INNER, LEFT, RIGHT and FULL OUTER joins.
 
 
+
+
+**sql s27 — static default state**
+
+
+
+Inputs: JOIN: INNER.
+
+| Product | Department ID |
+| --- | --- |
+| Laptop | 1 |
+| Mouse | 2 |
+| Keyboard | 2 |
+| Thermometer | 3 |
+| Notebook | NULL |
+
+
+
+
+
+| ID | Department |
+| --- | --- |
+| 1 | Computing |
+| 2 | Accessories |
+| 3 | Science |
+| 4 | Books |
+
+
+
+
+
+| Joined product | Department |
+| --- | --- |
+| Laptop | Computing |
+| Mouse | Accessories |
+| Keyboard | Accessories |
+| Thermometer | Science |
+
+
+
+Rows **4**
+
+
+```
+SELECT p.product_name,d.department_name FROM products p INNER JOIN departments d ON p.department_id=d.id ORDER BY p.product_id IS NULL,p.product_id,d.id;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Join cardinality — static teaching guide
 
 Change the number of orders and contacts; see the multiplication effect.
+
+
+
+
+**sql s28 — static default state**
+
+
+
+Inputs: Orders: 3; Contacts: 2.
+
+| Order | Contact | Revenue |
+| --- | --- | --- |
+| Order 1 | Contact 1 | 100 |
+| Order 1 | Contact 2 | 100 |
+| Order 2 | Contact 1 | 100 |
+| Order 2 | Contact 2 | 100 |
+| Order 3 | Contact 1 | 100 |
+| Order 3 | Contact 2 | 100 |
+
+
+
+Joined rows **6**
+
+Actual revenue **300**
+
+Repeated revenue **600**
 
 
 *Use the website SQL lesson for interactive controls and execution.*
@@ -905,6 +1624,24 @@ Verify which side retains unmatched rows.
 - Products without departments — SELECT p.product_name FROM products p LEFT JOIN departments d ON p.department_id=d.id WHERE d.id IS NULL;
 - Departments without products — SELECT d.department_name FROM departments d LEFT JOIN products p ON p.department_id=d.id WHERE p.product_id IS NULL;
 - Every pairing — SELECT COUNT(*) AS pairs FROM products CROSS JOIN departments;
+
+
+
+**sql s29 — static default state**
+
+
+
+Inputs: Query: Products without departments.
+
+Experiment **Products without departments**
+
+Predict the result, then run the query.
+
+
+```
+SELECT p.product_name FROM products p LEFT JOIN departments d ON p.department_id=d.id WHERE d.id IS NULL;
+```
+
 
 *Use the website SQL lesson for interactive controls and execution.*
 
@@ -935,6 +1672,40 @@ Combine daily order events with UNION ALL when each event should be retained; us
 Compare UNION, UNION ALL, INTERSECT and EXCEPT.
 
 
+
+
+**sql s30 — static default state**
+
+
+
+Inputs: Set operation: UNION.
+
+| Python | SQL |
+| --- | --- |
+| Ayanda | Sam |
+| Sam | Nandi |
+| Lerato | Mika |
+
+
+
+
+
+| Result |
+| --- |
+| Ayanda |
+| Lerato |
+| Mika |
+| Nandi |
+| Sam |
+
+
+
+
+```
+SELECT student_name FROM python_class UNION SELECT student_name FROM sql_class ORDER BY student_name;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Horizontal versus vertical integration — static teaching guide
@@ -944,6 +1715,21 @@ Choose the operation based on the question.
 - JOIN — Match related records and combine columns — Key-based integration
 - UNION ALL — Append compatible rows — Monthly files
 - UNION — Append then remove identical rows — Distinct results
+
+
+
+**sql s31 — static default state**
+
+
+
+Inputs: Choose: JOIN.
+
+JOIN
+↓
+Match related records and combine columns
+↓
+Key-based integration
+
 
 *Use the website SQL lesson for interactive controls and execution.*
 
@@ -986,6 +1772,40 @@ Find departments without active participants using NOT EXISTS with the matching 
 Choose AVG, MIN or MAX for the inner query.
 
 
+
+
+**sql s32 — static default state**
+
+
+
+Inputs: Inner function: AVG.
+
+Inner query threshold (R) **2588**
+
+Laptop **12000**
+
+Mouse **180**
+
+Keyboard **450**
+
+Thermometer **250**
+
+Notebook **60**
+
+
+
+| Above threshold | Price (R) |
+| --- | --- |
+| Laptop | 12000 |
+
+
+
+
+```
+SELECT product_name,price FROM products WHERE price>(SELECT AVG(price) FROM products) ORDER BY product_id;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### EXISTS and NOT EXISTS — static teaching guide
@@ -995,6 +1815,24 @@ Check existence without returning unnecessary columns.
 - Departments with products — SELECT department_name FROM departments d WHERE EXISTS (SELECT 1 FROM products p WHERE p.department_id=d.id) ORDER BY d.id;
 - Departments without products — SELECT department_name FROM departments d WHERE NOT EXISTS (SELECT 1 FROM products p WHERE p.department_id=d.id);
 - Above department average — SELECT product_name FROM products p WHERE price>(SELECT AVG(price) FROM products q WHERE q.department_id=p.department_id);
+
+
+
+**sql s33 — static default state**
+
+
+
+Inputs: Query: Departments with products.
+
+Experiment **Departments with products**
+
+Predict the result, then run the query.
+
+
+```
+SELECT department_name FROM departments d WHERE EXISTS (SELECT 1 FROM products p WHERE p.department_id=d.id) ORDER BY d.id;
+```
+
 
 *Use the website SQL lesson for interactive controls and execution.*
 
@@ -1053,6 +1891,27 @@ A malformed date should be flagged before calculating elapsed days. Use explicit
 Choose TRIM, UPPER, LOWER or LENGTH and change the input.
 
 
+
+
+**sql s34 — static default state**
+
+
+
+Inputs: Text:   Data Science  ; Function: TRIM.
+
+"  Data Science  "
+↓
+TRIM
+↓
+"Data Science"
+
+
+
+```
+SELECT TRIM('  Data Science  ');
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Date extraction — static teaching guide
@@ -1060,11 +1919,49 @@ Choose TRIM, UPPER, LOWER or LENGTH and change the input.
 Choose a date and inspect year, month and day.
 
 
+
+
+**sql s35 — static default state**
+
+
+
+Inputs: Date: 2027-03-18.
+
+| Year | Month | Day |
+| --- | --- | --- |
+| 2027 | 03 | 18 |
+
+
+
+
+```
+SELECT strftime('%Y','2027-03-18') AS year, strftime('%m','2027-03-18') AS month, strftime('%d','2027-03-18') AS day;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### CASE classification — static teaching guide
 
 Change a mark to observe the illustrative classification.
+
+
+
+
+**sql s36 — static default state**
+
+
+
+Inputs: Mark (%): 72.
+
+Mark **72**
+
+Illustrative classification **Pass**
+
+
+```
+SELECT CASE WHEN 72>=75 THEN 'Distinction' WHEN 72>=50 THEN 'Pass' ELSE 'Fail' END;
+```
 
 
 *Use the website SQL lesson for interactive controls and execution.*
@@ -1077,11 +1974,54 @@ Do not treat unknown categories as valid without review.
 - Trim and lowercase — SELECT LOWER(TRIM(department)) FROM participants;
 - Map aliases — SELECT CASE WHEN LOWER(TRIM(department)) IN ('datascience','data science') THEN 'Data Science' WHEN LOWER(TRIM(department))='cloud' THEN 'Cloud' ELSE 'Needs review' END FROM participants;
 
+
+
+**sql s37 — static default state**
+
+
+
+Inputs: Query: Raw.
+
+Experiment **Raw**
+
+Predict the result, then run the query.
+
+
+```
+SELECT * FROM participants;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Concatenation and NULL — static teaching guide
 
 Change the first name, last name and missing-value policy; compare the output.
+
+
+
+
+**sql s50 — static default state**
+
+
+
+Inputs: First name: Ayanda; Surname: Dlamini; Surname value: Present; Missing value policy: Keep NULL.
+
+| First name | Surname |
+| --- | --- |
+| Ayanda | Dlamini |
+
+
+
+Join with a space
+↓
+"Ayanda Dlamini"
+
+
+
+```
+SELECT 'Ayanda' || ' ' || 'Dlamini' AS full_name;
+```
 
 
 *Use the website SQL lesson for interactive controls and execution.*
@@ -1093,6 +2033,24 @@ Run the examples in SQLite and inspect the actual result.
 - Product labels — SELECT product_name  —  —  ' — R'  —  —  CAST(price AS TEXT) AS label FROM products ORDER BY product_id;
 - Missing value — SELECT 'Ayanda'  —  —  ' '  —  —  NULL AS name;
 - Fallback — SELECT TRIM('Ayanda'  —  —  ' '  —  —  COALESCE(NULL,'')) AS name;
+
+
+
+**sql s51 — static default state**
+
+
+
+Inputs: Query: Product labels.
+
+Experiment **Product labels**
+
+Predict the result, then run the query.
+
+
+```
+SELECT product_name || ' — R' || CAST(price AS TEXT) AS label FROM products ORDER BY product_id;
+```
+
 
 *Use the website SQL lesson for interactive controls and execution.*
 
@@ -1131,6 +2089,24 @@ Create the view first, then retrieve its result.
 - Create view — CREATE VIEW IF NOT EXISTS available_products AS SELECT product_name,price,stock FROM products WHERE stock>0;
 - Query view — SELECT * FROM available_products WHERE price<=500;
 
+
+
+**sql s38 — static default state**
+
+
+
+Inputs: Query: Create view.
+
+Experiment **Create view**
+
+Predict the result, then run the query.
+
+
+```
+CREATE VIEW IF NOT EXISTS available_products AS SELECT product_name,price,stock FROM products WHERE stock>0;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Temporary tables — static teaching guide
@@ -1139,6 +2115,24 @@ Reset clears the practice session.
 
 - Create temporary table — CREATE TEMP TABLE IF NOT EXISTS high_value_stock AS SELECT * FROM products WHERE price*stock>=5000;
 - Inspect intermediate — SELECT * FROM high_value_stock;
+
+
+
+**sql s39 — static default state**
+
+
+
+Inputs: Query: Create temporary table.
+
+Experiment **Create temporary table**
+
+Predict the result, then run the query.
+
+
+```
+CREATE TEMP TABLE IF NOT EXISTS high_value_stock AS SELECT * FROM products WHERE price*stock>=5000;
+```
+
 
 *Use the website SQL lesson for interactive controls and execution.*
 
@@ -1153,6 +2147,30 @@ A CTE names the intermediate within one statement.
 **Worked query**
 
 ```sql
+WITH summary AS (SELECT department_id,SUM(price*stock) AS value FROM products GROUP BY department_id) SELECT * FROM summary WHERE value>=5000;
+```
+
+
+
+
+**sql s40 — static default state**
+
+
+
+Inputs: Explore stage: Raw products.
+
+▶ Raw products
+↓
+Group inventory value
+↓
+Filter qualifying departments
+↓
+Final report
+
+Selected stage **Raw products**
+
+
+```
 WITH summary AS (SELECT department_id,SUM(price*stock) AS value FROM products GROUP BY department_id) SELECT * FROM summary WHERE value>=5000;
 ```
 
@@ -1191,11 +2209,53 @@ Use EXPLAIN QUERY PLAN and repeated, comparable timings on realistic data. Verif
 Compare sequential scanning to an illustrative tree search.
 
 
+
+
+**sql s41 — static default state**
+
+
+
+Inputs: Search: Sequential scan.
+
+Inspect row 1
+↓
+Inspect row 2
+↓
+...
+↓
+Find target 875
+
+Model **Sequential**
+
+
+```
+EXPLAIN QUERY PLAN SELECT * FROM measurements WHERE batch_id=42;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Search cost comparison — static teaching guide
 
 Change database size and compare conceptual search costs.
+
+
+
+
+**sql s42 — static default state**
+
+
+
+Inputs: Rows: 10000.
+
+Worst-case linear scan **10000**
+
+Idealised tree levels (fan-out 100) **2**
+
+
+```
+EXPLAIN QUERY PLAN SELECT * FROM measurements WHERE batch_id=42;
+```
 
 
 *Use the website SQL lesson for interactive controls and execution.*
@@ -1207,6 +2267,24 @@ Use actual returned query plans, not invented timings.
 - Before index — EXPLAIN QUERY PLAN SELECT * FROM measurements WHERE batch_id=42;
 - Create index — CREATE INDEX IF NOT EXISTS idx_measurements_batch ON measurements(batch_id);
 - After index — EXPLAIN QUERY PLAN SELECT * FROM measurements WHERE batch_id=42;
+
+
+
+**sql s43 — static default state**
+
+
+
+Inputs: Query: Before index.
+
+Experiment **Before index**
+
+Predict the result, then run the query.
+
+
+```
+EXPLAIN QUERY PLAN SELECT * FROM measurements WHERE batch_id=42;
+```
+
 
 *Use the website SQL lesson for interactive controls and execution.*
 
@@ -1271,11 +2349,67 @@ If a join yields twice the expected total, inspect duplicate join keys before ap
 Choose an error, predict the correction, then reveal it.
 
 
+
+
+**sql s44 — static default state**
+
+
+
+Inputs: Problem: Task 1.
+
+```
+SELEC product_name FROM products;
+```
+
+
+
+Reveal correction
+
+
+```
+SELECT product_name FROM products;
+```
+
+
+Keyword spelling.
+
+
+
+```
+SELECT product_name FROM products;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Bound parameter explorer — static teaching guide
 
 Observe the fixed SQL template and the separately supplied value.
+
+
+
+
+**sql s52 — static default state**
+
+
+
+Inputs: Search value: O'Brien.
+
+Fixed template: SELECT id,name FROM customers WHERE name = ?
+↓
+Bound value: "O'Brien"
+↓
+SQLite driver binds the value separately
+
+
+
+| ID | Name |
+| --- | --- |
+| 2 | O'Brien |
+
+
+
+Illustrative result. Execute the actual parameterised query in the Python laboratory.
 
 
 *Use the website SQL lesson for interactive controls and execution.*
@@ -1288,6 +2422,25 @@ The query structure does not change when the value changes.
 - Application validates the value
 - Driver binds it to a placeholder
 - Database executes the fixed query
+
+
+
+**sql s53 — static default state**
+
+
+
+Inputs: Explore stage: User provides a value.
+
+▶ User provides a value
+↓
+Application validates the value
+↓
+Driver binds it to a placeholder
+↓
+Database executes the fixed query
+
+Selected stage **User provides a value**
+
 
 *Use the website SQL lesson for interactive controls and execution.*
 
@@ -1347,6 +2500,30 @@ SELECT department,SUM(revenue) AS total FROM sales GROUP BY department ORDER BY 
 ```
 
 
+
+
+**sql s45 — static default state**
+
+
+
+Inputs: Explore stage: Relational database.
+
+▶ Relational database
+↓
+SQL filters and aggregates
+↓
+Pandas DataFrame
+↓
+Matplotlib chart
+
+Selected stage **Relational database**
+
+
+```
+SELECT department,SUM(revenue) AS total FROM sales GROUP BY department ORDER BY department;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Window functions and ranking — static teaching guide
@@ -1356,6 +2533,24 @@ Compare row counts and window partitions.
 - Group average retained on rows — SELECT product_name,price,AVG(price) OVER(PARTITION BY department_id) AS department_average FROM products ORDER BY product_id;
 - Ranking — SELECT product_name,price,DENSE_RANK() OVER(ORDER BY price DESC) AS price_rank FROM products ORDER BY price DESC;
 - Running total — SELECT product_name, SUM(stock) OVER(ORDER BY product_id) AS running_units FROM products ORDER BY product_id;
+
+
+
+**sql s46 — static default state**
+
+
+
+Inputs: Query: Group average retained on rows.
+
+Experiment **Group average retained on rows**
+
+Predict the result, then run the query.
+
+
+```
+SELECT product_name,price,AVG(price) OVER(PARTITION BY department_id) AS department_average FROM products ORDER BY product_id;
+```
+
 
 *Use the website SQL lesson for interactive controls and execution.*
 
@@ -1413,6 +2608,27 @@ Use primary/foreign keys and retain transaction prices.
 - Suppliers → Products
 - Queries → analytical report
 
+
+
+**sql s47 — static default state**
+
+
+
+Inputs: Explore stage: Customers → Orders.
+
+▶ Customers → Orders
+↓
+Products → Order items
+↓
+Branches → Orders
+↓
+Suppliers → Products
+↓
+Queries → analytical report
+
+Selected stage **Customers → Orders**
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Retail analytics dashboard — static teaching guide
@@ -1426,6 +2642,42 @@ SELECT department,SUM(revenue) AS total FROM sales GROUP BY department;
 ```
 
 
+
+
+**sql s48 — static default state**
+
+
+
+Inputs: View: Revenue by department.
+
+Fictional revenue **R41,250**
+
+Transactions **5**
+
+Average transaction **R8,250**
+
+Accessories **4500**
+
+Computing **36000**
+
+Science **750**
+
+
+
+| Department | Revenue (R) |
+| --- | --- |
+| Accessories | 4500 |
+| Computing | 36000 |
+| Science | 750 |
+
+
+
+
+```
+SELECT department,SUM(revenue) AS total_revenue FROM sales GROUP BY department ORDER BY department;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Stock replenishment intelligence — static teaching guide
@@ -1433,11 +2685,56 @@ SELECT department,SUM(revenue) AS total FROM sales GROUP BY department;
 Experiment with demand, lead time, safety stock and current stock.
 
 
+
+
+**sql s49 — static default state**
+
+
+
+Inputs: Daily demand: 20; Lead time (days): 4; Safety stock: 15; Current stock: 90.
+
+Current stock **90**
+
+Reorder point **95**
+
+Reorder point **95**
+
+Decision **Reorder recommended**
+
+
+```
+SELECT 90 AS stock, 20*4+15 AS reorder_point;
+```
+
+
 *Use the website SQL lesson for interactive controls and execution.*
 
 #### Slowly changing dimension timeline — static teaching guide
 
 Switch Type 0, 1, 2 and 3 and inspect the impact on history.
+
+
+
+
+**sql s58 — static default state**
+
+
+
+Inputs: History policy: Type 0: retain original.
+
+2027-01-01: Durban
+↓
+2027-07-01: move to Pretoria
+
+
+
+| Customer | Stored city |
+| --- | --- |
+| C001 | Durban |
+
+
+
+Revenue attributed to Durban **111000**
 
 
 *Use the website SQL lesson for interactive controls and execution.*
@@ -1449,5 +2746,23 @@ Compare current and historical reporting, including the boundary date.
 - Type 1 current city — SELECT 'Pretoria' AS city,SUM(revenue_cents) AS cents FROM dw_customer_sales;
 - Type 2 historical city — SELECT d.city,SUM(f.revenue_cents) AS cents FROM dw_customer_sales f JOIN dw_customer_history d ON f.customer_key=d.customer_key GROUP BY d.city ORDER BY d.city;
 - As-of lookup — SELECT customer_key,city FROM dw_customer_history WHERE customer_id='C001' AND '2027-07-01'>=valid_from AND (valid_to IS NULL OR '2027-07-01'<valid_to);
+
+
+
+**sql s59 — static default state**
+
+
+
+Inputs: Query: Type 1 current city.
+
+Experiment **Type 1 current city**
+
+Predict the result, then run the query.
+
+
+```
+SELECT 'Pretoria' AS city,SUM(revenue_cents) AS cents FROM dw_customer_sales;
+```
+
 
 *Use the website SQL lesson for interactive controls and execution.*
