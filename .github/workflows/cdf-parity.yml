@@ -61,7 +61,13 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: cdf-website-edition
-          path: resources/DATA SCIENCE/Common Data Foundations/Website Edition/
+          path: |
+            resources/DATA SCIENCE/Common Data Foundations/
+            !resources/DATA SCIENCE/Common Data Foundations/Course history.md
+            !resources/DATA SCIENCE/Common Data Foundations/V2.2 Teaching Lessons.json
+            !resources/DATA SCIENCE/Common Data Foundations/V4 Curriculum and Infrastructure Strategy.md
+            !resources/DATA SCIENCE/Common Data Foundations/V5 Teaching Depth.md
+            !resources/DATA SCIENCE/Common Data Foundations/modules/**
           if-no-files-found: error
       - name: Require parity on repository changes
         if: steps.generate.outputs.drift == 'true' && (github.event_name == 'pull_request' || github.event_name == 'push')
@@ -96,10 +102,9 @@ jobs:
           test -f incoming-cdf/source-manifest.json
           test -z "$(find incoming-cdf -type l -print -quit)"
           test -z "$(find incoming-cdf -type f ! \( -name '*.md' -o -name '*.svg' -o -name '*.json' -o -name '*.csv' -o -name '*.xml' \) -print -quit)"
-          edition='DATA SCIENCE/Common Data Foundations/Website Edition'
-          rm -rf -- "$edition"
+          edition='DATA SCIENCE/Common Data Foundations'
           mkdir -p -- "$edition"
-          cp -R incoming-cdf/. "$edition/"
+          rsync -a --delete --exclude='/Course history.md' --exclude='/V2.2 Teaching Lessons.json' --exclude='/V4 Curriculum and Infrastructure Strategy.md' --exclude='/V5 Teaching Depth.md' --exclude='/modules/' incoming-cdf/ "$edition/"
           git add -- "$edition"
           if git diff --cached --quiet; then exit 0; fi
           target_sha=$(git rev-parse --short=12 HEAD)
