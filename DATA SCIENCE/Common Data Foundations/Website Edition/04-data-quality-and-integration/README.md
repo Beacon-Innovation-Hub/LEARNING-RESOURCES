@@ -654,3 +654,7 @@ print(clean(a) == clean(clean(a)))
 ```text
 True
 ```
+
+## Professional teaching and applications
+
+[Read the complete professional teaching and SQL notes for this module](professional-notes.md).

@@ -9,3 +9,7 @@
 ### Integrated data investigation
 
 <!-- lesson:v4-09-integrated-data-investigation -->
+
+## Professional teaching and applications
+
+[Read the complete professional teaching and SQL notes for this module](professional-notes.md).

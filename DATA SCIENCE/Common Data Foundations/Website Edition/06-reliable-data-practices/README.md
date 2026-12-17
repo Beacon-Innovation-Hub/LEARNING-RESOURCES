@@ -352,3 +352,7 @@ print(to_hours(90))
 A technical report should identify the input source and date, assumptions, transformation rules, software versions, execution command, expected outputs and limitations. Evidence includes reproducible artifacts rather than only screenshots. Record decisions that affected the population or denominator.
 
 Ask a reviewer to rerun the analysis on a clean environment and explain any differences. Avoid including credentials or identifiable records in a public repository.
+
+## Professional teaching and applications
+
+[Read the complete professional teaching and SQL notes for this module](professional-notes.md).

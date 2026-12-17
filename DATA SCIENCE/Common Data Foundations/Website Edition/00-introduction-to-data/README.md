@@ -6,6 +6,8 @@
 
 ## Course guide
 
+> Historical V2.2 source overview. Its original ten-module roadmap and nine supplementary labs are preserved for context; use the current 12-module navigation and official V3 progression above.
+
 #### Common Data Foundations
 
 **Beacon Innovation Hub (BIH) · Beginner to Intermediate**
