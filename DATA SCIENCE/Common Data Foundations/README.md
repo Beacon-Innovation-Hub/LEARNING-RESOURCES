@@ -8,7 +8,13 @@ A comprehensive, practice-driven programme designed to develop foundational and 
 - Cognitive demand: Moderate to high.
 - Pathways: Data Analytics, Data Science and Data Engineering.
 
-## Website-aligned version record
+## Read the complete course
+
+**[Open the Website Edition](Website%20Edition/README.md)** — all twelve modules, original teaching sections, integrated V5 explanations, professional and SQL notes, worked examples, and static visual snapshots are generated from the website source.
+
+The historical V2.2 projection and standalone V5 depth notes below remain reference material; they are not the current complete course. For source integrity and current coverage, use the generated Website Edition.
+
+## Historical version record
 
 Snapshot of the [Competence Tracker main branch](https://github.com/learnxul-lang/BIH-competence-tracker/blob/e771c868f0c99a74dd4e38955f8041032a69f611/project/learning/course_contents.py) at `e771c868f0c99a74dd4e38955f8041032a69f611` (18 December 2026 SAST). This is a source-code synchronization, not independent confirmation of the production deployment.
 

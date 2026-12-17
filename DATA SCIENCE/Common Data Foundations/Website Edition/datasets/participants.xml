@@ -1,0 +1,11 @@
+<participants>
+  <participant>
+    <id>101</id><name>Ayanda</name><department>Data Science</department><projects_completed>3</projects_completed>
+  </participant>
+  <participant>
+    <id>102</id><name>Sipho</name><department>Data Engineering</department><projects_completed>5</projects_completed>
+  </participant>
+  <participant>
+    <id>103</id><name>Lerato</name><department>Networking</department><projects_completed>2</projects_completed>
+  </participant>
+</participants>

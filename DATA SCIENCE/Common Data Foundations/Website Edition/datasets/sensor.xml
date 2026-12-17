@@ -1,0 +1,5 @@
+<sensor id="TEMP01">
+  <location>Manufacturing Plant</location>
+  <measurement unit="Celsius">85.6</measurement>
+  <status>Warning</status>
+</sensor>

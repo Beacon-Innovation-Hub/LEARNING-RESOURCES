@@ -1,0 +1,5 @@
+<svg color="#334155" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 132" role="img" aria-label="JSON department key and Data Science value, separated by a colon">
+<rect x="10" y="12" width="145" height="38" rx="5" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"/><rect x="185" y="12" width="145" height="38" rx="5" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"/>
+<g font-size="13" text-anchor="middle" font-weight="bold" fill="currentColor"><text x="82" y="36">"department"</text><text x="170" y="36">:</text><text x="257" y="36">"Data Science"</text></g>
+<path d="M82 50 V75 M257 50 V75" stroke="currentColor" opacity=".5"/><g font-size="14" font-weight="bold" text-anchor="middle"><text x="82" y="91" fill="#2563eb">Key</text><text x="257" y="91" fill="#0d9488">Value</text></g><g fill="currentColor" font-size="10" text-anchor="middle"><text x="82" y="109">Describes the information</text><text x="257" y="109">Contains the information</text></g>
+</svg>

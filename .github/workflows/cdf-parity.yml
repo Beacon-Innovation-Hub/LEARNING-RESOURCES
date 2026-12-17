@@ -1,0 +1,118 @@
+name: CDF website curriculum parity
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '20 3 * * *'
+  workflow_dispatch:
+    inputs:
+      open_refresh_pr:
+        description: Open a review PR if website teaching has changed
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cdf-parity-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    outputs:
+      drift: ${{ steps.generate.outputs.drift }}
+      source_sha: ${{ steps.generate.outputs.source_sha }}
+    env:
+      TZ: UTC
+      LANG: en_US.UTF-8
+      LC_ALL: en_US.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: resources
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: learnxul-lang/BIH-competence-tracker
+          ref: main
+          path: tracker
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare or regenerate the teaching-only edition
+        id: generate
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "source_sha=$(git -C tracker rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if node resources/scripts/sync-cdf.cjs tracker resources --check; then
+            echo "drift=false" >> "$GITHUB_OUTPUT"
+          else
+            node resources/scripts/sync-cdf.cjs tracker resources --write
+            node resources/scripts/sync-cdf.cjs tracker resources --check
+            echo "drift=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload generated teaching edition
+        if: steps.generate.outputs.drift == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cdf-website-edition
+          path: resources/DATA SCIENCE/Common Data Foundations/Website Edition/
+          if-no-files-found: error
+      - name: Require parity on repository changes
+        if: steps.generate.outputs.drift == 'true' && (github.event_name == 'pull_request' || github.event_name == 'push')
+        run: |
+          echo 'Course content differs from the website. Review the export artifact and regenerate the edition.'
+          exit 1
+
+  review-refresh:
+    if: needs.export.outputs.drift == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.open_refresh_pr))
+    needs: export
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: cdf-website-edition
+          path: incoming-cdf
+      - name: Open reviewable refresh PR (never auto-merge)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ needs.export.outputs.source_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test -f incoming-cdf/README.md
+          test -f incoming-cdf/source-manifest.json
+          test -z "$(find incoming-cdf -type l -print -quit)"
+          test -z "$(find incoming-cdf -type f ! \( -name '*.md' -o -name '*.svg' -o -name '*.json' -o -name '*.csv' -o -name '*.xml' \) -print -quit)"
+          edition='DATA SCIENCE/Common Data Foundations/Website Edition'
+          rm -rf -- "$edition"
+          mkdir -p -- "$edition"
+          cp -R incoming-cdf/. "$edition/"
+          git add -- "$edition"
+          if git diff --cached --quiet; then exit 0; fi
+          target_sha=$(git rev-parse --short=12 HEAD)
+          branch="sync/cdf-${SOURCE_SHA:0:12}-$target_sha"
+          if [ "$(gh pr list --head "$branch" --state open --json number --jq length)" -gt 0 ]; then
+            echo "A refresh PR already exists."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git commit -m "Refresh CDF teaching edition from website source"
+          if ! git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            git push origin HEAD:"refs/heads/$branch"
+          fi
+          gh pr create --base main --head "$branch" --title "Refresh CDF website teaching edition" --body "Generated from BIH Competence Tracker commit $SOURCE_SHA. Verify the teaching export and source manifest. Protected assessment material remains excluded. No automatic merge."

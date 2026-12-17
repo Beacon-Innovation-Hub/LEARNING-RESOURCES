@@ -26,7 +26,7 @@ The **Beacon Innovation Hub (BIH) Data Department Learning Resources** provide a
 
 The programme is not designed around simply completing courses or watching tutorials. Progress within BIH is determined by **demonstrated technical competence**.
 
-Every learner begins with a shared foundation in **[Common Data Foundations (CDF)](Common%20Data%20Foundations/README.md)** before entering a chosen specialisation. Learners are then assessed through competence projects, technical reviews, technical defence, and real-world problem solving.
+Every learner begins with a shared foundation in **[Common Data Foundations (CDF)](Common%20Data%20Foundations/Website%20Edition/README.md)** before entering a chosen specialisation. Learners are then assessed through competence projects, technical reviews, technical defence, and real-world problem solving.
 
 Successful progression can lead from foundational learning to participation in **real-world and commercialisable BIH projects**.
 
@@ -95,7 +95,7 @@ Previous courses, certificates, tutorials, or personal projects may provide valu
 
 All learners must begin with:
 
-**[Common Data Foundations (CDF)](Common%20Data%20Foundations/README.md)** — Beginner to Intermediate Competency Programme.
+**[Common Data Foundations (CDF)](Common%20Data%20Foundations/Website%20Edition/README.md)** — Beginner to Intermediate Competency Programme.
 
 Historical supplementary reference: [`Python For Data.md`](Python%20For%20Data.md).
 
