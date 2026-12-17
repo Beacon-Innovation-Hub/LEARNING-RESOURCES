@@ -1,0 +1,597 @@
+{
+  "content_version": "2.2",
+  "source": "BIH_Python_for_Data_V2_2.md",
+  "source_lines": 2596,
+  "projection": "Teaching-only; prediction questions, answer reveals, independent exercises and official lab/assessment instructions excluded. Module 09 public overview replaces protected capstone instructions.",
+  "lessons": [
+    {
+      "id": "v4-00-data-and-information",
+      "module": "understanding-data",
+      "module_title": "Understanding data",
+      "slug": "data-and-information",
+      "title": "Data and information",
+      "description": "Learn data and information with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 34,
+      "demos": [
+        "customers"
+      ],
+      "markdown": "# Data and information\n\n\n**Data** is recorded facts, observations or measurements. **Information** is data organised or interpreted so that it has meaning. A decision uses information alongside context and judgement.\n\nA supermarket records customer counts of 120, 150, 135, 180 and 215 from Monday to Friday. Total: 800. Average: 800 / 5 = 160. Friday is the busiest day in this small sample. A manager might investigate whether Friday needs more staff. Five days alone cannot establish a permanent pattern.\n\nA hospital records temperatures, a factory measures component diameters, and a cloud engineer collects server response times. In each case, a measurement becomes useful when we understand what it represents and what question we want to answer.\n\n\n\n### From observations to a useful answer\n\nA number without its context can be misleading. Ask what was recorded, in what unit, for which period, and what decision the result might support. A total describes the whole sample; an average describes the typical amount per observation.\n\n**Worked example 1 — School.** Marks of 50, 70 and 90 total 210; divide by 3 to obtain an average of 70%. This does not mean every learner scored 70%.\n\n**Worked example 2 — Retail.** A shop sells 10, 20 and 30 items over three days. Total = 60; average = 20 per day. The manager still needs the daily values to plan staffing.\n\n**Worked example 3 — Cloud service.** Three requests take 20, 30 and 100 ms. Mean = 50 ms, but the 100 ms request may need investigation. One statistic cannot answer every question.\n\n**Common mistake:** Do not compare totals from periods of different lengths without considering the exposure or number of observations.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-00-quantitative-and-qualitative-data",
+      "module": "understanding-data",
+      "module_title": "Understanding data",
+      "slug": "quantitative-and-qualitative-data",
+      "title": "Quantitative and qualitative data",
+      "description": "Learn quantitative and qualitative data with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 67,
+      "demos": [
+        "discrete",
+        "continuous",
+        "precision-compare",
+        "classify"
+      ],
+      "markdown": "# Quantitative and qualitative data\n\n\n**Quantitative data** represents numerical quantities that can be counted or measured. **Qualitative (categorical) data** represents qualities, names or groups. A variable may be encoded as a number without being a numerical quantity: a student ID is an identifier, not a measurement.\n\n### Discrete data\n\n**Discrete data is quantitative data whose possible values are separate and countable.** Counts commonly use whole numbers: a warehouse can have 5 or 6 laptops, but not 5.5 laptops. Discrete values need not always be integers: a marking system that allows only half marks has separate values such as 5, 5.5 and 6.\n\n\n\n### Reinforce discrete data: counting, steps and limits\n\nA discrete variable has separate possible values. Countable does not mean that the dataset is small: a network may record millions of requests, but the count still increases one request at a time.\n\n**Worked example 1 — Stock.** A store has 8 phones and receives 3. Its count becomes 11, not 11.2.\n\n**Worked example 2 — Security.** A login system records 0, 1, 2 or 3 failed attempts. The count cannot be 2.4, although a mean across many users can.\n\n**Worked example 3 — Education.** If a test allows only half marks, possible values include 6, 6.5 and 7, but not 6.37. The spacing is 0.5.\n\n**Worked example 4 — Scientific instruments.** A detector counts 103 pulses. The pulses are separate events, even if a rate of 10.3 pulses per second is calculated across ten seconds.\n\n**Common mistake:** A decimal is not enough evidence of continuous data. Check which values are possible in the original variable.\n\n### Continuous data\n\n**Continuous data is quantitative data that can, in principle, take any real value within an interval.** It is commonly obtained by measurement. A chemical sample can have a mass of 5 g, 5.1 g, 5.12 g or 5.123 g. An instrument rounds the reading to its available precision, but this does not change the underlying variable into a discrete quantity.\n\n\n| Context | Discrete variable | Continuous variable |\n|---|---|---|\n| School | Number of learners: 31 | Time spent studying: 2.35 h |\n| Hospital | Number of admissions: 12 | Body temperature: 36.72 °C |\n| Manufacturing | Defective items: 3 | Diameter: 10.025 mm |\n| Agriculture | Number of trees: 250 | Rainfall depth: 12.65 mm |\n| Cloud computing | Running servers: 5 | Response time: 23.46 ms |\n| Chemistry | Electron count: 8 | Mass: 4.237 g |\n| Transport | Number of vehicles: 15 | Speed: 63.2 km/h |\n| Sports | Goals scored: 2 | Running time: 10.32 s |\n| Banking | Number of payments: 51 | Transaction processing duration: 0.85 s |\n| BIH | Projects completed: 4 | Time spent on a project: 6.75 h |\n\nThe average of discrete counts can be fractional. Families with 2, 3 and 3 children have an average of 2.67 children, but an individual family still has a whole-number count. A recorded currency amount is usually discrete at the smallest currency unit, although analysts often model prices as continuous. Similarly, attendance calculated from a fixed number of sessions has discrete possible percentages, even when shown with decimals.\n\nUse [NASA POWER](https://power.larc.nasa.gov/data-access-viewer/) to explore measured weather variables. Use the [UCI Online Retail dataset](https://archive.ics.uci.edu/dataset/352/online-retail) to investigate product quantities; it contains historical UK retail transactions from 2010–2011. Inspect the metadata before analysis.\n\n\n### Reinforce continuous data: measurements and precision\n\nA continuous quantity can vary by arbitrarily small amounts in the mathematical model. Instruments report a finite number of digits; the physical variable and the stored reading are not identical.\n\n**Worked example 1 — Manufacturing.** A shaft may have a diameter of 10.012 mm. A ruler may display 10.0 mm, whereas a more precise instrument displays 10.012 mm. The underlying diameter is continuous.\n\n**Worked example 2 — Chemistry.** A balance may report 2.35 g for a sample. Between 2.35 g and 2.36 g there are possible masses such as 2.354 g.\n\n**Worked example 3 — Transport.** A runner finishes in 12.37 s. A stopwatch displaying 12 s rounds the duration; it does not turn time into a count.\n\n**Worked example 4 — Weather.** Rainfall depth can be 2.3 mm, 2.31 mm or another value. Zero rainfall is a possible measurement, not necessarily missing data.\n\n\n**Common mistake:** Do not decide the type only by looking at the recorded number. An integer temperature reading can represent a continuous quantity.\n\n### Nominal and ordinal data\n\n**Nominal data** is categorical data without a natural order. Examples: blood group (A, B, AB, O), operating system (Linux, Windows, macOS), payment method (cash, card, EFT), department, product colour.\n\n**Ordinal data** is categorical data with a meaningful order. Examples: satisfaction (poor, fair, good, excellent), incident severity (low, medium, high, critical), experience level (beginner, intermediate, advanced). The gaps between categories are not necessarily equal.\n\nOther representations include Boolean (true/false), dates, timestamps, identifiers, free text and geographic coordinates. A Boolean is a two-category variable. A timestamp may be used to calculate numerical durations.\n\n\n\n### Reinforce categorical data and identifiers\n\nCategories answer “which kind?” rather than “how much?”. Nominal categories have no natural order. Ordinal categories have an order, but gaps between levels are not necessarily equal. Identifiers label records.\n\n**Worked example 1 — Retail.** Payment methods cash, card and EFT are nominal. Counting purchases by method is meaningful; averaging payment method codes is not.\n\n**Worked example 2 — Support desk.** Severity levels Low, Medium, High and Critical are ordinal. A Critical incident ranks above High; we cannot assume it is exactly twice as severe.\n\n**Worked example 3 — Banking.** An account reference such as 001234 is an identifier. Removing leading zeros may prevent correct matching.\n\n**Worked example 4 — Education.** A satisfaction survey coded 1–5 is ordinal unless the analysis justifies treating its scale as numerical. The code 4 is not four times as satisfied as code 1.\n\n**Common mistake:** Numerical codes do not automatically turn categories into measurements.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-00-structure-sources-and-observations",
+      "module": "understanding-data",
+      "module_title": "Understanding data",
+      "slug": "structure-sources-and-observations",
+      "title": "Structure, sources and observations",
+      "description": "Learn structure, sources and observations with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 187,
+      "demos": [],
+      "markdown": "# Structure, sources and observations\n\n\nStructured data follows a defined schema, often rows and columns, such as a CSV or relational table. Semi-structured data uses keys or markers but may have flexible or nested fields (JSON, XML). Unstructured data does not naturally fit a predefined table (photos, audio, free text).\n\n```json\n{\"name\":\"Ayanda\",\"team\":\"Data Science\",\"skills\":[\"Python\",\"SQL\"]}\n```\n\nSources include surveys, sensors, transaction systems, APIs, databases, logs and experiments. [Statistics South Africa](https://www.statssa.gov.za/) publishes official statistics; consult definitions and survey methodology before comparing populations.\n\n| ID | Name | Team | Projects | Attendance (%) |\n|---|---|---|---:|---:|\n| 1 | Ayanda | Data Science | 2 | 80.5 |\n| 2 | Lerato | Networking | 1 | 65.0 |\n| 3 | Sam | Data Science | 3 | 90.2 |\n\nA **row** is an observation; a **column** is a variable; a **cell** is an individual value. The **grain** describes what one row represents. A hospital row might represent a patient, visit or laboratory test: these are different grains.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-01-setup-and-first-program",
+      "module": "python-fundamentals",
+      "module_title": "Python fundamentals",
+      "slug": "setup-and-first-program",
+      "title": "Setup and first program",
+      "description": "Learn setup and first program with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 220,
+      "demos": [],
+      "markdown": "# Setup and first program\n\n\nUse a local Python 3 environment, Jupyter or the BIH browser environment. Verify your version and create an isolated environment:\n\n```bash\npython --version\npython -m venv .venv\n# Linux/macOS:\nsource .venv/bin/activate\n# Windows PowerShell (instead of the preceding command):\n# .venv\\Scripts\\Activate.ps1\npython -m pip install numpy pandas matplotlib jupyter openpyxl\njupyter notebook\n```\n\nUse `python3` where required. A virtual environment isolates project libraries. `print()` displays output:\n\n```python\nprint(\"Hello, World!\")\nprint(\"Server is running.\")\nprint(\"Transaction completed.\")\n```\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-01-variables-and-types",
+      "module": "python-fundamentals",
+      "module_title": "Python fundamentals",
+      "slug": "variables-and-types",
+      "title": "Variables and types",
+      "description": "Learn variables and types with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 243,
+      "demos": [
+        "stock",
+        "types",
+        "type-predict"
+      ],
+      "markdown": "# Variables and types\n\n\nA variable is a name referring to a value or object. Use descriptive names. Assignment evaluates the right side before assigning the result.\n\n```python\nname = \"Ayanda\"       # str: text\nprojects = 2          # int: whole number\nattendance = 80.5     # float: floating-point number\nhas_github = True     # bool: true or false\nlast_review = None    # NoneType: absence of a value\nprojects += 1\nprint(f\"{name} completed {projects} projects.\")  # 3 projects\nprint(type(attendance))  # <class 'float'>\n```\n\nA warehouse has 10 laptops and sells 3: `quantity = 10; quantity = quantity - 3` gives 7. `None` is not zero: a missing rainfall reading does not prove there was no rain.\n\n\n### Conversion\n\n```python\nprint(\"100\" * 3)       # 100100100\nprint(int(\"100\") * 3)  # 300\nprint(float(\"12.5\"))   # 12.5\nprint(int(7.9))        # 7 (truncates toward zero)\nprint(str(100))        # text '100'\n```\n\nKeep identifiers as strings when leading zeros matter. `int(\"unknown\")` raises `ValueError`. `bool(\"False\")` is True because non-empty strings are truthy; parse text explicitly instead.\n\n\n\n### Variables, type choices and conversion in detail\n\nAssignment is read from right to left: evaluate the expression, then bind the name to the result. Reassignment changes what a name refers to. Choose a type according to the meaning of the value, not its appearance.\n\n**Worked example 1 — Inventory.** quantity = 12; quantity = quantity - 4. Python first computes 12 - 4, then stores 8 under quantity.\n\n**Worked example 2 — Scientific reading.** temperature = 36.72 is a float; samples = 3 is an int. Multiplying or dividing them may return a float.\n\n**Worked example 3 — Forms.** The text \"0035\" might be a product ID, so retain it as a string. If it is a count, int(\"0035\") gives 35.\n\n**Worked example 4 — Monitoring.** online = False is a Boolean. status = \"False\" is a non-empty string and bool(status) is True. They are not interchangeable.\n\n```python\nstock = 25\nstock += 10\nstock -= 8\nprint(stock)                 # 27\nraw_temperature = \"36.72\"\nprint(float(raw_temperature) + 1)  # 37.72\nprint(bool(\"False\"))        # True\nprint(\"False\".lower() == \"true\")  # False\n```\n\n\n**Common mistake:** Do not use int() for a measured decimal unless truncation is intentional. int(7.9) is 7, not 8.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-01-arithmetic-and-comparisons",
+      "module": "python-fundamentals",
+      "module_title": "Python fundamentals",
+      "slug": "arithmetic-and-comparisons",
+      "title": "Arithmetic and comparisons",
+      "description": "Learn arithmetic and comparisons with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 314,
+      "demos": [
+        "packing",
+        "precedence"
+      ],
+      "markdown": "# Arithmetic and comparisons\n\n\n| Operator | Meaning | Example / result |\n|---|---|---|\n| + | Addition | 10 + 3 = 13 |\n| - | Subtraction | 10 - 3 = 7 |\n| * | Multiplication | 10 * 3 = 30 |\n| / | Division | 10 / 4 = 2.5 |\n| // | Floor division | 10 // 4 = 2 |\n| % | Remainder | 10 % 4 = 2 |\n| ** | Power | 2 ** 3 = 8 |\n\n```python\nprofit = 15000 - 11000       # 4000 rand\nattendance = 17 / 20 * 100   # 85.0 percent\ndensity = 45.0 / 15.0        # 3.0 g/cm³\npower = 12 * 2.5             # 30.0 W\nfull_boxes = 53 // 6         # 8\nremaining = 53 % 6           # 5\n```\n\n\nComparison operators are `==`, `!=`, `>`, `<`, `>=`, `<=`. `=` assigns; `==` compares. `75 >= 75` is True. `30 != 30` is False.\n\n\n### Arithmetic, precedence and comparisons in detail\n\nPython evaluates powers before multiplication and division, then addition and subtraction. Parentheses make the intended calculation clear. Comparisons return True or False; equal-to is written with two equals signs.\n\n**Worked example 1 — Retail.** Three R200 items with a R50 delivery fee cost 3 × 200 + 50 = R650. Applying a 10% discount only to items gives 600 × 0.9 + 50 = R590.\n\n**Worked example 2 — Warehouse.** 29 items in boxes of 6 gives 29 // 6 = 4 full boxes and 29 % 6 = 5 remaining. To ship all items, a fifth box is needed.\n\n**Worked example 3 — Science.** A 2 kg object at 3 m/s has kinetic energy 0.5 × 2 × 3² = 9 J. The exponent applies to speed.\n\n**Worked example 4 — Threshold.** 75 >= 75 is True but 75 > 75 is False. The exact wording of a rule changes which records are selected.\n\n```python\nprint(2 + 3 * 4)  # 14\nprint((2 + 3) * 4)  # 20\nprint(18 / 4, 18 // 4, 18 % 4)  # 4.5 4 2\nprint(75 >= 75, 75 > 75)  # True False\n```\n\n\n**Common mistake:** Do not calculate a percentage as attended / total + 100. Multiply by 100 instead. Guard against total = 0.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-01-conditions-and-logical-operators",
+      "module": "python-fundamentals",
+      "module_title": "Python fundamentals",
+      "slug": "conditions-and-logical-operators",
+      "title": "Conditions and logical operators",
+      "description": "Learn conditions and logical operators with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 373,
+      "demos": [
+        "conditional",
+        "logic",
+        "branch-order"
+      ],
+      "markdown": "# Conditions and logical operators\n\n\nA conditional statement selects a branch according to a condition. Python checks `if` and `elif` from top to bottom; the first true branch runs. `else` handles the remaining cases. Indentation defines the block.\n\n```python\nmark = 72\nif mark >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")\n```\n\n```python\ncpu_usage = 92\nif cpu_usage >= 90:\n    print(\"Critical\")\nelif cpu_usage >= 75:\n    print(\"Warning\")\nelse:\n    print(\"Normal\")\n```\n\nThese CPU thresholds are illustrative, not universal operating standards. Try 74, 75, 89 and 90 to learn boundary behaviour.\n\n\n```python\norder = 750\nif order >= 1000:\n    discount = 0.15\nelif order >= 500:\n    discount = 0.10\nelse:\n    discount = 0\nprint(order * (1 - discount))  # 675.0\n```\n\n`and` requires both Boolean conditions to be true, `or` requires at least one, and `not` reverses a Boolean.\n\n```python\nhas_github = True\nhas_linkedin = False\nprint(has_github and has_linkedin)  # False\nprint(has_github or has_linkedin)   # True\nprint(not has_linkedin)            # True\n```\n\nA service may remain available if the primary **or** backup server is online. A fictional registration rule may require both GitHub and LinkedIn; this is not an official BIH classification rule.\n\n\n\n### Trace a decision: if, elif, else and independent if statements\n\nA condition is evaluated to a Boolean. An if/elif/else chain selects at most one branch. Separate if statements are separate decisions and can both run. Write boundaries in an order that does not hide more specific conditions.\n\n**Worked example 1 — School.** For marks 49, 50 and 51 under a pass threshold of 50, the outputs are Fail, Pass and Pass. The inclusive comparison handles the boundary.\n\n**Worked example 2 — Cloud.** At CPU 92%, both cpu >= 75 and cpu >= 90 are true. Checking the critical condition first yields Critical.\n\n**Worked example 3 — Retail.** An order worth R1,200 qualifies for the 15% tier. An if/elif chain does not also apply the 10% tier.\n\n**Worked example 4 — Data validation.** A record may have both a duplicate ID and invalid attendance. Use two independent if statements if you need to report both problems.\n\n```python\ncpu = 92\nif cpu >= 75:\n    print(\"Warning\")\nelif cpu >= 90:\n    print(\"Critical\")  # never reached for 92\n\nif cpu >= 90:\n    print(\"Critical\")  # correct order\nelif cpu >= 75:\n    print(\"Warning\")\nelse:\n    print(\"Normal\")\n```\n\n\n**Common mistake:** Checking cpu >= 75 before cpu >= 90 in the same chain makes the Critical branch unreachable for high values.\n\n### Combine conditions without changing their meaning\n\nUse and when both requirements must hold, or when either is sufficient, and not when reversing a Boolean. Parentheses make combined rules easier to read.\n\n**Worked example 1 — Registration.** attendance >= 75 and projects >= 2 requires both. A participant with 90% attendance and one project fails the combined rule.\n\n**Worked example 2 — Resilience.** primary_online or backup_online is True if either service is online. This describes a simplified availability rule, not a complete resilience design.\n\n**Worked example 3 — Data quality.** not 0 <= attendance <= 100 detects values outside an allowed range. A missing value must be handled separately before numeric comparison.\n\n```python\nteam = \"Research\"\nprint(team == \"Cloud\" or team == \"Networking\")  # False\nprint(team in {\"Cloud\", \"Networking\"})  # False\n```\n\n**Common mistake:** Python expression `team == \"Cloud\" or \"Networking\"` is truthy for all teams because the second string is non-empty. Compare both sides explicitly.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-01-collections",
+      "module": "python-fundamentals",
+      "module_title": "Python fundamentals",
+      "slug": "collections",
+      "title": "Collections",
+      "description": "Learn collections with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 495,
+      "demos": [
+        "index",
+        "slice",
+        "set-operations",
+        "dict-lookup"
+      ],
+      "markdown": "# Collections\n\n\nA list is an ordered, mutable collection. A tuple is an ordered collection whose element references cannot be reassigned. A set contains unique hashable elements and has no guaranteed positional order. A dictionary stores key-value pairs.\n\n```python\nmarks = [75, 80, 90, 65, 85]\nprint(marks[0])       # 75: first element\nprint(marks[-1])      # 85: last element\nprint(marks[1:4])     # [80, 90, 65]: end excluded\nmarks.append(95)\nmarks.remove(65)\nprint(sum(marks) / len(marks))  # 85.0\n```\n\n\n```python\ncoordinates = (-28.75, 31.90)   # tuple\nskills = [\"Python\", \"SQL\", \"Python\", \"Git\"]\nprint(len(set(skills)))         # 3\nparticipant = {\"name\": \"Ayanda\", \"team\": \"Data Science\", \"projects_completed\": 2}\nparticipant[\"projects_completed\"] += 1\nparticipant[\"skills\"] = [\"Python\", \"SQL\"]\nprint(participant.get(\"linkedin\"))   # None\n```\n\nSets help identify unique categories or unique IP addresses in logs. Dictionaries model JSON records, such as weather measurements or transactions. A list of dictionaries models multiple records:\n\n```python\nrecords = [{\"name\":\"Ayanda\",\"projects\":2}, {\"name\":\"Sam\",\"projects\":3}]\nprint(records[1][\"name\"])  # Sam\n```\n\n\n### Lists: positions, slices and changes\n\nA list preserves order and allows repeated values. Indexing retrieves one item; slicing returns a new list of selected items; append adds one item. Python starts at index 0.\n\n**Worked example 1 — Measurements.** readings = [18, 21, 24, 20]. readings[2] is 24 and readings[-1] is 20.\n\n**Worked example 2 — Orders.** orders = [101, 102, 103, 104]. orders[1:3] is [102, 103]; the ending index 3 is excluded.\n\n**Worked example 3 — Warehouse.** stock = [5, 8, 3]. stock[1] = 10 changes the second value. stock.append(4) adds a fourth element.\n\n**Worked example 4 — Monitoring.** latencies = [30, 30, 80]. Repeated readings are preserved; converting to a set would lose frequency information.\n\n```python\nreadings = [18, 21, 24, 20]\nprint(readings[2], readings[-1])  # 24 20\nprint(readings[1:3])  # [21, 24]\nreadings.append(22)\nreadings[0] = 19\nprint(readings)  # [19, 21, 24, 20, 22]\n```\n\n**Common mistake:** A list with length 4 has valid positive indices 0 through 3, not 4. Accessing index 4 raises IndexError.\n\n### Tuples: fixed positions for related values\n\nA tuple is ordered like a list, but you cannot replace its element references. Use tuples for a fixed grouping of values such as coordinates or dimensions. A tuple can still contain a mutable object.\n\n**Worked example 1 — Geography.** A coordinate (-28.75, 31.90) contains latitude then longitude. Unpacking gives latitude, longitude = coordinate.\n\n**Worked example 2 — Images.** A resolution (1920, 1080) records width and height in a known order.\n\n**Worked example 3 — Database keys.** A pair (participant_id, project_id) can identify a membership, provided each combination is unique.\n\n```python\ncoordinate = (-28.75, 31.90)\nlatitude, longitude = coordinate\nprint(latitude, longitude)\nprint(type((5,)))  # <class 'tuple'>\n```\n\n**Common mistake:** A single-item tuple needs a trailing comma: (5,) is a tuple, whereas (5) is an integer.\n\n### Sets: uniqueness, intersection and difference\n\nA set keeps unique hashable values. It is useful when membership matters more than order. Intersection finds shared elements; union combines unique elements; difference finds elements in one set but not another.\n\n**Worked example 1 — BIH.** [\"Python\", \"SQL\", \"Python\"] becomes a set with two distinct skills.\n\n**Worked example 2 — Networking.** A log with IP labels A, B, A, C contains three unique sources but four requests. Do not use the unique count as a request count.\n\n**Worked example 3 — Training.** Required skills {Python, SQL, Git}; completed {Python, Git}. Difference gives {SQL}, the outstanding skill.\n\n```python\nrequired = {\"Python\", \"SQL\", \"Git\"}\ncompleted = {\"Python\", \"Git\"}\nprint(sorted(required & completed))  # ['Git', 'Python']\nprint(sorted(required - completed))  # ['SQL']\n```\n\n\n**Common mistake:** An empty dictionary is {}. Use set() to create an empty set. Set iteration does not guarantee a particular order.\n\n### Dictionaries: keys, values and nested records\n\nA dictionary links each unique key to a value. Use a key to retrieve a value, not a numerical position. Dictionaries naturally represent a record with named fields; a list of dictionaries represents multiple records.\n\n**Worked example 1 — Weather.** reading = {\"temperature\": 25.5, \"humidity\": 68}. reading[\"humidity\"] retrieves 68.\n\n**Worked example 2 — Retail.** product = {\"id\": \"001\", \"stock\": 5}. product[\"stock\"] += 2 updates only the stock to 7.\n\n**Worked example 3 — BIH.** records = [{\"name\":\"Sam\",\"projects\":3}, {\"name\":\"Nandi\",\"projects\":4}]. records[1][\"projects\"] selects the second record, then its project count.\n\n```python\nproduct = {\"id\": \"001\", \"stock\": 5}\nproduct[\"stock\"] += 2\nprint(product[\"stock\"])  # 7\nprint(product.get(\"price\"))  # None\nfor key, value in product.items():\n    print(key, value)\n```\n\n\n**Common mistake:** A missing key accessed with brackets raises KeyError. get() returns a default, but distinguish missing keys from fields explicitly set to None when it matters.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-01-loops-and-comprehensions",
+      "module": "python-fundamentals",
+      "module_title": "Python fundamentals",
+      "slug": "loops-and-comprehensions",
+      "title": "Loops and comprehensions",
+      "description": "Learn loops and comprehensions with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 659,
+      "demos": [
+        "loop",
+        "loop-count"
+      ],
+      "markdown": "# Loops and comprehensions\n\n\nA loop repeats operations. A `for` loop iterates over a collection. A `while` loop continues while a condition is true.\n\n```python\nsales = [100, 250, 150, 300]\ntotal = 0\nfor sale in sales:\n    total += sale\nprint(total)  # 800\n```\n\n\n```python\nfor mark in [45, 80, 67, 90, 35]:\n    if mark >= 75:\n        print(mark)  # 80, 90 on separate lines\nattempt = 1\nwhile attempt <= 3:\n    print(attempt)\n    attempt += 1\n```\n\nA comprehension builds a collection from an iterable. For example, converting temperatures or applying a discount:\n\n```python\nprices = [100, 200, 300]\ndiscounted = [price * 0.90 for price in prices]\nhigh_marks = [mark for mark in [45, 80, 67, 90] if mark >= 75]\n```\n\n\n### Loops: trace accumulation, counting and filtering\n\nA loop processes one item per iteration. Initialise an accumulator before the loop. For a sum, add the value; for a count, add one when the condition holds; for filtering, append matching values to a list.\n\n**Worked example 1 — Sales.** [100, 250, 150] starts with total=0. After each iteration the running total is 100, 350, 500.\n\n**Worked example 2 — Marks.** [45, 80, 67, 90] has two marks at least 75. Add one for 80 and one for 90, not the marks themselves.\n\n**Worked example 3 — Sensor quality.** [10, -2, 12, -1] with a non-negative rule becomes [10, 12]. An empty input produces an empty output.\n\n**Worked example 4 — Retry simulation.** A while loop with attempt=1 and attempt<=3 runs three times if attempt increases each time.\n\n```python\nmarks = [45, 80, 67, 90]\ncount = 0\nselected = []\nfor mark in marks:\n    if mark >= 75:\n        count += 1\n        selected.append(mark)\nprint(count, selected)  # 2 [80, 90]\n```\n\n\n**Common mistake:** Initialising total = 0 inside a for loop loses the previous total. In while loops, failing to update the condition can cause an infinite loop.\n\n### Comprehensions: transform and select\n\nA list comprehension can transform every item or select only items satisfying a condition. First understand the equivalent loop. Use a regular loop when complex branching or error reporting makes the comprehension difficult to read.\n\n**Worked example 1 — Pricing.** [p * 0.9 for p in [100,200]] produces [90.0,180.0].\n\n**Worked example 2 — Temperature.** [c + 273.15 for c in [0,20]] converts Celsius to Kelvin.\n\n**Worked example 3 — Missing data.** [x for x in [10,None,20] if x is not None] retains the two observed values.\n\n```python\nvalues = [1, 2, 3, 4]\nresult = []\nfor x in values:\n    if x >= 2:\n        result.append(x * 2)\nprint(result)  # [4, 6, 8]\nprint([x * 2 for x in values if x >= 2])\n```\n\n**Common mistake:** Do not compare None with a numerical threshold. Filter missing values first or guard with `x is not None and x > 10`.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-01-functions-modules-and-classes",
+      "module": "python-fundamentals",
+      "module_title": "Python fundamentals",
+      "slug": "functions-modules-and-classes",
+      "title": "Functions, modules and classes",
+      "description": "Learn functions, modules and classes with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 762,
+      "demos": [
+        "attendance",
+        "function-trace"
+      ],
+      "markdown": "# Functions, modules and classes\n\n\nA function is a reusable block of code. Parameters receive inputs; `return` passes the result to the caller. `print()` only displays it.\n\n```python\ndef calculate_total(price, quantity):\n    return price * quantity\n\nprint(calculate_total(100, 3))  # 300\nprint(calculate_total(250, 5))  # 1250\n\ndef calculate_average(values):\n    if not values:\n        return None\n    return sum(values) / len(values)\n\ndef calculate_attendance(attended, total):\n    if total <= 0 or not 0 <= attended <= total:\n        raise ValueError(\"Invalid attendance values\")\n    return attended / total * 100\n```\n\n\nA module is a reusable Python file or library component. Import functions rather than rewriting them. For example, put `calculate_average` in `calculations.py`, then use `from calculations import calculate_average` in a separate file.\n\n```python\nimport math\nimport statistics\nprint(math.sqrt(81))             # 9.0\nprint(statistics.mean([60,75,90])) # 75\n```\n\nA class defines the structure and behaviour of objects. Each participant object below has its own project count.\n\n```python\nclass Participant:\n    def __init__(self, name, team):\n        self.name = name\n        self.team = team\n        self.projects = 0\n    def complete_project(self):\n        self.projects += 1\n\nayanda = Participant(\"Ayanda\", \"Data Science\")\nsam = Participant(\"Sam\", \"Networking\")\nayanda.complete_project()\nprint(ayanda.projects, sam.projects)  # 1 0\n```\n\n\n### Functions: inputs, processing, return and reuse\n\nDefine the function once, then call it with different arguments. A return value can be stored and used in later calculations. Parameters are local names; calling a function does not automatically change a similarly named variable outside it.\n\n**Worked example 1 — Retail.** total(100,3) = 300. Call again with 250 and 2 to obtain 500; reuse the result to calculate a discount.\n\n**Worked example 2 — Science.** density(45,15) returns 3. A volume of zero must be rejected before division.\n\n**Worked example 3 — Data analysis.** average([10,20,30]) returns 20; average([]) should have a documented result, such as None.\n\n**Worked example 4 — Monitoring.** A threshold function returns a status string. This allows another part of a system to decide whether to display or log the result.\n\n```python\ndef density(mass, volume):\n    if volume <= 0:\n        raise ValueError(\"Volume must be positive\")\n    return mass / volume\n\nresult = density(45, 15)\nprint(result)  # 3.0\nprint(result * 2)  # 6.0\n```\n\n\n**Common mistake:** A function that only prints a number returns None by default. Assigning its output to a variable will not capture the printed value.\n\n### Modules and classes: organising repeated work\n\nModules organise related code so that different scripts can reuse it. A class describes what objects know and can do. An instance is one individual object. self refers to that instance.\n\n**Worked example 1 — Modules.** math.sqrt(81) calls a standard-library function. statistics.mean([10,20]) calls another. No need to reimplement either calculation.\n\n**Worked example 2 — Products.** Two Product instances can maintain separate stock values. Updating one product should not change the other.\n\n**Worked example 3 — Sensors.** A Sensor object can store its identifier and unit, then expose a method for converting or validating its readings.\n\n```python\nclass Product:\n    def __init__(self, name, stock):\n        self.name = name\n        self.stock = stock\n    def sell(self, count):\n        if not 0 <= count <= self.stock:\n            raise ValueError(\"Invalid sale\")\n        self.stock -= count\n\nfirst = Product(\"Mouse\", 10)\nsecond = Product(\"Keyboard\", 5)\nfirst.sell(2)\nprint(first.stock, second.stock)  # 8 5\n```\n\n**Common mistake:** Do not store per-object mutable values as shared class attributes unless sharing is intentional. Initialise individual data inside __init__.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-01-exceptions-and-validation",
+      "module": "python-fundamentals",
+      "module_title": "Python fundamentals",
+      "slug": "exceptions-and-validation",
+      "title": "Exceptions and validation",
+      "description": "Learn exceptions and validation with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 889,
+      "demos": [],
+      "markdown": "# Exceptions and validation\n\n\nAn exception is an error detected during execution. Catch the specific exception you expect, and document invalid data rather than hiding errors.\n\n```python\nvalid, invalid = [], []\nfor value in [\"25\", \"30\", \"unknown\", \"15\"]:\n    try:\n        valid.append(int(value))\n    except ValueError:\n        invalid.append(value)\nprint(valid)    # [25, 30, 15]\nprint(invalid)  # ['unknown']\n```\n\n\n### Exceptions: distinguish the problem from the response\n\nAn exception stops the normal flow of a program. try contains an operation that may fail; except handles a named failure. A cleaning pipeline should keep evidence of rejected records instead of silently ignoring them.\n\n**Worked example 1 — Conversion.** int(\"unknown\") raises ValueError. Record the raw value and continue with other rows.\n\n**Worked example 2 — Division.** 10 / 0 raises ZeroDivisionError. A denominator of zero should be validated before division.\n\n**Worked example 3 — Dictionary.** record[\"missing\"] raises KeyError. Decide whether the field is required or optional before using a default.\n\n**Common mistake:** Avoid a bare except that catches unrelated failures. Handle expected errors specifically and let unexpected problems be investigated.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-02-arrays-and-vectorisation",
+      "module": "numpy",
+      "module_title": "NumPy",
+      "slug": "arrays-and-vectorisation",
+      "title": "Arrays and vectorisation",
+      "description": "Learn arrays and vectorisation with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1015,
+      "demos": [
+        "numpy-multiply"
+      ],
+      "markdown": "# Arrays and vectorisation\n\n\nNumPy is a library for numerical computing using multidimensional arrays. A NumPy array has a common data type. Vectorisation performs operations on entire arrays without explicit Python loops over individual elements. This is useful in scientific computing, sensor processing and engineering.\n\n```python\nimport numpy as np\nprint([10,20,30] * 2)            # list repeats\nprint(np.array([10,20,30]) * 2)  # [20 40 60]\ntemperatures = np.array([20,25,30,35])\nprint(temperatures + 273.15)     # Kelvin\n```\n\n\n```python\nvoltage = np.array([12,24,48])\ncurrent = np.array([2,3,4])\nprint(voltage * current)  # [24 72 192] watts\nvelocity = np.array([1,2,3,4])\nprint(0.5 * 2 * velocity**2)  # [1. 4. 9. 16.] joules\n```\n\n\n### Vectorised calculations: element-by-element reasoning\n\nAn array operation usually pairs corresponding values rather than treating rows as a single number. NumPy often avoids explicit Python iteration, but shapes and units still matter.\n\n**Worked example 1 — Prices.** [100,200,300] × 0.9 gives [90,180,270].\n\n**Worked example 2 — Electrical power.** Voltages [12,24] and currents [2,3] give powers [24,72] W. Each voltage pairs with its own current.\n\n**Worked example 3 — Calibration.** Sensor readings [21.0,22.5,23.2] plus a correction of −0.2 give [20.8,22.3,23.0].\n\n```python\nimport numpy as np\nprice = np.array([100, 200, 300])\nprint(price * .9)\nprint(np.array([12,24]) * np.array([2,3]))\n```\n\n**Common mistake:** Do not multiply arrays of unrelated observations merely because their lengths match. Confirm that their positions describe the same entities.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-02-dimensions-and-properties",
+      "module": "numpy",
+      "module_title": "NumPy",
+      "slug": "dimensions-and-properties",
+      "title": "Dimensions and properties",
+      "description": "Learn dimensions and properties with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1067,
+      "demos": [
+        "shape-reshape"
+      ],
+      "markdown": "# Dimensions and properties\n\n\nA 1-D array has one axis. A 2-D array has rows and columns. A colour image can have three axes: height, width, channels.\n\n```python\na = np.array([[10,20,30],[40,50,60]])\nprint(a.ndim, a.shape, a.size)  # 2 (2, 3) 6\nprint(a.dtype)  # actual type depends on array/platform\nnp.zeros(4)\nnp.ones(4)\nnp.arange(0,10,2)  # [0 2 4 6 8]\nnp.linspace(0,10,5)  # [0., 2.5, 5., 7.5, 10.]\nnp.zeros((100,200,3))  # example image shape\n```\n\n\n### Array shapes and creation methods\n\nShape tells you the length of each axis. A 2 by 3 matrix has two rows, three columns and six elements. reshape reorganises elements without changing their count.\n\n**Worked example 1 — Education.** Four learners and three subject scores form shape (4,3), with size 12.\n\n**Worked example 2 — Images.** A colour image of height 100, width 200 and three channels has shape (100,200,3).\n\n**Worked example 3 — Simulation.** np.arange(0,10,2) generates 0,2,4,6,8; np.linspace(0,10,5) generates five equally spaced values including 10 by default.\n\n```python\nimport numpy as np\na = np.arange(12).reshape(3, 4)\nprint(a.shape, a.ndim, a.size)  # (3, 4) 2 12\nprint(np.linspace(0, 100, 5))\n```\n\n\n**Common mistake:** reshape(3,3) cannot reshape six values because nine slots are required. Check size before reshaping.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-02-indexing-slicing-and-filtering",
+      "module": "numpy",
+      "module_title": "NumPy",
+      "slug": "indexing-slicing-and-filtering",
+      "title": "Indexing, slicing and filtering",
+      "description": "Learn indexing, slicing and filtering with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1114,
+      "demos": [
+        "tolerance",
+        "mask-trace"
+      ],
+      "markdown": "# Indexing, slicing and filtering\n\n\n```python\nscores = np.array([[75,80,90],[65,70,85],[90,95,88]])\nprint(scores[1,2])   # 85\nprint(scores[0,:])   # [75 80 90]\nprint(scores[:,1])   # [80 70 95]\n```\n\n```bilm\nnumpy-array\n```\n\nA Boolean mask selects elements satisfying a condition.\n\n```python\nscores = np.array([55,75,82,91,60])\nprint(scores >= 75)  # [False True True True False]\nprint(scores[scores >= 75])  # [75 82 91]\ndiameters = np.array([9.98,10.02,10.10,9.89,10.01])\naccepted = diameters[(diameters >= 9.95) & (diameters <= 10.05)]\nprint(accepted)  # [9.98 10.02 10.01]\n```\n\n\n\n### Indexing and Boolean masks: trace the selection\n\nUse row and column indices to select values. A Boolean mask is a sequence of True and False values of the appropriate shape. Applying it keeps values at True positions.\n\n**Worked example 1 — Marks.** For [[70,80],[60,90]], a[1,0] is 60 and a[:,1] is [80,90].\n\n**Worked example 2 — Quality control.** [9.98,10.02,10.10] with tolerance ±0.05 around 10 keeps 9.98 and 10.02.\n\n**Worked example 3 — Server telemetry.** [20,150,35,220] >= 100 produces [False, True, False, True], then filtering returns [150,220].\n\n```python\nimport numpy as np\nlatency = np.array([20, 150, 35, 220])\nmask = latency >= 100\nprint(mask)\nprint(latency[mask])  # [150 220]\n```\n\n\n**Common mistake:** Use parentheses around each comparison and & for element-wise AND. Python and cannot combine whole NumPy Boolean arrays in this manner.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-02-broadcasting",
+      "module": "numpy",
+      "module_title": "NumPy",
+      "slug": "broadcasting",
+      "title": "Broadcasting",
+      "description": "Learn broadcasting with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1173,
+      "demos": [
+        "broadcast"
+      ],
+      "markdown": "# Broadcasting\n\n\nBroadcasting combines arrays of compatible shapes. From the trailing dimension, sizes must be equal or one of them must be 1 (missing leading dimensions behave as 1).\n\n```python\nmarks = np.array([[70,80,90],[60,75,85]])\nbonus = np.array([2,3,1])\nprint(marks + bonus)  # [[72 83 91], [62 78 86]]\n```\n\nThe vector is applied to each row, just as a calibration correction could be applied to each set of sensor readings.\n\n\n\n### Broadcasting: compatible and incompatible shapes\n\nNumPy compares shapes from the last axis backwards. Equal dimensions or a dimension of size 1 are compatible. A scalar works with any numerical array. Broadcasting does not require physically copying every value.\n\n**Worked example 1 — Scalar.** Add 5 to [10,20] to obtain [15,25].\n\n**Worked example 2 — Columns.** A (2,3) matrix plus a (3,) vector adds one value to each column in both rows.\n\n**Worked example 3 — Rows.** A (2,3) matrix plus a (2,1) array adds one value to all columns in each respective row.\n\n```python\nimport numpy as np\na = np.array([[10,20,30],[40,50,60]])\nprint(a + np.array([1,2,3]))\nprint(a + np.array([[100],[200]]))\n```\n\n**Common mistake:** Adding a (2,3) matrix to a (2,) array fails because the last dimensions 3 and 2 are incompatible. Reshape the second array to (2,1) if row-wise addition is intended.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-02-aggregation-and-statistics",
+      "module": "numpy",
+      "module_title": "NumPy",
+      "slug": "aggregation-and-statistics",
+      "title": "Aggregation and statistics",
+      "description": "Learn aggregation and statistics with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1217,
+      "demos": [
+        "axis",
+        "spread"
+      ],
+      "markdown": "# Aggregation and statistics\n\n\nAggregation summarises values. `np.sum`, `np.mean`, `np.median`, `np.min`, `np.max`, `np.std`, `np.var`, `np.argmax` and `np.argmin` are common operations. `argmax` returns an index, not the maximum value.\n\n```python\na = np.array([[10,20,30],[40,50,60]])\nprint(a.mean(axis=0))  # [25. 35. 45.] one per column\nprint(a.mean(axis=1))  # [20. 50.] one per row\n```\n\n\nMachine A produces [98,99,100,101,102]; machine B produces [80,90,100,110,120]. Both have mean 100, but their population standard deviations are about 1.41 and 14.14 respectively. Machine B has much greater variation. Standard deviation describes how spread out values are around the mean. NumPy defaults to population standard deviation; `ddof=1` gives the conventional sample standard deviation.\n\n\n\n### Aggregation: choose the axis and statistic\n\nAn aggregation reduces several values into a summary. axis=0 reduces the first dimension and gives a result per column of a 2-D matrix. axis=1 reduces the second dimension and gives a result per row.\n\n**Worked example 1 — Classroom.** Rows are students and columns are subjects. Row means describe each student; column means describe each subject.\n\n**Worked example 2 — Retail.** Rows are branches and columns are days. Sum by row to obtain branch totals; sum by column to obtain daily totals.\n\n**Worked example 3 — Manufacturing.** Both [99,100,101] and [90,100,110] average 100. Their population standard deviations differ, which helps assess consistency.\n\n```python\nimport numpy as np\na = np.array([[2,4],[6,8]])\nprint(a.sum(axis=0))  # [8 12]\nprint(a.sum(axis=1))  # [6 14]\nprint(a.mean())  # 5.0\n```\n\n**Common mistake:** argmax returns a position. np.argmax([10,50,20]) is 1; np.max returns 50. The global maximum may not identify all tied maxima.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-03-series-and-dataframes",
+      "module": "pandas",
+      "module_title": "Pandas",
+      "slug": "series-and-dataframes",
+      "title": "Series and DataFrames",
+      "description": "Learn series and dataframes with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1296,
+      "demos": [],
+      "markdown": "# Series and DataFrames\n\n\nPandas is a library for inspecting and transforming labelled data. A Series is a one-dimensional labelled collection; a DataFrame is a two-dimensional table with labelled rows and columns. Unlike a typical NumPy numerical array, different DataFrame columns can have different data types.\n\n```python\nimport pandas as pd\nmarks = pd.Series([75,80,90], index=[\"Ayanda\",\"Sam\",\"Nandi\"])\nprint(marks[\"Sam\"])  # 80\n\ndf = pd.DataFrame({\n    \"name\": [\"Ayanda\",\"Sam\",\"Nandi\"],\n    \"team\": [\"Data Science\",\"Networking\",\"Cloud\"],\n    \"projects\": [2,3,4],\n    \"attendance\": [80,90,95]\n})\nprint(df.shape)  # (3, 4)\n```\n\n\n### Series and DataFrame: labels, rows and columns\n\nA Series pairs values with index labels; a DataFrame pairs rows and named columns. Selecting one column usually gives a Series. Selecting a list of column names gives a DataFrame.\n\n**Worked example 1 — Weather.** A Series can label temperatures by day: Mon 25, Tue 27, Wed 26. The labels help identify a reading.\n\n**Worked example 2 — Retail.** A DataFrame stores product names, quantities and prices in different columns with suitable types.\n\n**Worked example 3 — Hospital.** A fictional visit table may have one row per visit, so one patient can appear many times. The DataFrame index does not prove patient uniqueness.\n\n```python\nimport pandas as pd\nproducts = pd.DataFrame({\"name\":[\"Mouse\",\"Keyboard\"],\"price\":[150,350]})\nprint(products.shape)  # (2, 2)\nprint(type(products[\"price\"]).__name__)  # Series\nprint(type(products[[\"price\"]]).__name__)  # DataFrame\n```\n\n**Common mistake:** df[\"price\"] and df[[\"price\"]] differ: the first selects a Series, the second a one-column DataFrame.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-03-loading-and-inspecting-data",
+      "module": "pandas",
+      "module_title": "Pandas",
+      "slug": "loading-and-inspecting-data",
+      "title": "Loading and inspecting data",
+      "description": "Learn loading and inspecting data with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1345,
+      "demos": [],
+      "markdown": "# Loading and inspecting data\n\n\n```python\n# Use the method that matches the file format.\n# df = pd.read_csv(\"participants.csv\")\n# df = pd.read_excel(\"participants.xlsx\")\n# df = pd.read_json(\"participants.json\")\nprint(df.head(3))\nprint(df.tail())\nprint(df.columns)\nprint(df.dtypes)\ndf.info()\nprint(df.describe())\nprint(df.isna().sum())\nprint(df.duplicated().sum())\nprint(df.nunique())\n```\n\n`head` and `tail` show selected rows; `shape` gives dimensions; `info` describes types and non-null counts; `describe` summarises numerical columns by default. Inspect first rather than immediately cleaning. Download the [UCI Online Retail workbook](https://archive.ics.uci.edu/dataset/352/online-retail), then read a manageable subset with `pd.read_excel(\"Online Retail.xlsx\", nrows=1000)`. Inspect the actual column names, including Quantity, UnitPrice, InvoiceDate and Country. A row represents a transaction line, not necessarily a whole invoice or distinct customer.\n\n\n### Inspect before making assumptions\n\nStart with shape, column names, a small sample and data types. Count missing values and check duplicates. Inspect the definition of a row and its units before calculating statistics.\n\n**Worked example 1 — Retail.** A row in the UCI dataset is a transaction line. Counting rows is not the same as counting distinct invoices. Use InvoiceNo.nunique() for distinct non-missing invoice IDs.\n\n**Worked example 2 — Weather.** A daily weather file may use a missing-value code defined in metadata; numeric codes can look like measurements.\n\n**Worked example 3 — BIH.** A participant file with seven rows and six distinct IDs might include a duplicate or conflicting records. Inspect before dropping rows.\n\n```python\nimport pandas as pd\nfrom io import StringIO\nsample = StringIO(\"id,amount\\n1,100\\n2,200\\n2,300\\n3,\\n\")\ndf = pd.read_csv(sample)\nprint(df.shape)  # (4, 2)\nprint(df[\"id\"].nunique())  # 3\nprint(df.isna().sum())\n```\n\n**Common mistake:** head() only shows the first records; it cannot establish that all records are valid. Check the complete dataset using appropriate summaries.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-03-selection-filtering-and-sorting",
+      "module": "pandas",
+      "module_title": "Pandas",
+      "slug": "selection-filtering-and-sorting",
+      "title": "Selection, filtering and sorting",
+      "description": "Learn selection, filtering and sorting with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1398,
+      "demos": [
+        "filter",
+        "loc-iloc"
+      ],
+      "markdown": "# Selection, filtering and sorting\n\n\n`loc` selects by label; `iloc` selects by integer position. The DataFrame index is not automatically a unique database key.\n\n```python\nprint(df[\"name\"])\nprint(df[[\"name\",\"attendance\"]])\nprint(df.loc[0,\"name\"])\nprint(df.iloc[0,0])\nprint(df[df[\"attendance\"] >= 85])\nprint(df[(df[\"attendance\"] >= 80) & (df[\"projects\"] >= 3)])\nprint(df.sort_values(\"attendance\", ascending=False))\n```\n\n\nFor element-wise conditions use `&`, `|` and parentheses. For example, a retailer can select items where Quantity >= 10 and UnitPrice > 0. A cloud engineer could filter logs for slow requests and errors.\n\n\n### Select, filter and sort: three different operations\n\nSelection chooses columns or positions. Filtering keeps rows matching a condition. Sorting changes row order, not the number of observations. These operations can be combined.\n\n**Worked example 1 — Education.** Select name and mark, filter mark >= 75, then sort by mark descending.\n\n**Worked example 2 — Retail.** Filter Quantity >= 10 and UnitPrice > 0, then select product and quantity columns.\n\n**Worked example 3 — Monitoring.** Filter response times over 100 ms, then sort descending to inspect the slowest requests first.\n\n```python\nimport pandas as pd\norders = pd.DataFrame({\"product\":[\"A\",\"B\",\"C\"],\"qty\":[3,12,15],\"price\":[100,50,0]},index=[101,205,310])\nprint(orders.loc[205,\"product\"])  # B\nprint(orders.iloc[1,0])  # B\nprint(orders.loc[(orders[\"qty\"] >= 10) & (orders[\"price\"] > 0), [\"product\",\"qty\"]])\n```\n\n\n**Common mistake:** loc uses the index label; iloc uses position. With index labels [100,200,300], df.loc[200] and df.iloc[1] identify the same row, not df.iloc[200].\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-03-derived-columns-and-grouping",
+      "module": "pandas",
+      "module_title": "Pandas",
+      "slug": "derived-columns-and-grouping",
+      "title": "Derived columns and grouping",
+      "description": "Learn derived columns and grouping with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1449,
+      "demos": [
+        "group",
+        "weighted-groups"
+      ],
+      "markdown": "# Derived columns and grouping\n\n\n```python\nsales = pd.DataFrame({\"product\":[\"Laptop\",\"Mouse\",\"Keyboard\"],\n                      \"quantity\":[3,10,5], \"price\":[8500,150,350]})\nsales[\"revenue\"] = sales[\"quantity\"] * sales[\"price\"]\nprint(sales[\"revenue\"].tolist())  # [25500, 1500, 1750]\n```\n\nGrouping divides records into categories and summarises each group. Creating useful variables from existing values is often called feature engineering when preparing models.\n\n```python\nteams = pd.DataFrame({\"team\":[\"Data Science\",\"Networking\",\"Data Science\",\"Networking\"],\n                      \"projects\":[2,1,3,4]})\nprint(teams.groupby(\"team\")[\"projects\"].sum())  # 5 each\nprint(teams.groupby(\"team\")[\"projects\"].agg([\"count\",\"sum\",\"mean\",\"max\"]))\n```\n\n\nA retail analyst may group sales by country or category. Be careful: cancelled retail invoices need a documented treatment before interpreting sales. `count()` counts non-missing values; `size()` counts rows.\n\n```python\nsales.to_csv(\"processed_sales.csv\", index=False)\n```\n\n\n### Grouping: split, calculate and combine\n\nGroupby first splits rows by a key, then applies a calculation to each group and returns a summary. The choice of sum, mean, count or size depends on the question. Derived columns are calculated row by row from aligned data.\n\n**Worked example 1 — Branches.** North has sales 100 and 200; South has 300. Both totals are 300, but their mean sale values are 150 and 300.\n\n**Worked example 2 — BIH.** Team A has project counts 2 and 4; team B has 3 and missing. Group size is 2 for each, but non-missing count is 2 and 1.\n\n**Worked example 3 — Retail.** Line revenue = quantity × unit price. Group line revenues by country, after documenting cancellations and returns.\n\n```python\nimport pandas as pd\nsales = pd.DataFrame({\"branch\":[\"North\",\"North\",\"South\"],\"amount\":[100,200,300]})\nprint(sales.groupby(\"branch\")[\"amount\"].agg([\"sum\",\"mean\",\"size\"]))\n```\n\n\n**Common mistake:** Do not average group averages to obtain an overall average unless group sizes are equal or you use correct weights.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-04-data-cleaning",
+      "module": "data-cleaning",
+      "module_title": "Data cleaning",
+      "slug": "data-cleaning",
+      "title": "Data cleaning",
+      "description": "Learn data cleaning with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1555,
+      "demos": [],
+      "markdown": "# Data cleaning\n\nData cleaning means identifying and appropriately handling errors, inconsistencies, missingness and duplicates. Reliable analysis depends on reliable inputs. Validity is not the same as accuracy: a recorded attendance of 80% is in range, but could be incorrect if actual attendance was 90%.\n\n| Dimension | Meaning | Example problem |\n|---|---|---|\n| Accuracy | Correctly represents reality | Wrong address |\n| Completeness | Required values present | Missing transaction amount |\n| Consistency | Common conventions | Cloud vs CLOUD |\n| Validity | Satisfies rules | Attendance of 105% |\n| Uniqueness | No inappropriate duplication | Repeated participant |\n| Timeliness | Sufficiently current | Old inventory count |\n\n```bilm\ncleaning-workflow\n```\n\nDetect → Document → Decide → Transform → Validate. Preserve the raw data.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-04-missing-values",
+      "module": "data-cleaning",
+      "module_title": "Data cleaning",
+      "slug": "missing-values",
+      "title": "Missing values",
+      "description": "Learn missing values with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1572,
+      "demos": [
+        "missing"
+      ],
+      "markdown": "# Missing values\n\n\nMissing means unavailable or absent; it does not automatically mean zero. A failed rainfall sensor does not establish zero rainfall. Pandas represents missing values using NaN, NaT or pd.NA depending on the type.\n\n```python\nimport pandas as pd\nmarks = pd.Series([80,90,None,70,60])\nprint(marks.isna().sum())  # 1\nprint(marks.mean())       # 75.0\nprint(marks.fillna(0).mean())  # 60.0\nprint(marks.dropna().mean())   # 75.0\nprint(marks.fillna(marks.mean()).mean())  # 75.0, but changes distribution\n```\n\n\nImputation estimates values, so justify and document it. In the BIH lab retain missing attendance and project counts unless reliable values are available.\n\n\n### Missing values: decide what the absence means\n\nMissing values have different causes: an unanswered survey, a failed sensor, or an invalid conversion. The correct treatment depends on the question and source. Record the number missing and the denominator of each statistic.\n\n**Worked example 1 — Education.** [80, None, 60] has observed mean 70. Replacing None with zero gives about 46.67, without evidence of a zero mark.\n\n**Worked example 2 — Retail.** A missing customer ID may still allow analysis of product quantities; it cannot identify a unique customer.\n\n**Worked example 3 — Weather.** A sensor failure creates a gap. For time-series analysis, deleting the row may hide that a timestamp is missing; retaining it can preserve the sequence.\n\n**Common mistake:** Mean imputation is not recovery of a real value. It can reduce apparent variability and distort relationships.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-04-duplicates-and-inconsistent-categories",
+      "module": "data-cleaning",
+      "module_title": "Data cleaning",
+      "slug": "duplicates-and-inconsistent-categories",
+      "title": "Duplicates and inconsistent categories",
+      "description": "Learn duplicates and inconsistent categories with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1613,
+      "demos": [
+        "dedup",
+        "normalize"
+      ],
+      "markdown": "# Duplicates and inconsistent categories\n\n\n```python\nrecords = pd.DataFrame({\"id\":[1,2,2,3],\"name\":[\"Ayanda\",\"Sam\",\"Sam\",\"Nandi\"]})\nprint(records.duplicated().sum())  # 1\ncleaned = records.drop_duplicates().copy()\n```\n\n\nTwo transactions by the same customer are not automatically duplicates. Investigate the grain and keys. Conflicting records with the same participant ID require investigation.\n\n```python\naliases = {\"data science\":\"Data Science\", \"datascience\":\"Data Science\",\n           \"networking\":\"Networking\", \"cloud\":\"Cloud\"}\nvalue = \" DataScience \"\nprint(aliases.get(value.strip().lower()))  # Data Science\n```\n\n\n\n### Duplicates and labels: preserve legitimate observations\n\nAn exact duplicate repeats all the relevant fields. A duplicate key repeats a supposed unique identifier and may represent conflicting values. The treatment depends on the grain.\n\n**Worked example 1 — BIH.** Two identical rows for participant ID 5 can be removed under the stated lab rule.\n\n**Worked example 2 — Retail.** Two purchases by customer 5 may be different orders; dropping duplicate customer IDs destroys legitimate sales.\n\n**Worked example 3 — Categorical cleaning.** \" CLOUD \", \"cloud\" and \"Cloud\" can map to Cloud. \"Unknown Department\" requires investigation rather than automatic assignment.\n\n```python\nimport pandas as pd\nrecords = pd.DataFrame({\"id\":[1,2,2,2],\"projects\":[1,3,3,4]})\nprint(records.duplicated().sum())  # 1\nprint(records[records.duplicated(\"id\", keep=False)])\n```\n\n**Common mistake:** Do not drop records solely because a name repeats. Verify what identifies each record and what constitutes a duplicate.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-04-types-dates-and-valid-ranges",
+      "module": "data-cleaning",
+      "module_title": "Data cleaning",
+      "slug": "types-dates-and-valid-ranges",
+      "title": "Types, dates and valid ranges",
+      "description": "Learn types, dates and valid ranges with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1664,
+      "demos": [
+        "cleaning-rules"
+      ],
+      "markdown": "# Types, dates and valid ranges\n\n\n```python\nvalues = pd.Series([\"25\",\"30\",\"unknown\",\"15\"])\nnumeric = pd.to_numeric(values, errors=\"coerce\")\ndates = pd.Series([\"2027-01-15\",\"invalid\",\"2027-03-01\"])\nparsed = pd.to_datetime(dates, format=\"%Y-%m-%d\", errors=\"coerce\")\nattendance = pd.Series([80,95,105,-5,70])\nclean_attendance = attendance.where(attendance.between(0,100))\n```\n\nInvalid text becomes missing; invalid dates become NaT. A 105% attendance value violates the defined rule. An unusually high legitimate response time or purchase amount may be an outlier worth investigating, not automatically deleting. Negative quantities can represent returns in retail data; consult the source documentation.\n\n\n### Validity: convert, check and record failures\n\nType conversion answers whether a value can be represented in the target type. Range validation answers whether a converted value satisfies the meaning of the field. A value may pass one check and fail the other.\n\n**Worked example 1 — Projects.** \"3\" converts to 3; \"unknown\" cannot convert. A value of −3 converts successfully but is invalid for completed projects.\n\n**Worked example 2 — Dates.** 2027-02-28 is valid; 2027-02-30 is not. Parsing with errors=\"coerce\" marks the impossible date missing.\n\n**Worked example 3 — Attendance.** 105 is numeric but violates the 0–100 rule. A response time of 105 ms may be perfectly valid; rules depend on the variable.\n\n```python\nimport pandas as pd\nraw = pd.Series([\"5\", \"unknown\", \"-2\", \"3.5\"])\nnum = pd.to_numeric(raw, errors=\"coerce\")\nvalid = num.notna() & num.ge(0) & num.mod(1).eq(0)\nprint(num.where(valid).astype(\"Int64\"))\n```\n\n\n**Common mistake:** Do not clamp attendance 105 to 100 or replace an unknown project count with zero. Those operations invent measurements.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-04-preserve-raw-data-and-document-decisions",
+      "module": "data-cleaning",
+      "module_title": "Data cleaning",
+      "slug": "preserve-raw-data-and-document-decisions",
+      "title": "Preserve raw data and document decisions",
+      "description": "Learn preserve raw data and document decisions with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1710,
+      "demos": [],
+      "markdown": "# Preserve raw data and document decisions\n\n\n```python\nraw = pd.read_csv(\"data/raw/participants.csv\")\ncleaned = raw.copy()\n# Apply documented transformations on cleaned.\n# Save to data/cleaned/participants.csv after creating its directory.\n```\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-05-keys-and-cardinality",
+      "module": "data-integration",
+      "module_title": "Multiple tables and joins",
+      "slug": "keys-and-cardinality",
+      "title": "Keys and cardinality",
+      "description": "Learn keys and cardinality with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1762,
+      "demos": [],
+      "markdown": "# Keys and cardinality\n\n\nRelational tables separate entities, reducing unnecessary repetition. A primary key uniquely identifies a record; a foreign key references a key in another table. Cardinality describes relationships: one-to-one (person/profile), one-to-many (customer/orders), many-to-one (orders/customer), many-to-many (students/courses). A bridge table resolves many-to-many relationships, often using a composite primary key.\n\n```bilm\ndatabase-relations\n```\n\n\n### Keys: identity and relationships\n\nA primary key must identify one row at its table grain. A foreign key connects to a related key. In a many-to-many relationship, a bridge table records each relationship separately.\n\n**Worked example 1 — Retail.** Customer ID uniquely identifies a customer. Many order rows may reference that customer.\n\n**Worked example 2 — Hospital.** Visit ID identifies a visit; patient ID can repeat across several visits.\n\n**Worked example 3 — BIH.** A participant may join multiple projects, and a project may contain multiple participants. The pair (participant_id, project_id) identifies a membership.\n\n**Common mistake:** A name is not necessarily unique. Do not join on names when stable IDs are available.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-05-merging",
+      "module": "data-integration",
+      "module_title": "Multiple tables and joins",
+      "slug": "merging",
+      "title": "Merging",
+      "description": "Learn merging with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1793,
+      "demos": [
+        "joins",
+        "multiplicity"
+      ],
+      "markdown": "# Merging\n\n\n```python\nimport pandas as pd\nA = pd.DataFrame({\"id\":[1,2,3],\"name\":[\"Ayanda\",\"Sam\",\"Nandi\"]})\nB = pd.DataFrame({\"id\":[2,3,4],\"score\":[78,91,84]})\nprint(pd.merge(A,B,on=\"id\",how=\"inner\"))  # IDs 2,3\nprint(pd.merge(A,B,on=\"id\",how=\"left\"))   # IDs 1,2,3\nprint(pd.merge(A,B,on=\"id\",how=\"right\"))  # IDs 2,3,4\nprint(pd.merge(A,B,on=\"id\",how=\"outer\"))  # all four IDs\n```\n\n\nInner keeps matches; left retains all left keys; right retains all right keys; outer retains keys from both sides. Unmatched columns are missing. A school may use a left join to retain learners without submissions. Use an outer join to investigate mismatches in two systems.\n\n```python\njoined = pd.merge(A,B,on=\"id\",how=\"outer\",validate=\"one_to_one\",indicator=True)\nprint(joined[\"_merge\"].value_counts())\n```\n\nCheck missing keys before joining: Pandas may match null keys to one another, unlike typical SQL equality joins. If two rows on the left match three rows on the right, the joined key generates six rows. A review score of 90 repeated across three memberships is not three independent reviews. Use one row per project for project-level statistics.\n\n\n\n### Join choices: predict the result before executing\n\nFor each key, ask whether matching rows exist on both sides and which unmatched rows must be retained. A join can change both the number of columns and rows. Validate the relationship before using joined values in totals.\n\n**Worked example 1 — School.** Students IDs 1,2,3; submissions IDs 2,3. A left join retains 1 with missing submission; inner returns 2,3 only.\n\n**Worked example 2 — Retail.** Orders reference product IDs. A left join keeps every order while missing product details flag unrecognised IDs.\n\n**Worked example 3 — Reconciliation.** Systems contain IDs 1,2 and 2,3. An outer join returns 1,2,3 and indicates left-only, both and right-only respectively.\n\n**Worked example 4 — Row multiplication.** One review score joined to three membership rows appears three times. Summing those repeated scores is not a valid project-level total.\n\n```python\nimport pandas as pd\nstudents = pd.DataFrame({\"id\":[1,2,3]})\nsubmissions = pd.DataFrame({\"id\":[2,3],\"mark\":[70,85]})\nprint(students.merge(submissions,on=\"id\",how=\"left\",validate=\"one_to_one\",indicator=True))\n```\n\n**Common mistake:** A join with an unexpected many-to-many relationship can silently inflate counts. Use validate and inspect unmatched keys and totals.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-05-concatenation",
+      "module": "data-integration",
+      "module_title": "Multiple tables and joins",
+      "slug": "concatenation",
+      "title": "Concatenation",
+      "description": "Learn concatenation with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1850,
+      "demos": [],
+      "markdown": "# Concatenation\n\n\n```python\njan = pd.DataFrame({\"product\":[\"Laptop\",\"Mouse\"],\"quantity\":[5,10]})\nfeb = pd.DataFrame({\"product\":[\"Laptop\",\"Mouse\"],\"quantity\":[8,12]})\ncombined = pd.concat([jan,feb],ignore_index=True)\nprint(combined.shape)  # (4,2)\n```\n\nConcatenation stacks compatible datasets without matching relational keys.\n\n\n### Concatenation versus merging\n\nConcatenation appends compatible records; merging aligns related information using keys. Choose according to what the new rows should represent.\n\n**Worked example 1 — Monthly sales.** January and February sales files with the same columns can be concatenated to create a longer sales table.\n\n**Worked example 2 — Product attributes.** A transaction table and a product catalogue should usually be merged by product ID to add product information.\n\n**Worked example 3 — Sensors.** Two days of the same sensor measurements can be concatenated, but duplicate timestamps need investigation.\n\n**Common mistake:** Concatenating tables with different schemas can introduce missing columns; inspect schemas and units first.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-06-data-visualisation",
+      "module": "data-visualisation",
+      "module_title": "Data visualisation",
+      "slug": "data-visualisation",
+      "title": "Data visualisation",
+      "description": "Learn data visualisation with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1943,
+      "demos": [],
+      "markdown": "# Data visualisation\n\nVisualisation represents data graphically to communicate comparisons, trends, distributions and relationships. Choose a graph based on the question, not decoration.\n\n```bilm\nchart-selection\n```\n\n| Graph | Suitable question |\n|---|---|\n| Bar | Which product category sells most? |\n| Line | How does CPU usage change hourly? |\n| Histogram | How are marks distributed across numerical intervals? |\n| Scatter | How are distance and fare associated? |\n| Pie | How do a few categories form one whole? |\n| Box plot | Which machine has greater measurement spread? |\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-06-bar-and-line-charts",
+      "module": "data-visualisation",
+      "module_title": "Data visualisation",
+      "slug": "bar-and-line-charts",
+      "title": "Bar and line charts",
+      "description": "Learn bar and line charts with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 1958,
+      "demos": [
+        "bars",
+        "line"
+      ],
+      "markdown": "# Bar and line charts\n\n\n```python\nimport matplotlib.pyplot as plt\nplt.bar([\"Laptop\",\"Mouse\",\"Keyboard\"],[25,60,45])\nplt.title(\"Products sold\")\nplt.ylabel(\"Quantity sold\")\nplt.tight_layout()\nplt.show()\n```\n\n\n```python\nplt.figure()\nplt.plot([8,9,10,11,12,13],[25,40,65,85,75,55],marker=\"o\")\nplt.xlabel(\"Hour\")\nplt.ylabel(\"CPU utilisation (%)\")\nplt.title(\"Server CPU utilisation\")\nplt.show()\n```\n\n\nThe peak is 85% at 11:00 in this illustrative dataset. An engineer might investigate concurrent requests and scheduled jobs. Use NASA POWER weather measurements to plot daily temperature changes, after checking units and missing-value conventions.\n\n\n### Bar and line charts: match the question to the data\n\nBars compare separate categories. Lines connect observations along an ordered variable, often time. The chart should make the question easier to answer.\n\n**Worked example 1 — Retail.** Compare quantity sold by product using bars. A taller bar means a larger quantity, not necessarily more revenue.\n\n**Worked example 2 — Cloud.** Plot hourly CPU usage as a line to find periods of elevated utilisation. Investigate the timestamp and sampling frequency.\n\n**Worked example 3 — Weather.** Plot daily temperature from NASA POWER with dates sorted chronologically. Missing dates or readings need appropriate treatment.\n\n**Common mistake:** Do not join unordered department categories with a line: the slope suggests an order that may not exist.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-06-histograms",
+      "module": "data-visualisation",
+      "module_title": "Data visualisation",
+      "slug": "histograms",
+      "title": "Histograms",
+      "description": "Learn histograms with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 2007,
+      "demos": [
+        "hist"
+      ],
+      "markdown": "# Histograms\n\n\nA histogram groups numerical observations into intervals called bins. Unlike a category bar chart, adjacent bins represent a numerical range.\n\n```python\nmarks = [45,50,52,55,60,62,65,68,70,72,75,80,85,90,95]\nplt.figure()\nplt.hist(marks,bins=[40,50,60,70,80,90,100],edgecolor=\"black\")\nplt.xlabel(\"Mark (%)\")\nplt.ylabel(\"Frequency\")\nplt.show()\n```\n\n\n\n### Histograms: count observations in intervals\n\nA histogram groups numerical values into intervals. Frequency is the number of observations in a bin. Changing bin width changes the summary without changing the raw data. Equal-width bins allow height to represent frequency directly.\n\n**Worked example 1 — Marks.** [45,55,58,65,72] in bins [40,50), [50,60), [60,70), [70,80] gives frequencies 1,2,1,1.\n\n**Worked example 2 — Latency.** A histogram of request durations can show a concentration of quick requests and a long tail of slower requests.\n\n**Worked example 3 — Manufacturing.** A histogram of component diameters can reveal spread around a target, but does not show time ordering.\n\n```python\nimport numpy as np\nvalues = [45,55,58,65,72]\ncounts, edges = np.histogram(values, bins=[40,50,60,70,80])\nprint(counts)  # [1 2 1 1]\n```\n\n**Common mistake:** Do not confuse a histogram of numerical intervals with a bar chart of nominal categories. For unequal bin widths, use an appropriate density scale.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-06-scatter-pie-and-box-plots",
+      "module": "data-visualisation",
+      "module_title": "Data visualisation",
+      "slug": "scatter-pie-and-box-plots",
+      "title": "Scatter, pie and box plots",
+      "description": "Learn scatter, pie and box plots with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 2052,
+      "demos": [],
+      "markdown": "# Scatter, pie and box plots\n\n\n```python\nplt.figure()\nplt.scatter([50,60,70,80,90,95],[0,1,1,3,3,5])\nplt.xlabel(\"Attendance (%)\")\nplt.ylabel(\"Projects completed\")\nplt.show()\n```\n\nThe points suggest a positive association in this sample, not a causal conclusion. Explore [NYC Taxi Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) for distance, fare and pickup/drop-off times. Files are large; use a small export from the linked open-data service or read selected Parquet columns with an appropriate engine such as pyarrow, and consult the data dictionary.\n\n```python\nplt.figure()\nplt.pie([50,30,20],labels=[\"Education\",\"Research\",\"Commercial\"],autopct=\"%1.1f%%\")\nplt.show()\nplt.figure()\nplt.boxplot([[98,99,100,101,102],[80,90,100,110,120]])\nplt.xticks([1,2],[\"Machine A\",\"Machine B\"])\nplt.ylabel(\"Measurement\")\nplt.show()\n```\n\nA box plot shows median, quartiles and whiskers (which need not extend to the minimum and maximum); it can show potential outliers. Both machine samples have median 100, but B varies much more.\n\n\n### Scatter, pie and box plots: what each reveals\n\nA scatter plot uses paired numerical values; a pie chart represents meaningful parts of one whole; a box plot summarises spread using quartiles, median and whiskers. Each answers a different question.\n\n**Worked example 1 — Transport.** Plot distance against fare to look for an association, using paired observations for the same trip.\n\n**Worked example 2 — Budget.** If expenses are 50% salaries, 30% equipment and 20% rent, a pie chart can represent the whole budget.\n\n**Worked example 3 — Factories.** Two machines with the same median may have very different box widths, indicating different middle-half spreads.\n\n**Common mistake:** Pie charts are not appropriate for overlapping categories or percentages with unrelated denominators. Box plot whiskers do not always equal the minimum and maximum.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-06-honest-charts-and-saving-figures",
+      "module": "data-visualisation",
+      "module_title": "Data visualisation",
+      "slug": "honest-charts-and-saving-figures",
+      "title": "Honest charts and saving figures",
+      "description": "Learn honest charts and saving figures with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 2100,
+      "demos": [
+        "chart-scale"
+      ],
+      "markdown": "# Honest charts and saving figures\n\n\nA bar chart with a truncated y-axis can exaggerate differences. Use clear titles, units, labels and appropriate scales.\n\n\n```python\nfrom pathlib import Path\nPath(\"outputs/figures\").mkdir(parents=True,exist_ok=True)\nfig, ax = plt.subplots()\nax.bar([\"A\",\"B\"],[80,85])\nax.set_ylabel(\"Score (%)\")\nax.set_title(\"Department scores\")\nfig.savefig(\"outputs/figures/scores.png\",dpi=300,bbox_inches=\"tight\")\nplt.show()\n```\n\n\n### Communicate a chart honestly\n\nA useful graph labels variables and units, uses suitable scales and makes the population or sample clear. The interpretation should state what is visible and what cannot be established.\n\n**Worked example 1 — Departments.** Scores 80 and 85 differ by five percentage points. A truncated bar axis may exaggerate the difference.\n\n**Worked example 2 — Weather.** Temperature in Celsius and rainfall in millimetres have different units; label each separately rather than comparing raw magnitudes as though they were the same.\n\n**Worked example 3 — Retail.** A large increase in total sales could reflect a longer reporting period rather than increased daily sales.\n\n**Common mistake:** Avoid claiming causation or permanent trends from a few observations. Do not remove an inconvenient value simply to make a graph attractive.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-07-exploratory-data-analysis",
+      "module": "eda",
+      "module_title": "Exploratory data analysis",
+      "slug": "exploratory-data-analysis",
+      "title": "Exploratory data analysis",
+      "description": "Learn exploratory data analysis with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 2169,
+      "demos": [],
+      "markdown": "# Exploratory data analysis\n\nEDA means investigating data to understand characteristics, patterns, anomalies and relationships. Start with a question, inspect the data, describe individual variables, compare variables, investigate anomalies and communicate evidence with limitations.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-07-descriptive-statistics",
+      "module": "eda",
+      "module_title": "Exploratory data analysis",
+      "slug": "descriptive-statistics",
+      "title": "Descriptive statistics",
+      "description": "Learn descriptive statistics with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 2171,
+      "demos": [
+        "outlier-mean",
+        "stats-reinforce"
+      ],
+      "markdown": "# Descriptive statistics\n\n\nMean: sum divided by count. Median: middle sorted value (mean of the two middle values if even). Mode: most frequent value; there may be multiple modes. Range: maximum minus minimum. Variance: squared dispersion about the mean; standard deviation: its square root.\n\nFor [60,65,70,70,85], mean = 70, median = 70, mode = 70 and range = 25. For [5000,6000,7000,8000,9000], mean and median = 7000. Changing the last income to 100000 increases the mean to 25200 but the median stays 7000.\n\n\n```python\nimport numpy as np\nvalues = np.array([60,65,70,70,85])\nprint(np.mean(values), np.median(values), np.ptp(values), np.std(values))\n```\n\n\n### Descriptive statistics: calculate by hand first\n\nMean balances all values, median depends on ordered positions, mode describes frequency, range uses the extremes, and standard deviation describes spread around the mean. Choose a statistic according to the distribution and question.\n\n**Worked example 1 — Marks.** [50,60,90]: sum 200, mean 66.67, median 60, range 40. There is no unique most frequent value.\n\n**Worked example 2 — Delivery times.** [10,12,14,100]: mean 34, median (12+14)/2=13. The extreme reading pulls the mean upward.\n\n**Worked example 3 — Manufacturing.** [99,100,101] has deviations −1,0,1 from its mean 100. Population variance = (1+0+1)/3; SD ≈ 0.816.\n\n**Worked example 4 — Retail.** The mode of [\"Card\",\"Cash\",\"Card\"] is Card. A numerical mean of payment labels is meaningless.\n\n```python\nimport numpy as np\nfrom collections import Counter\nvalues = [2,2,6,10]\nprint(np.mean(values), np.median(values), np.ptp(values))  # 5.0 4.0 8\nprint(Counter(values).most_common(1))  # [(2, 2)]\n```\n\n\n**Common mistake:** Always sort values before finding a median by hand. Standard deviation is not the same as the range.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-07-univariate-bivariate-and-multivariate-analysis",
+      "module": "eda",
+      "module_title": "Exploratory data analysis",
+      "slug": "univariate-bivariate-and-multivariate-analysis",
+      "title": "Univariate, bivariate and multivariate analysis",
+      "description": "Learn univariate, bivariate and multivariate analysis with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 2220,
+      "demos": [],
+      "markdown": "# Univariate, bivariate and multivariate analysis\n\n\nUnivariate investigates one variable (e.g. attendance distribution). Bivariate investigates two (e.g. attendance by team, distance versus fare). Multivariate considers several variables together (e.g. study time, attendance and prior results). Define the unit of observation and avoid counting repeated records as independent.\n\n```python\n# df is the cleaned participant DataFrame from Lab 05.\nprint(df[\"attendance_rate\"].describe())\nprint(df[\"team\"].value_counts())\nprint(df.groupby(\"team\")[\"attendance_rate\"].mean())\n```\n\n\n### Univariate, bivariate and multivariate questions\n\nThe prefix uni means one, bi means two and multi means several. Start with simple summaries before investigating relationships. Use paired observations at the same grain.\n\n**Worked example 1 — Univariate.** Describe the distribution of attendance values and missing counts.\n\n**Worked example 2 — Bivariate.** Compare attendance by team, or plot attendance against project count.\n\n**Worked example 3 — Multivariate.** Consider attendance, previous experience and available time together. This may suggest alternative explanations of a pattern.\n\n**Common mistake:** A comparison between team averages can hide differences among individuals. Do not treat repeated membership rows as independent participants.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-07-correlation",
+      "module": "eda",
+      "module_title": "Exploratory data analysis",
+      "slug": "correlation",
+      "title": "Correlation",
+      "description": "Learn correlation with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 2254,
+      "demos": [],
+      "markdown": "# Correlation\n\n\nPearson correlation describes direction and strength of linear association, from −1 to +1. Positive: values tend to rise together. Negative: one tends to fall as the other rises. Near zero: weak linear association, possibly a strong nonlinear pattern. Constant variables have undefined Pearson correlation.\n\n```python\nprint(df[[\"attendance_rate\",\"projects_completed\"]].corr())\n```\n\n```bilm\neda-scatter\n```\n\nCorrelation does not prove causation. Hot weather may increase both ice cream purchases and electricity use. Prior experience, available time and access to resources may affect both attendance and project completion. Report sample size and missing-pair handling when interpreting correlation.\n\n\n### Correlation: direction, strength and limitations\n\nPearson correlation measures linear association. Perfect increasing linear pairs give +1, perfect decreasing linear pairs give −1. Zero can mean little linear association even when a nonlinear relationship exists.\n\n**Worked example 1 — Positive.** x=[1,2,3], y=[2,4,6] gives r=+1 because the pairs lie on an increasing line.\n\n**Worked example 2 — Negative.** x=[1,2,3], y=[6,4,2] gives r=−1 because the pairs lie on a decreasing line.\n\n**Worked example 3 — Nonlinear.** x=[−2,−1,0,1,2], y=[4,1,0,1,4] gives r=0 despite y=x².\n\n**Worked example 4 — Confounding.** Higher temperature may increase both ice cream purchases and electricity use. Their association alone does not show that one causes the other.\n\n```python\nimport numpy as np\nx = np.array([-2,-1,0,1,2])\nprint(np.corrcoef(x, x**2)[0,1])  # 0.0\nprint(np.corrcoef(x, 2*x)[0,1])  # approximately 1.0\n```\n\n**Common mistake:** Do not compute correlation for a constant variable and interpret an undefined result as zero. Avoid over-interpreting tiny samples.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-07-quartiles-and-outliers",
+      "module": "eda",
+      "module_title": "Exploratory data analysis",
+      "slug": "quartiles-and-outliers",
+      "title": "Quartiles and outliers",
+      "description": "Learn quartiles and outliers with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 2300,
+      "demos": [
+        "iqr"
+      ],
+      "markdown": "# Quartiles and outliers\n\n\nQ1 is the 25th percentile, Q2 the median, Q3 the 75th percentile. IQR = Q3 − Q1. Potential outlier fences: Q1 − 1.5 × IQR and Q3 + 1.5 × IQR. Different quantile methods may differ on small samples; document the method. Outliers are candidates for investigation, not automatic deletion.\n\n```python\nimport pandas as pd\nvalues = pd.Series([10,12,14,16,18,20,22,50])\nq1 = values.quantile(0.25)\nq3 = values.quantile(0.75)\niqr = q3 - q1\nlower, upper = q1 - 1.5*iqr, q3 + 1.5*iqr\nprint(values[(values < lower) | (values > upper)])\n```\n\n\n\n### Quartiles and outliers: calculate and interpret fences\n\nQuartiles describe positions in sorted data; IQR measures the spread between Q1 and Q3. The 1.5×IQR rule flags observations for investigation, not automatic deletion. Use a consistent quantile convention.\n\n**Worked example 1 — Simple calculation.** Suppose Q1=10 and Q3=18. IQR=8, lower fence=−2 and upper fence=30. A value of 35 is flagged.\n\n**Worked example 2 — Server response.** A valid request taking ten seconds may be an outlier that exposes a service problem. Removing it may hide an operational risk.\n\n**Worked example 3 — Manufacturing.** A component diameter beyond a contractual tolerance is invalid for acceptance even if it is not a statistical outlier. Specification limits and statistical fences are different.\n\n**Common mistake:** The IQR method is not a universal definition of invalid data. Investigate source, measurement process and context.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-07-communicating-findings",
+      "module": "eda",
+      "module_title": "Exploratory data analysis",
+      "slug": "communicating-findings",
+      "title": "Communicating findings",
+      "description": "Learn communicating findings with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 2339,
+      "demos": [],
+      "markdown": "# Communicating findings\n\n\nWeak: “Data Science is the best department.” Better: “Data Science accounts for three of six unique participants in the supplied cleaned data. It has the largest representation in this sample, but participant counts do not establish effectiveness.” Use official survey methodology when exploring [Stats SA](https://www.statssa.gov.za/) data; population estimates may require survey weights.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-08-validation-and-documentation",
+      "module": "data-validation",
+      "module_title": "Validation and documentation",
+      "slug": "validation-and-documentation",
+      "title": "Validation and documentation",
+      "description": "Learn validation and documentation with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 2372,
+      "demos": [],
+      "markdown": "# Validation and documentation\n\nValidation checks whether inputs and results satisfy expectations. Correct syntax is not enough: `sum([80,90,70])/4` runs but gives 60 instead of 80. A syntax error violates grammar; a runtime error occurs during execution (e.g. dividing by zero); a logical error produces the wrong result despite executing.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-08-rules-and-testing",
+      "module": "data-validation",
+      "module_title": "Validation and documentation",
+      "slug": "rules-and-testing",
+      "title": "Rules and testing",
+      "description": "Learn rules and testing with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 2374,
+      "demos": [
+        "validator",
+        "tests",
+        "test-boundary"
+      ],
+      "markdown": "# Rules and testing\n\n\n| Validation | Example |\n|---|---|\n| Schema | Required columns exist |\n| Type | ID is integer |\n| Range | Attendance 0–100 |\n| Uniqueness | IDs not repeated |\n| Completeness | Required fields present |\n| Referential integrity | Foreign keys match |\n| Reconciliation | Totals agree independently |\n| Reproducibility | Rerun from original data |\n\n\n```python\ndef calculate_average(values):\n    if not values:\n        return None\n    return sum(values) / len(values)\n\nassert calculate_average([10,20,30]) == 20\nassert calculate_average([5]) == 5\nassert calculate_average([]) is None\n```\n\n\nTest normal inputs, boundaries, invalid input, empty collections and unusual but valid values. Assertions are useful in tests; use explicit exceptions for essential production validation because assertions can be disabled.\n\n```python\nassert df[\"participant_id\"].notna().all()\nassert df[\"participant_id\"].is_unique\nassert df[\"attendance_rate\"].dropna().between(0,100).all()\nteam_counts = df.groupby(\"team\").size()\nassert team_counts.sum() == df[\"team\"].notna().sum()\n```\n\n\n### Testing: normal, boundary, invalid and empty cases\n\nTesting compares actual behaviour against a defined expected result. Select inputs that exercise different branches. A passed example is evidence for that case only, not proof of correctness for every input.\n\n**Worked example 1 — Attendance.** 0 of 20 and 20 of 20 must give 0% and 100%. Test 21 of 20 and zero total as invalid.\n\n**Worked example 2 — Average.** A defective function dividing by 3 passes a three-element case but fails a one-element case.\n\n**Worked example 3 — Identifiers.** [1,2] passes; [1,1] fails uniqueness; [True,2] fails the strict integer rule even though bool is a subclass of int in Python.\n\n```python\ndef average(values):\n    return sum(values) / len(values) if values else None\n\nassert average([10,20,30]) == 20\nassert average([5]) == 5\nassert average([]) is None\nassert average([0,0]) == 0\n```\n\n\n**Common mistake:** Do not choose test cases only because you know they will pass. Test the boundaries and the ways your code could fail.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-08-reproducibility",
+      "module": "data-validation",
+      "module_title": "Validation and documentation",
+      "slug": "reproducibility",
+      "title": "Reproducibility",
+      "description": "Learn reproducibility with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 2447,
+      "demos": [],
+      "markdown": "# Reproducibility\n\n\nReproducibility means another person can repeat the analysis with the same data, code, assumptions and compatible environment.\n\n```bash\npython --version\npython -m pip freeze > requirements.txt\n# On a compatible environment:\npython -m pip install -r requirements.txt\n```\n\n```python\nimport numpy as np\nrng = np.random.default_rng(42)\nscores = rng.integers(50,101,size=10)\n```\n\nRecord Python/library versions, OS, random seeds and source metadata. A data dictionary describes fields, meanings and validation rules.\n\n| Field | Type | Rule |\n|---|---|---|\n| participant_id | integer | positive, unique |\n| name | string | non-empty fictional name |\n| team | category | recognised value or documented missingness |\n| experience_level | ordinal | defined categories |\n| join_date | date | valid or documented missing |\n| github_username | string | may be missing |\n| projects_completed | nullable integer | non-negative |\n| attendance_rate | nullable float | 0–100 |\n\n\n### Reconcile, document and reproduce\n\nIndependent validation compares results from two different calculation paths. Documentation records assumptions and inputs so another person can rerun the process. Repeatability requires a compatible environment, not just a screenshot.\n\n**Worked example 1 — Retail.** Compare total sales from the original line table with the sum of grouped country totals. Account for missing categories and returns.\n\n**Worked example 2 — BIH.** Compare number of cleaned rows to raw rows minus documented removed duplicates. Confirm that joining memberships does not change the number of distinct participants unexpectedly.\n\n**Worked example 3 — Research.** Record the dataset URL, version or download date, units, transformations and dependency versions. Seed random simulations when repeatability is needed.\n\n**Common mistake:** Do not overwrite raw data or report a total without the filtering rules used to produce it.\n",
+      "status": "review_pending"
+    },
+    {
+      "id": "v4-09-integrated-data-investigation",
+      "module": "integrated-foundations",
+      "module_title": "Integrated foundation",
+      "slug": "integrated-data-investigation",
+      "title": "Integrated data investigation",
+      "description": "Learn integrated data investigation with worked examples and practical data applications in BIH's Python for Data course.",
+      "source_start": 2535,
+      "demos": [],
+      "markdown": "# Integrated data investigation\n\nThe final foundation project combines Python, numerical computing, data manipulation, cleaning, joins, visualisation, exploratory analysis and validation. Use reproducible workflows and synthetic or rights-reviewed data. The existing BIH capstone, technical defence and assessment rules remain in the protected member workspace.\n\nA reliable investigation preserves raw data, documents transformations, validates outputs and communicates findings with limitations. Public learners can review the earlier lessons in order; approved members can proceed through the existing foundation pathway.\n",
+      "status": "review_pending"
+    }
+  ]
+}
