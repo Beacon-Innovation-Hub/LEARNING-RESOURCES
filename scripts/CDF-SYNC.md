@@ -1,4 +1,4 @@
-# Maintaining the Common Data Foundations Website Edition
+# Maintaining the Common Data Foundations
 
 The BIH Competence Tracker is the source of truth. Do not edit generated notes manually. This exporter uses a fixed allowlist of teaching sources and runs the public teaching visual definitions at default inputs to produce static Markdown and SVGs. It does not call the website's private pack, database, grading engine, assessment answer banks or runtime endpoints. It explicitly skips protected/reinforcement quiz visuals.
 
@@ -11,7 +11,9 @@ node LEARNING-RESOURCES/scripts/sync-cdf.cjs BIH-competence-tracker LEARNING-RES
 node LEARNING-RESOURCES/scripts/sync-cdf.cjs BIH-competence-tracker LEARNING-RESOURCES --check
 ```
 
-The source-integrity manifest records Git blob SHA-1 values for the selected sources. The checker regenerates and compares the entire Website Edition, detecting changed, missing and obsolete generated files. Curriculum count and module-map changes intentionally stop the export for a maintainer to update the mapping. The source scripts run in a bounded Node VM in the read-only generation job; the separate optional PR job only copies the generated document artifact. Never point this exporter at untrusted source code.
+The source-integrity manifest records Git blob SHA-1 values for the selected sources. The checker regenerates and compares the generated course files directly in Common Data Foundations, detecting changed, missing and obsolete generated files. Curriculum count and module-map changes intentionally stop the export for a maintainer to update the mapping. The source scripts run in a bounded Node VM in the read-only generation job; the separate optional PR job only copies the generated document artifact. Never point this exporter at untrusted source code.
+
+Historical reference files and the legacy modules folder are excluded from the generated-file drift check and refresh replacement.
 
 The workflow checks PRs and main pushes and polls website main daily. On scheduled/manual drift it creates a review PR if repository Actions settings permit GitHub Actions to create pull requests. Otherwise the generated artifact remains available; a maintainer can regenerate and open the PR manually. No workflow auto-merges or modifies the website or participant records.
 
