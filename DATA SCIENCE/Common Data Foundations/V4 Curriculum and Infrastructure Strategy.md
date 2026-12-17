@@ -1,4 +1,6 @@
-# Common Python Data Foundations — V4 Open Learning & Interactive Mastery
+# Common Data Foundations — V4 Open Learning & Interactive Mastery
+
+> Historical V4 strategy. For the website-aligned version, current module order and V5 review status, see [Common Data Foundations](README.md).
 Status: approved strategy; implementation and lesson publication remain review-gated.
 Date: 2026-12-15. Teaching baseline: Python for Data V2.2 Emphasis and Reinforcement Edition. Application baseline: existing V3 assessment curriculum.
 
