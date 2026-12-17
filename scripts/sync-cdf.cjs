@@ -4,7 +4,7 @@ const exporter=(function buildExporter(){
  const P="project/learning/", ROOT="DATA SCIENCE/Common Data Foundations/", BASE=ROOT+"Website Edition/";
  const groups={
  core:["public_content/v22_source.json","public_content/v4_teaching.json","foundation_expanded.py","course_contents.py","foundation_v3.json","foundation_progression.py","curriculum_v5/teaching_depth.json","templates/learning/data_formats.html","templates/learning/data_format_reading.html","templates/learning/cdf_join_null.html","templates/dictionaries_nested_lesson.html","static/public_learning/v22_source.js","static/learning/dictionaries_nested.js"],
- professional:["professional_content/df_original.md","professional_content/df_visual_extension.md","professional_content/sql_mastery.json","curriculum_v5/teaching_depth.json","static/learning/df_professional.js"],
+ professional:["professional_content/df_original.md","professional_content/df_visual_extension.md","professional_content/sql_mastery.json","curriculum_v5/teaching_depth.json","static/learning/df_professional.js","static/learning/sql_mastery.js"],
  supplements:["foundation_teaching.json","foundation_guided.json","foundation_videos.json","templates/foundation_beginner_primer.html","templates/foundation_answer_format.html","foundation_v3.json"],
  data:["participants.csv","participant.json","participants.json","participants.xml","sensor.xml"].map(n=>"static/public_learning/data_formats/"+n)
  };
@@ -70,6 +70,41 @@ const exporter=(function buildExporter(){
    for(const [id,x] of Object.entries(win.exportVisuals.interactives)){if(!noPractice.has(id))result[id]={title:x.title,html:x.draw({...x.initial}),inputs:Object.entries(x.initial).map(([k,v])=>`${k}: ${v}`)}}
    return result;
  }
+ function sqlSnapshots(f,run,rows){
+ const escape=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+ class Element{
+   constructor(tag){this.tag=tag;this.children=[];this.attrs={};this.dataset={};this.style={};this._text="";this.className=""}
+   set textContent(v){this._text=String(v);this.children=[]}
+   get textContent(){return this._text+this.children.map(c=>c.textContent).join("")}
+   set value(v){this._value=String(v)}
+   get value(){return this._value??(this.tag==="select"?this.children[0]?.value??"":"")}
+   append(...items){this.children.push(...items)}
+   replaceChildren(...items){this.children=items;this._text=""}
+   setAttribute(k,v){this.attrs[k]=String(v)}
+   addEventListener(){} dispatchEvent(){} focus(){}
+ }
+ const root=new Element("div"),editor=new Element("textarea");
+ const document={createElement:tag=>new Element(tag),createElementNS:(_,tag)=>new Element(tag),querySelector:()=>null,getElementById:id=>id==="sql-visual-cards"?root:id==="sql-code"?editor:id==="sql-visuals"?{textContent:JSON.stringify(rows)}:null};
+ run(get(f,"static/learning/sql_mastery.js"),{document});
+ function html(el){
+   const attrs={...el.attrs};if(el.className)attrs.class=el.className;if(el.tag==="svg")attrs.xmlns="http://www.w3.org/2000/svg";
+   return `<${el.tag}${Object.entries(attrs).map(([k,v])=>` ${k}="${escape(v)}"`).join("")}>${escape(el._text)}${el.children.map(html).join("")}</${el.tag}>`;
+ }
+ const result={};
+ for(const card of root.children){
+   const id=card.dataset.sqlVisual,controls=card.children.find(x=>x.className==="sql-controls"),output=card.children.find(x=>x.className==="sql-result");
+   if(!id||!output)throw Error("Missing SQL visual output");
+   const inputs=(controls?.children||[]).map(label=>{
+     const field=label.children.find(x=>x.tag==="select"||x.tag==="input");
+     if(!field)return label.textContent;
+     const labelText=label._text||label.children.find(x=>x.tag==="span")?.textContent||"Input";
+     const value=field.tag==="select"?field.children[0]?.textContent:field.value;
+     return labelText.trim()+": "+value;
+   });
+   result[id]={inputs,html:output.children.map(html).join("")};
+ }
+ if(Object.keys(result).length!==rows.length)throw Error("SQL visual count mismatch");return result;
+}
  function htmlConverter(outputs,n){
    let count=0;
    return function convert(input,scope="visual"){
@@ -136,7 +171,7 @@ const exporter=(function buildExporter(){
      if(depth[id]&&override===null){content=append(content,depthText(depth[id]));depthSeen.push(id)}
      return `### ${row.title}\n\n<!-- lesson:${id} -->\n\n${content}\n`;
    }
-   docs[0]=append(docs[0],"## Course guide\n\n"+conv[0](insertVisuals(rawSource("source-overview").replace("Python for Data — Common Foundations V2.2","Common Data Foundations"),0),"course-guide"));
+   docs[0]=append(docs[0],"## Course guide\n\n> Historical V2.2 source overview. Its original ten-module roadmap and nine supplementary labs are preserved for context; use the current 12-module navigation and official V3 progression above.\n\n"+conv[0](insertVisuals(rawSource("source-overview").replace("Python for Data — Common Foundations V2.2","Common Data Foundations"),0),"course-guide"));
    for(const row of catalog.lessons.filter(r=>r.id.startsWith("v4-00-")))docs[0]=append(docs[0],topicText(row.id,0));
    docs[1]=append(docs[1],topicText("v4-01-setup-and-first-program",1));
    for(const lab of labs.labs){
@@ -169,7 +204,7 @@ const exporter=(function buildExporter(){
    return out;
  }
  function generateProfessional(f,run){
-   const out={},original=get(f,"professional_content/df_original.md"),ext=get(f,"professional_content/df_visual_extension.md"),sql=json(f,"professional_content/sql_mastery.json"),depth=Object.fromEntries(json(f,"curriculum_v5/teaching_depth.json").map(x=>[x.key,x])),visuals=professionalSnapshots(f,run);
+   const out={},original=get(f,"professional_content/df_original.md"),ext=get(f,"professional_content/df_visual_extension.md"),sql=json(f,"professional_content/sql_mastery.json"),depth=Object.fromEntries(json(f,"curriculum_v5/teaching_depth.json").map(x=>[x.key,x])),visuals=professionalSnapshots(f,run),sqlVisuals=sqlSnapshots(f,run,sql.flatMap(row=>row.visuals));
    const bySection=s=>Object.fromEntries([...s.matchAll(/^# (DF\d{3}) — .+$/gm)].map((m,i,a)=>[m[1].toLowerCase(),s.slice(m.index,a[i+1]?.index??s.length).trim()]));
    const a=bySection(original),b=bySection(ext),map={df004:4,df002:6,df003:6,df001:7,df005:8,df006:9,df008:9,df007:10,df009:10,df010:11};
    const docs={},conv=Array.from({length:12},(_,n)=>htmlConverter(out,n)),ids=[],visualIds=new Set(),sqlVisualIds=[];
@@ -189,7 +224,7 @@ const exporter=(function buildExporter(){
        for(const row of sql){
          let item=`## ${row.number} — ${row.title}\n\n<!-- sql:${row.id} -->\n\n${mdVisuals(row.notes,n)}\n\n${depthText(depth[row.id])}`;
          ids.push(row.id);
-         for(const v of row.visuals){sqlVisualIds.push(v.id);item=append(item,`#### ${v.title} — static teaching guide\n\n${v.caption}\n\n${v.items.length?v.items.map(x=>"- "+x.replace(/\|/g," — ")).join("\n")+"\n":""}${v.sql?"**Worked query**"+fence(v.sql,"sql"):""}\n*Use the website SQL lesson for interactive controls and execution.*`)}
+         for(const v of row.visuals){sqlVisualIds.push(v.id);item=append(item,`#### ${v.title} — static teaching guide\n\n${v.caption}\n\n${v.items.length?v.items.map(x=>"- "+x.replace(/\|/g," — ")).join("\n")+"\n":""}${v.sql?"**Worked query**"+fence(v.sql,"sql"):""}\n${snapshotText(sqlVisuals[v.id],conv[n],v.id)}\n*Use the website SQL lesson for interactive controls and execution.*`)}
          docs[n]=append(docs[n],item);
        }
      }
@@ -218,8 +253,8 @@ const exporter=(function buildExporter(){
    for(let n=0;n<12;n++){
      const sub=BASE+slugs[n]+"/professional-notes.md";if(out[sub])out[file(n)]=append(out[file(n)],"## Professional teaching and applications\n\n[Read the complete professional teaching and SQL notes for this module](professional-notes.md).");
    }
-   out[BASE+"README.md"]="# Common Data Foundations (CDF) — Website teaching edition\n\n**Beginner to Intermediate Competency Programme**\n\nA comprehensive, practice-driven programme designed to develop foundational and intermediate competencies in Python programming, data processing, data manipulation, visualisation and exploratory data analysis, preparing learners for specialised data career pathways.\n\nThis edition is generated from the same public teaching sources that the website assembles. V3 remains the official assessment version. V4/V5 teaching is subject to website publication and assessment activation settings. Static diagrams preserve default render states; GitHub Markdown cannot run the website's interactive JavaScript or Python/SQL studio. Protected questions, answer reveals, learner records, graded lab contracts and private runtime blocks are excluded.\n\n## Course contents\n\n"+modnames.map((m,i)=>`- [Module ${String(i).padStart(2,"0")} — ${m}](${slugs[i]}/README.md)`).join("\n")+"\n- [Supplementary and fallback teaching](supplementary-teaching.md)\n- [Synthetic data files](datasets/)\n\nThe final capstone remains in the official website workspace.\n\n## Export verification\n\n- 43 original teaching lesson IDs; 34 official laboratory teaching units.\n- 64 V5 teaching additions integrated by owning topic; 10 professional topics and 16 SQL lessons.\n- "+core.sourcePublicVisualIds.length+" source-runtime visual default states, "+core.dictionaryVisualIds.length+" dictionary simulation default states, "+prof.professionalVisualIds.length+" professional visual default states, "+prof.sqlVisualIds.length+" SQL visual descriptions and worked-query guides.\n- "+Object.keys(out).filter(p=>p.endsWith(".svg")).length+" standalone SVG diagram assets (embedded in the relevant notes).\n- [Core coverage](core-coverage.json) · [Professional coverage](professional-coverage.json) · [Source integrity manifest](source-manifest.json).\n\nSource of truth: [BIH Competence Tracker](https://github.com/learnxul-lang/BIH-competence-tracker). Generated files are checked by `scripts/sync-cdf.cjs`; update the source rather than hand-editing generated notes.\n";
-   out[BASE+"source-manifest.json"]=JSON.stringify({schema:1,sourceRepository:"learnxul-lang/BIH-competence-tracker",sourceBlobs:Object.fromEntries(Object.entries(hashes).sort(([a],[b])=>a.localeCompare(b))),files:Object.keys(out).sort()},null,2)+"\n";
+   out[BASE+"README.md"]="# Common Data Foundations (CDF) — Website teaching edition\n\n**Beginner to Intermediate Competency Programme**\n\nA comprehensive, practice-driven programme designed to develop foundational and intermediate competencies in Python programming, data processing, data manipulation, visualisation and exploratory data analysis, preparing learners for specialised data career pathways.\n\nThis edition is generated from the same public teaching sources that the website assembles. V3 remains the official assessment version. V4/V5 teaching is subject to website publication and assessment activation settings. Static diagrams preserve default render states; GitHub Markdown cannot run the website's interactive JavaScript or Python/SQL studio. Protected questions, answer reveals, learner records, graded lab contracts and private runtime blocks are excluded.\n\n## Course contents\n\n"+modnames.map((m,i)=>`- [Module ${String(i).padStart(2,"0")} — ${m}](${slugs[i]}/README.md)`).join("\n")+"\n- [Supplementary and fallback teaching](supplementary-teaching.md)\n- [Synthetic data files](datasets/)\n\nThe final capstone remains in the official website workspace.\n\n## Export verification\n\n- 43 original teaching lesson IDs; 34 official laboratory teaching units.\n- 64 V5 teaching additions integrated by owning topic; 10 professional topics and 16 SQL lessons.\n- "+core.sourcePublicVisualIds.length+" source-runtime visual default states, "+core.dictionaryVisualIds.length+" dictionary simulation default states, "+prof.professionalVisualIds.length+" professional visual default states, "+prof.sqlVisualIds.length+" SQL visual default states and worked-query guides.\n- "+Object.keys(out).filter(p=>p.endsWith(".svg")).length+" standalone SVG diagram assets (embedded in the relevant notes).\n- [Core coverage](core-coverage.json) · [Professional coverage](professional-coverage.json) · [Source integrity manifest](source-manifest.json).\n\nSource of truth: [BIH Competence Tracker](https://github.com/learnxul-lang/BIH-competence-tracker). Generated files are checked by `scripts/sync-cdf.cjs`; update the source rather than hand-editing generated notes.\n";
+   out[BASE+"source-manifest.json"]=JSON.stringify({schema:1,sourceRepository:"learnxul-lang/BIH-competence-tracker",sourceBlobs:Object.fromEntries(Object.entries(hashes).sort(([a],[b])=>a<b?-1:a>b?1:0)),files:Object.keys(out).sort()},null,2)+"\n";
    return out;
  }
  return {P,ROOT,BASE,groups,generateCore,generateProfessional,generateSupplements,generateData,index};
