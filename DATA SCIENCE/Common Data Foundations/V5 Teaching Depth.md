@@ -1,4 +1,6 @@
-# CDF V5 — Teaching depth additions (review candidate)
+# CDF V5 — Teaching depth additions (historical standalone reference)
+
+> Read the [Website Edition](Website%20Edition/README.md) for the integrated version of these explanations in their respective lessons.
 
 Teaching-only snapshot of the website repository's 64 additions. Review status does not confer approval or change official assessment rules. Source: [teaching_depth.json](https://github.com/learnxul-lang/BIH-competence-tracker/blob/e771c868f0c99a74dd4e38955f8041032a69f611/project/learning/curriculum_v5/teaching_depth.json).
 
