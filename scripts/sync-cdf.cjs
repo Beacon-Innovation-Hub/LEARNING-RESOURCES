@@ -268,7 +268,12 @@ if(typeof require!=="undefined"&&require.main===module){
  const out=exporter.index({...exporter.generateCore(files,run),...exporter.generateProfessional(files,run),...exporter.generateSupplements(files),...exporter.generateData(files)},hashes);
  const base=path.join(dst,exporter.BASE);function walk(dir){return fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]):[]}
  const stale=walk(base).map(p=>path.relative(dst,p).split(path.sep).join("/")).filter(p=>!(p in out));
- const changed=Object.entries(out).filter(([p,c])=>!fs.existsSync(path.join(dst,p))||fs.readFileSync(path.join(dst,p),"utf8")!==c).map(([p])=>p);
+ // JavaScript engines can differ by a few ULPs in trig/exp results. Compare SVG geometry at
+ // 1e-6 coordinate units (far below one displayed pixel), not raw floating-point strings.
+ // Other attributes, diagram labels, Markdown, datasets and source hashes remain exact.
+ const geometry=s=>s.replace(/\b(d|points|transform|x|y|x1|x2|y1|y2|cx|cy|r|rx|ry|width|height|viewBox|stroke-width|stroke-dasharray)="([^"]*)"/g,(_,name,value)=>name+'="'+value.replace(/-?(?:\d+\.\d{7,}(?:e[+-]?\d+)?|\d+(?:\.\d+)?e[+-]?\d+)/gi,v=>String(Number(Number(v).toFixed(6))))+'"');
+ const same=(p,a,b)=>p.endsWith(".svg")?geometry(a)===geometry(b):a===b;
+ const changed=Object.entries(out).filter(([p,c])=>!fs.existsSync(path.join(dst,p))||!same(p,fs.readFileSync(path.join(dst,p),"utf8"),c)).map(([p])=>p);
  if(mode==="--check"){if(stale.length||changed.length){console.error("CDF drift:",{changed,stale});process.exitCode=1;}else console.log("CDF parity verified:",Object.keys(out).length,"files");}
  else {for(const p of stale)fs.unlinkSync(path.join(dst,p));for(const [p,c] of Object.entries(out)){const dest=path.join(dst,p);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,c)}console.log("CDF exported:",Object.keys(out).length,"files");}
 }
