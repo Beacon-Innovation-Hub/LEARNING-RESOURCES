@@ -1,0 +1,9 @@
+{
+  "name": "Ayanda",
+  "department": "Data Science",
+  "skills": ["Python", "SQL", "Pandas"],
+  "projects": [
+    {"name": "Retail Analysis", "status": "Completed"},
+    {"name": "Weather Prediction", "status": "Active"}
+  ]
+}

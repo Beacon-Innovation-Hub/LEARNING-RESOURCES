@@ -1,0 +1,5 @@
+[
+  {"id": 101, "name": "Ayanda", "department": "Data Science", "projects_completed": 3},
+  {"id": 102, "name": "Sipho", "department": "Data Engineering", "projects_completed": 5},
+  {"id": 103, "name": "Lerato", "department": "Networking", "projects_completed": 2}
+]
