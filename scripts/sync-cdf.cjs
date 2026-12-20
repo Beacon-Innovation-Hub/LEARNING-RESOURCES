@@ -84,7 +84,7 @@ const exporter=(function buildExporter(){
    addEventListener(){} dispatchEvent(){} focus(){}
  }
  const root=new Element("div"),editor=new Element("textarea");
- const document={createElement:tag=>new Element(tag),createElementNS:(_,tag)=>new Element(tag),querySelector:()=>null,getElementById:id=>id==="sql-visual-cards"?root:id==="sql-code"?editor:id==="sql-visuals"?{textContent:JSON.stringify(rows)}:null};
+ const document={body:{classList:{contains: name=>name==="public-classroom-v13"}},createElement:tag=>new Element(tag),createElementNS:(_,tag)=>new Element(tag),querySelector:()=>null,getElementById:id=>id==="sql-visual-cards"?root:id==="sql-code"?editor:id==="sql-visuals"?{textContent:JSON.stringify(rows)}:null};
  run(get(f,"static/learning/sql_mastery.js"),{document});
  function html(el){
    const attrs={...el.attrs};if(el.className)attrs.class=el.className;if(el.tag==="svg")attrs.xmlns="http://www.w3.org/2000/svg";
