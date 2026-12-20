@@ -16,6 +16,8 @@ This TXT file contains GitHub Markdown source. Copy the contents into a .md file
 
 ## 1. Data Science & Problem Framing
 
+**Proposed DS101 V1.1 teaching and competency release:** [Module 01 — Scientific Problem Framing](DS101_V1.1_Module_01.md). This version is aligned to [website PR #95](https://github.com/learnxul-lang/BIH-competence-tracker/pull/95); the remaining Level 1 roadmap and challenge are unchanged.
+
 **Why it matters:** A model has little value if it solves the wrong
 problem.
 
