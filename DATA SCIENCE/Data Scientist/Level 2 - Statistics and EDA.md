@@ -10,6 +10,8 @@ This TXT file contains GitHub Markdown source. Copy the contents into a .md file
 
 [← Back to Data Scientist Roadmap](README.md)
 
+**DS201 V1.0 teaching preview:** [Module 00 — Introduction to Statistical Investigations](DS201_V1.0_Module_00.md). Seven lessons, public self-check and six planned laboratories. Protected assessment and DS101 progression enforcement are separate implementation work.
+
 ------------------------------------------------------------------------
 
 ## 1. Descriptive Statistics
