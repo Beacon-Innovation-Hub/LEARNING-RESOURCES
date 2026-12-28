@@ -1,0 +1,363 @@
+{
+  "schema_version": "2.0.1",
+  "course": "DS201",
+  "assessment_state": "not_active",
+  "practice_rubric": [
+    {
+      "key": "method",
+      "label": "Statistical reasoning and method",
+      "maximum": 3
+    },
+    {
+      "key": "correctness",
+      "label": "Correctness and evidence",
+      "maximum": 3
+    },
+    {
+      "key": "validation",
+      "label": "Validation and reproducibility",
+      "maximum": 2
+    },
+    {
+      "key": "communication",
+      "label": "Interpretation and limitations",
+      "maximum": 2
+    }
+  ],
+  "labs": [
+    {
+      "id": "DS201-LAB-00.01",
+      "minutes": 30,
+      "scenario": "A fictional BIH programme wants to improve project delivery. Three managers suggest studying project deadlines, learning experience and infrastructure outages.",
+      "fixture": {
+        "proposals": [
+          "Are experienced teams better?",
+          "What fraction of projects reached their deadline in a specified completed cohort?",
+          "Did optional mentoring cause faster project delivery?"
+        ],
+        "available_fields": [
+          "project_id",
+          "department",
+          "experience_level",
+          "planned_deadline",
+          "submitted_at",
+          "mentoring_offered"
+        ],
+        "unit": "project"
+      },
+      "tasks": [
+        "Rewrite each proposal as a measurable statistical question, with population, unit, outcome and time window.",
+        "Classify descriptive, inferential and causal ambitions and specify a plausible comparison.",
+        "Identify information not yet available or the study design required to answer each question."
+      ],
+      "deliverables": [
+        "One table containing the three rewritten questions.",
+        "A short justification of scope, assumptions and causal limitations."
+      ],
+      "validation": [
+        "Check that each question has a named population and unit.",
+        "Check that outcome definitions and time windows are unambiguous.",
+        "Separate causal language from observational data."
+      ]
+    },
+    {
+      "id": "DS201-LAB-00.02",
+      "minutes": 40,
+      "scenario": "Treat twelve synthetic assessment scores as a finite teaching population. Compare two deliberately selected samples; neither is guaranteed representative.",
+      "fixture": {
+        "population": [
+          42,
+          48,
+          50,
+          55,
+          60,
+          65,
+          68,
+          72,
+          75,
+          81,
+          87,
+          97
+        ],
+        "balanced_sample_indices": [
+          2,
+          4,
+          9,
+          11
+        ],
+        "high_sample_indices": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "indexing": "One-based; each index identifies one participant."
+      },
+      "tasks": [
+        "Calculate population mean and each sample mean using Python.",
+        "Compute signed sample-minus-population differences in percentage points.",
+        "Compare selection mechanisms and explain why a near-population estimate does not establish representativeness.",
+        "Describe a probability-sampling strategy for a larger target population."
+      ],
+      "deliverables": [
+        "Reproducible code and table of means/errors.",
+        "Short discussion of selection bias and representation."
+      ],
+      "validation": [
+        "Verify four distinct valid indices per sample and no replacement.",
+        "Check means using a separate sum/count calculation.",
+        "Report signed differences, not relative percentage change."
+      ]
+    },
+    {
+      "id": "DS201-LAB-00.03",
+      "minutes": 35,
+      "scenario": "Construct a data dictionary for a fictional BIH participant record.",
+      "fixture": {
+        "fields": [
+          [
+            "participant_id",
+            "P012"
+          ],
+          [
+            "department",
+            "Data Science"
+          ],
+          [
+            "experience_level",
+            "Intermediate"
+          ],
+          [
+            "tasks_completed",
+            7
+          ],
+          [
+            "study_hours",
+            4.5
+          ],
+          [
+            "assessment_score_percent",
+            83
+          ],
+          [
+            "temperature_celsius",
+            22.5
+          ],
+          [
+            "deadline_met",
+            true
+          ]
+        ]
+      },
+      "tasks": [
+        "Classify each field as categorical or numerical and, where applicable, discrete or continuous.",
+        "Specify nominal, ordinal, interval or ratio measurement scale where justified; discuss ambiguity and measurement conventions.",
+        "Identify sensible and nonsensical summaries and suggest validation rules."
+      ],
+      "deliverables": [
+        "Eight-row data dictionary with classification, units, permissible values, missingness policy.",
+        "One example of inappropriate mathematical treatment of a category."
+      ],
+      "validation": [
+        "Do not infer numeric meaning from identifiers.",
+        "Distinguish experience order from equal intervals.",
+        "Treat a score percentage according to what it measures; explain why ratio interpretation may not be justified."
+      ]
+    },
+    {
+      "id": "DS201-LAB-00.04",
+      "minutes": 50,
+      "scenario": "Compare two synthetic groups of project review scores using Pandas. Groups were not randomized.",
+      "fixture": {
+        "groups": {
+          "Standard": [
+            62,
+            65,
+            70,
+            73,
+            80,
+            70
+          ],
+          "Mentored": [
+            72,
+            75,
+            78,
+            80,
+            85,
+            78
+          ]
+        },
+        "unit": "participant",
+        "score_range": [
+          0,
+          100
+        ]
+      },
+      "tasks": [
+        "Build a tidy DataFrame with one participant per row and an explicit group label.",
+        "Calculate group counts, means, medians, minimum and maximum; compute the difference in group means.",
+        "Create a labelled comparison chart and describe the observed difference without a causal claim."
+      ],
+      "deliverables": [
+        "Python notebook or script, summary table and labelled figure.",
+        "Two-sentence interpretation including observational limitations."
+      ],
+      "validation": [
+        "Verify both groups contain six scores, all within 0–100.",
+        "Cross-check group means using independent arithmetic.",
+        "Use percentage points for differences between percentage scores."
+      ]
+    },
+    {
+      "id": "DS201-LAB-00.05",
+      "minutes": 45,
+      "scenario": "A BIH programme allows students to volunteer for mentorship. Most advanced students volunteer. Staff compare final scores. A proposed alternative randomly assigns offers within baseline experience blocks.",
+      "fixture": {
+        "designs": [
+          {
+            "name": "Voluntary mentorship",
+            "assignment": "Self-selected",
+            "measurement": "Same assessment, final score",
+            "risk": "Experience may influence participation and scores."
+          },
+          {
+            "name": "Randomized offer",
+            "assignment": "Random within experience blocks",
+            "measurement": "Same assessment, final score",
+            "risk": "Non-compliance and missing assessment outcomes may occur."
+          }
+        ]
+      },
+      "tasks": [
+        "Classify both designs and identify the experimental unit where applicable.",
+        "Draw a possible confounding diagram for the voluntary design.",
+        "Propose a recruitment, assignment, outcome-measurement and missingness plan.",
+        "Explain what conclusions each design can and cannot support."
+      ],
+      "deliverables": [
+        "Comparative design audit and diagram.",
+        "A concise improved protocol and limitations."
+      ],
+      "validation": [
+        "Distinguish random sampling from random assignment.",
+        "Avoid calling all associations causal.",
+        "Preserve original assignment in a proposed intention-to-treat comparison; acknowledge missing outcomes."
+      ]
+    },
+    {
+      "id": "DS201-LAB-00.06",
+      "minutes": 75,
+      "scenario": "Independently investigate completion patterns in a distinct synthetic project cohort. Data were observed, not randomized.",
+      "fixture": {
+        "columns": [
+          "project_id",
+          "department",
+          "task_count",
+          "review_score",
+          "on_time"
+        ],
+        "records": [
+          [
+            "Q01",
+            "DS",
+            5,
+            73,
+            1
+          ],
+          [
+            "Q02",
+            "DS",
+            7,
+            88,
+            1
+          ],
+          [
+            "Q03",
+            "DS",
+            3,
+            64,
+            0
+          ],
+          [
+            "Q04",
+            "DS",
+            6,
+            81,
+            1
+          ],
+          [
+            "Q05",
+            "DE",
+            8,
+            85,
+            1
+          ],
+          [
+            "Q06",
+            "DE",
+            4,
+            69,
+            0
+          ],
+          [
+            "Q07",
+            "DE",
+            7,
+            78,
+            1
+          ],
+          [
+            "Q08",
+            "DE",
+            6,
+            75,
+            1
+          ],
+          [
+            "Q09",
+            "DevOps",
+            9,
+            92,
+            1
+          ],
+          [
+            "Q10",
+            "DevOps",
+            4,
+            67,
+            0
+          ],
+          [
+            "Q11",
+            "DevOps",
+            7,
+            86,
+            1
+          ],
+          [
+            "Q12",
+            "DevOps",
+            6,
+            79,
+            1
+          ]
+        ]
+      },
+      "tasks": [
+        "Define the investigation question, population, unit and variables; create a data dictionary.",
+        "Build a DataFrame, validate identifiers, score ranges and target values; summarize overall and departmental completion rates.",
+        "Compare score distributions by deadline outcome using appropriate summary statistics and one labelled plot.",
+        "Report three evidence-supported findings, at least two limitations and a follow-up investigation."
+      ],
+      "deliverables": [
+        "Reproducible notebook or script, data dictionary, group tables and plot.",
+        "Short independent investigation report with provenance, assumptions and limitations."
+      ],
+      "validation": [
+        "Reconcile total rows with departmental totals and binary outcome counts.",
+        "Validate measurements, denominators and units independently.",
+        "Keep raw records unchanged and avoid claims that project outcomes were caused by recorded predictors."
+      ]
+    }
+  ]
+}
