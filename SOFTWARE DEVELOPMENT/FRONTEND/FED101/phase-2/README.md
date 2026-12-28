@@ -1,0 +1,18 @@
+# FED101 Phase 2 — Teaching Edition
+
+**Version: 2.0.0 RC1** · Beginner to intermediate
+
+This is the full public teaching edition for the 22 existing FED101 units. The original V1 assessment contract remains unchanged: lesson identifiers, lab briefs, marking standard and practice bank continue to use the original revision. These notes add concept explanations, worked reasoning, visual models, debugging guidance, practical applications and ungraded recall.
+
+| Module | Topic | Lessons |
+|---|---|---:|
+| 00 | [Web and browser fundamentals](module-00.md) | 1 |
+| 01 | [HTML](module-01.md) | 6 |
+| 02 | [CSS](module-02.md) | 5 |
+| 03 | [JavaScript and browser APIs](module-03.md) | 8 |
+| 04 | [Git and professional workflow](module-04.md) | 1 |
+| 05 | [Integrated capstone](module-05.md) | 1 |
+
+The tracker uses the byte-identical [teaching.json](teaching.json). Scenario illustrations have a static text/table equivalent here; dynamic controls run in the tracker. No teaching interaction records assessment progress.
+
+[Original assessment curriculum](../curriculum.json) · [Front-End foundations overview](../README.md)
