@@ -2,7 +2,7 @@
 
 **Curriculum V1.0** · Beacon Innovation Hub
 
-**Teaching release V1.2:** Modules 00–01 are available as public study material (16 of 69 lessons, 48 learning hours). [Open Module 00](module-00/README.md) · [Open Module 01](module-01/README.md). Modules 02–09, formal laboratories, graded assessment delivery and enrolment remain in development. The V1.0 curriculum specification remains unchanged.
+**Teaching release V1.3:** Modules 00–02 are available as public study material (24 of 69 lessons, 74 learning hours). [Open Module 00](module-00/README.md) · [Open Module 01](module-01/README.md) · [Open Module 02](module-02/README.md). Modules 03–09, formal laboratories, graded assessment delivery and enrolment remain in development. The V1.0 curriculum specification remains unchanged.
 
 ## Course specification
 
@@ -246,6 +246,6 @@ BDE201 and BDE301 are future curriculum proposals, not open courses. Advanced ev
 
 ## Delivery and versioning
 
-Each lesson is intended to include learning objectives, detailed study notes, real-world applications, interactive diagrams or simulations, guided examples, knowledge assessment, a guided laboratory, an independent challenge and a competency checklist. V1.2 releases Modules 00–01 study notes, interactive scenario walkthroughs on BIH Learning, guided self-study, ungraded knowledge checks, independent challenges and competency checklists. Module 01 adds ten runnable local Python examples with expected outputs and a student management application project. Formal member laboratories and graded assessments remain planned.
+Each lesson is intended to include learning objectives, detailed study notes, real-world applications, interactive diagrams or simulations, guided examples, knowledge assessment, a guided laboratory, an independent challenge and a competency checklist. V1.3 releases Modules 00–02 study notes, interactive scenario walkthroughs on BIH Learning, guided self-study, ungraded knowledge checks, independent challenges and competency checklists. Module 01 adds ten runnable local Python examples with expected outputs and a student management application project. Module 02 adds PostgreSQL examples, 24 visual aids, 5 selectable visual explorers, 24 fictional industry scenarios and a university registration database project. Formal member laboratories and graded assessments remain planned.
 
 The machine-readable [curriculum.json](curriculum.json) is the curriculum source. Keep the public overview and this readable syllabus synchronized with it. V1.0 does not replace the existing five-level Python backend pathway.
