@@ -12,7 +12,7 @@ Copy the contents into a .md file in the BIH learning repository to render it on
 
 **Challenge Type:** Applied Practice Project
 
-[← Previous Level](<06 - Level 6 - Professional HTML.md>) · [HTML Roadmap](README.md)
+[← Previous Level](Level%206%20%E2%80%94%20Professional%20HTML.md) · [HTML Roadmap](README.md)
 
 ---
 

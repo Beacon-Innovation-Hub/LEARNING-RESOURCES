@@ -2,7 +2,7 @@
 
 > **Difficulty:** Advanced
 
-[← Previous](<05 - Level 5 - Async JavaScript and APIs.md>) · [Next Level →](<07 - Level 7 - Professional JavaScript.md>)
+[← Previous](Level%205%20%E2%80%94%20Asynchronous%20JavaScript%20%26%20APIs.md) · [Next Level →](Level%207%20%E2%80%94%20Professional%20JavaScript.md)
 
 ---
 
@@ -125,4 +125,4 @@ Then explain the result.
 - [ ] I can explain the major concepts without relying on a tutorial.
 - [ ] I can apply the concepts to a new problem.
 
-[Next Level →](<07 - Level 7 - Professional JavaScript.md>)
+[Next Level →](Level%207%20%E2%80%94%20Professional%20JavaScript.md)

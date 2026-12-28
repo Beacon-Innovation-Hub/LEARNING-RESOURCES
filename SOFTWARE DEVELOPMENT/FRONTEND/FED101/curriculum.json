@@ -1,0 +1,601 @@
+{
+  "course": "FED101 — Front-End Development Foundations",
+  "version": "1.0.0-rc.1",
+  "modules": [
+    {
+      "code": "00",
+      "title": "Web and browser fundamentals"
+    },
+    {
+      "code": "01",
+      "title": "HTML"
+    },
+    {
+      "code": "02",
+      "title": "CSS"
+    },
+    {
+      "code": "03",
+      "title": "JavaScript and browser APIs"
+    },
+    {
+      "code": "04",
+      "title": "Git and professional workflow"
+    },
+    {
+      "code": "05",
+      "title": "Integrated capstone"
+    }
+  ],
+  "units": [
+    {
+      "code": "W00",
+      "slug": "how-the-web-works",
+      "title": "How the web works",
+      "module": "00",
+      "outcome": "Explain the browser, server, URL, request, response, and the separate jobs of HTML, CSS and JavaScript.",
+      "notes": [
+        "A website is a collection of resources that a browser can retrieve and display. A URL identifies a resource; its scheme (such as HTTPS), host and path tell the browser how and where to request it. DNS helps translate a host name into an address. The browser sends an HTTP request, and a server returns a response containing a status and usually data. A 200 status commonly means success; 404 means the requested resource was not found. HTTPS protects data in transit, but it does not guarantee that every website or response is trustworthy.",
+        "HTML describes the content and meaning of a page, CSS controls presentation, and JavaScript provides programmable behaviour. The browser parses HTML into a document object model (DOM), applies CSS, lays out elements and paints the result. JavaScript may respond to events and change the DOM. The front end runs in the user's browser; a server-side application manages trusted operations and persistent data.",
+        "In a BIH learning portal, the browser displays a course card, CSS adapts it to a phone, and JavaScript toggles the details. A real enrolment still needs a validated server request. The local preview below deliberately has no backend; clicking its button changes only the page. Inspect the three sources and predict the result before running."
+      ],
+      "example": {
+        "html": "<main><h1>BIH workshop</h1><p id=\"status\">Registration information</p><button id=\"toggle\">Show details</button></main>",
+        "css": "main { max-width: 28rem; margin: 1rem auto; padding: 1rem; border: 2px solid #147a83; border-radius: 12px; } button { padding: .6rem; }",
+        "js": "document.querySelector(\"#toggle\").addEventListener(\"click\", () => { document.querySelector(\"#status\").textContent = \"Saturday: HTML workshop.\"; });"
+      },
+      "task": "Build a workshop information card with HTML structure, CSS presentation and a JavaScript details button. Explain what happens locally and what would require a server.",
+      "checks": [
+        "Use a meaningful heading and button.",
+        "Change the card styling independently of its content.",
+        "Make the button update text without reloading.",
+        "Explain request/response and why local changes do not register a learner."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/How_the_web_works"
+    },
+    {
+      "code": "H01",
+      "slug": "html-foundations",
+      "title": "HTML foundations",
+      "module": "01",
+      "outcome": "Write a valid web document with meaningful text, images, links, lists and tables.",
+      "notes": [
+        "HTML elements represent pieces of content. An opening tag, content and closing tag form most elements; void elements such as img do not have closing tags. Attributes provide extra information, for example href specifies a link target and alt describes a meaningful image. Nest elements correctly rather than closing them out of order.",
+        "A complete document begins with the HTML doctype, followed by html (with lang), head (with title, encoding and viewport metadata) and body (visible content). The editor below supplies a document shell; when creating an independent file, include that shell yourself. Headings describe the content hierarchy, paragraphs contain prose, and lists express a collection. Use a table for actual tabular relationships, not to arrange page layout.",
+        "A BIH participant profile might use an h1 for the name, h2 for skills, ul for a list and a table for training results. Links serve navigation; buttons perform actions. Use a short descriptive link label instead of 'click here'. Alternative text should convey the image purpose, not its filename. Validate markup and try navigating the page with Tab."
+      ],
+      "example": {
+        "html": "<main><h1>Participant profile</h1><h2>Skills</h2><ul><li>HTML</li><li>CSS</li></ul><p><a href=\"#schedule\">View schedule</a></p><table id=\"schedule\"><caption>Training schedule</caption><thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Topic</th></tr></thead><tbody><tr><td>Monday</td><td>HTML</td></tr></tbody></table></main>",
+        "css": "body { font: 1rem system-ui; } table { border-collapse: collapse; } td, th { border: 1px solid #627383; padding: .5rem; }",
+        "js": ""
+      },
+      "task": "Create an independent participant profile and schedule page. Use a complete document shell in your local repository, plus an accessible table and at least two descriptive links.",
+      "checks": [
+        "Include doctype, lang, title, charset and viewport in the local document.",
+        "Use headings in a meaningful hierarchy.",
+        "Use lists and table headers for their intended purpose.",
+        "Provide meaningful link labels and appropriate image alternatives."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content",
+      "source_level": "html/Level 1 — HTML Foundations.md"
+    },
+    {
+      "code": "H02",
+      "slug": "semantic-html",
+      "title": "Semantic HTML",
+      "module": "01",
+      "outcome": "Choose semantic landmarks and document structures that make content understandable.",
+      "notes": [
+        "Semantic HTML describes what content is, rather than merely how it appears. header, nav, main, article, section, aside and footer give structure to a page. A div is a generic container; it is useful when no meaningful element fits. Prefer a single visible main landmark for the main content. A nav identifies a major set of navigational links, not every link.",
+        "An article is a self-contained item that could stand alone, such as a notice; a section is a thematic grouping that normally has a heading. A heading establishes the content hierarchy independently of its visual size. Use CSS to change size instead of choosing h3 merely because it looks smaller than h2.",
+        "Consider a course listing containing a site header, major navigation, a main collection of articles and a footer. These roles benefit search interpretation, assistive technology and future maintainers. In the browser inspector, compare semantic elements with a page made entirely of divs. Check how the landmarks and heading outline communicate intent. A visual layout alone cannot prove semantic correctness."
+      ],
+      "example": {
+        "html": "<header><p>BIH Learning</p><nav aria-label=\"Main\"><a href=\"#courses\">Courses</a></nav></header><main id=\"courses\"><h1>Available courses</h1><article><h2>FED101</h2><p>Build usable web interfaces.</p></article><article><h2>Data Foundations</h2><p>Explore data concepts.</p></article></main><footer><p>Beacon Innovation Hub</p></footer>",
+        "css": "header, footer { background:#e7f3f3; padding: .7rem; } article { padding: .6rem; border-bottom:1px solid #abb; }",
+        "js": ""
+      },
+      "task": "Refactor a generic announcements page into semantic landmarks, two independent articles and a related-information area.",
+      "checks": [
+        "Use one main landmark and meaningful nav.",
+        "Give each article a descriptive heading.",
+        "Use section and aside only where meaning fits.",
+        "Explain the reason for at least three landmark choices."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Glossary/Semantics",
+      "source_level": "html/Level 2 — Semantic HTML.md"
+    },
+    {
+      "code": "H03",
+      "slug": "forms-and-data",
+      "title": "Forms and data collection",
+      "module": "01",
+      "outcome": "Create an accessible form with labels, appropriate input types and browser validation.",
+      "notes": [
+        "A form groups controls used to collect information. Every control should have a meaningful accessible label. A label with a for attribute matching the input id associates visible text with the control. The name attribute determines its key in submitted data. The type influences the input interface and built-in validation: email checks basic email syntax; number supports numeric input; required prevents empty submission.",
+        "Group related radio buttons or checkboxes with fieldset and legend. Distinguish placeholder hints from labels: placeholders disappear as the user types. Provide helpful instructions and understandable error messages. GET places encoded form values in a URL and suits non-sensitive searches; POST sends values in the request body and suits state-changing operations. Neither method alone makes data secure.",
+        "A registration page needs both browser and server validation. Client checks improve feedback, but malicious or faulty clients can bypass them. Never treat a local form as a real registration or transmit personal information in a teaching sandbox. The example intercepts submit and displays a local confirmation. Try entering a malformed email or leaving a required input empty before submitting."
+      ],
+      "example": {
+        "html": "<form id=\"signup\"><h1>Workshop interest</h1><p><label for=\"email\">Demo email</label><br><input id=\"email\" name=\"email\" type=\"email\" required placeholder=\"learner@example.test\"></p><fieldset><legend>Session</legend><label><input type=\"radio\" name=\"session\" value=\"morning\" required> Morning</label><label><input type=\"radio\" name=\"session\" value=\"evening\"> Evening</label></fieldset><button>Check form</button></form><p role=\"status\" id=\"result\"></p>",
+        "css": "form { max-width: 25rem; } input[type=email] { width: 100%; padding: .4rem; box-sizing: border-box; } fieldset { margin: 1rem 0; }",
+        "js": "document.querySelector(\"#signup\").addEventListener(\"submit\", e => { e.preventDefault(); document.querySelector(\"#result\").textContent = \"Demo checks passed; no registration was stored.\"; });"
+      },
+      "task": "Build a fictional event RSVP form with a name, email, session choice, required consent checkbox and a local confirmation.",
+      "checks": [
+        "Associate labels with each input and group related choices.",
+        "Use suitable type, name and required attributes.",
+        "Demonstrate invalid and valid input cases.",
+        "Explain why server-side validation and privacy protections remain necessary."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms",
+      "source_level": "html/Level 3 — Forms & Data Collection.md"
+    },
+    {
+      "code": "H04",
+      "slug": "html-accessibility",
+      "title": "HTML accessibility",
+      "module": "01",
+      "outcome": "Evaluate semantic controls, text alternatives, keyboard operation and accessible names.",
+      "notes": [
+        "Accessibility means people with different abilities can understand and operate an interface. Native HTML controls often provide keyboard behaviour and accessible names automatically. A button receives focus and activates with keyboard keys; a clickable div requires extra work and often fails. Do not remove focus indicators without providing an equally clear replacement.",
+        "Images conveying information need meaningful alternative text. Decorative images can have empty alt text. Form labels and instructions should be visible; headings communicate hierarchy. Use a status region for important dynamically updated information, and avoid using colour as the only indicator of success or error. ARIA supplements native semantics when necessary; it is not a replacement for choosing the correct element.",
+        "An accessibility check combines automated tools with manual testing. Move through a page with Tab and Shift+Tab, activate buttons with keyboard controls, zoom the page, verify text contrast and check the accessible names in browser tools. Passing an automated audit alone does not prove accessibility. Compare the example's keyboard-focus style and status text by clicking or using the keyboard."
+      ],
+      "example": {
+        "html": "<main><h1>Learning progress</h1><button id=\"complete\">Mark demo complete</button><p id=\"message\" role=\"status\">Status: not complete</p><a href=\"#message\">Read current status</a></main>",
+        "css": "button { padding:.7rem; } :focus-visible { outline:3px solid #006e75; outline-offset:3px; } #message { font-weight:bold; }",
+        "js": "document.querySelector(\"#complete\").addEventListener(\"click\",()=>{document.querySelector(\"#message\").textContent=\"Status: complete (demo only)\";});"
+      },
+      "task": "Audit and improve a small course progress interface. Test keyboard focus, accessible names, text contrast and status messages.",
+      "checks": [
+        "Use native links/buttons and visible focus.",
+        "Provide a text-based status, not colour alone.",
+        "Test Tab order, zoom and accessible names.",
+        "Document two problems found and the fixes."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility",
+      "source_level": "html/Level 4 — HTML Accessibility.md"
+    },
+    {
+      "code": "H05",
+      "slug": "html-seo",
+      "title": "HTML for SEO",
+      "module": "01",
+      "outcome": "Create descriptive metadata, crawlable internal links and a clear page hierarchy.",
+      "notes": [
+        "Search engine optimisation (SEO) helps discovery and interpretation, but cannot guarantee rankings. A unique descriptive title in the head summarises the page. A meta description may be used for snippets, although search engines may choose other text. Use a useful heading and readable main content with relevant terms naturally. Repeating keywords does not create useful educational content.",
+        "Internal links made with real anchors and descriptive labels are easy to follow. Meaningful URLs and consistent navigation help users and crawlers. A canonical URL identifies the preferred version when pages have duplicates; it is not a substitute for correct redirects or unique content. A robots directive such as noindex should be chosen intentionally for pages not intended for search. Do not use robots.txt as a security control for private material.",
+        "For a public BIH HTML lesson, write a concise title describing the learning goal, a description summarising what learners practise and a link to the next lesson. Preview the visible content here; document head metadata belongs to the independent file outside the sandbox's provided shell. Check that headings, link labels and descriptions match the page itself."
+      ],
+      "example": {
+        "html": "<main><h1>HTML forms: accessible data collection</h1><p>Practise labels, input types and validation.</p><nav aria-label=\"Related lessons\"><ul><li><a href=\"#exercise\">Form practice exercise</a></li></ul></nav><h2 id=\"exercise\">Exercise</h2><p>Associate each control with a visible label.</p></main>",
+        "css": "main { max-width: 35rem; } h1 { line-height: 1.2; }",
+        "js": ""
+      },
+      "task": "Prepare an SEO-ready fictional public lesson page, with a real document head and useful internal navigation. Include a proposed title and description in your evidence.",
+      "checks": [
+        "Use a unique, accurate title and description.",
+        "Use informative headings and link text.",
+        "Explain when canonical and noindex are appropriate.",
+        "Show that public learning notes are distinct from protected assessments."
+      ],
+      "reference": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      "source_level": "html/Level 5 — HTML for SEO.md"
+    },
+    {
+      "code": "H06",
+      "slug": "professional-html",
+      "title": "Professional HTML",
+      "module": "01",
+      "outcome": "Refactor a production-quality document with correct structure, resource handling and review evidence.",
+      "notes": [
+        "Professional HTML prioritises clear semantics, predictable behaviour and maintainability. Repeated interface patterns should follow consistent markup; indentation and descriptive names make reviews easier. Keep presentation and behaviour separate in external stylesheets and scripts where appropriate. Defer scripts that depend on parsed markup rather than blocking initial page parsing.",
+        "Responsive images can use srcset and sizes when multiple image widths are available; dimensions help the browser reserve space. Use lazy loading for suitable below-the-fold images, not essential first content without measuring. Avoid unnecessary nested containers and duplicate ids. Be careful with third-party embeds because they affect performance, privacy and reliability.",
+        "A production readiness review checks valid HTML, landmarks, keyboard operation, metadata, resource loading and graceful degradation without JavaScript. Test actual documents in local development and inspect the console. The sandbox below demonstrates a self-contained article with details that opens without JavaScript; the browser supplies the disclosure behaviour. Prefer native functionality when it meets the design."
+      ],
+      "example": {
+        "html": "<main><h1>BIH project notice</h1><article><h2>Portfolio review</h2><p>Submit a link to an original project and write a short reflection.</p><details><summary>Review requirements</summary><ul><li>Semantic structure</li><li>Accessible controls</li><li>Independent evidence</li></ul></details></article></main>",
+        "css": "article { border: 1px solid #9aa; border-radius: .6rem; padding: 1rem; } summary { cursor:pointer; font-weight:600; }",
+        "js": ""
+      },
+      "task": "Refactor your HTML profile or event page into a production-quality mini website and document validation, accessibility and resource-loading checks.",
+      "checks": [
+        "Use consistent semantic markup and unique ids.",
+        "Document a responsive media strategy and fallback.",
+        "Verify basic navigation without JavaScript.",
+        "Include a short README and validation evidence."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "source_level": "html/Level 6 — Professional HTML.md"
+    },
+    {
+      "code": "C01",
+      "slug": "css-foundations",
+      "title": "CSS foundations",
+      "module": "02",
+      "outcome": "Use selectors, cascade, specificity, inheritance and the box model to style HTML predictably.",
+      "notes": [
+        "A CSS rule selects elements and assigns property-value pairs. A type selector matches a tag; a class selector targets reusable groups; an ID selector matches a specific id. When rules compete, the cascade evaluates origin, importance, layers, specificity and order. For ordinary rules at the same origin/layer, more specific selectors win; equal specificity is resolved by later order. Prefer reusable low-specificity styles rather than escalating with !important.",
+        "The box model describes content, padding, border and margin. With content-box, specified width excludes padding and border. With border-box, specified width includes them. The actual space used can also include margins. Some properties, such as color, inherit naturally; others, such as margin, usually do not.",
+        "In a profile card, change the padding, border and width and inspect the browser's computed styles. If unexpected styles appear, identify the rule affecting the property before overriding it. In the example, the highlighted card uses a second class. Try altering the order of the two class rules and note the result."
+      ],
+      "example": {
+        "html": "<article class=\"card\"><h1>Profile</h1><p>HTML learner</p></article><article class=\"card highlight\"><h2>Next</h2><p>CSS learner</p></article>",
+        "css": "* { box-sizing:border-box; } .card { width: 15rem; margin:.6rem; padding:1rem; border:2px solid #71838b; background:#f0f5f6; } .highlight { background:#d7f1e9; }",
+        "js": ""
+      },
+      "task": "Style two reusable participant cards and explain the cascade and box model with a before/after experiment.",
+      "checks": [
+        "Use class-based reusable rules and border-box.",
+        "Show margin, border and padding separately.",
+        "Explain a specificity conflict using DevTools.",
+        "Ensure text remains readable at different font sizes."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics",
+      "source_level": "css/Level 1 - CSS Foundations.md"
+    },
+    {
+      "code": "C02",
+      "slug": "responsive-layouts",
+      "title": "Layouts and responsive design",
+      "module": "02",
+      "outcome": "Choose flexbox or grid and build layouts that adapt to available space.",
+      "notes": [
+        "Flexbox is primarily one-dimensional: it arranges items along a main axis and can align them along a cross axis. CSS Grid is two-dimensional: rows and columns can be controlled together. Use flexbox for navigation, toolbars and flowing groups; use grid when cards need consistent columns and shared track sizing.",
+        "A responsive page adapts to available space rather than targeting specific phone brands. Start with the small-screen layout; add a media query when the content requires additional room. Relative units, flexible sizing and max-width prevent overflow. A useful grid pattern uses repeat(auto-fit, minmax(...)), but the minimum size must not exceed the actual viewport. Use min(100%, ...) for defensive sizing.",
+        "The example displays course cards in responsive columns. Resize the browser or preview frame; at narrow widths the cards wrap into one column. In DevTools, inspect grid tracks and overflowing content. Test at 320px, wider screens, doubled text and zoom. A layout that works only at a developer's screen width is not a responsive design."
+      ],
+      "example": {
+        "html": "<main><h1>Courses</h1><div class=\"courses\"><article>HTML Foundations</article><article>CSS Layouts</article><article>JavaScript Logic</article></div></main>",
+        "css": ".courses { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 10rem),1fr)); gap:.8rem; } article { padding:1rem; border:1px solid #7b9295; border-radius:.5rem; overflow-wrap:anywhere; }",
+        "js": ""
+      },
+      "task": "Design a responsive learning homepage with navigation, a flexible card layout and a small-screen layout. Record results at 320px and 1024px.",
+      "checks": [
+        "Use flexbox for a toolbar and grid for cards.",
+        "Avoid horizontal scrolling and clipped content.",
+        "Use flexible units or content-based breakpoints.",
+        "Test enlarged text and document layout decisions."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout",
+      "source_level": "css/Level 2 - Layouts & Responsive Design.md"
+    },
+    {
+      "code": "C03",
+      "slug": "interface-engineering",
+      "title": "Interface engineering",
+      "module": "02",
+      "outcome": "Build reusable component styles with CSS variables, states and maintainable structure.",
+      "notes": [
+        "Larger interfaces need a visual system, not unrelated rules per page. CSS custom properties hold reusable design values such as spacing, colours and radius. Define shared tokens under :root and use var(--name). A component class such as .card groups the styles for a pattern; a modifier or data attribute represents a variation.",
+        "Pseudo-classes describe states such as :hover, :focus-visible, :checked and :disabled. Pseudo-elements such as ::before add presentation, not essential content. An absolute-positioned element uses its containing block, typically the nearest positioned ancestor. Normal layout flow is often simpler and more resilient; avoid positioning everything by fixed coordinates.",
+        "A course registration interface needs consistent fields, buttons, cards and feedback. Style a primary and secondary button from the same base class. Keep keyboard focus visible and avoid relying on hover for essential actions. Organise rules by reset, tokens, layout, components and utilities. In the preview, change the accent variable and observe both buttons; use the keyboard to inspect focus."
+      ],
+      "example": {
+        "html": "<main><h1>Learning resources</h1><button class=\"btn\">Open course</button> <button class=\"btn secondary\">Save for later</button><p><label for=\"search\">Find a course</label><br><input id=\"search\" type=\"search\"></p></main>",
+        "css": ":root{--accent:#087985;--radius:.5rem;} .btn{padding:.7rem 1rem;border:2px solid var(--accent);border-radius:var(--radius);background:var(--accent);color:white;} .btn.secondary{background:white;color:var(--accent);} .btn:focus-visible,input:focus-visible{outline:3px solid #c28a00;outline-offset:3px;} input{padding:.5rem;border-radius:var(--radius);}",
+        "js": ""
+      },
+      "task": "Create a reusable course card, button pair and registration field using design tokens. Show default, hover, focus and disabled states.",
+      "checks": [
+        "Use custom properties for recurring design values.",
+        "Reuse base classes and meaningful modifiers.",
+        "Demonstrate distinct focus and disabled states.",
+        "Keep components flexible with long text."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties",
+      "source_level": "css/Level 3 - Interface Engineering.md"
+    },
+    {
+      "code": "C04",
+      "slug": "professional-css",
+      "title": "Advanced and professional CSS",
+      "module": "02",
+      "outcome": "Use modern CSS, restrained motion, accessibility and browser-aware fallback strategies.",
+      "notes": [
+        "Modern CSS provides many tools, including clamp for fluid sizes, logical properties for writing directions, media features and container queries. Use enhancements progressively: a basic layout should remain usable when an enhancement is unavailable. An @supports conditional can apply supported rules. Inspect compatibility for your intended browsers rather than assuming every feature works everywhere.",
+        "Transitions interpolate between states; keyframe animations define sequences over time. Animate properties such as transform or opacity when appropriate instead of repeatedly triggering expensive layout. Motion should serve a purpose and should not convey essential information on its own. Respect prefers-reduced-motion by reducing or removing non-essential motion.",
+        "For a professional design audit, inspect focus, colour contrast, responsive behaviour, forced colours when appropriate, long text and platform differences. A hover animation must not hide content on touch devices. The preview card animates a small transform on hover/focus; its reduced-motion rule disables the transition. Try changing the font size or reducing the animation distance. Document why you added an enhancement and its fallback."
+      ],
+      "example": {
+        "html": "<main><h1>Accessible interaction</h1><button class=\"motion\">Open project details</button><p>All information remains visible without motion.</p></main>",
+        "css": "h1{font-size:clamp(1.4rem, 5vw, 2rem);} .motion{padding:.8rem; border:2px solid #0c6570; border-radius:.5rem;background:#e1f4f3; transition:transform 160ms ease;} .motion:hover,.motion:focus-visible{transform:translateY(-2px);} @media(prefers-reduced-motion:reduce){.motion{transition:none;transform:none;}}",
+        "js": ""
+      },
+      "task": "Conduct a CSS technical audit and implement fluid typography, an enhancement with fallback, and a reduced-motion rule.",
+      "checks": [
+        "Keep the baseline layout usable without the enhancement.",
+        "Use motion for feedback, not critical meaning.",
+        "Verify keyboard focus and reduced-motion behaviour.",
+        "Explain browser compatibility and fallback reasoning."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries",
+      "source_level": "css/Level 4 - Advanced & Professional CSS.md"
+    },
+    {
+      "code": "C05",
+      "slug": "css-readiness",
+      "title": "Junior front-end CSS readiness",
+      "module": "02",
+      "outcome": "Translate a design requirement into a responsive, accessible and documented interface.",
+      "notes": [
+        "An interface engineer turns a design brief into a working layout. First identify the content hierarchy, navigation, likely states and breakpoints. Choose layout primitives deliberately. Build mobile-first, establish shared tokens and component patterns, and refine the page at larger widths. Evaluate requirements rather than recreating a screenshot pixel by pixel.",
+        "A professional workflow includes testing with unexpected content: longer course names, missing images, larger text, varied device sizes and keyboard navigation. Test the smallest width you support, commonly around 320px for web work, and document any limitation. Ensure focus and error states are visible. A maintainable result has understandable CSS and minimal duplicated selectors.",
+        "Use the example as a starting point for an original BIH interface. Its grid adapts to content while its nav wraps. Change the course titles to long strings, narrow the preview, and ensure no information disappears. Aim for a design your teammate could extend without creating conflicting rules. The assessment asks you to defend your layout and demonstrate a modification during review."
+      ],
+      "example": {
+        "html": "<header class=\"bar\"><strong>BIH Learning</strong><nav aria-label=\"Main\"><a href=\"#courses\">Courses</a> <a href=\"#contact\">Contact</a></nav></header><main id=\"courses\"><h1>Discover learning</h1><div class=\"grid\"><article><h2>HTML</h2><p>Structure and semantics.</p></article><article><h2>CSS</h2><p>Responsive interface engineering.</p></article></div></main><footer id=\"contact\">Demo contact section</footer>",
+        "css": ":root{--space:1rem;--line:#a1b3b8;} .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space);padding:var(--space);background:#edf7f8;} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:var(--space);} article{border:1px solid var(--line);padding:var(--space);border-radius:.6rem;overflow-wrap:anywhere;} :focus-visible{outline:3px solid #066b79;outline-offset:2px;}",
+        "js": ""
+      },
+      "task": "Build a small original BIH-style learning site with Home, Courses and Contact sections (fictional content). Provide a repository and testing evidence.",
+      "checks": [
+        "Implement responsive navigation and card layout.",
+        "Use a documented design token and component system.",
+        "Test 320px, wide layout, zoom and keyboard operation.",
+        "Defend a layout decision and demonstrate an independent modification."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout",
+      "source_level": "css/Level 5 - Junior Frontend CSS Readiness.md"
+    },
+    {
+      "code": "J01",
+      "slug": "javascript-foundations",
+      "title": "JavaScript foundations",
+      "module": "03",
+      "outcome": "Use variables, primitive types, operators and conditional logic to calculate simple results.",
+      "notes": [
+        "JavaScript is a programming language executing instructions in the browser or another runtime. Use const for bindings that are not reassigned and let for those that change. Values include numbers, strings, booleans, undefined, null and objects. A string such as \"12\" is not the number 12; converting intentionally avoids surprising concatenation. Number(\"12\") produces 12, whereas Number(\"abc\") produces NaN.",
+        "Operators perform operations: + can add numbers or concatenate strings; comparison operators compare values. Prefer strict equality (===) to avoid implicit coercion in most beginner code. An if statement selects a branch when a condition is true, with else handling another case. Write explicit validation before calculating.",
+        "A tutoring fee calculator needs a valid number of sessions and a fee. Check that the number is finite, an integer and non-negative before multiplication. An invalid input must produce a useful message rather than NaN. The example reads a number input, calculates a price and renders text with textContent. Test 0, 4, a negative number and an empty value."
+      ],
+      "example": {
+        "html": "<main><h1>Session cost</h1><label for=\"sessions\">Sessions (0–20)</label><input id=\"sessions\" type=\"number\" min=\"0\" max=\"20\" value=\"2\"><button id=\"calculate\">Calculate</button><p id=\"result\" role=\"status\"></p></main>",
+        "css": "input,button{padding:.5rem;} #result{font-weight:600;}",
+        "js": "document.querySelector(\"#calculate\").addEventListener(\"click\",()=>{const raw=document.querySelector(\"#sessions\").value;const n=Number(raw);const valid=raw.trim()!==\"\"&&Number.isInteger(n)&&n>=0&&n<=20;document.querySelector(\"#result\").textContent=valid?\"Demo fee: R\"+(n*50):\"Enter a whole number from 0 to 20.\";});"
+      },
+      "task": "Create a fictional grade or fee calculator that validates numeric input and explains the result.",
+      "checks": [
+        "Use const and let appropriately.",
+        "Convert string inputs deliberately.",
+        "Handle blank, negative, boundary and invalid values.",
+        "Test at least four cases and explain strict equality."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "source_level": "JavaScript/Level 1 - JavaScript Foundations.md"
+    },
+    {
+      "code": "J02",
+      "slug": "programming-logic",
+      "title": "Programming logic and data",
+      "module": "03",
+      "outcome": "Represent data in arrays and objects, use loops and functions, and reason about edge cases.",
+      "notes": [
+        "An array is an ordered collection indexed from zero. Objects group named properties. A course catalogue can be represented as an array of objects, each having a title and seats. Use a for...of loop to process values; map transforms each value, filter selects matching values and reduce combines them. Prefer readable operations and verify whether an operation mutates the original.",
+        "Functions group a repeatable operation. Parameters accept inputs; return values communicate results. A function that receives data and returns a computed result without changing external state is easier to test. Decompose a task: validate the data, filter available courses, calculate a total and render it. Separate calculation from display.",
+        "The example starts with three course objects. It filters courses with seats available and lists their titles and seats. Add a zero-seat course or an empty array and predict the result. Software often fails at boundaries such as empty lists, missing properties, duplicates and unexpected data types. Decide how each is represented before writing loops."
+      ],
+      "example": {
+        "html": "<h1>Available courses</h1><ul id=\"list\"></ul><p id=\"total\"></p>",
+        "css": "li{margin:.35rem 0;}",
+        "js": "const courses=[{title:\"HTML\",seats:3},{title:\"CSS\",seats:0},{title:\"JavaScript\",seats:2}];function available(rows){return rows.filter(c=>c.seats>0);}const open=available(courses);for(const c of open){const li=document.createElement(\"li\");li.textContent=c.title+\": \"+c.seats;document.querySelector(\"#list\").append(li);}document.querySelector(\"#total\").textContent=\"Total seats: \"+open.reduce((sum,c)=>sum+c.seats,0);"
+      },
+      "task": "Process an array of fictional course records to find available courses, total seats and the highest attendance. Handle an empty list.",
+      "checks": [
+        "Use arrays and objects with meaningful keys.",
+        "Write at least two reusable functions.",
+        "Avoid mutating source records unexpectedly.",
+        "Show output for normal, empty and unavailable data."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections",
+      "source_level": "JavaScript/Level 2 — Programming Logic & Data.md"
+    },
+    {
+      "code": "J03",
+      "slug": "dom-browser",
+      "title": "DOM and browser JavaScript",
+      "module": "03",
+      "outcome": "Select and update DOM elements, register events, and use safe text rendering.",
+      "notes": [
+        "The DOM is a tree of browser objects representing the document. document.querySelector returns the first matching element or null; querySelectorAll gives a collection. Create nodes with document.createElement, append them to the appropriate parent and use textContent for plain untrusted text. Avoid assigning unsanitised user input to innerHTML, which interprets markup and can create cross-site scripting risks.",
+        "An event describes an interaction or browser activity. addEventListener attaches code that receives an event object. On forms, preventDefault can stop the normal navigation while local validation or display runs. Event delegation can handle events from repeated child elements by listening on a parent, but make sure the target matches the intended control.",
+        "A mini task list illustrates state and rendering. The form receives text, creates a list item and clears the field; the browser does not store it permanently. Type characters that look like markup and verify they display literally. Add a remove button and make sure the focus and status remain usable. Browser APIs also include timers, URL handling and storage; localStorage is origin-specific and must not hold secrets."
+      ],
+      "example": {
+        "html": "<h1>Task list</h1><form id=\"task\"><label for=\"name\">Task</label><input id=\"name\" required maxlength=\"60\"><button>Add</button></form><ul id=\"items\"></ul><p id=\"status\" role=\"status\"></p>",
+        "css": "input,button{padding:.45rem} li{margin:.4rem 0;}",
+        "js": "document.querySelector(\"#task\").addEventListener(\"submit\",e=>{e.preventDefault();const input=document.querySelector(\"#name\");const name=input.value.trim();if(!name)return;const li=document.createElement(\"li\");li.textContent=name;document.querySelector(\"#items\").append(li);document.querySelector(\"#status\").textContent=\"Task added\";input.value=\"\";input.focus();});"
+      },
+      "task": "Build a task list that supports adding and removing entries, a helpful empty state and safe rendering of arbitrary text.",
+      "checks": [
+        "Use native form controls and event listeners.",
+        "Use createElement/textContent for user text.",
+        "Handle blank input and remove actions.",
+        "Test keyboard operation and literal markup input."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
+      "source_level": "JavaScript/Level 3 — DOM & Browser JavaScript.md"
+    },
+    {
+      "code": "J04",
+      "slug": "modern-javascript",
+      "title": "Modern JavaScript (ES6+)",
+      "module": "03",
+      "outcome": "Use template literals, destructuring, spread, array methods and module boundaries.",
+      "notes": [
+        "Modern JavaScript provides concise syntax for everyday work. Destructuring extracts properties or array positions into variables. Template literals use backticks and interpolate expressions. Arrow functions are useful for small callbacks; they capture this lexically and are not identical to every traditional function. Default parameters supply a value when an argument is undefined.",
+        "Spread syntax can copy the top-level properties of objects or elements of arrays. It is shallow: nested objects remain shared unless copied deliberately. map, filter and reduce can express transformations clearly. Avoid mutating inputs in functions intended to return updated state; this helps later when using component-based frameworks.",
+        "Modules divide code into files with import and export. Browser modules normally load through an appropriate HTTP server; the preview runs one script and does not fetch other modules. In an independent project, separate data, business logic and rendering into modules. The example makes an updated object and displays both original and updated values. Change a nested property and investigate why shallow copies share nested references."
+      ],
+      "example": {
+        "html": "<h1>Course update</h1><pre id=\"result\"></pre>",
+        "css": "pre{white-space:pre-wrap;background:#eef4f4;padding:.8rem;}",
+        "js": "const course={title:\"HTML\",seats:4,details:{room:\"A\"}};const {title,seats}=course;const updated={...course,seats:seats-1};document.querySelector(\"#result\").textContent=`${title}: original ${course.seats}, updated ${updated.seats}\n${JSON.stringify(updated)}`;"
+      },
+      "task": "Refactor course catalogue logic using destructuring, template literals, array transformations and a non-mutating update. Explain how you would split it into modules.",
+      "checks": [
+        "Use destructuring and template literals meaningfully.",
+        "Create a new object instead of changing the original.",
+        "Explain shallow copying with a nested object.",
+        "Provide module boundaries in your README."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+      "source_level": "JavaScript/Level 4 — Modern JavaScript (ES6+).md"
+    },
+    {
+      "code": "J05",
+      "slug": "async-apis",
+      "title": "Asynchronous JavaScript and APIs",
+      "module": "03",
+      "outcome": "Use promises, async/await, HTTP/JSON concepts and loading/error/empty interface states.",
+      "notes": [
+        "Asynchronous operations finish later, allowing the browser to remain responsive. A Promise represents pending, fulfilled or rejected work. An async function returns a promise; await pauses that function until the promise settles, not the entire browser. Handle rejection using try/catch and reset loading states in finally where appropriate.",
+        "An application programming interface (API) defines a contract. Web APIs often use HTTP and JSON for data exchange. fetch returns a promise for a Response; an HTTP 404 or 500 does not necessarily reject the fetch promise, so check response.ok before reading and validating JSON. Validate response shape, distinguish empty results from failures and explain how retry or cancellation should work. Cross-origin requests depend on browser CORS policy and server permissions. Never embed API secrets in browser code.",
+        "The preview uses a deterministic local Promise instead of a network request, so it works without network access. Click load and choose whether the mock service should fail. Watch the loading, success and error states. In a real application the mock could be replaced by fetch to your authorised public API, with status checks and schema validation. Make retry and error text understandable."
+      ],
+      "example": {
+        "html": "<h1>Course service</h1><label><input id=\"fail\" type=\"checkbox\"> Simulate failure</label> <button id=\"load\">Load courses</button><p id=\"status\" role=\"status\"></p><ul id=\"courses\"></ul>",
+        "css": "button{padding:.5rem;} #status{font-weight:600;}",
+        "js": "function mock(fail){return new Promise((resolve,reject)=>setTimeout(()=>fail?reject(new Error(\"Service unavailable\")):resolve([{title:\"HTML\"},{title:\"CSS\"}]),400));}document.querySelector(\"#load\").addEventListener(\"click\",async e=>{const status=document.querySelector(\"#status\"),list=document.querySelector(\"#courses\");e.currentTarget.disabled=true;status.textContent=\"Loading…\";list.replaceChildren();try{const rows=await mock(document.querySelector(\"#fail\").checked);if(!rows.length){status.textContent=\"No courses\";return;}for(const row of rows){const li=document.createElement(\"li\");li.textContent=row.title;list.append(li);}status.textContent=\"Loaded\";}catch(error){status.textContent=\"Unable to load. Try again.\";}finally{document.querySelector(\"#load\").disabled=false;}});"
+      },
+      "task": "Create a course search or weather-style interface using a local mock service for success, empty results and failure. Describe the real fetch/JSON contract and safe handling of errors.",
+      "checks": [
+        "Use async/await and try/catch/finally.",
+        "Display loading, success, empty and error states.",
+        "Use safe text rendering and prevent duplicated in-flight actions.",
+        "Explain response.ok, CORS and why secrets stay server-side."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API",
+      "source_level": "JavaScript/Level 5 — Asynchronous JavaScript & APIs.md"
+    },
+    {
+      "code": "J06",
+      "slug": "advanced-javascript",
+      "title": "Advanced JavaScript",
+      "module": "03",
+      "outcome": "Explain scope, closures, reference behaviour, execution order and event loop basics.",
+      "notes": [
+        "Lexical scope determines what variables a function can access based on where it was defined. A closure is a function together with access to the lexical environment in which it was created. A factory function can return a counter function that keeps private state even after the factory returns. Each invocation of the factory creates its own state.",
+        "Objects and arrays are reference values. Assigning an object to another variable gives access to the same object; modifying it through one binding can affect the other. Passing objects to functions copies their reference value. Use explicit copies and predictable state updates when sharing state is not intended.",
+        "The event loop coordinates work: synchronous code runs to completion before scheduled callbacks can execute. Promise reactions use the microtask queue; timer callbacks are tasks. After the current script finishes, queued microtasks generally run before the next timer task. A zero-delay timer is not immediate. The example prints synchronous messages, a promise message and a timer message. Predict the order and try adding a second promise. Avoid long blocking loops on the browser main thread."
+      ],
+      "example": {
+        "html": "<h1>Execution order</h1><button id=\"run\">Trace</button><pre id=\"out\"></pre>",
+        "css": "pre{padding:.6rem;background:#eef4f4;white-space:pre-wrap;}",
+        "js": "function counter(){let n=0;return()=>++n;}const next=counter();document.querySelector(\"#run\").addEventListener(\"click\",()=>{const out=document.querySelector(\"#out\");out.textContent=\"\";const log=t=>out.textContent+=t+\"\\n\";log(\"A sync \"+next());setTimeout(()=>log(\"D timer\"),0);Promise.resolve().then(()=>log(\"C promise\"));log(\"B sync \"+next());});"
+      },
+      "task": "Create two independent closure-based counters and an event-loop trace showing synchronous, promise and timer callbacks.",
+      "checks": [
+        "Explain lexical scope and the captured state.",
+        "Demonstrate that counters have independent state.",
+        "Predict and verify the callback order.",
+        "Explain why long synchronous work can freeze the interface."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures",
+      "source_level": "JavaScript/Level 6 — Advanced JavaScript.md"
+    },
+    {
+      "code": "J07",
+      "slug": "professional-javascript",
+      "title": "Professional JavaScript",
+      "module": "03",
+      "outcome": "Organise maintainable JavaScript, test behaviour, debug failures and apply secure defaults.",
+      "notes": [
+        "Professional JavaScript separates calculation, state and UI rendering. Small functions with stable inputs and outputs are easier to test. Use descriptive names, consistent formatting and limited global variables. npm manages packages in a Node-based project; a lockfile enables repeatable dependency installation. Evaluate dependencies, avoid unnecessary packages and do not commit secrets.",
+        "Testing compares expected and actual results. Unit tests focus on functions; integration tests exercise cooperating components; browser tests check user-visible behaviour. Include boundary, invalid and typical inputs. Linting catches common mistakes and style inconsistencies but does not prove the program works. Debug with console messages, breakpoints and the network panel. Reproduce the error before changing code.",
+        "Treat untrusted data as data, not executable markup. Use textContent for plain text, validate input and avoid eval. Real applications require server-side authorisation. The example runs small deterministic checks of a function that computes a percentage only for valid values. Change the function or add a case; observe how failures appear. These browser checks are learning feedback, not trusted competence marks."
+      ],
+      "example": {
+        "html": "<h1>Test runner</h1><button id=\"run\">Run sample tests</button><ul id=\"tests\"></ul>",
+        "css": "li{padding:.35rem 0;}",
+        "js": "function percentage(part,total){if(!Number.isFinite(part)||!Number.isFinite(total)||total<=0||part<0||part>total)return null;return Math.round(part/total*100);}const cases=[[2,4,50],[0,4,0],[1,0,null],[5,4,null]];document.querySelector(\"#run\").addEventListener(\"click\",()=>{const list=document.querySelector(\"#tests\");list.replaceChildren();for(const [part,total,expected] of cases){const actual=percentage(part,total),li=document.createElement(\"li\");li.textContent=(actual===expected?\"PASS\":\"FAIL\")+\": \"+part+\"/\"+total+\" → \"+actual+\" (expected \"+expected+\")\";list.append(li);}});"
+      },
+      "task": "Write a testable function for a learning interface, at least six tests including edge cases, and a short debugging report. Explain dependency and input-security choices.",
+      "checks": [
+        "Separate pure logic from DOM rendering.",
+        "Test expected, boundary and invalid cases.",
+        "Demonstrate a failing test and a corrected result.",
+        "Document any dependencies; never expose secrets or execute untrusted text."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing",
+      "source_level": "JavaScript/Level 7 — Professional JavaScript.md"
+    },
+    {
+      "code": "J08",
+      "slug": "javascript-projects",
+      "title": "Real-world JavaScript projects",
+      "module": "03",
+      "outcome": "Combine JavaScript state, filtering, events and accessibility in a small application.",
+      "notes": [
+        "Real applications combine reusable patterns rather than isolated syntax exercises. Start from a specific user problem. Define what data enters the interface, what state changes and what output the user should see. For a course directory, the data includes course titles and categories; the state includes the selected filter. Rendering should reflect that state predictably.",
+        "Design a minimal working version before adding features. Use native inputs and buttons, meaningful error and empty states, and clear feedback. Keep source data separate from the rendered DOM. Re-rendering a list should remove obsolete elements and safely create new items; preserving useful focus is important. Test with unexpected input and long course labels.",
+        "The example filters a fictional list of courses whenever search text changes. It renders an empty message if no result matches. Try \"css\", an uppercase query and a query that matches nothing. Your project should add a second meaningful interaction, such as category filters or favourites, while keeping behaviour understandable. Document limitations and demonstrate one new requirement during technical defence."
+      ],
+      "example": {
+        "html": "<h1>Course directory</h1><label for=\"search\">Search courses</label><input id=\"search\" type=\"search\"><p id=\"count\" role=\"status\"></p><ul id=\"results\"></ul>",
+        "css": "input{padding:.5rem;max-width:100%;} li{padding:.35rem;}",
+        "js": "const data=[\"HTML Essentials\",\"CSS Grid\",\"JavaScript APIs\",\"CSS Accessibility\"];const input=document.querySelector(\"#search\");function render(){const query=input.value.trim().toLowerCase();const items=data.filter(s=>s.toLowerCase().includes(query));const list=document.querySelector(\"#results\");list.replaceChildren();for(const name of items){const li=document.createElement(\"li\");li.textContent=name;list.append(li);}document.querySelector(\"#count\").textContent=items.length?items.length+\" courses found\":\"No matching courses\";}input.addEventListener(\"input\",render);render();"
+      },
+      "task": "Build an original interactive course directory, task app or mini dashboard. Include two meaningful interactions and test both ordinary and exceptional states.",
+      "checks": [
+        "Separate dataset, state, logic and rendering.",
+        "Support at least two useful user actions.",
+        "Provide empty/error feedback and keyboard access.",
+        "Document tests, limitations and an independent modification."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting",
+      "source_level": "JavaScript/Level 8 — Real-World JavaScript Projects.md"
+    },
+    {
+      "code": "G01",
+      "slug": "git-workflow",
+      "title": "Git and professional workflow",
+      "module": "04",
+      "outcome": "Create a reviewable Git repository with small commits, branches, pull requests and responsible AI use.",
+      "notes": [
+        "Git records snapshots of changes. The working tree contains your files; the staging area holds changes selected for the next commit; a commit captures a version and message. Run git status before staging, use git diff to inspect changes and git add for intended files. Commit small, meaningful changes with descriptive messages. A remote repository supports collaboration, backed by a branch and review workflow.",
+        "Create a feature branch for an independent change, push it to the remote, open a pull request, include testing evidence and request review. Resolve comments before merging. Avoid committing secrets, private learner data, build output or unrelated large files; use .gitignore. A conflict requires understanding and reconciling changes, not blindly choosing one side.",
+        "A README should explain the purpose, setup, project structure, testing and limitations. AI-assisted coding is optional: use it to explain concepts or generate ideas, verify the output, read every changed line and disclose meaningful assistance. Never paste secrets or private records into external tools. The preview below models the working tree → staged → committed sequence; it does not run actual Git."
+      ],
+      "example": {
+        "html": "<h1>Git state model</h1><button id=\"edit\">Edit</button> <button id=\"stage\">Stage</button> <button id=\"commit\">Commit</button><p id=\"state\" role=\"status\">Working tree clean</p>",
+        "css": "button{padding:.5rem;margin-bottom:.3rem;}",
+        "js": "let changed=false,staged=false,commits=0;const state=document.querySelector(\"#state\");function show(){state.textContent=\"Working change: \"+changed+\" | staged: \"+staged+\" | commits: \"+commits;}document.querySelector(\"#edit\").onclick=()=>{changed=true;show();};document.querySelector(\"#stage\").onclick=()=>{if(changed){changed=false;staged=true;}show();};document.querySelector(\"#commit\").onclick=()=>{if(staged){commits++;staged=false;}show();};"
+      },
+      "task": "Create a GitHub repository for a prior lab, with separate semantic, responsive and test commits. Open a reviewable feature PR and attach its link and a README.",
+      "checks": [
+        "Show git status, meaningful commits and a feature branch.",
+        "Submit a pull request containing test evidence.",
+        "Use .gitignore; do not expose secrets or personal data.",
+        "Disclose AI assistance if used and explain your own code."
+      ],
+      "reference": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+    },
+    {
+      "code": "P01",
+      "slug": "integrated-capstone",
+      "title": "Integrated front-end capstone",
+      "module": "05",
+      "outcome": "Deliver and defend an original responsive, accessible application using HTML, CSS, JavaScript and Git.",
+      "notes": [
+        "A capstone demonstrates transfer: apply foundation skills to a new brief without reproducing an existing commercial interface. Choose a problem with identifiable users, such as a learning resource catalogue, community event directory or inventory dashboard. Define acceptance criteria before implementation. Use fictional or consented data only.",
+        "Plan the document structure, reusable components, data model and interaction states. Implement semantic HTML, responsive CSS and JavaScript behaviour; for an API-backed experience, use a deterministic fixture and mock error and empty states. Keep non-essential framework libraries out of FED101: the focus is browser fundamentals. Ensure the application remains understandable on mobile, keyboard and larger text settings.",
+        "Prepare a source repository with setup steps, meaningful commits, test cases, accessibility checks and known limitations. Demonstrate the app and perform an independently requested live modification. Code output and self-reported tests alone are not proof of competence. An assessor evaluates working behaviour (60 marks), technical defence (30) and documentation (10). A passing mark requires at least 70 overall and 60% in every dimension; practice is formative. Complete prior labs and knowledge sets before capstone submission."
+      ],
+      "example": {
+        "html": "<main><h1>Capstone planning board</h1><label><input type=\"checkbox\" class=\"check\"> Document structure</label><br><label><input type=\"checkbox\" class=\"check\"> Responsive layout</label><br><label><input type=\"checkbox\" class=\"check\"> Interaction and testing</label><p id=\"status\" role=\"status\">0 of 3 planning checks</p></main>",
+        "css": "label{display:inline-block;margin:.5rem 0;} #status{font-weight:600;}",
+        "js": "document.querySelector(\"main\").addEventListener(\"change\",()=>{const n=document.querySelectorAll(\".check:checked\").length;document.querySelector(\"#status\").textContent=n+\" of 3 planning checks (not grades)\";});"
+      },
+      "task": "Build an original multi-section application, with at least two useful interactions, responsive layout, an offline/mock data source and documented tests. Provide a source repository and live technical defence.",
+      "checks": [
+        "Meet a precisely defined problem and acceptance criteria.",
+        "Demonstrate semantic HTML, responsive CSS and accessible JavaScript states.",
+        "Test typical, boundary, invalid, empty and error cases; document keyboard and mobile tests.",
+        "Provide Git history, README, limitations, disclosures and defend a new live requirement."
+      ],
+      "reference": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+    }
+  ]
+}

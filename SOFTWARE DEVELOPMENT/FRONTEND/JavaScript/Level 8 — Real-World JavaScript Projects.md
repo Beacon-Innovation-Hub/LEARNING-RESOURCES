@@ -2,7 +2,7 @@
 
 > **Difficulty:** Intermediate → Advanced
 
-[← Previous](<07 - Level 7 - Professional JavaScript.md>) · [Roadmap](README.md)
+[← Previous](Level%207%20%E2%80%94%20Professional%20JavaScript.md) · [Roadmap](README.md)
 
 ---
 

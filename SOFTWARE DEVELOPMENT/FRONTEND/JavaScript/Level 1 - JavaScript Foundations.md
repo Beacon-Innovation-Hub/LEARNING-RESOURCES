@@ -2,7 +2,7 @@
 
 > **Difficulty:** Beginner
 
-[← Roadmap](README.md) · [Next Level →](<02 - Level 2 - Programming Logic and Data.md>)
+[← Roadmap](README.md) · [Next Level →](Level%202%20%E2%80%94%20Programming%20Logic%20%26%20Data.md)
 
 ---
 
@@ -175,4 +175,4 @@ Determine the winner using conditional statements.
 - [ ] I can explain the major concepts without relying on a tutorial.
 - [ ] I can apply the concepts to a new problem.
 
-[Next Level →](<02 - Level 2 - Programming Logic and Data.md>)
+[Next Level →](Level%202%20%E2%80%94%20Programming%20Logic%20%26%20Data.md)

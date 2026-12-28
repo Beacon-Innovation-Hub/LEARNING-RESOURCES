@@ -2,7 +2,7 @@
 
 > **Difficulty:** Intermediate → Advanced
 
-[← Previous](<04 - Level 4 - Modern JavaScript ES6.md>) · [Next Level →](<06 - Level 6 - Advanced JavaScript.md>)
+[← Previous](Level%204%20%E2%80%94%20Modern%20JavaScript%20%28ES6%2B%29.md) · [Next Level →](Level%206%20%E2%80%94%20Advanced%20JavaScript.md)
 
 ---
 
@@ -158,4 +158,4 @@ Network failure
 - [ ] I can explain the major concepts without relying on a tutorial.
 - [ ] I can apply the concepts to a new problem.
 
-[Next Level →](<06 - Level 6 - Advanced JavaScript.md>)
+[Next Level →](Level%206%20%E2%80%94%20Advanced%20JavaScript.md)
