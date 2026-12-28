@@ -1,0 +1,2685 @@
+{
+  "course": "BDE101",
+  "release": "1.4",
+  "module": "03",
+  "title": "Backend Development with Django",
+  "minutes": 1680,
+  "description": "Build functional database-driven Django applications from HTTP routing and MVT to models, migrations, ORM, forms, administration, middleware and reusable components.",
+  "lessons": [
+    {
+      "id": "03.01",
+      "title": "Introduction to web frameworks and Django",
+      "slug": "web-frameworks-and-django",
+      "minutes": 180,
+      "objectives": [
+        "Explain what a web framework provides beyond standalone Python.",
+        "Trace HTTP requests through Django's principal components.",
+        "Distinguish framework, application server, database and client."
+      ],
+      "sections": [
+        {
+          "title": "From a Python script to a web service",
+          "paragraphs": [
+            "Module 01 built reusable Python functions and Module 02 introduced persistent storage. A web backend receives HTTP requests from multiple clients, validates them, applies business rules, reads or writes data and returns HTTP responses. Writing every part from scratch is possible but requires repeated routing, parsing, database access, error handling and security work."
+          ]
+        },
+        {
+          "title": "What Django provides",
+          "paragraphs": [
+            "Django is a Python web framework with URL routing, request and response objects, an object-relational mapper (ORM), templates, forms, migrations, middleware, authentication and an administration site. These components are tools, not guarantees: developers still define business rules, authorization, data validation and testing. Django REST Framework will be introduced in Module 04."
+          ]
+        },
+        {
+          "title": "Request-response lifecycle",
+          "paragraphs": [
+            "A client sends a request to an application server. Django resolves the path against URL patterns, invokes the selected view (subject to middleware), and the view may use the ORM, services, or a template. It returns an HTTP response. Middleware surrounds the request and response. Storage is separate from the application process."
+          ]
+        },
+        {
+          "title": "Industry use",
+          "paragraphs": [
+            "A university catalogue displays courses, a retailer lists products, a logistics service returns shipment states and a clinic schedules appointments. A shared framework structure improves maintainability when developers consistently organize models, views, validation and tests. Use synthetic records, not sensitive real data, throughout this course."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked Django health endpoint",
+        "description": "Use the accompanying Module 03 practice project. Follow its setup README and inspect the named files or run the indicated command locally. Never use these tutorial settings on a production system.",
+        "format": "Python",
+        "code": "# catalog/views.py\nfrom django.http import HttpResponse\nfrom django.views.decorators.http import require_safe\n\n@require_safe\ndef health(request):\n    return HttpResponse(\"Learning service ready\", content_type=\"text/plain\")\n\n# catalog/urls.py\n# path(\"health/\", views.health, name=\"health\")",
+        "expected_output": "GET /health/ → 200 OK\nLearning service ready\nPOST /health/ → 405 Method Not Allowed",
+        "explanation": "After local setup, visit /health/ or run the health test. The view returns a plain-text HTTP response without querying the database. require_safe permits GET and HEAD."
+      },
+      "visuals": [
+        {
+          "title": "Backend request flow",
+          "caption": "Django coordinates the Python components rather than replacing the database.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Client",
+              "detail": "GET /health/"
+            },
+            {
+              "label": "URL resolver",
+              "detail": "Match the health route"
+            },
+            {
+              "label": "View",
+              "detail": "Construct HttpResponse"
+            },
+            {
+              "label": "Response",
+              "detail": "200 + plain-text body"
+            }
+          ]
+        },
+        {
+          "title": "Framework responsibilities",
+          "caption": "Built-in tools reduce repeated implementation work.",
+          "kind": "table",
+          "headers": [
+            "Component",
+            "Responsibility"
+          ],
+          "rows": [
+            [
+              "URLconf",
+              "Path-to-view mapping"
+            ],
+            [
+              "Views",
+              "Request handling"
+            ],
+            [
+              "ORM",
+              "Database queries"
+            ],
+            [
+              "Templates",
+              "HTML presentation"
+            ],
+            [
+              "Forms",
+              "Validation"
+            ],
+            [
+              "Middleware",
+              "Cross-request behavior"
+            ]
+          ]
+        },
+        {
+          "title": "Technology boundaries",
+          "caption": "Each component serves a distinct purpose.",
+          "kind": "table",
+          "headers": [
+            "Layer",
+            "Example",
+            "Role"
+          ],
+          "rows": [
+            [
+              "Language",
+              "Python",
+              "Application code"
+            ],
+            [
+              "Framework",
+              "Django",
+              "Web application structure"
+            ],
+            [
+              "Database",
+              "PostgreSQL",
+              "Persistent data"
+            ],
+            [
+              "Client",
+              "Browser",
+              "Sends HTTP requests"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional business case. Predict the outcome and follow the request or data flow. These are deterministic illustrations, not a live Django server.",
+        "scenarios": [
+          {
+            "label": "Education — course catalogue",
+            "outcome": "A browser receives a list of published courses.",
+            "steps": [
+              {
+                "name": "Request",
+                "detail": "Student opens /courses/."
+              },
+              {
+                "name": "Process",
+                "detail": "Django resolves the route and reads published records."
+              },
+              {
+                "name": "Respond",
+                "detail": "Return a rendered page."
+              }
+            ]
+          },
+          {
+            "label": "Retail — product details",
+            "outcome": "A missing product returns an appropriate error, not a false success.",
+            "steps": [
+              {
+                "name": "Request",
+                "detail": "Customer requests an unknown SKU."
+              },
+              {
+                "name": "Process",
+                "detail": "View checks the record through a query."
+              },
+              {
+                "name": "Respond",
+                "detail": "Return a 404 response."
+              }
+            ]
+          },
+          {
+            "label": "Logistics — service health",
+            "outcome": "The health endpoint returns a simple success without representing full dependency readiness.",
+            "steps": [
+              {
+                "name": "Request",
+                "detail": "A local monitoring client calls /health/."
+              },
+              {
+                "name": "Process",
+                "detail": "Route calls the health view."
+              },
+              {
+                "name": "Respond",
+                "detail": "Return a 200 text response; separate checks are needed for database health."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Trace a framework request",
+        "steps": [
+          "Identify a client, backend, ORM and database in a fictional application.",
+          "Run the companion project and inspect /health/.",
+          "Trace the path from URLconf to view and response.",
+          "Compare a successful GET with a rejected POST."
+        ],
+        "expected": "Request diagram and recorded status codes.",
+        "challenge": "Explain what the health response proves and what it does not prove."
+      },
+      "questions": [
+        {
+          "prompt": "What is Django?",
+          "options": [
+            "A Python web framework",
+            "A database",
+            "A browser"
+          ],
+          "answer": 0,
+          "explanation": "Django organizes web application functionality."
+        },
+        {
+          "prompt": "Which component matches a request path?",
+          "options": [
+            "Template",
+            "URL resolver",
+            "Database index"
+          ],
+          "answer": 1,
+          "explanation": "URL patterns identify the handler."
+        },
+        {
+          "prompt": "Does Django automatically know an application's business rules?",
+          "options": [
+            "Yes",
+            "Only with PostgreSQL",
+            "No"
+          ],
+          "answer": 2,
+          "explanation": "Developers implement business rules."
+        },
+        {
+          "prompt": "What does a 200 health endpoint prove here?",
+          "options": [
+            "All systems healthy",
+            "The simple route responded",
+            "The database is backed up"
+          ],
+          "answer": 1,
+          "explanation": "The example does not test every dependency."
+        }
+      ],
+      "competency": [
+        "Explain Django's role.",
+        "Trace an HTTP request.",
+        "Identify framework components.",
+        "Interpret a simple response."
+      ],
+      "references": [
+        {
+          "label": "Django overview",
+          "url": "https://docs.djangoproject.com/en/6.0/intro/overview/"
+        },
+        {
+          "label": "Requests and responses",
+          "url": "https://docs.djangoproject.com/en/6.0/ref/request-response/"
+        }
+      ]
+    },
+    {
+      "id": "03.02",
+      "title": "Django installation, projects, apps and settings",
+      "slug": "django-installation-projects-apps-settings",
+      "minutes": 180,
+      "objectives": [
+        "Create a Python virtual environment and verify Django.",
+        "Distinguish project configuration from reusable apps.",
+        "Apply migrations, seed fictional data and run a local server."
+      ],
+      "sections": [
+        {
+          "title": "Environment and version",
+          "paragraphs": [
+            "This module follows Django 6.0, the maintained series used by the BIH course implementation, with Python 3.12–3.14. Use a dedicated virtual environment. Installation and activation differ by operating system; use the environment's Python to run python -m pip and management commands. Record the dependency range and use a current maintained patch within it."
+          ]
+        },
+        {
+          "title": "Projects and applications",
+          "paragraphs": [
+            "A project contains site-wide configuration, URL routing and deployment entry points. An app encapsulates a functional area such as catalog, users or billing. django-admin startproject creates the project structure; python manage.py startapp creates an app. Register apps in INSTALLED_APPS so Django can discover models and other components."
+          ]
+        },
+        {
+          "title": "Settings and database",
+          "paragraphs": [
+            "settings.py configures installed apps, middleware, template engines, database connections, locale and host restrictions. The companion uses SQLite for isolated practice; the independent project should use a locally authorized PostgreSQL database and environment-based credentials. Never commit passwords, tokens, real database files, or production secret keys. The documented local demo key is not a production secret."
+          ]
+        },
+        {
+          "title": "Development workflow",
+          "paragraphs": [
+            "From the practice project, run check, migrate, seed_demo and test before launching runserver on 127.0.0.1. Migrations create the database structure; seeding adds synthetic data. Django's development server is not a production deployment. Use the built-in admin only after creating a local staff account; do not reuse real credentials."
+          ]
+        },
+        {
+          "title": "Troubleshooting",
+          "paragraphs": [
+            "ModuleNotFoundError often indicates the wrong environment or dependency; an unapplied migration can produce missing-table errors; a 404 can arise from incorrect URL paths; a host validation error signals that the requested host is not allowed. Investigate the layer rather than disabling security controls."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked project setup",
+        "description": "Use the accompanying Module 03 practice project. Follow its setup README and inspect the named files or run the indicated command locally. Never use these tutorial settings on a production system.",
+        "format": "Bash",
+        "code": "# From the supplied practice-project directory:\npython -m venv .venv\n# Activate the environment using your OS-specific command.\npython -m pip install -r requirements.txt\npython -m django --version\npython manage.py check\npython manage.py migrate\npython manage.py seed_demo\npython manage.py test catalog\npython manage.py runserver 127.0.0.1:8000",
+        "expected_output": "Django 6.0.x (patch varies)\nSystem check identified no issues.\nSynthetic catalogue ready.\nLocal catalogue: http://127.0.0.1:8000/courses/",
+        "explanation": "The exact installation and migration output varies by environment. To create a new project instead of using the supplied fixture, use django-admin startproject academy . and python manage.py startapp catalog in a new empty directory."
+      },
+      "visuals": [
+        {
+          "title": "Project file map",
+          "caption": "The project holds global configuration; the app owns catalogue behavior.",
+          "kind": "table",
+          "headers": [
+            "Path",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "manage.py",
+              "Management commands"
+            ],
+            [
+              "academy/settings.py",
+              "Site configuration"
+            ],
+            [
+              "academy/urls.py",
+              "Root routing"
+            ],
+            [
+              "catalog/models.py",
+              "Data models"
+            ],
+            [
+              "catalog/views.py",
+              "Request handlers"
+            ],
+            [
+              "catalog/templates/",
+              "HTML templates"
+            ],
+            [
+              "catalog/migrations/",
+              "Tracked schema changes"
+            ]
+          ]
+        },
+        {
+          "title": "Local startup sequence",
+          "caption": "Run the checks in a safe local environment.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Environment",
+              "detail": "Create and activate .venv"
+            },
+            {
+              "label": "Install",
+              "detail": "Install declared Django dependency"
+            },
+            {
+              "label": "Check + migrate",
+              "detail": "Validate config and apply schema"
+            },
+            {
+              "label": "Seed + test",
+              "detail": "Populate fictional records and verify"
+            },
+            {
+              "label": "Runserver",
+              "detail": "Bind only to the loopback interface"
+            }
+          ]
+        },
+        {
+          "title": "Settings map",
+          "caption": "Know which configuration is responsible for each behavior.",
+          "kind": "table",
+          "headers": [
+            "Setting",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "INSTALLED_APPS",
+              "Discover registered apps"
+            ],
+            [
+              "DATABASES",
+              "Connection configuration"
+            ],
+            [
+              "MIDDLEWARE",
+              "Ordered request/response chain"
+            ],
+            [
+              "TEMPLATES",
+              "Template loading"
+            ],
+            [
+              "ALLOWED_HOSTS",
+              "Permitted host names"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional business case. Predict the outcome and follow the request or data flow. These are deterministic illustrations, not a live Django server.",
+        "scenarios": [
+          {
+            "label": "Agency — developer onboarding",
+            "outcome": "A new developer can reproduce the local setup.",
+            "steps": [
+              {
+                "name": "Prepare",
+                "detail": "Create a fresh virtual environment."
+              },
+              {
+                "name": "Install",
+                "detail": "Use the project dependency declaration."
+              },
+              {
+                "name": "Verify",
+                "detail": "Run check, migrate and tests before starting the server."
+              }
+            ]
+          },
+          {
+            "label": "Education — missing database table",
+            "outcome": "Apply the tracked migrations to the authorized practice database.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "A query fails because a local table is absent."
+              },
+              {
+                "name": "Inspect",
+                "detail": "Check migration status with showmigrations."
+              },
+              {
+                "name": "Resolve",
+                "detail": "Apply migrations and retest locally."
+              }
+            ]
+          },
+          {
+            "label": "Retail — configuration separation",
+            "outcome": "Local settings remain separate from production secrets.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "A colleague prepares a demo catalogue."
+              },
+              {
+                "name": "Review",
+                "detail": "Check host scope, environment and synthetic data."
+              },
+              {
+                "name": "Run",
+                "detail": "Use a dedicated local database; do not deploy sample credentials."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Prepare a Django project",
+        "steps": [
+          "Set up Python 3.12–3.14 and a virtual environment.",
+          "Follow the companion project README.",
+          "Verify check, migrate, seed_demo and the test suite.",
+          "Identify the root project settings and catalog app.",
+          "Record environment and commands without credentials."
+        ],
+        "expected": "Working local catalogue and reproducible README.",
+        "challenge": "Create a second project from scratch and add a simple app with its own URLconf."
+      },
+      "questions": [
+        {
+          "prompt": "What is an app?",
+          "options": [
+            "A focused functional component",
+            "A Python interpreter",
+            "A database server"
+          ],
+          "answer": 0,
+          "explanation": "Apps encapsulate a functional area."
+        },
+        {
+          "prompt": "Which command applies migration history?",
+          "options": [
+            "runserver",
+            "migrate",
+            "startapp"
+          ],
+          "answer": 1,
+          "explanation": "migrate applies tracked schema operations."
+        },
+        {
+          "prompt": "Can the development server replace production infrastructure?",
+          "options": [
+            "Always",
+            "Only with a virtual environment",
+            "No"
+          ],
+          "answer": 2,
+          "explanation": "The development server is for local use."
+        },
+        {
+          "prompt": "Where are apps registered?",
+          "options": [
+            "templates",
+            "INSTALLED_APPS",
+            "README only"
+          ],
+          "answer": 1,
+          "explanation": "INSTALLED_APPS registers components."
+        }
+      ],
+      "competency": [
+        "Set up a virtual environment.",
+        "Explain project vs app.",
+        "Run management commands.",
+        "Distinguish local settings from deployment settings."
+      ],
+      "references": [
+        {
+          "label": "Django 6.0 release notes",
+          "url": "https://docs.djangoproject.com/en/6.0/releases/6.0/"
+        },
+        {
+          "label": "First Django app",
+          "url": "https://docs.djangoproject.com/en/6.0/intro/tutorial01/"
+        },
+        {
+          "label": "Deployment checklist",
+          "url": "https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/"
+        }
+      ]
+    },
+    {
+      "id": "03.03",
+      "title": "Model-View-Template architecture",
+      "slug": "django-model-view-template-architecture",
+      "minutes": 210,
+      "objectives": [
+        "Explain Model-View-Template roles.",
+        "Trace data through a Django view and context.",
+        "Render a template with safe variable interpolation and URL names."
+      ],
+      "sections": [
+        {
+          "title": "MVT architecture",
+          "paragraphs": [
+            "Django's Model-View-Template design separates data representation, request processing and presentation. A Model describes persisted structure and relationships; a View is a Python callable that handles a request and returns a response; a Template describes the rendered document. URLconf connects paths to views. The model does not render a page and the template should not contain complex business logic."
+          ]
+        },
+        {
+          "title": "Model and view",
+          "paragraphs": [
+            "A model such as Course maps attributes to database columns and supports QuerySets. The course_list view calls published_courses(), a reusable query in services.py, then passes a context dictionary to render(). The view chooses which data is sent to presentation. Keeping the publication rule in a shared query avoids returning unpublished courses from other pages."
+          ]
+        },
+        {
+          "title": "Templates and context",
+          "paragraphs": [
+            "A template receives named values from the view. Template variables such as {{ course.title }} display values; tags like {% for course in courses %} control presentation. Django HTML templates escape variables by default, which helps prevent HTML injection; do not disable escaping for untrusted input. Template inheritance via extends and block helps share common page layout."
+          ]
+        },
+        {
+          "title": "Empty states and errors",
+          "paragraphs": [
+            "Design a clear empty state if no courses are published. A detail view should return a 404 for an unknown or unpublished course rather than leak that a draft exists. Templates should expose only data provided by an authorized query. Authentication and fine-grained authorization are taught more formally later."
+          ]
+        },
+        {
+          "title": "Industry reuse",
+          "paragraphs": [
+            "A logistics listing can show active shipments; a marketplace displays visible products; an educational application shows published study resources. The same architecture works for each: the model stores facts, the view applies visibility and business rules, and the template presents the result."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked MVT course catalogue",
+        "description": "Use the accompanying Module 03 practice project. Follow its setup README and inspect the named files or run the indicated command locally. Never use these tutorial settings on a production system.",
+        "format": "Python + HTML",
+        "code": "# catalog/views.py\n@require_safe\ndef course_list(request):\n    return render(request, \"catalog/course_list.html\",\n                  {\"courses\": published_courses()})\n\n# catalog/services.py\ndef published_courses():\n    return Course.objects.filter(published=True).order_by(\"code\")\n\n<!-- catalog/templates/catalog/course_list.html (excerpt) -->\n<ul>{% for course in courses %}\n  <li>{{ course.code }} — {{ course.title }}</li>\n{% empty %}<li>No published courses.</li>{% endfor %}</ul>",
+        "expected_output": "GET /courses/ → 200\nBDE101 — Backend Foundations\nDVE101 — DevOps Foundations\nDRAFT is not displayed.",
+        "explanation": "The supplied fixture contains the complete Python imports and template inheritance. The view passes a QuerySet in the courses context; the template renders visible records in order."
+      },
+      "visuals": [
+        {
+          "title": "MVT request flow",
+          "caption": "Each layer has a distinct responsibility.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "URLconf",
+              "detail": "/courses/ → course_list"
+            },
+            {
+              "label": "View",
+              "detail": "Apply publication rule"
+            },
+            {
+              "label": "Model / ORM",
+              "detail": "Fetch matching courses"
+            },
+            {
+              "label": "Template",
+              "detail": "Render context with escaped values"
+            },
+            {
+              "label": "Response",
+              "detail": "HTML page"
+            }
+          ]
+        },
+        {
+          "title": "Responsibility matrix",
+          "caption": "Avoid mixing persistence, business rules and presentation.",
+          "kind": "table",
+          "headers": [
+            "Layer",
+            "Example",
+            "Does not do"
+          ],
+          "rows": [
+            [
+              "Model",
+              "Course fields",
+              "Render HTML"
+            ],
+            [
+              "View",
+              "course_list",
+              "Store raw UI layout"
+            ],
+            [
+              "Template",
+              "course_list.html",
+              "Authorize records"
+            ],
+            [
+              "Service",
+              "published_courses()",
+              "Return arbitrary UI strings"
+            ]
+          ]
+        },
+        {
+          "title": "Context-to-page mapping",
+          "caption": "The template receives only the authorized visible list.",
+          "kind": "table",
+          "headers": [
+            "Context item",
+            "Published?",
+            "Page"
+          ],
+          "rows": [
+            [
+              "BDE101",
+              "True",
+              "Shown"
+            ],
+            [
+              "DVE101",
+              "True",
+              "Shown"
+            ],
+            [
+              "DRAFT",
+              "False",
+              "Not in context"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional business case. Predict the outcome and follow the request or data flow. These are deterministic illustrations, not a live Django server.",
+        "scenarios": [
+          {
+            "label": "Education — published course catalogue",
+            "outcome": "Only published courses render.",
+            "steps": [
+              {
+                "name": "Fetch",
+                "detail": "View requests published_courses()."
+              },
+              {
+                "name": "Pass",
+                "detail": "Context contains two visible courses."
+              },
+              {
+                "name": "Render",
+                "detail": "Template lists both; draft does not appear."
+              }
+            ]
+          },
+          {
+            "label": "Retail — unavailable products",
+            "outcome": "A reusable business filter controls visibility.",
+            "steps": [
+              {
+                "name": "Request",
+                "detail": "Customer opens public catalogue."
+              },
+              {
+                "name": "Process",
+                "detail": "View queries visible products."
+              },
+              {
+                "name": "Render",
+                "detail": "Template lists allowed results only."
+              }
+            ]
+          },
+          {
+            "label": "Logistics — empty tracking list",
+            "outcome": "An empty list is explained clearly, not treated as an error.",
+            "steps": [
+              {
+                "name": "Query",
+                "detail": "No active shipments match the authorized filter."
+              },
+              {
+                "name": "Pass",
+                "detail": "Empty QuerySet goes to template."
+              },
+              {
+                "name": "Respond",
+                "detail": "200 with an appropriate empty-state message."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Build an MVT page",
+        "steps": [
+          "Inspect Course, course_list and course_list.html.",
+          "Run the catalogue with synthetic data.",
+          "Verify a draft is not displayed, and test an empty list.",
+          "Add a new read-only page in your own practice copy showing published courses."
+        ],
+        "expected": "A rendered page, diagram and visibility test.",
+        "challenge": "Use a shared base template and named URL to add navigation without duplicating markup."
+      },
+      "questions": [
+        {
+          "prompt": "What stores modelled data?",
+          "options": [
+            "Model",
+            "HTML template",
+            "URL name"
+          ],
+          "answer": 0,
+          "explanation": "The model represents persistent data."
+        },
+        {
+          "prompt": "What is context?",
+          "options": [
+            "A database password",
+            "Named values passed to a template",
+            "A static file"
+          ],
+          "answer": 1,
+          "explanation": "Context contains values for rendering."
+        },
+        {
+          "prompt": "Where should authorization be enforced?",
+          "options": [
+            "Only CSS",
+            "Only template text",
+            "Backend queries and request logic"
+          ],
+          "answer": 2,
+          "explanation": "Visibility must be enforced before rendering."
+        },
+        {
+          "prompt": "What does template inheritance support?",
+          "options": [
+            "Automatic migrations",
+            "Reusable page structure",
+            "Database backup"
+          ],
+          "answer": 1,
+          "explanation": "Templates share common structure."
+        }
+      ],
+      "competency": [
+        "Explain each MVT layer.",
+        "Pass a context to a template.",
+        "Render lists and empty states.",
+        "Prevent draft exposure."
+      ],
+      "references": [
+        {
+          "label": "Views and templates",
+          "url": "https://docs.djangoproject.com/en/6.0/intro/tutorial03/"
+        },
+        {
+          "label": "Templates",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/templates/"
+        }
+      ],
+      "visual_model": {
+        "title": "MVT context explorer",
+        "instruction": "Compare context with the visible result for three fictional catalogue states.",
+        "cases": [
+          {
+            "label": "Two published courses",
+            "input": "GET /courses/",
+            "headers": [
+              "Model records",
+              "View context",
+              "Template"
+            ],
+            "rows": [
+              [
+                "BDE101 published",
+                "Included",
+                "Listed"
+              ],
+              [
+                "DVE101 published",
+                "Included",
+                "Listed"
+              ],
+              [
+                "DRAFT unpublished",
+                "Excluded",
+                "Not listed"
+              ]
+            ],
+            "result": "200: two published records appear."
+          },
+          {
+            "label": "Only drafts",
+            "input": "GET /courses/",
+            "headers": [
+              "Model records",
+              "View context",
+              "Template"
+            ],
+            "rows": [
+              [
+                "DRAFT unpublished",
+                "Excluded",
+                "Empty state"
+              ]
+            ],
+            "result": "200: No published courses."
+          },
+          {
+            "label": "Unknown course",
+            "input": "GET /courses/MISSING/",
+            "headers": [
+              "Layer",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "URLconf",
+                "Path matches"
+              ],
+              [
+                "View / ORM",
+                "No visible course"
+              ],
+              [
+                "Response",
+                "404"
+              ]
+            ],
+            "result": "The request is routed but the resource is missing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "03.04",
+      "title": "URL routing, views and HTTP responses",
+      "slug": "django-url-routing-views-http-responses",
+      "minutes": 210,
+      "objectives": [
+        "Define URL patterns with converters and named routes.",
+        "Handle GET/HEAD and POST appropriately.",
+        "Return clear status codes and reverse named paths."
+      ],
+      "sections": [
+        {
+          "title": "URL dispatch",
+          "paragraphs": [
+            "Django examines URL patterns in order. path() maps a route to a view. include() delegates part of the path to an app URLconf. A converter like <slug:code> captures a valid slug as a keyword argument. Put more specific paths such as courses/new/ before a dynamic courses/<slug:code>/ route so the intended handler is selected."
+          ]
+        },
+        {
+          "title": "View inputs and response",
+          "paragraphs": [
+            "A function-based view receives HttpRequest and captured parameters. request.method identifies the HTTP method; request.GET contains query parameters; request.POST contains parsed form data. Do not trust any incoming value. HttpResponse returns content, render produces HTML, redirect produces a redirect and get_object_or_404 returns a matching record or raises Http404."
+          ]
+        },
+        {
+          "title": "Status and methods",
+          "paragraphs": [
+            "A successful read usually returns 200; a redirect often returns 302; invalid input may use a form redisplay or a 400 depending on the endpoint; a missing resource returns 404 and a disallowed method returns 405. CSRF-protected unsafe requests may return 403 before reaching the view. Use require_safe for GET/HEAD endpoints; do not mutate state via GET."
+          ]
+        },
+        {
+          "title": "Named routes and reverse",
+          "paragraphs": [
+            "Give each route a stable name. A namespace such as catalog:course_detail avoids collisions between apps. reverse('catalog:course_detail', args=['BDE101']) builds the URL from its name. Templates can use the url tag. Named routing helps paths evolve without scattered hard-coded links."
+          ]
+        },
+        {
+          "title": "Industry behavior",
+          "paragraphs": [
+            "A shipment detail endpoint must return a truthful not-found result; a retail product detail must enforce visibility; a staff course creation view accepts form submissions only for authorized users. Good routing makes the supported interface explicit, while backend validation and permission checks remain necessary."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked URLconf and detail view",
+        "description": "Use the accompanying Module 03 practice project. Follow its setup README and inspect the named files or run the indicated command locally. Never use these tutorial settings on a production system.",
+        "format": "Python",
+        "code": "# catalog/urls.py\nurlpatterns = [\n    path(\"health/\", views.health, name=\"health\"),\n    path(\"courses/\", views.course_list, name=\"course_list\"),\n    path(\"courses/new/\", views.course_create, name=\"course_create\"),\n    path(\"courses/<slug:code>/\", views.course_detail, name=\"course_detail\"),\n]\n\n# catalog/views.py\n@require_safe\ndef course_detail(request, code):\n    course = get_object_or_404(published_courses(), code=code)\n    return render(request, \"catalog/course_detail.html\", {\"course\": course})",
+        "expected_output": "GET /courses/BDE101/ → 200\nGET /courses/MISSING/ → 404\nGET /courses/DRAFT/ → 404\nPOST /courses/BDE101/ → 405 in the standard test client",
+        "explanation": "The specific new route precedes the slug route. A real unsafe request without a required CSRF token may be rejected with 403 by middleware before method handling; the status-code test uses Django's standard test client."
+      },
+      "visuals": [
+        {
+          "title": "Route matching",
+          "caption": "Specific routes must precede a broad matching converter.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Request",
+              "detail": "/courses/new/"
+            },
+            {
+              "label": "First match",
+              "detail": "courses/new/ → course_create"
+            },
+            {
+              "label": "Handler",
+              "detail": "Check staff status and method"
+            },
+            {
+              "label": "Response",
+              "detail": "Form or authorized redirect"
+            }
+          ]
+        },
+        {
+          "title": "HTTP response decisions",
+          "caption": "Statuses depend on conditions and middleware.",
+          "kind": "table",
+          "headers": [
+            "Condition",
+            "Response"
+          ],
+          "rows": [
+            [
+              "Existing visible detail",
+              "200"
+            ],
+            [
+              "Unknown or hidden course",
+              "404"
+            ],
+            [
+              "POST to read-only view",
+              "405 if method check reached"
+            ],
+            [
+              "Anonymous staff form",
+              "302 login redirect if CSRF check passed"
+            ],
+            [
+              "Invalid CSRF",
+              "403"
+            ]
+          ]
+        },
+        {
+          "title": "Named route map",
+          "caption": "Named URLs decouple links from literal paths.",
+          "kind": "table",
+          "headers": [
+            "Name",
+            "Path"
+          ],
+          "rows": [
+            [
+              "catalog:health",
+              "/health/"
+            ],
+            [
+              "catalog:course_list",
+              "/courses/"
+            ],
+            [
+              "catalog:course_create",
+              "/courses/new/"
+            ],
+            [
+              "catalog:course_detail",
+              "/courses/<slug:code>/"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional business case. Predict the outcome and follow the request or data flow. These are deterministic illustrations, not a live Django server.",
+        "scenarios": [
+          {
+            "label": "Retail — missing product",
+            "outcome": "A well-defined 404, not a server failure.",
+            "steps": [
+              {
+                "name": "Match",
+                "detail": "URL dispatch selects the product detail view."
+              },
+              {
+                "name": "Read",
+                "detail": "The requested visible product is not found."
+              },
+              {
+                "name": "Respond",
+                "detail": "Return a not-found response."
+              }
+            ]
+          },
+          {
+            "label": "University — route conflict",
+            "outcome": "The specific creation route is selected.",
+            "steps": [
+              {
+                "name": "Request",
+                "detail": "Staff navigates to /courses/new/."
+              },
+              {
+                "name": "Resolve",
+                "detail": "Specific pattern precedes slug pattern."
+              },
+              {
+                "name": "Check",
+                "detail": "Staff authentication is evaluated."
+              }
+            ]
+          },
+          {
+            "label": "Logistics — unsafe request to read route",
+            "outcome": "The operation is rejected without changing records.",
+            "steps": [
+              {
+                "name": "Request",
+                "detail": "A POST reaches a read-only tracking view."
+              },
+              {
+                "name": "Guard",
+                "detail": "Allowed method check rejects POST (or CSRF rejects it earlier)."
+              },
+              {
+                "name": "Respond",
+                "detail": "Return 405 when view guard is reached."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Implement routes and responses",
+        "steps": [
+          "Inspect the route order and named URLs.",
+          "Use Django reverse to build a detail URL.",
+          "Test a visible course, missing course and draft course.",
+          "Test allowed and rejected methods using the local test client."
+        ],
+        "expected": "Four route/status checks and an explanation of method restrictions.",
+        "challenge": "Add a read-only course-by-code route with a test for a malformed or unknown code."
+      },
+      "questions": [
+        {
+          "prompt": "What captures a slug parameter?",
+          "options": [
+            "Path converter",
+            "Template loop",
+            "Database migration"
+          ],
+          "answer": 0,
+          "explanation": "The converter extracts a matching part of the URL."
+        },
+        {
+          "prompt": "Which status represents missing visible data?",
+          "options": [
+            "200",
+            "404",
+            "302 always"
+          ],
+          "answer": 1,
+          "explanation": "404 denotes not found."
+        },
+        {
+          "prompt": "Should GET change database state?",
+          "options": [
+            "Yes",
+            "Only if convenient",
+            "No"
+          ],
+          "answer": 2,
+          "explanation": "GET is intended to be safe."
+        },
+        {
+          "prompt": "What builds paths from route names?",
+          "options": [
+            "migrate",
+            "reverse",
+            "makemigrations"
+          ],
+          "answer": 1,
+          "explanation": "reverse generates a URL from the named pattern."
+        }
+      ],
+      "competency": [
+        "Create named URL patterns.",
+        "Handle path parameters.",
+        "Return appropriate status codes.",
+        "Test methods and missing resources."
+      ],
+      "references": [
+        {
+          "label": "URL dispatcher",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/http/urls/"
+        },
+        {
+          "label": "Request and response objects",
+          "url": "https://docs.djangoproject.com/en/6.0/ref/request-response/"
+        },
+        {
+          "label": "View decorators",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/http/decorators/"
+        }
+      ],
+      "visual_model": {
+        "title": "HTTP routing explorer",
+        "instruction": "Select an illustrative request and inspect its handling. Standard test-client examples except explicitly labelled CSRF case.",
+        "cases": [
+          {
+            "label": "GET visible course",
+            "input": "GET /courses/BDE101/",
+            "headers": [
+              "Stage",
+              "Result"
+            ],
+            "rows": [
+              [
+                "URL match",
+                "course_detail"
+              ],
+              [
+                "Query",
+                "Published record found"
+              ],
+              [
+                "Response",
+                "200"
+              ]
+            ],
+            "result": "Visible detail rendered."
+          },
+          {
+            "label": "GET missing course",
+            "input": "GET /courses/MISSING/",
+            "headers": [
+              "Stage",
+              "Result"
+            ],
+            "rows": [
+              [
+                "URL match",
+                "course_detail"
+              ],
+              [
+                "Query",
+                "No visible record"
+              ],
+              [
+                "Response",
+                "404"
+              ]
+            ],
+            "result": "No resource found."
+          },
+          {
+            "label": "POST to read route",
+            "input": "POST /courses/BDE101/ (standard test client)",
+            "headers": [
+              "Stage",
+              "Result"
+            ],
+            "rows": [
+              [
+                "URL match",
+                "course_detail"
+              ],
+              [
+                "Method guard",
+                "Reject POST"
+              ],
+              [
+                "Response",
+                "405"
+              ]
+            ],
+            "result": "No database mutation."
+          },
+          {
+            "label": "Unsafe form without token",
+            "input": "POST /courses/new/ (CSRF enforced)",
+            "headers": [
+              "Stage",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Middleware",
+                "CSRF validation fails"
+              ],
+              [
+                "View",
+                "Not called"
+              ],
+              [
+                "Response",
+                "403"
+              ]
+            ],
+            "result": "Rejected before mutation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "03.05",
+      "title": "Django models and database migrations",
+      "slug": "django-models-and-database-migrations",
+      "minutes": 240,
+      "objectives": [
+        "Translate relational schema design into Django models.",
+        "Create and apply migrations deliberately.",
+        "Enforce relationship and domain constraints in models and the database."
+      ],
+      "sections": [
+        {
+          "title": "Model fields and database representation",
+          "paragraphs": [
+            "Django models are Python classes inheriting models.Model. Fields describe how values are represented: CharField for bounded text, SlugField for suitable URL identifiers, IntegerField or PositiveIntegerField for whole numbers, BooleanField for flags, DateField for dates and DecimalField for exact decimals. Django provides a primary key automatically unless another is declared. Null describes storage absence; blank concerns field validation. Choose field types from the domain."
+          ]
+        },
+        {
+          "title": "Relationships and integrity",
+          "paragraphs": [
+            "ForeignKey represents many-to-one, OneToOneField represents a unique one-to-one relationship, and ManyToManyField represents a many-to-many relation. The practice project uses an explicit Enrolment model with student and course foreign keys and a UniqueConstraint on the pair. PROTECT prevents deleting a referenced parent through Django's deletion mechanism. Course capacity must be positive; this does not itself enforce a maximum number of enrolments."
+          ]
+        },
+        {
+          "title": "Migration lifecycle",
+          "paragraphs": [
+            "A migration is a version-controlled description of changes to the schema or data. makemigrations generates changes by comparing models with tracked migration state; migrate applies pending migrations to the selected database. showmigrations shows the recorded application state; sqlmigrate shows SQL for a migration on the configured backend. Do not hand-edit a shared applied migration to silently rewrite history."
+          ]
+        },
+        {
+          "title": "Development workflow",
+          "paragraphs": [
+            "Change a model in a practice copy, generate a migration, review it, apply it and run tests. Commit model and migration together. A schema change can require data backfills or careful deployment planning; do not assume removing a column is harmless. Use appropriate backup and review processes in production."
+          ]
+        },
+        {
+          "title": "Model validation and database constraints",
+          "paragraphs": [
+            "Django's save() does not automatically call full_clean(). Application forms and explicit validation improve feedback, while database constraints guard against invalid data from any authorized writer. Distinguish expected integrity failures from other errors, and use atomic transactions when handling a constraint exception."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked models and migration",
+        "description": "Use the accompanying Module 03 practice project. Follow its setup README and inspect the named files or run the indicated command locally. Never use these tutorial settings on a production system.",
+        "format": "Python",
+        "code": "# catalog/models.py (excerpt)\nclass Course(models.Model):\n    code = models.SlugField(max_length=12, unique=True)\n    title = models.CharField(max_length=100)\n    capacity = models.PositiveIntegerField()\n    published = models.BooleanField(default=False)\n    class Meta:\n        constraints = [\n            models.CheckConstraint(\n                condition=models.Q(capacity__gte=1),\n                name=\"catalog_course_capacity_positive\"\n            )\n        ]\n\n# Terminal:\n# python manage.py makemigrations --check --dry-run\n# python manage.py migrate\n# python manage.py test catalog",
+        "expected_output": "No changes detected (tracked fixture migration matches models)\nMigrations apply successfully on a fresh database.\nInvalid zero capacity and duplicate enrolments are rejected in tests.",
+        "explanation": "The companion includes the full model, ordering, a student and enrolment model and a tracked initial migration. The check command verifies the migration corresponds to the complete models."
+      },
+      "visuals": [
+        {
+          "title": "Schema change workflow",
+          "caption": "Model changes and migration history must stay synchronized.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Model edit",
+              "detail": "Define intended field or constraint"
+            },
+            {
+              "label": "makemigrations",
+              "detail": "Generate migration artifact"
+            },
+            {
+              "label": "Review",
+              "detail": "Inspect operations and impact"
+            },
+            {
+              "label": "migrate",
+              "detail": "Apply to authorized practice database"
+            },
+            {
+              "label": "Test",
+              "detail": "Check schema and business behavior"
+            }
+          ]
+        },
+        {
+          "title": "Model-to-database mapping",
+          "caption": "Models represent relational structures learned in Module 02.",
+          "kind": "table",
+          "headers": [
+            "Model declaration",
+            "Database concept"
+          ],
+          "rows": [
+            [
+              "SlugField(unique=True)",
+              "Unique code"
+            ],
+            [
+              "PositiveIntegerField",
+              "Nonnegative integer"
+            ],
+            [
+              "CheckConstraint(capacity >= 1)",
+              "Domain rule"
+            ],
+            [
+              "ForeignKey",
+              "Related parent row"
+            ],
+            [
+              "UniqueConstraint(student, course)",
+              "Unique relationship pair"
+            ]
+          ]
+        },
+        {
+          "title": "Relationship diagram",
+          "caption": "The explicit junction model holds registration relationships.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "STUDENT (one)",
+              "detail": "Unique student_id"
+            },
+            {
+              "label": "ENROLMENT (many)",
+              "detail": "FK student + FK course; unique pair"
+            },
+            {
+              "label": "COURSE (one)",
+              "detail": "Unique course code; positive capacity"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional business case. Predict the outcome and follow the request or data flow. These are deterministic illustrations, not a live Django server.",
+        "scenarios": [
+          {
+            "label": "Education — duplicate enrolment",
+            "outcome": "The original relationship remains intact.",
+            "steps": [
+              {
+                "name": "Input",
+                "detail": "A repeated student-course pair is submitted."
+              },
+              {
+                "name": "Check",
+                "detail": "UniqueConstraint rejects the duplicate."
+              },
+              {
+                "name": "Handle",
+                "detail": "Return a clear rejection; roll back failed write."
+              }
+            ]
+          },
+          {
+            "label": "Retail — add a product attribute",
+            "outcome": "Model and migration are changed together.",
+            "steps": [
+              {
+                "name": "Design",
+                "detail": "Add a field based on a confirmed requirement."
+              },
+              {
+                "name": "Generate",
+                "detail": "Review the migration and any default/backfill."
+              },
+              {
+                "name": "Apply",
+                "detail": "Migrate practice database and test behavior."
+              }
+            ]
+          },
+          {
+            "label": "Logistics — referenced record deletion",
+            "outcome": "Protected related records block the deletion.",
+            "steps": [
+              {
+                "name": "Request",
+                "detail": "Attempt to remove a parent with linked shipment history."
+              },
+              {
+                "name": "Check",
+                "detail": "Protected relationship prevents ORM deletion."
+              },
+              {
+                "name": "Resolve",
+                "detail": "Use the appropriate lifecycle policy rather than deleting history."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Design and migrate models",
+        "steps": [
+          "Inspect Course, Student and Enrolment.",
+          "Run migration check, showmigrations and migrate.",
+          "In a separate practice copy, add an optional description field and generate a migration.",
+          "Review SQL and run tests before and after.",
+          "Test duplicate and invalid records."
+        ],
+        "expected": "Model and migration pair, constraint evidence and schema explanation.",
+        "challenge": "Design a department relationship and explain the deletion policy and migration impact."
+      },
+      "questions": [
+        {
+          "prompt": "What generates a migration file?",
+          "options": [
+            "makemigrations",
+            "migrate",
+            "runserver"
+          ],
+          "answer": 0,
+          "explanation": "makemigrations compares model and tracked migration state."
+        },
+        {
+          "prompt": "Which applies pending migrations?",
+          "options": [
+            "startapp",
+            "migrate",
+            "reverse"
+          ],
+          "answer": 1,
+          "explanation": "migrate changes the selected database."
+        },
+        {
+          "prompt": "Does save() automatically call full_clean()?",
+          "options": [
+            "Always",
+            "Only for PostgreSQL",
+            "No"
+          ],
+          "answer": 2,
+          "explanation": "Model save does not automatically perform full validation."
+        },
+        {
+          "prompt": "Which rule prevents duplicate student-course pairs?",
+          "options": [
+            "Template filter",
+            "UniqueConstraint",
+            "URL converter"
+          ],
+          "answer": 1,
+          "explanation": "A database unique constraint guards duplicate relationships."
+        }
+      ],
+      "competency": [
+        "Map model fields to data requirements.",
+        "Define relationships and constraints.",
+        "Generate, inspect and apply migrations.",
+        "Test rejected invalid records."
+      ],
+      "references": [
+        {
+          "label": "Models",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/db/models/"
+        },
+        {
+          "label": "Migrations",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/migrations/"
+        },
+        {
+          "label": "Constraints",
+          "url": "https://docs.djangoproject.com/en/6.0/ref/models/constraints/"
+        }
+      ],
+      "visual_model": {
+        "title": "Migration lifecycle explorer",
+        "instruction": "Choose a practice model change to understand the required migration action.",
+        "cases": [
+          {
+            "label": "Add optional description",
+            "input": "Add blank=True text field with suitable default/backfill.",
+            "headers": [
+              "Stage",
+              "Action"
+            ],
+            "rows": [
+              [
+                "Model",
+                "Declare field"
+              ],
+              [
+                "Migration",
+                "Review generated AddField"
+              ],
+              [
+                "Database",
+                "Apply and test existing records"
+              ]
+            ],
+            "result": "New schema and migration stay synchronized."
+          },
+          {
+            "label": "Add uniqueness rule",
+            "input": "Require unique course codes.",
+            "headers": [
+              "Stage",
+              "Action"
+            ],
+            "rows": [
+              [
+                "Data",
+                "Check existing duplicates"
+              ],
+              [
+                "Migration",
+                "Review constraint operation"
+              ],
+              [
+                "Database",
+                "Apply only to valid data"
+              ]
+            ],
+            "result": "Existing conflicting records must be resolved before applying."
+          },
+          {
+            "label": "No model changes",
+            "input": "Run makemigrations --check --dry-run",
+            "headers": [
+              "Stage",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Tracked state",
+                "Matches models"
+              ],
+              [
+                "Output",
+                "No changes detected"
+              ]
+            ],
+            "result": "No new migration required."
+          }
+        ]
+      }
+    },
+    {
+      "id": "03.06",
+      "title": "Django ORM and database queries",
+      "slug": "django-orm-and-database-queries",
+      "minutes": 240,
+      "objectives": [
+        "Use QuerySets for CRUD, filters, ordering and aggregation.",
+        "Distinguish get(), filter(), exists() and evaluation.",
+        "Understand relationship lookups and query count trade-offs."
+      ],
+      "sections": [
+        {
+          "title": "ORM purpose",
+          "paragraphs": [
+            "The object-relational mapper translates many Python model operations into SQL against the configured database. It provides reusable model managers and QuerySets. Course.objects.all() represents all courses; filter(published=True) narrows rows; order_by('code') defines ordering. QuerySets are often lazy until evaluated. Not every ORM expression is free, and the exact SQL depends on the database."
+          ]
+        },
+        {
+          "title": "Create, retrieve, update and delete",
+          "paragraphs": [
+            "objects.create() writes and returns a model instance. get() expects exactly one result and may raise DoesNotExist or MultipleObjectsReturned; filter() returns a QuerySet that can be empty. instance.save() persists instance changes; QuerySet.update() performs bulk SQL updates and does not call each model's save method. delete() can remove multiple records and must be carefully scoped. Use constraints and transactions for integrity."
+          ]
+        },
+        {
+          "title": "Lookups and related data",
+          "paragraphs": [
+            "Use field lookups such as title__icontains and capacity__gte, and related field traversal such as course__code on Enrolment. Use select_related for appropriate single-valued relationships and prefetch_related for multi-valued relationships to reduce repeated queries. Avoid the N+1 pattern by measuring queries rather than assuming a particular optimization."
+          ]
+        },
+        {
+          "title": "Aggregation and reporting",
+          "paragraphs": [
+            "annotate(registrations=Count('enrolment')) produces a per-course count. The practice report includes zero-enrolment courses, and uses order_by for deterministic results. aggregate calculates a summary across a QuerySet. values_list retrieves selected values; exists checks existence without unnecessarily materializing all records."
+          ]
+        },
+        {
+          "title": "Safety and efficiency",
+          "paragraphs": [
+            "Use ORM parameterized expressions instead of constructing raw SQL from untrusted input. Authorization is still necessary: a QuerySet can retrieve private records if not restricted. Keep read-only queries narrow, use pagination for large lists, and evaluate actual performance. Avoid unconditional bulk updates or deletes on real data."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked ORM query report",
+        "description": "Use the accompanying Module 03 practice project. Follow its setup README and inspect the named files or run the indicated command locally. Never use these tutorial settings on a production system.",
+        "format": "Python",
+        "code": "# catalog/services.py\nfrom django.db.models import Count\nfrom .models import Course\n\ndef published_courses():\n    return Course.objects.filter(published=True).order_by(\"code\")\n\ndef enrolment_report():\n    return Course.objects.annotate(\n        registrations=Count(\"enrolment\")\n    ).order_by(\"code\")\n\n# In terminal, after migrate and seed_demo:\n# python manage.py shell -c \"from catalog.services import enrolment_report; print(list(enrolment_report().values_list('code','registrations')))\"",
+        "expected_output": "[('BDE101', 1), ('DRAFT', 0), ('DVE101', 0)]",
+        "explanation": "The internal practice report includes all courses and counts linked enrolments. The public list uses a different, restricted published_courses() QuerySet. Run on a fresh seeded database to reproduce these results."
+      },
+      "visuals": [
+        {
+          "title": "QuerySet pipeline",
+          "caption": "Query construction and evaluation are distinct.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Manager",
+              "detail": "Course.objects"
+            },
+            {
+              "label": "Filter",
+              "detail": "published=True"
+            },
+            {
+              "label": "Order",
+              "detail": "order_by('code')"
+            },
+            {
+              "label": "Evaluate",
+              "detail": "list(), iteration or rendering"
+            },
+            {
+              "label": "Result",
+              "detail": "BDE101 and DVE101"
+            }
+          ]
+        },
+        {
+          "title": "Common ORM operations",
+          "caption": "These are common translations, not exact SQL for every backend.",
+          "kind": "table",
+          "headers": [
+            "ORM",
+            "SQL concept"
+          ],
+          "rows": [
+            [
+              "filter(published=True)",
+              "WHERE"
+            ],
+            [
+              "order_by('code')",
+              "ORDER BY"
+            ],
+            [
+              "create(...)",
+              "INSERT"
+            ],
+            [
+              "update(...)",
+              "UPDATE"
+            ],
+            [
+              "annotate(Count(...))",
+              "GROUP BY + aggregate"
+            ]
+          ]
+        },
+        {
+          "title": "Report result",
+          "caption": "Count related records while preserving zero counts.",
+          "kind": "table",
+          "headers": [
+            "Course",
+            "Registrations"
+          ],
+          "rows": [
+            [
+              "BDE101",
+              "1"
+            ],
+            [
+              "DRAFT",
+              "0"
+            ],
+            [
+              "DVE101",
+              "0"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional business case. Predict the outcome and follow the request or data flow. These are deterministic illustrations, not a live Django server.",
+        "scenarios": [
+          {
+            "label": "Education — public catalogue",
+            "outcome": "Only published rows and columns are presented.",
+            "steps": [
+              {
+                "name": "Query",
+                "detail": "Filter Course by published=True."
+              },
+              {
+                "name": "Order",
+                "detail": "Sort by code."
+              },
+              {
+                "name": "Evaluate",
+                "detail": "Render visible results."
+              }
+            ]
+          },
+          {
+            "label": "Retail — product search",
+            "outcome": "The application uses a bounded, parameterized query.",
+            "steps": [
+              {
+                "name": "Input",
+                "detail": "Customer searches for a term."
+              },
+              {
+                "name": "Filter",
+                "detail": "Apply validated ORM lookup and visibility rules."
+              },
+              {
+                "name": "Return",
+                "detail": "Paginate or limit results; no raw SQL concatenation."
+              }
+            ]
+          },
+          {
+            "label": "Logistics — related-record report",
+            "outcome": "Measure repeated queries and choose relation loading intentionally.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "Listing shipments repeatedly loads each related record."
+              },
+              {
+                "name": "Investigate",
+                "detail": "Check query count and relationship shape."
+              },
+              {
+                "name": "Optimize",
+                "detail": "Use suitable select_related or prefetch_related and retest."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Build ORM queries",
+        "steps": [
+          "Run seed_demo in the practice database.",
+          "Use manage.py shell to filter and order the courses.",
+          "Create a fictional unpublished course, retrieve and update it in a disposable copy.",
+          "Run enrolment_report and verify zero counts.",
+          "Use a scoped query and explain potential query evaluation."
+        ],
+        "expected": "Query scripts or shell transcript with verified result rows.",
+        "challenge": "Compare query counts for an enrolment list with and without select_related('course')."
+      },
+      "questions": [
+        {
+          "prompt": "What can filter() return?",
+          "options": [
+            "An empty QuerySet",
+            "Always one row",
+            "Only a string"
+          ],
+          "answer": 0,
+          "explanation": "A QuerySet can represent zero or more records."
+        },
+        {
+          "prompt": "When is a lazy QuerySet commonly evaluated?",
+          "options": [
+            "On every filter construction",
+            "When iterated or converted to a list",
+            "Never"
+          ],
+          "answer": 1,
+          "explanation": "Iteration or materialization typically triggers execution."
+        },
+        {
+          "prompt": "Which operation may fail if multiple rows match?",
+          "options": [
+            "filter()",
+            "order_by()",
+            "get()"
+          ],
+          "answer": 2,
+          "explanation": "get expects exactly one row."
+        },
+        {
+          "prompt": "Which function counts related records per course?",
+          "options": [
+            "reverse",
+            "Count via annotate",
+            "render"
+          ],
+          "answer": 1,
+          "explanation": "Aggregation summarizes related records."
+        }
+      ],
+      "competency": [
+        "Use QuerySets and lookups.",
+        "Perform scoped CRUD operations.",
+        "Generate aggregate reports.",
+        "Explain evaluation and query count."
+      ],
+      "references": [
+        {
+          "label": "Making queries",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/db/queries/"
+        },
+        {
+          "label": "QuerySet API",
+          "url": "https://docs.djangoproject.com/en/6.0/ref/models/querysets/"
+        },
+        {
+          "label": "Aggregation",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/db/aggregation/"
+        }
+      ],
+      "visual_model": {
+        "title": "ORM result explorer",
+        "instruction": "Compare deterministic results from the fresh synthetic seed dataset.",
+        "cases": [
+          {
+            "label": "Published courses",
+            "input": "Course.objects.filter(published=True).order_by('code')",
+            "headers": [
+              "Code",
+              "Title"
+            ],
+            "rows": [
+              [
+                "BDE101",
+                "Backend Foundations"
+              ],
+              [
+                "DVE101",
+                "DevOps Foundations"
+              ]
+            ],
+            "result": "2 published results."
+          },
+          {
+            "label": "Capacity >= 25",
+            "input": "Course.objects.filter(capacity__gte=25).order_by('code')",
+            "headers": [
+              "Code",
+              "Capacity"
+            ],
+            "rows": [
+              [
+                "BDE101",
+                "30"
+              ]
+            ],
+            "result": "1 matching result."
+          },
+          {
+            "label": "Registration report",
+            "input": "Course.objects.annotate(registrations=Count('enrolment')).order_by('code')",
+            "headers": [
+              "Code",
+              "Registrations"
+            ],
+            "rows": [
+              [
+                "BDE101",
+                "1"
+              ],
+              [
+                "DRAFT",
+                "0"
+              ],
+              [
+                "DVE101",
+                "0"
+              ]
+            ],
+            "result": "3 groups, including zero-enrolment courses."
+          }
+        ]
+      }
+    },
+    {
+      "id": "03.07",
+      "title": "Forms, validation, templates and administration",
+      "slug": "django-forms-validation-templates-administration",
+      "minutes": 240,
+      "objectives": [
+        "Use Django Forms and ModelForms to validate submitted data.",
+        "Render forms with CSRF protection and appropriate error states.",
+        "Configure staff-only creation and administration with least privilege."
+      ],
+      "sections": [
+        {
+          "title": "Forms and validation",
+          "paragraphs": [
+            "A form describes expected fields, input conversions, validation rules and error messages. A bound form receives request.POST; an unbound form is used for initial display. is_valid() performs validation; cleaned_data contains converted validated values after success. ModelForm derives fields from a model, but explicitly list permitted fields rather than exposing every model field."
+          ]
+        },
+        {
+          "title": "POST workflow",
+          "paragraphs": [
+            "GET normally displays the form; POST submits data. On invalid POST, redisplay the bound form with its errors and do not save. On a valid authorized POST, save and redirect (Post/Redirect/Get) to reduce accidental resubmissions. Database uniqueness and constraints remain essential because validation can race with another concurrent write. Production code should handle expected integrity failures gracefully."
+          ]
+        },
+        {
+          "title": "CSRF and access controls",
+          "paragraphs": [
+            "A server-rendered form uses {% csrf_token %} inside a POST form, with the CSRF middleware enabled. CSRF protection is not authentication or authorization. The companion form is staff-only using staff_member_required. This is a simplified tutorial boundary; production applications should check explicit model permissions, ownership and organization scope. Do not make draft courses public merely because a user submits a form."
+          ]
+        },
+        {
+          "title": "Templates and form errors",
+          "paragraphs": [
+            "A template can render fields with form.as_p for a basic practice page or use explicit labels and errors for accessible layouts. Bind forms to the submitted data to preserve input on errors, and avoid manually rendering untrusted HTML. The fixture creates courses as drafts with only code, title and capacity exposed."
+          ]
+        },
+        {
+          "title": "Django administration",
+          "paragraphs": [
+            "Django admin is an authenticated staff management interface backed by model permissions. Register models and configure list_display, list_filter and search_fields to help authorized staff manage data. The admin is not a general public interface. Create a local staff user only in the practice environment; do not share passwords or elevate users unnecessarily."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked staff-only course form",
+        "description": "Use the accompanying Module 03 practice project. Follow its setup README and inspect the named files or run the indicated command locally. Never use these tutorial settings on a production system.",
+        "format": "Python + HTML",
+        "code": "# catalog/forms.py\nclass CourseForm(forms.ModelForm):\n    capacity = forms.IntegerField(min_value=1)\n    class Meta:\n        model = Course\n        fields = [\"code\", \"title\", \"capacity\"]\n\n# catalog/views.py\n@staff_member_required\n@require_http_methods([\"GET\", \"POST\"])\ndef course_create(request):\n    form = CourseForm(request.POST if request.method == \"POST\" else None)\n    if request.method == \"POST\" and form.is_valid():\n        form.save()\n        return redirect(\"catalog:course_list\")\n    return render(request, \"catalog/course_form.html\", {\"form\": form})\n\n<!-- template -->\n<form method=\"post\">{% csrf_token %}{{ form.as_p }}\n<button type=\"submit\">Save draft</button></form>",
+        "expected_output": "Valid authorized POST → 302 redirect; course saved as unpublished\nInvalid capacity → form displays error; no row saved\nAnonymous POST → login redirect in standard test client\nMissing CSRF token with enforcement → 403",
+        "explanation": "The complete form and view are in the companion project. Valid input alone is insufficient: staff access and CSRF protection are distinct checks. The database also enforces capacity and uniqueness."
+      },
+      "visuals": [
+        {
+          "title": "Form processing flow",
+          "caption": "Validation is performed before a successful authorized save.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "GET",
+              "detail": "Display initial form"
+            },
+            {
+              "label": "POST",
+              "detail": "Bind submitted values"
+            },
+            {
+              "label": "Authorize + validate",
+              "detail": "Reject unauthorized/invalid input"
+            },
+            {
+              "label": "Save",
+              "detail": "Write permitted fields; default draft"
+            },
+            {
+              "label": "Redirect",
+              "detail": "Return to course list"
+            }
+          ]
+        },
+        {
+          "title": "Validation layers",
+          "caption": "Each layer solves a different problem.",
+          "kind": "table",
+          "headers": [
+            "Layer",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Method guard",
+              "GET/POST only"
+            ],
+            [
+              "Authentication/access",
+              "Staff-only tutorial route"
+            ],
+            [
+              "CSRF",
+              "Reject required missing token"
+            ],
+            [
+              "Form",
+              "Capacity >= 1, required fields"
+            ],
+            [
+              "Database",
+              "Unique code, positive capacity"
+            ]
+          ]
+        },
+        {
+          "title": "Admin interface responsibilities",
+          "caption": "Registered models can be managed by appropriately permitted staff.",
+          "kind": "table",
+          "headers": [
+            "Admin feature",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "list_display",
+              "Show selected columns"
+            ],
+            [
+              "search_fields",
+              "Find relevant records"
+            ],
+            [
+              "list_filter",
+              "Filter published status"
+            ],
+            [
+              "Model permissions",
+              "Control permitted actions"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional business case. Predict the outcome and follow the request or data flow. These are deterministic illustrations, not a live Django server.",
+        "scenarios": [
+          {
+            "label": "Education — invalid course capacity",
+            "outcome": "The bound form displays an error and no new row is stored.",
+            "steps": [
+              {
+                "name": "Submit",
+                "detail": "Staff sends capacity 0."
+              },
+              {
+                "name": "Validate",
+                "detail": "IntegerField minimum rejects value."
+              },
+              {
+                "name": "Respond",
+                "detail": "Redisplay form without saving."
+              }
+            ]
+          },
+          {
+            "label": "Retail — draft product creation",
+            "outcome": "A newly created draft is not visible to customers.",
+            "steps": [
+              {
+                "name": "Submit",
+                "detail": "Authorized staff sends permitted fields."
+              },
+              {
+                "name": "Save",
+                "detail": "Valid form persists record with draft defaults."
+              },
+              {
+                "name": "Redirect",
+                "detail": "Return to listing; public filter excludes draft."
+              }
+            ]
+          },
+          {
+            "label": "Software agency — unauthorized management",
+            "outcome": "A public user cannot use a staff creation route.",
+            "steps": [
+              {
+                "name": "Request",
+                "detail": "Anonymous caller submits data."
+              },
+              {
+                "name": "Check",
+                "detail": "CSRF and authentication/access controls evaluate."
+              },
+              {
+                "name": "Reject",
+                "detail": "Return appropriate rejection or login redirect; no record created."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Create and validate a form",
+        "steps": [
+          "Inspect CourseForm, course_create and the template.",
+          "Create a local admin user and sign in locally.",
+          "Submit valid draft, duplicate code and capacity zero.",
+          "Verify invalid data does not save and the public list excludes drafts.",
+          "Run automated access and CSRF tests."
+        ],
+        "expected": "Form workflow, recorded error outcomes and successful valid draft.",
+        "challenge": "Add a read-only list for authorized administrators and explain why staff status alone is insufficient for multi-tenant permissions."
+      },
+      "questions": [
+        {
+          "prompt": "What validates submitted form data?",
+          "options": [
+            "is_valid()",
+            "render() only",
+            "reverse()"
+          ],
+          "answer": 0,
+          "explanation": "is_valid runs field and form validation."
+        },
+        {
+          "prompt": "What follows a successful authorized POST?",
+          "options": [
+            "Always display raw data",
+            "Often redirect",
+            "Delete all records"
+          ],
+          "answer": 1,
+          "explanation": "Redirect supports Post/Redirect/Get."
+        },
+        {
+          "prompt": "Is CSRF protection equivalent to authorization?",
+          "options": [
+            "Yes",
+            "Only for staff",
+            "No"
+          ],
+          "answer": 2,
+          "explanation": "They are different security controls."
+        },
+        {
+          "prompt": "Why explicitly list ModelForm fields?",
+          "options": [
+            "To disable validation",
+            "To restrict editable fields",
+            "To make routes slower"
+          ],
+          "answer": 1,
+          "explanation": "A form should expose only permitted fields."
+        }
+      ],
+      "competency": [
+        "Build and validate a ModelForm.",
+        "Render errors and CSRF token.",
+        "Apply an appropriate access boundary.",
+        "Configure admin and explain its role."
+      ],
+      "references": [
+        {
+          "label": "Working with forms",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/forms/"
+        },
+        {
+          "label": "ModelForms",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/forms/modelforms/"
+        },
+        {
+          "label": "Django admin",
+          "url": "https://docs.djangoproject.com/en/6.0/ref/contrib/admin/"
+        },
+        {
+          "label": "CSRF",
+          "url": "https://docs.djangoproject.com/en/6.0/ref/csrf/"
+        }
+      ],
+      "visual_model": {
+        "title": "Form validation explorer",
+        "instruction": "Each independent case starts with BDE101 already present; a fictional staff member creates drafts.",
+        "cases": [
+          {
+            "label": "Valid staff submission",
+            "input": "FED101, Frontend, capacity 10; CSRF passes",
+            "headers": [
+              "Check",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Staff",
+                "Allowed"
+              ],
+              [
+                "Form",
+                "Valid"
+              ],
+              [
+                "Persistence",
+                "Draft saved"
+              ],
+              [
+                "HTTP",
+                "302"
+              ]
+            ],
+            "result": "New course saved unpublished."
+          },
+          {
+            "label": "Invalid capacity",
+            "input": "FED101, Frontend, capacity 0",
+            "headers": [
+              "Check",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Staff",
+                "Allowed"
+              ],
+              [
+                "Form",
+                "Error"
+              ],
+              [
+                "Persistence",
+                "No write"
+              ],
+              [
+                "HTTP",
+                "200 form redisplay"
+              ]
+            ],
+            "result": "Validation error; no row created."
+          },
+          {
+            "label": "Duplicate code",
+            "input": "BDE101 already exists",
+            "headers": [
+              "Check",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Staff",
+                "Allowed"
+              ],
+              [
+                "Form",
+                "Unique code error"
+              ],
+              [
+                "Persistence",
+                "No write"
+              ]
+            ],
+            "result": "Existing record preserved."
+          },
+          {
+            "label": "Anonymous submission",
+            "input": "POST to staff route in standard test client",
+            "headers": [
+              "Check",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Staff",
+                "Not authorized"
+              ],
+              [
+                "Persistence",
+                "No write"
+              ],
+              [
+                "HTTP",
+                "302 login redirect"
+              ]
+            ],
+            "result": "Authentication/access boundary prevents the write."
+          }
+        ]
+      }
+    },
+    {
+      "id": "03.08",
+      "title": "Middleware, application organization and reusable components",
+      "slug": "django-middleware-application-organization",
+      "minutes": 180,
+      "objectives": [
+        "Trace middleware order and request/response handling.",
+        "Separate models, views, forms, services and templates by responsibility.",
+        "Create a reusable component and test its behavior."
+      ],
+      "sections": [
+        {
+          "title": "Middleware",
+          "paragraphs": [
+            "Middleware wraps Django's request-response handling. A middleware factory receives get_response and returns a callable. Request processing proceeds in configured order; responses return in reverse order through middleware that was entered. Middleware may return early, for example when a request fails a security check. Order matters, especially session and authentication middleware."
+          ]
+        },
+        {
+          "title": "Reusable cross-cutting behavior",
+          "paragraphs": [
+            "Middleware is appropriate for cross-request concerns such as a response header, request correlation or consistent logging with sensitive fields excluded. It is not a substitute for resource-level permission checks or business validation. The companion adds a harmless X-BDE101-Demo marker for learning, not a security guarantee. Production code should rely on deliberate secure configuration and tests."
+          ]
+        },
+        {
+          "title": "Separation of concerns",
+          "paragraphs": [
+            "Keep URLconf focused on route mapping, views on request handling, forms on input validation, models on data rules, services on reusable business or query logic and templates on presentation. A published_courses() service can be reused by list and detail views. Avoid unnecessary layers for trivial code, circular imports and duplicating the same filter or rule in several places."
+          ]
+        },
+        {
+          "title": "Reusable project workflow",
+          "paragraphs": [
+            "Group related functionality into apps with clear responsibilities, use named routes and reusable templates, and keep configuration in the project. Track migration and code changes together, add boundary tests for each feature and document setup. Static demo assets are not a production deployment configuration."
+          ]
+        },
+        {
+          "title": "Industry maintenance",
+          "paragraphs": [
+            "A growing retail backend benefits from a shared visible-products query; a learning platform uses a common header and consistent template base; logistics may need request correlation without logging private addresses or credentials. Evaluate what belongs in middleware, business logic or view-specific guards. Tests should cover intended outcomes and failure paths."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked reusable middleware",
+        "description": "Use the accompanying Module 03 practice project. Follow its setup README and inspect the named files or run the indicated command locally. Never use these tutorial settings on a production system.",
+        "format": "Python",
+        "code": "class DemoHeaderMiddleware:\n    \"\"\"A local learning marker, not an authentication or security control.\"\"\"\n\n    def __init__(self, get_response):\n        self.get_response = get_response\n\n    def __call__(self, request):\n        response = self.get_response(request)\n        response[\"X-BDE101-Demo\"] = \"module03\"\n        return response\n\n# academy/settings.py includes 'catalog.middleware.DemoHeaderMiddleware'\n# catalog/services.py includes the reusable published_courses() query.",
+        "expected_output": "GET /health/ → 200\nX-BDE101-Demo: module03\nPOST /health/ → 405 in standard test client",
+        "explanation": "The middleware calls the next handler and adds a simple response header. It does not alter application authorization or record data."
+      },
+      "visuals": [
+        {
+          "title": "Middleware chain",
+          "caption": "Requests flow in configured order; responses pass back through entered components.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Incoming request",
+              "detail": "Security and outer middleware"
+            },
+            {
+              "label": "Request processing",
+              "detail": "Sessions, CSRF and authentication as applicable"
+            },
+            {
+              "label": "URL / view",
+              "detail": "Handle request if allowed"
+            },
+            {
+              "label": "Response processing",
+              "detail": "Return through entered middleware in reverse order"
+            },
+            {
+              "label": "Client",
+              "detail": "Receives status, headers and body"
+            }
+          ]
+        },
+        {
+          "title": "Component responsibility map",
+          "caption": "Choose the narrowest reusable component.",
+          "kind": "table",
+          "headers": [
+            "Concern",
+            "Component"
+          ],
+          "rows": [
+            [
+              "Map path",
+              "urls.py"
+            ],
+            [
+              "Validate form",
+              "forms.py"
+            ],
+            [
+              "Data constraints",
+              "models.py"
+            ],
+            [
+              "Shared public query",
+              "services.py"
+            ],
+            [
+              "HTML layout",
+              "templates/base.html"
+            ],
+            [
+              "Cross-request marker",
+              "middleware.py"
+            ]
+          ]
+        },
+        {
+          "title": "Change impact analysis",
+          "caption": "A test verifies the component at the right boundary.",
+          "kind": "table",
+          "headers": [
+            "Change",
+            "Expected test"
+          ],
+          "rows": [
+            [
+              "Add route",
+              "URL dispatch / 404"
+            ],
+            [
+              "Change model",
+              "Migration + constraint"
+            ],
+            [
+              "Change shared filter",
+              "List and detail visibility"
+            ],
+            [
+              "Add middleware",
+              "Response header and status"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional business case. Predict the outcome and follow the request or data flow. These are deterministic illustrations, not a live Django server.",
+        "scenarios": [
+          {
+            "label": "Education — shared visibility rule",
+            "outcome": "One reusable query consistently excludes drafts.",
+            "steps": [
+              {
+                "name": "Identify",
+                "detail": "Both list and detail views need published courses."
+              },
+              {
+                "name": "Extract",
+                "detail": "Use published_courses() from services.py."
+              },
+              {
+                "name": "Test",
+                "detail": "Both endpoints exclude hidden records."
+              }
+            ]
+          },
+          {
+            "label": "Retail — response tracing",
+            "outcome": "A cross-request header is added without exposing customer details.",
+            "steps": [
+              {
+                "name": "Design",
+                "detail": "Select a non-sensitive diagnostic marker."
+              },
+              {
+                "name": "Implement",
+                "detail": "Middleware surrounds the request."
+              },
+              {
+                "name": "Verify",
+                "detail": "Header present while original status remains correct."
+              }
+            ]
+          },
+          {
+            "label": "Logistics — authorization placement",
+            "outcome": "Middleware and view permissions complement one another.",
+            "steps": [
+              {
+                "name": "Requirement",
+                "detail": "Authorized dispatcher may access only assigned records."
+              },
+              {
+                "name": "Design",
+                "detail": "Use authentication middleware, then resource-level scoped query."
+              },
+              {
+                "name": "Test",
+                "detail": "An unassigned record is not exposed."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Organize a reusable feature",
+        "steps": [
+          "Inspect the catalog project structure.",
+          "Trace middleware ordering and add a harmless local header in a practice copy.",
+          "Move a repeated query to a service function.",
+          "Test list, detail, method guard and response header.",
+          "Explain what should remain in view-specific authorization."
+        ],
+        "expected": "A diagram, reusable service and passing response tests.",
+        "challenge": "Split a hypothetical inventory backend into apps and describe boundaries without prematurely adding microservices."
+      },
+      "questions": [
+        {
+          "prompt": "Which order do responses usually traverse entered middleware?",
+          "options": [
+            "Reverse order",
+            "Always alphabetical",
+            "No middleware"
+          ],
+          "answer": 0,
+          "explanation": "Middleware wraps the inner handling."
+        },
+        {
+          "prompt": "Where should a reusable publication query live?",
+          "options": [
+            "Template comments",
+            "A shared query/service component",
+            "A random URL string"
+          ],
+          "answer": 1,
+          "explanation": "A reusable query gives consistent business filtering."
+        },
+        {
+          "prompt": "Can a diagnostic response header enforce access?",
+          "options": [
+            "Always",
+            "Only with a database",
+            "No"
+          ],
+          "answer": 2,
+          "explanation": "It does not authorize resources."
+        },
+        {
+          "prompt": "Which test verifies middleware?",
+          "options": [
+            "Only checking filename",
+            "Checking expected response header and status",
+            "Only running migrations"
+          ],
+          "answer": 1,
+          "explanation": "Behavioral response tests verify the feature."
+        }
+      ],
+      "competency": [
+        "Trace middleware order.",
+        "Organize application components.",
+        "Reuse query and template behavior.",
+        "Test response behavior and failure paths."
+      ],
+      "references": [
+        {
+          "label": "Middleware",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/http/middleware/"
+        },
+        {
+          "label": "Testing Django",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/testing/overview/"
+        },
+        {
+          "label": "Applications",
+          "url": "https://docs.djangoproject.com/en/6.0/ref/applications/"
+        }
+      ],
+      "visual_model": {
+        "title": "Middleware and organization explorer",
+        "instruction": "Compare normal handling, a rejected request and shared visibility behavior.",
+        "cases": [
+          {
+            "label": "Health GET",
+            "input": "GET /health/",
+            "headers": [
+              "Stage",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Middleware",
+                "Pass request inward"
+              ],
+              [
+                "View",
+                "200 plain text"
+              ],
+              [
+                "Return",
+                "Demo header added"
+              ]
+            ],
+            "result": "200 with X-BDE101-Demo: module03."
+          },
+          {
+            "label": "Read-only POST",
+            "input": "POST /health/ in standard test client",
+            "headers": [
+              "Stage",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Middleware",
+                "Pass request inward"
+              ],
+              [
+                "Method guard",
+                "405"
+              ],
+              [
+                "Return",
+                "Demo header added"
+              ]
+            ],
+            "result": "405 remains a rejection."
+          },
+          {
+            "label": "Draft detail",
+            "input": "GET /courses/DRAFT/",
+            "headers": [
+              "Stage",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Middleware",
+                "Pass request inward"
+              ],
+              [
+                "View + service",
+                "Published query excludes draft"
+              ],
+              [
+                "Return",
+                "404 plus demo header"
+              ]
+            ],
+            "result": "A header cannot override resource visibility."
+          }
+        ]
+      }
+    }
+  ],
+  "project": {
+    "title": "Learning management backend",
+    "description": "Build a local Django learning management backend using a dedicated PostgreSQL practice database and fictional student/course data. The supplied SQLite catalogue is a tested teaching starting point, not the completed project. Submission and formal grading are not active.",
+    "deliverables": [
+      "A Django project with documented apps, environment configuration, named URLs and reusable templates; no real credentials or learner data.",
+      "PostgreSQL schema with Course, Student, Enrolment and at least one additional domain entity, tracked migrations and appropriate keys and constraints.",
+      "Read-only public catalogue and detail pages with publication/visibility rules; staff-only management forms with explicit permitted fields and server-side validation.",
+      "ORM reports covering filtered results, related data and registrations including zero counts.",
+      "A reusable service or query component and a simple non-sensitive middleware behavior, with documented responsibilities.",
+      "Automated tests for routes, 404 and method handling, invalid and duplicate data, model constraints, visibility, authorization boundary and CSRF; a README with reproducible setup and sample output."
+    ],
+    "review": [
+      "Can a peer reproduce the local environment without real passwords or copied virtual environments?",
+      "Are model changes accompanied by reviewed migration history?",
+      "Do public queries exclude drafts and form writes require an appropriate access boundary?",
+      "Can the learner explain MVT, middleware ordering, form validation and ORM queries?",
+      "Do tests demonstrate rejected invalid inputs, missing records, unauthorized writes and correct reporting?",
+      "Are SQLite teaching examples distinguished from the learner's PostgreSQL implementation, and is production deployment explicitly out of scope?"
+    ]
+  }
+}

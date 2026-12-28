@@ -1,0 +1,7 @@
+{% extends "catalog/base.html" %}
+{% block title %}{{ course.title }}{% endblock %}
+{% block content %}
+<h1>{{ course.title }}</h1>
+<p>Course code: {{ course.code }}</p>
+<p>Capacity: {{ course.capacity }}</p>
+{% endblock %}
