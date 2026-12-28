@@ -1,0 +1,8 @@
+{% extends "catalog/base.html" %}
+{% block title %}Available courses{% endblock %}
+{% block content %}
+<h1>Available courses</h1>
+<ul>{% for course in courses %}
+<li><a href="{% url 'catalog:course_detail' course.code %}">{{ course.code }} — {{ course.title }}</a></li>
+{% empty %}<li>No published courses.</li>{% endfor %}</ul>
+{% endblock %}
