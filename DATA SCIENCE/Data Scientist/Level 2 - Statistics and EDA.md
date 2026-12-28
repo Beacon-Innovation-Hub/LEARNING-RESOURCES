@@ -10,7 +10,7 @@ This TXT file contains GitHub Markdown source. Copy the contents into a .md file
 
 [← Back to Data Scientist Roadmap](README.md)
 
-**DS201 V1.6 teaching preview:** [Module 00 — Introduction to Statistical Investigations](DS201_V1.0_Module_00.md), [Module 01 — Descriptive Statistics](DS201_V1.1_Module_01.md), [Module 02 — Sampling & Statistical Inference](DS201_V1.2_Module_02.md), [Module 03 — Hypothesis Testing](DS201_V1.3_Module_03.md), [Module 04 — Experimental Design & A/B Testing](DS201_V1.4_Module_04.md), [Module 05 — Econometrics Foundations](DS201_V1.5_Module_05.md), and [Module 06 — Exploratory Data Analysis](DS201_V1.6_Module_06.md). Fifty-five lessons, public self-checks and fifty-four planned laboratories. [Synthetic EDA project dataset (CSV)](ds201_module06_projects.csv). Protected assessment and DS101 progression enforcement are separate implementation work.
+**DS201 V1.7 teaching preview:** [Module 00 — Introduction to Statistical Investigations](DS201_V1.0_Module_00.md), [Module 01 — Descriptive Statistics](DS201_V1.1_Module_01.md), [Module 02 — Sampling & Statistical Inference](DS201_V1.2_Module_02.md), [Module 03 — Hypothesis Testing](DS201_V1.3_Module_03.md), [Module 04 — Experimental Design & A/B Testing](DS201_V1.4_Module_04.md), [Module 05 — Econometrics Foundations](DS201_V1.5_Module_05.md), [Module 06 — Exploratory Data Analysis](DS201_V1.6_Module_06.md), and [Module 07 — Statistical Communication](DS201_V1.7_Module_07.md). Sixty-two lessons, public self-checks and sixty-one planned laboratories. [Synthetic EDA project dataset (CSV)](ds201_module06_projects.csv). Protected assessment and DS101 progression enforcement are separate implementation work.
 
 ------------------------------------------------------------------------
 
