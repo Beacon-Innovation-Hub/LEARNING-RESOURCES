@@ -1,0 +1,2717 @@
+{
+  "course": "BDE101",
+  "release": "1.3",
+  "module": "02",
+  "title": "Database Management and SQL",
+  "minutes": 1560,
+  "description": "Design, implement, query and manage PostgreSQL relational databases through industry-based scenarios, visual aids and a university registration project.",
+  "lessons": [
+    {
+      "id": "02.01",
+      "title": "Introduction to databases and database management systems",
+      "slug": "database-management-systems",
+      "minutes": 120,
+      "objectives": [
+        "Explain the database, DBMS and database client.",
+        "Trace a backend request through persistent storage.",
+        "Classify CRUD operations and integrity requirements."
+      ],
+      "sections": [
+        {
+          "title": "Database and DBMS",
+          "paragraphs": [
+            "A database is an organized collection of data. The database management system (DBMS) is software that controls storage, retrieval, updates, access and recovery. A database client such as psql sends commands to the DBMS. PostgreSQL is a DBMS, while a student register stored in it is a database.",
+            "A backend validates incoming requests, checks permissions, translates the request into a database operation, and formats the result. The DBMS enforces its own integrity and transaction rules. An HTTP success response should only be sent after the required database work succeeds."
+          ]
+        },
+        {
+          "title": "Persistence and concurrent use",
+          "paragraphs": [
+            "Variables and lists in Module 01 exist in process memory. A CSV or JSON file can survive a restart, but application code must manage simultaneous writers, relationships and recovery. A DBMS provides structured mechanisms for queries, concurrency, permissions and transactions. A database still needs suitable design, backups and operating practices."
+          ]
+        },
+        {
+          "title": "CRUD responsibilities",
+          "paragraphs": [
+            "Create inserts new data; read retrieves information; update modifies a record; delete removes it where permitted. For a retail order, creating a record must also respect stock rules. A read can be restricted to authorized staff. A deletion can be replaced by a cancellation state when the organization must keep history."
+          ]
+        },
+        {
+          "title": "Industry use and data sensitivity",
+          "paragraphs": [
+            "An education system stores enrolments and grades; a logistics platform tracks shipments; an e-commerce service tracks inventory and orders. Use fictional data during learning. Production systems need appropriate authorization, data retention and audit controls; do not collect unnecessary personal information."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked PostgreSQL example",
+        "description": "Run in psql in a disposable practice database, not on a live system. Temporary tables are session-scoped. Read the expected result before running.",
+        "format": "SQL",
+        "code": "CREATE TEMP TABLE bde_shipments (tracking_id text PRIMARY KEY, status text NOT NULL);\nINSERT INTO bde_shipments VALUES ('S001','In transit'), ('S002','Delivered');\nSELECT tracking_id, status FROM bde_shipments ORDER BY tracking_id;",
+        "expected_output": "S001 | In transit\nS002 | Delivered",
+        "explanation": "The tracking identifier identifies one shipment, and the query retrieves the current stored state. SQL statements will be explored in Lesson 02.05.",
+        "sql_check": {
+          "setup": "CREATE TEMP TABLE bde_shipments (tracking_id text PRIMARY KEY, status text NOT NULL);\nINSERT INTO bde_shipments VALUES ('S001','In transit'), ('S002','Delivered');",
+          "query": "SELECT tracking_id, status FROM bde_shipments ORDER BY tracking_id;",
+          "expected": [
+            [
+              "S001",
+              "In transit"
+            ],
+            [
+              "S002",
+              "Delivered"
+            ]
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "title": "Request-to-database architecture",
+          "caption": "A shipment lookup travels through the backend before data is returned.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Client",
+              "detail": "Tracking interface requests S001"
+            },
+            {
+              "label": "Backend",
+              "detail": "Validate identifier and permission"
+            },
+            {
+              "label": "DBMS",
+              "detail": "Find the persistent shipment row"
+            },
+            {
+              "label": "Response",
+              "detail": "Return status only to an authorized requester"
+            }
+          ]
+        },
+        {
+          "title": "What is stored?",
+          "caption": "A miniature relational representation of shipment data.",
+          "kind": "table",
+          "headers": [
+            "Tracking ID",
+            "Status",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "S001",
+              "In transit",
+              "Still moving"
+            ],
+            [
+              "S002",
+              "Delivered",
+              "Completed delivery"
+            ]
+          ]
+        },
+        {
+          "title": "CRUD across industries",
+          "caption": "The operation depends on the business requirement.",
+          "kind": "table",
+          "headers": [
+            "Operation",
+            "Education",
+            "Retail"
+          ],
+          "rows": [
+            [
+              "Create",
+              "New enrolment",
+              "Create order"
+            ],
+            [
+              "Read",
+              "View grade",
+              "Check stock"
+            ],
+            [
+              "Update",
+              "Correct contact",
+              "Dispatch order"
+            ],
+            [
+              "Delete",
+              "Remove test record",
+              "Remove test SKU"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional industry case. Predict the outcome, then trace the database operations. These are deterministic models, not a live database.",
+        "scenarios": [
+          {
+            "label": "Logistics — shipment tracking",
+            "outcome": "The customer receives the stored status, not an invented location.",
+            "steps": [
+              {
+                "name": "Request",
+                "detail": "A customer asks for S001 status."
+              },
+              {
+                "name": "Retrieve",
+                "detail": "The backend performs an authorized lookup."
+              },
+              {
+                "name": "Respond",
+                "detail": "Return the matching row."
+              }
+            ]
+          },
+          {
+            "label": "Retail — stock correction",
+            "outcome": "A corrected inventory count persists after restart.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "Approved stock audit finds 18 units rather than 20."
+              },
+              {
+                "name": "Update",
+                "detail": "The application validates and changes the stored count."
+              },
+              {
+                "name": "Store",
+                "detail": "DBMS records the change; audit history is retained."
+              }
+            ]
+          },
+          {
+            "label": "Education — duplicate registration",
+            "outcome": "An integrity rule rejects the duplicate request.",
+            "steps": [
+              {
+                "name": "Receive",
+                "detail": "The same student attempts the same course again."
+              },
+              {
+                "name": "Check",
+                "detail": "The database's unique rule detects the existing combination."
+              },
+              {
+                "name": "Reject",
+                "detail": "Return a clear reason without claiming a second registration."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Map a business database",
+        "steps": [
+          "Choose an online bookstore, courier or university.",
+          "Identify at least three entities and four CRUD operations.",
+          "Trace one request from client to persisted record.",
+          "Explain access, validation and recovery requirements."
+        ],
+        "expected": "A written data map and request flow.",
+        "challenge": "Compare a JSON-file register with a DBMS when two employees update the same record."
+      },
+      "questions": [
+        {
+          "prompt": "What is PostgreSQL?",
+          "options": [
+            "A DBMS",
+            "An HTTP method",
+            "A record"
+          ],
+          "answer": 0,
+          "explanation": "PostgreSQL manages databases."
+        },
+        {
+          "prompt": "Which operation retrieves records?",
+          "options": [
+            "Create",
+            "Read",
+            "Delete"
+          ],
+          "answer": 1,
+          "explanation": "Read retrieves stored information."
+        },
+        {
+          "prompt": "Does memory automatically survive a process restart?",
+          "options": [
+            "Yes",
+            "Only if a list",
+            "No"
+          ],
+          "answer": 2,
+          "explanation": "Persistent storage is needed."
+        },
+        {
+          "prompt": "Which component enforces database constraints?",
+          "options": [
+            "Browser theme",
+            "DBMS",
+            "HTML"
+          ],
+          "answer": 1,
+          "explanation": "Database constraints are enforced by the DBMS."
+        }
+      ],
+      "competency": [
+        "Distinguish DBMS, database and client.",
+        "Trace a request.",
+        "Identify CRUD cases.",
+        "Explain why persistence and integrity matter."
+      ],
+      "references": [
+        {
+          "label": "PostgreSQL tutorial",
+          "url": "https://www.postgresql.org/docs/current/tutorial.html"
+        },
+        {
+          "label": "SQL concepts",
+          "url": "https://www.postgresql.org/docs/current/tutorial-concepts.html"
+        }
+      ]
+    },
+    {
+      "id": "02.02",
+      "title": "Relational and non-relational databases",
+      "slug": "relational-and-nonrelational-databases",
+      "minutes": 180,
+      "objectives": [
+        "Compare relational, document, key-value, graph and wide-column data models.",
+        "Represent records in tables and nested documents.",
+        "Select a model from business and query requirements."
+      ],
+      "sections": [
+        {
+          "title": "Relational data",
+          "paragraphs": [
+            "A relational database represents data with tables. Rows are records, columns describe attributes, keys identify records and relationships. A relational schema defines structure and rules. PostgreSQL also uses the word schema for a namespace that groups database objects.",
+            "A table can represent orders, customers or products. Relationships and joins allow each fact to be represented once and combined when needed."
+          ]
+        },
+        {
+          "title": "Non-relational models",
+          "paragraphs": [
+            "A document database stores document-like nested objects; a key-value system associates a key with a value; a graph database represents nodes and relationships; wide-column databases organize distributed data around keys and column families. Products such as MongoDB, Redis, Neo4j and Cassandra illustrate these models. They differ in query capabilities, consistency, transactions and operational design; not all are interchangeable."
+          ]
+        },
+        {
+          "title": "The same record in different forms",
+          "paragraphs": [
+            "A student can be represented as a row containing id and name, with registrations in a linked table. A document can embed course codes in an array. Embedding may make a frequent read simple but can introduce duplication when the same course metadata appears across documents. PostgreSQL can also store JSONB when appropriate; relational and document-style features can coexist."
+          ]
+        },
+        {
+          "title": "Industry decisions",
+          "paragraphs": [
+            "Banking and university registrations often need reliable relationships and transactional rules. A product catalogue may contain flexible attributes; a cache may use short-lived key-value entries; a recommendation system may benefit from graph traversal. Choose from access patterns, consistency, scale, team skills, and actual workload rather than assuming NoSQL is always faster."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked PostgreSQL example",
+        "description": "Run in psql in a disposable practice database, not on a live system. Temporary tables are session-scoped. Read the expected result before running.",
+        "format": "SQL",
+        "code": "CREATE TEMP TABLE bde_products (sku text PRIMARY KEY, name text NOT NULL, details jsonb NOT NULL);\nINSERT INTO bde_products VALUES ('P001','Notebook','{\"colour\":\"blue\",\"pages\":120}'), ('P002','Pen','{\"colour\":\"black\"}');\nSELECT sku, details->>'colour' AS colour FROM bde_products ORDER BY sku;",
+        "expected_output": "P001 | blue\nP002 | black",
+        "explanation": "PostgreSQL stores fixed relational fields and flexible JSONB attributes in one table. The ->> operator retrieves a JSON property as text.",
+        "sql_check": {
+          "setup": "CREATE TEMP TABLE bde_products (sku text PRIMARY KEY, name text NOT NULL, details jsonb NOT NULL);\nINSERT INTO bde_products VALUES ('P001','Notebook','{\"colour\":\"blue\",\"pages\":120}'), ('P002','Pen','{\"colour\":\"black\"}');",
+          "query": "SELECT sku, details->>'colour' AS colour FROM bde_products ORDER BY sku;",
+          "expected": [
+            [
+              "P001",
+              "blue"
+            ],
+            [
+              "P002",
+              "black"
+            ]
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "title": "Data model comparison",
+          "caption": "These are common model shapes, not a ranking of databases.",
+          "kind": "table",
+          "headers": [
+            "Model",
+            "Typical shape",
+            "Example use"
+          ],
+          "rows": [
+            [
+              "Relational",
+              "Tables and keys",
+              "Bank ledger"
+            ],
+            [
+              "Document",
+              "Nested objects",
+              "Product catalogue"
+            ],
+            [
+              "Key-value",
+              "Key → value",
+              "Session cache"
+            ],
+            [
+              "Graph",
+              "Nodes and edges",
+              "Recommendations"
+            ],
+            [
+              "Wide-column",
+              "Partitioned rows",
+              "Event records"
+            ]
+          ]
+        },
+        {
+          "title": "Relational vs document",
+          "caption": "The same fictional student can be represented differently.",
+          "kind": "table",
+          "headers": [
+            "Relational",
+            "Document"
+          ],
+          "rows": [
+            [
+              "students: ST001, Amina",
+              "{id: ST001, name: Amina}"
+            ],
+            [
+              "enrolments: ST001, BDE101",
+              "courses: [BDE101, DVE101]"
+            ],
+            [
+              "enrolments: ST001, DVE101",
+              "Nested list in one document"
+            ]
+          ]
+        },
+        {
+          "title": "Decision workflow",
+          "caption": "Start from requirements instead of a product name.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Data",
+              "detail": "What facts and relationships exist?"
+            },
+            {
+              "label": "Access",
+              "detail": "What queries and updates recur?"
+            },
+            {
+              "label": "Integrity",
+              "detail": "What needs atomicity or constraints?"
+            },
+            {
+              "label": "Select",
+              "detail": "Choose and validate a suitable model"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional industry case. Predict the outcome, then trace the database operations. These are deterministic models, not a live database.",
+        "scenarios": [
+          {
+            "label": "Banking — ledger integrity",
+            "outcome": "A relational model is a reasonable starting point for atomic transfers.",
+            "steps": [
+              {
+                "name": "Requirement",
+                "detail": "Maintain a consistent ledger across accounts."
+              },
+              {
+                "name": "Evaluate",
+                "detail": "Links and transactional checks are important."
+              },
+              {
+                "name": "Select",
+                "detail": "Prototype a relational design and test consistency."
+              }
+            ]
+          },
+          {
+            "label": "E-commerce — flexible catalogue",
+            "outcome": "Structured identifiers plus flexible attributes can coexist.",
+            "steps": [
+              {
+                "name": "Requirement",
+                "detail": "Different product types have different fields."
+              },
+              {
+                "name": "Evaluate",
+                "detail": "Search fixed SKU and variable product attributes."
+              },
+              {
+                "name": "Select",
+                "detail": "Consider documents or PostgreSQL JSONB plus relational columns."
+              }
+            ]
+          },
+          {
+            "label": "Web service — session caching",
+            "outcome": "A key-value cache is useful for short-lived lookups, not automatically the source of truth.",
+            "steps": [
+              {
+                "name": "Requirement",
+                "detail": "Retrieve an opaque session key quickly."
+              },
+              {
+                "name": "Evaluate",
+                "detail": "A key lookup and expiry fit the access pattern."
+              },
+              {
+                "name": "Select",
+                "detail": "Use a suitable cache with a clear expiry and recovery policy."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Choose the data model",
+        "steps": [
+          "Describe a bank, online catalogue and recommendation service.",
+          "Draw a relational table and a document representation.",
+          "List the common read and update patterns.",
+          "Compare integrity and operational tradeoffs."
+        ],
+        "expected": "A decision matrix with a justified choice for each system.",
+        "challenge": "Explain why a JSONB attribute should not replace a necessary foreign key."
+      },
+      "questions": [
+        {
+          "prompt": "Which model uses rows and columns?",
+          "options": [
+            "Relational",
+            "Graph",
+            "Key-value"
+          ],
+          "answer": 0,
+          "explanation": "Relational entities are represented with tables."
+        },
+        {
+          "prompt": "Which model naturally represents nodes and edges?",
+          "options": [
+            "Document",
+            "Graph",
+            "Relational only"
+          ],
+          "answer": 1,
+          "explanation": "Graph databases focus on relationships."
+        },
+        {
+          "prompt": "Is one model always fastest?",
+          "options": [
+            "Yes, NoSQL",
+            "Yes, SQL",
+            "No"
+          ],
+          "answer": 2,
+          "explanation": "Workloads and design determine performance."
+        },
+        {
+          "prompt": "Why keep a SKU as a relational key?",
+          "options": [
+            "To duplicate products",
+            "To uniquely identify records",
+            "To remove queries"
+          ],
+          "answer": 1,
+          "explanation": "A key enforces a stable identity."
+        }
+      ],
+      "competency": [
+        "Compare five models.",
+        "Represent the same record in two ways.",
+        "Choose from a workload.",
+        "Explain hybrid storage."
+      ],
+      "references": [
+        {
+          "label": "PostgreSQL JSON types",
+          "url": "https://www.postgresql.org/docs/current/datatype-json.html"
+        },
+        {
+          "label": "PostgreSQL tutorial",
+          "url": "https://www.postgresql.org/docs/current/tutorial.html"
+        }
+      ]
+    },
+    {
+      "id": "02.03",
+      "title": "PostgreSQL installation and configuration",
+      "slug": "postgresql-installation-configuration",
+      "minutes": 180,
+      "objectives": [
+        "Distinguish server, client, database and role.",
+        "Install PostgreSQL using platform-appropriate instructions.",
+        "Connect to a local practice database and inspect the connection."
+      ],
+      "sections": [
+        {
+          "title": "Server and client",
+          "paragraphs": [
+            "PostgreSQL runs a server process that manages database files and sessions. A client such as psql, pgAdmin or a Python database driver connects to it. Installing psql alone does not guarantee that a server is running. One server instance can host multiple databases."
+          ]
+        },
+        {
+          "title": "Installation",
+          "paragraphs": [
+            "Use the official PostgreSQL download page and select the instructions for your operating system. Windows uses an installer or suitable package; Linux distributions use their supported package manager and service management instructions; macOS has platform-specific packages or installers. Verify that the installed server is maintained, configured, initialized where required, and running. Avoid exposing a practice server publicly."
+          ]
+        },
+        {
+          "title": "Authentication and roles",
+          "paragraphs": [
+            "A role identifies a database user or group of privileges. Do not use a superuser for routine application queries. Create or ask an authorized administrator to create a dedicated practice role and database, and grant only the required access. Local authentication depends on platform and configuration; do not weaken authentication to resolve a login problem. Do not put passwords in command history or GitHub."
+          ]
+        },
+        {
+          "title": "Connect and inspect",
+          "paragraphs": [
+            "Run psql --version to see the client version. With an authorized database role, createdb bih_university creates the practice database if it does not exist. psql bih_university opens a session; provide the host, port and role if your local configuration requires them. Inside psql, \\conninfo displays connection details; \\l lists databases, \\dt lists visible tables, and \\q exits."
+          ]
+        },
+        {
+          "title": "Troubleshooting",
+          "paragraphs": [
+            "A command-not-found error suggests a missing client or PATH issue. Connection refused can indicate an unavailable service or wrong host/port. Authentication failed means credentials or authentication configuration require investigation. Permission denied means the authenticated role lacks required access. Diagnose each layer rather than disabling controls."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked local connection example",
+        "description": "After installing PostgreSQL and arranging an authorized local role with database creation privileges, run these commands in a terminal. They create only a fresh practice database; skip createdb if it already exists.",
+        "format": "Bash",
+        "code": "psql --version\ncreatedb bih_university\npsql bih_university",
+        "expected_output": "Client version varies.\ncurrent_database: bih_university\ncurrent_user: your configured practice role",
+        "explanation": "Inside the resulting psql session, run SELECT current_database(), current_user; then \\conninfo and \\q. User and version depend on local setup; never display passwords."
+      },
+      "visuals": [
+        {
+          "title": "PostgreSQL connection layers",
+          "caption": "Test each layer separately.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Terminal",
+              "detail": "psql client"
+            },
+            {
+              "label": "Connection",
+              "detail": "Local socket or configured host and port"
+            },
+            {
+              "label": "Authentication",
+              "detail": "A permitted role"
+            },
+            {
+              "label": "Server",
+              "detail": "PostgreSQL database bih_university"
+            }
+          ]
+        },
+        {
+          "title": "Client versus server",
+          "caption": "A client and server are different components.",
+          "kind": "table",
+          "headers": [
+            "Component",
+            "Function",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Server",
+              "Manages storage and sessions",
+              "postgres service"
+            ],
+            [
+              "Client",
+              "Sends SQL",
+              "psql"
+            ],
+            [
+              "Database",
+              "Contains objects",
+              "bih_university"
+            ],
+            [
+              "Role",
+              "Controls access",
+              "Practice role"
+            ]
+          ]
+        },
+        {
+          "title": "Troubleshooting map",
+          "caption": "Identify the failure category before changing anything.",
+          "kind": "table",
+          "headers": [
+            "Symptom",
+            "Likely area",
+            "Safe check"
+          ],
+          "rows": [
+            [
+              "Command not found",
+              "Client/PATH",
+              "Verify installation"
+            ],
+            [
+              "Connection refused",
+              "Server/address",
+              "Verify service and configured address"
+            ],
+            [
+              "Authentication failed",
+              "Identity/auth",
+              "Check role and credentials"
+            ],
+            [
+              "Permission denied",
+              "Privileges",
+              "Ask authorized administrator"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional industry case. Predict the outcome, then trace the database operations. These are deterministic models, not a live database.",
+        "scenarios": [
+          {
+            "label": "Software agency — onboarding a developer",
+            "outcome": "A developer connects to a local practice database with limited privileges.",
+            "steps": [
+              {
+                "name": "Install",
+                "detail": "Use OS-specific maintained packages."
+              },
+              {
+                "name": "Configure",
+                "detail": "Administrator assigns a practice role and database."
+              },
+              {
+                "name": "Verify",
+                "detail": "Run SELECT current_database() and \\conninfo."
+              }
+            ]
+          },
+          {
+            "label": "Retail — connection refused",
+            "outcome": "Investigate the service and configured address; do not weaken authentication.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "Client cannot reach database."
+              },
+              {
+                "name": "Check",
+                "detail": "Confirm server running and expected host/port."
+              },
+              {
+                "name": "Resolve",
+                "detail": "Connect to correct local endpoint."
+              }
+            ]
+          },
+          {
+            "label": "University — permission denied",
+            "outcome": "The learner needs an authorized grant, not superuser access.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "Login works but creating a table fails."
+              },
+              {
+                "name": "Diagnose",
+                "detail": "Check allowed actions for the practice role."
+              },
+              {
+                "name": "Resolve",
+                "detail": "Ask administrator for narrowly scoped privileges."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Prepare PostgreSQL locally",
+        "steps": [
+          "Select official installation guidance for your OS.",
+          "Ensure the local server is running.",
+          "Verify the psql client and connect to an authorized practice database.",
+          "Run SELECT current_database(), current_user; and inspect the session.",
+          "Record the commands and error categories without credentials."
+        ],
+        "expected": "Connection evidence and a short setup README.",
+        "challenge": "Explain the difference between client installed, server reachable and database privileges."
+      },
+      "questions": [
+        {
+          "prompt": "What sends SQL commands?",
+          "options": [
+            "A client",
+            "A database file only",
+            "A CSS stylesheet"
+          ],
+          "answer": 0,
+          "explanation": "A client communicates with the database server."
+        },
+        {
+          "prompt": "What does connection refused usually point to first?",
+          "options": [
+            "A wrong table name",
+            "Reachability or service",
+            "A duplicate key"
+          ],
+          "answer": 1,
+          "explanation": "Check the server and address."
+        },
+        {
+          "prompt": "Which role should a learner prefer?",
+          "options": [
+            "Superuser always",
+            "Anonymous",
+            "Limited practice role"
+          ],
+          "answer": 2,
+          "explanation": "Least privilege limits mistakes."
+        },
+        {
+          "prompt": "Which psql command displays session connection details?",
+          "options": [
+            "\\q",
+            "\\conninfo",
+            "\\dt"
+          ],
+          "answer": 1,
+          "explanation": "It displays current connection information."
+        }
+      ],
+      "competency": [
+        "Explain the server-client architecture.",
+        "Verify a client installation.",
+        "Connect with an authorized role.",
+        "Diagnose connection categories."
+      ],
+      "references": [
+        {
+          "label": "Downloads",
+          "url": "https://www.postgresql.org/download/"
+        },
+        {
+          "label": "Creating a database",
+          "url": "https://www.postgresql.org/docs/current/tutorial-createdb.html"
+        },
+        {
+          "label": "Accessing a database",
+          "url": "https://www.postgresql.org/docs/current/tutorial-accessdb.html"
+        },
+        {
+          "label": "psql reference",
+          "url": "https://www.postgresql.org/docs/current/app-psql.html"
+        }
+      ]
+    },
+    {
+      "id": "02.04",
+      "title": "Database design and entity-relationship diagrams",
+      "slug": "database-design-entity-relationship-diagrams",
+      "minutes": 180,
+      "objectives": [
+        "Identify entities and their attributes from requirements.",
+        "Distinguish cardinality and optionality.",
+        "Model many-to-many relationships with a junction table."
+      ],
+      "sections": [
+        {
+          "title": "Entities and attributes",
+          "paragraphs": [
+            "An entity is an identifiable concept about which data is stored; an attribute describes it. In a university, students and courses are entities, student_id and course_code identify them, and name and credits describe them. Identify entities from business processes, not merely nouns in a paragraph."
+          ]
+        },
+        {
+          "title": "Cardinality and optionality",
+          "paragraphs": [
+            "A one-to-one relationship links at most one object on each side, for example an optional student profile. One-to-many allows one department to offer many courses. Many-to-many allows students to register for many courses and courses to have many students. Optionality asks whether a related record is required; a new course may have zero enrolments. Keys and constraints implement these rules."
+          ]
+        },
+        {
+          "title": "Junction table",
+          "paragraphs": [
+            "A many-to-many relationship is implemented with an enrolments table containing the student and course identifiers. Each enrolment belongs to exactly one student and one course. The pair can uniquely identify an enrolment, preventing duplicates. Additional relationship data such as registration date belongs on the junction table."
+          ]
+        },
+        {
+          "title": "Design workflow",
+          "paragraphs": [
+            "Start with actors, use cases and data requirements. Identify entities, attributes, candidate identifiers, relationships and cardinality. Remove repeating groups, define constraints, implement schema, and test allowed and rejected cases. A diagram is a design aid, not a substitute for database constraints."
+          ]
+        },
+        {
+          "title": "Industry design",
+          "paragraphs": [
+            "A hospital scheduling system can relate practitioners and appointment slots, a logistics platform can relate orders and shipments, and an online marketplace can relate orders and products through order_items. Use synthetic records and avoid collecting sensitive details in practice."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked PostgreSQL example",
+        "description": "Run in psql in a disposable practice database, not on a live system. Temporary tables are session-scoped. Read the expected result before running.",
+        "format": "SQL",
+        "code": "CREATE TEMP TABLE bde_students (id text PRIMARY KEY, name text NOT NULL);\nCREATE TEMP TABLE bde_courses (code text PRIMARY KEY, title text NOT NULL);\nCREATE TEMP TABLE bde_enrolments (student_id text REFERENCES bde_students(id), course_code text REFERENCES bde_courses(code), PRIMARY KEY(student_id,course_code));\nINSERT INTO bde_students VALUES ('ST001','Amina'),('ST002','Lebo');\nINSERT INTO bde_courses VALUES ('BDE101','Backend'),('DVE101','DevOps');\nINSERT INTO bde_enrolments VALUES ('ST001','BDE101'),('ST001','DVE101'),('ST002','BDE101');\nSELECT student_id, course_code FROM bde_enrolments ORDER BY student_id, course_code;",
+        "expected_output": "ST001 | BDE101\nST001 | DVE101\nST002 | BDE101",
+        "explanation": "The enrolments table stores three relationships without duplicating the student or course records.",
+        "sql_check": {
+          "setup": "CREATE TEMP TABLE bde_students (id text PRIMARY KEY, name text NOT NULL);\nCREATE TEMP TABLE bde_courses (code text PRIMARY KEY, title text NOT NULL);\nCREATE TEMP TABLE bde_enrolments (student_id text REFERENCES bde_students(id), course_code text REFERENCES bde_courses(code), PRIMARY KEY(student_id,course_code));\nINSERT INTO bde_students VALUES ('ST001','Amina'),('ST002','Lebo');\nINSERT INTO bde_courses VALUES ('BDE101','Backend'),('DVE101','DevOps');\nINSERT INTO bde_enrolments VALUES ('ST001','BDE101'),('ST001','DVE101'),('ST002','BDE101');",
+          "query": "SELECT student_id, course_code FROM bde_enrolments ORDER BY student_id, course_code;",
+          "expected": [
+            [
+              "ST001",
+              "BDE101"
+            ],
+            [
+              "ST001",
+              "DVE101"
+            ],
+            [
+              "ST002",
+              "BDE101"
+            ]
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "title": "University ERD: relationship path",
+          "caption": "Each enrolment references exactly one student and one course; both students and courses can have zero or many enrolments.",
+          "kind": "erd",
+          "nodes": [
+            {
+              "label": "STUDENTS",
+              "detail": "PK student_id · name · email"
+            },
+            {
+              "label": "ENROLMENTS",
+              "detail": "PK/FK student_id + course_code · registered_on"
+            },
+            {
+              "label": "COURSES",
+              "detail": "PK course_code · course_name · credits"
+            }
+          ],
+          "relations": [
+            {
+              "from": "STUDENTS",
+              "to": "ENROLMENTS",
+              "label": "1 student → 0..many enrolments"
+            },
+            {
+              "from": "ENROLMENTS",
+              "to": "COURSES",
+              "label": "0..many enrolments → 1 course"
+            }
+          ]
+        },
+        {
+          "title": "Cardinality in industry",
+          "caption": "Model the rule, not merely the data currently present.",
+          "kind": "table",
+          "headers": [
+            "Relationship",
+            "Cardinality",
+            "Optionality example"
+          ],
+          "rows": [
+            [
+              "Student–profile",
+              "1 to 0..1",
+              "Student may lack profile"
+            ],
+            [
+              "Department–course",
+              "1 to many",
+              "New department may offer none"
+            ],
+            [
+              "Student–course",
+              "Many to many",
+              "Use enrolments"
+            ]
+          ]
+        },
+        {
+          "title": "Junction table example",
+          "caption": "The pair identifies each relationship.",
+          "kind": "table",
+          "headers": [
+            "Student FK",
+            "Course FK"
+          ],
+          "rows": [
+            [
+              "ST001",
+              "BDE101"
+            ],
+            [
+              "ST001",
+              "DVE101"
+            ],
+            [
+              "ST002",
+              "BDE101"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional industry case. Predict the outcome, then trace the database operations. These are deterministic models, not a live database.",
+        "scenarios": [
+          {
+            "label": "Marketplace — orders and products",
+            "outcome": "order_items represents the many-to-many relationship and holds quantity.",
+            "steps": [
+              {
+                "name": "Identify",
+                "detail": "Order and product are entities."
+              },
+              {
+                "name": "Relate",
+                "detail": "One order can contain many products; a product can appear in many orders."
+              },
+              {
+                "name": "Model",
+                "detail": "Create order_items with references and quantity."
+              }
+            ]
+          },
+          {
+            "label": "University — course enrolment",
+            "outcome": "The junction table links existing students and courses.",
+            "steps": [
+              {
+                "name": "Identify",
+                "detail": "Student ST001 and course BDE101 exist."
+              },
+              {
+                "name": "Relate",
+                "detail": "Student can take many courses."
+              },
+              {
+                "name": "Model",
+                "detail": "Insert a unique pair into enrolments."
+              }
+            ]
+          },
+          {
+            "label": "Logistics — shipments and parcels",
+            "outcome": "One shipment may contain many parcels; each assigned parcel references its shipment.",
+            "steps": [
+              {
+                "name": "Identify",
+                "detail": "Shipment and parcel have separate identities."
+              },
+              {
+                "name": "Relate",
+                "detail": "Each assigned parcel belongs to one shipment."
+              },
+              {
+                "name": "Model",
+                "detail": "Parcel carries shipment_id foreign key; define unassigned behavior."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Design a university ERD",
+        "steps": [
+          "List students, programmes, departments, courses, lecturers and enrolments.",
+          "Choose keys and cardinality, including optional relationships.",
+          "Draw the ERD with the junction table.",
+          "Describe valid, invalid and duplicate data examples."
+        ],
+        "expected": "An ERD with explained relationships and keys.",
+        "challenge": "Design an order_items table containing product, order, quantity and a captured unit price."
+      },
+      "questions": [
+        {
+          "prompt": "Which relationship connects many students to many courses?",
+          "options": [
+            "Many-to-many",
+            "One-to-one",
+            "No relationship"
+          ],
+          "answer": 0,
+          "explanation": "Both sides can have multiple related records."
+        },
+        {
+          "prompt": "Where is registration date stored?",
+          "options": [
+            "Student name",
+            "Enrolment",
+            "Course description"
+          ],
+          "answer": 1,
+          "explanation": "The date describes the relationship."
+        },
+        {
+          "prompt": "What does optionality describe?",
+          "options": [
+            "Query speed",
+            "Database vendor",
+            "Whether participation is required"
+          ],
+          "answer": 2,
+          "explanation": "A relationship can permit zero related records."
+        },
+        {
+          "prompt": "What prevents duplicate enrolments?",
+          "options": [
+            "Colour of diagram",
+            "Composite unique or primary key",
+            "A longer name"
+          ],
+          "answer": 1,
+          "explanation": "The pair must be unique."
+        }
+      ],
+      "competency": [
+        "Identify entities and attributes.",
+        "Model cardinality and optionality.",
+        "Design a junction table.",
+        "Explain how rules translate into constraints."
+      ],
+      "references": [
+        {
+          "label": "Table concepts",
+          "url": "https://www.postgresql.org/docs/current/tutorial-concepts.html"
+        },
+        {
+          "label": "Constraints",
+          "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+        }
+      ],
+      "visual_model": {
+        "title": "ERD relationship explorer",
+        "instruction": "Select a business relationship and inspect the rows that connect the two entities.",
+        "cases": [
+          {
+            "label": "University: student to course",
+            "input": "Amina takes BDE101 and DVE101; Lebo takes BDE101.",
+            "headers": [
+              "Student ID",
+              "Course code"
+            ],
+            "rows": [
+              [
+                "ST001",
+                "BDE101"
+              ],
+              [
+                "ST001",
+                "DVE101"
+              ],
+              [
+                "ST002",
+                "BDE101"
+              ]
+            ],
+            "result": "Many-to-many, implemented by enrolments."
+          },
+          {
+            "label": "Retail: order to product",
+            "input": "Order O1 contains P1 and P2; order O2 contains P1.",
+            "headers": [
+              "Order",
+              "Product",
+              "Quantity"
+            ],
+            "rows": [
+              [
+                "O1",
+                "P1",
+                "2"
+              ],
+              [
+                "O1",
+                "P2",
+                "1"
+              ],
+              [
+                "O2",
+                "P1",
+                "3"
+              ]
+            ],
+            "result": "Many-to-many, implemented by order_items."
+          },
+          {
+            "label": "Logistics: shipment to parcel",
+            "input": "Shipment S1 contains P1 and P2. Shipment S2 contains P3.",
+            "headers": [
+              "Shipment",
+              "Parcel"
+            ],
+            "rows": [
+              [
+                "S1",
+                "P1"
+              ],
+              [
+                "S1",
+                "P2"
+              ],
+              [
+                "S2",
+                "P3"
+              ]
+            ],
+            "result": "One-to-many, with shipment_id on each assigned parcel."
+          }
+        ]
+      }
+    },
+    {
+      "id": "02.05",
+      "title": "SQL: creating, reading, updating and deleting data",
+      "slug": "sql-crud-operations",
+      "minutes": 240,
+      "objectives": [
+        "Create tables with suitable PostgreSQL data types.",
+        "Insert, select, filter, order, update and delete records.",
+        "Predict query results and safely limit mutations."
+      ],
+      "sections": [
+        {
+          "title": "SQL vocabulary",
+          "paragraphs": [
+            "SQL defines structures and operates on data. CREATE and ALTER define tables; INSERT, UPDATE and DELETE modify rows; SELECT retrieves results; GRANT and REVOKE manage privileges; COMMIT and ROLLBACK manage transactions. These groups are commonly taught as DDL, DML, DQL, DCL and TCL, though SELECT is also often grouped under DML."
+          ]
+        },
+        {
+          "title": "Creating and inserting",
+          "paragraphs": [
+            "CREATE TABLE defines column names, types and rules. Use text or varchar for identifiers with leading zeros, integer for counts, numeric for exact decimal amounts, date for calendar dates and boolean for true/false flags. INSERT names the destination columns explicitly; every required column must receive a value or a suitable default."
+          ]
+        },
+        {
+          "title": "Reading and filtering",
+          "paragraphs": [
+            "SELECT chooses columns; FROM selects the source; WHERE filters rows; ORDER BY creates a specified order; LIMIT restricts the number returned. WHERE can use =, <>, >, AND, OR, IN, BETWEEN and IS NULL. NULL is an unknown or absent value, not zero or an empty string. Use IS NULL instead of = NULL. Without ORDER BY, result order is not guaranteed."
+          ]
+        },
+        {
+          "title": "Updating and deleting safely",
+          "paragraphs": [
+            "UPDATE assigns new values to matched rows; DELETE removes matched rows, subject to restrictions. First run a SELECT with the same WHERE condition, confirm the affected rows and use a transaction where appropriate. An omitted WHERE can affect every row. Do not practice destructive commands against a real database. Later modules cover safe parameter binding and authorization."
+          ]
+        },
+        {
+          "title": "Industry applications",
+          "paragraphs": [
+            "A logistics team adds shipments, reads tracking records and updates delivery status. Retail updates stock counts after approved checks. Course registration creates enrolment rows and reports cancellations according to retention rules. Always connect database actions to authorization, validation and business meaning."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked PostgreSQL example",
+        "description": "Run in psql in a disposable practice database, not on a live system. Temporary tables are session-scoped. Read the expected result before running.",
+        "format": "SQL",
+        "code": "CREATE TEMP TABLE bde_inventory (sku text PRIMARY KEY, name text NOT NULL, stock integer NOT NULL CHECK(stock >= 0), price numeric(10,2) NOT NULL CHECK(price >= 0));\nINSERT INTO bde_inventory VALUES ('P001','Notebook',12,25.00), ('P002','Pen',5,8.00), ('P003','Marker',0,15.00);\nUPDATE bde_inventory SET stock = 8 WHERE sku = 'P002';\nDELETE FROM bde_inventory WHERE sku = 'P003';\nSELECT sku, name, stock FROM bde_inventory WHERE stock >= 5 ORDER BY sku;",
+        "expected_output": "P001 | Notebook | 12\nP002 | Pen | 8",
+        "explanation": "The temporary inventory begins with three rows. The update targets P002, the deletion targets the designated practice record P003, and the filter returns two surviving records. In real systems audit and retention requirements may instead require deactivation.",
+        "sql_check": {
+          "setup": "CREATE TEMP TABLE bde_inventory (sku text PRIMARY KEY, name text NOT NULL, stock integer NOT NULL CHECK(stock >= 0), price numeric(10,2) NOT NULL CHECK(price >= 0));\nINSERT INTO bde_inventory VALUES ('P001','Notebook',12,25.00), ('P002','Pen',5,8.00), ('P003','Marker',0,15.00);\nUPDATE bde_inventory SET stock = 8 WHERE sku = 'P002';\nDELETE FROM bde_inventory WHERE sku = 'P003';",
+          "query": "SELECT sku, name, stock FROM bde_inventory WHERE stock >= 5 ORDER BY sku;",
+          "expected": [
+            [
+              "P001",
+              "Notebook",
+              12
+            ],
+            [
+              "P002",
+              "Pen",
+              8
+            ]
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "title": "CRUD lifecycle",
+          "caption": "A backend controls what actions are permitted before issuing SQL.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Create",
+              "detail": "INSERT a new SKU"
+            },
+            {
+              "label": "Read",
+              "detail": "SELECT and filter available stock"
+            },
+            {
+              "label": "Update",
+              "detail": "UPDATE the approved stock count"
+            },
+            {
+              "label": "Delete",
+              "detail": "DELETE only the designated optional test row"
+            }
+          ]
+        },
+        {
+          "title": "Inventory before and after",
+          "caption": "Track row-level effects of the example.",
+          "kind": "table",
+          "headers": [
+            "SKU",
+            "Original stock",
+            "Final state"
+          ],
+          "rows": [
+            [
+              "P001",
+              "12",
+              "12"
+            ],
+            [
+              "P002",
+              "5",
+              "8"
+            ],
+            [
+              "P003",
+              "0",
+              "Removed from practice table"
+            ]
+          ]
+        },
+        {
+          "title": "Query pipeline",
+          "caption": "A query selects, filters and orders rows.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "FROM",
+              "detail": "Three original records, two after deletion"
+            },
+            {
+              "label": "WHERE stock >= 5",
+              "detail": "Keep rows with adequate stock"
+            },
+            {
+              "label": "SELECT",
+              "detail": "Return SKU, name and stock"
+            },
+            {
+              "label": "ORDER BY sku",
+              "detail": "Deterministic result order"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional industry case. Predict the outcome, then trace the database operations. These are deterministic models, not a live database.",
+        "scenarios": [
+          {
+            "label": "Retail — restock a product",
+            "outcome": "P002 now has eight units; other records remain unchanged.",
+            "steps": [
+              {
+                "name": "Read",
+                "detail": "SELECT the row for SKU P002."
+              },
+              {
+                "name": "Update",
+                "detail": "Set stock to 8 using WHERE sku = 'P002'."
+              },
+              {
+                "name": "Verify",
+                "detail": "SELECT again and confirm exactly the intended change."
+              }
+            ]
+          },
+          {
+            "label": "Logistics — track delayed shipments",
+            "outcome": "Only matching records are returned.",
+            "steps": [
+              {
+                "name": "Request",
+                "detail": "Dispatcher needs delayed shipments."
+              },
+              {
+                "name": "Filter",
+                "detail": "WHERE status = 'Delayed'."
+              },
+              {
+                "name": "Return",
+                "detail": "Show matching rows ordered by tracking ID."
+              }
+            ]
+          },
+          {
+            "label": "Education — delete the wrong record risk",
+            "outcome": "Do not run an unrestricted mutation.",
+            "steps": [
+              {
+                "name": "Request",
+                "detail": "Remove one disposable test registration."
+              },
+              {
+                "name": "Preview",
+                "detail": "SELECT with a precise WHERE condition."
+              },
+              {
+                "name": "Decide",
+                "detail": "Use a transaction and targeted delete only if the selection is correct."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Build a retail inventory",
+        "steps": [
+          "Create a temporary inventory table with suitable types and constraints.",
+          "Insert ten fictional products.",
+          "Use WHERE, ORDER BY, IN and LIMIT to retrieve subsets.",
+          "Preview a targeted UPDATE, perform it, and verify the result.",
+          "Delete a designated practice row and verify the remaining records."
+        ],
+        "expected": "SQL script and before/after outputs; no production data.",
+        "challenge": "Design a reversible stock correction transaction and explain which rows it touches."
+      },
+      "questions": [
+        {
+          "prompt": "Which command adds a new record?",
+          "options": [
+            "INSERT",
+            "SELECT",
+            "UPDATE"
+          ],
+          "answer": 0,
+          "explanation": "INSERT creates new rows."
+        },
+        {
+          "prompt": "How do you test for absent values?",
+          "options": [
+            "= NULL",
+            "IS NULL",
+            "= 0"
+          ],
+          "answer": 1,
+          "explanation": "IS NULL checks SQL nulls."
+        },
+        {
+          "prompt": "What can happen without WHERE in UPDATE?",
+          "options": [
+            "Nothing",
+            "Only one record always",
+            "Every row may change"
+          ],
+          "answer": 2,
+          "explanation": "Without a filter, all rows qualify."
+        },
+        {
+          "prompt": "What guarantees requested result order?",
+          "options": [
+            "Stored insertion order",
+            "ORDER BY",
+            "SELECT alone"
+          ],
+          "answer": 1,
+          "explanation": "Specify the ordering explicitly."
+        }
+      ],
+      "competency": [
+        "Create and populate a table.",
+        "Write filtered and ordered queries.",
+        "Preview and target mutations.",
+        "Explain NULL and appropriate SQL types."
+      ],
+      "references": [
+        {
+          "label": "SQL tutorial",
+          "url": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+        },
+        {
+          "label": "SELECT",
+          "url": "https://www.postgresql.org/docs/current/sql-select.html"
+        },
+        {
+          "label": "Data types",
+          "url": "https://www.postgresql.org/docs/current/datatype.html"
+        }
+      ],
+      "visual_model": {
+        "title": "SQL results explorer",
+        "instruction": "Select a query to compare the exact output from the illustrative inventory before any mutation.",
+        "cases": [
+          {
+            "label": "All stock",
+            "input": "SELECT sku, name, stock FROM inventory ORDER BY sku;",
+            "headers": [
+              "SKU",
+              "Name",
+              "Stock"
+            ],
+            "rows": [
+              [
+                "P001",
+                "Notebook",
+                "12"
+              ],
+              [
+                "P002",
+                "Pen",
+                "5"
+              ],
+              [
+                "P003",
+                "Marker",
+                "0"
+              ]
+            ],
+            "result": "3 rows."
+          },
+          {
+            "label": "In stock",
+            "input": "SELECT sku, name, stock FROM inventory WHERE stock > 0 ORDER BY sku;",
+            "headers": [
+              "SKU",
+              "Name",
+              "Stock"
+            ],
+            "rows": [
+              [
+                "P001",
+                "Notebook",
+                "12"
+              ],
+              [
+                "P002",
+                "Pen",
+                "5"
+              ]
+            ],
+            "result": "2 rows."
+          },
+          {
+            "label": "Low stock",
+            "input": "SELECT sku, name, stock FROM inventory WHERE stock BETWEEN 1 AND 5 ORDER BY sku;",
+            "headers": [
+              "SKU",
+              "Name",
+              "Stock"
+            ],
+            "rows": [
+              [
+                "P002",
+                "Pen",
+                "5"
+              ]
+            ],
+            "result": "1 row."
+          },
+          {
+            "label": "No matches",
+            "input": "SELECT sku, name, stock FROM inventory WHERE stock > 100 ORDER BY sku;",
+            "headers": [
+              "SKU",
+              "Name",
+              "Stock"
+            ],
+            "rows": [],
+            "result": "0 rows: a valid empty result."
+          }
+        ]
+      }
+    },
+    {
+      "id": "02.06",
+      "title": "Primary keys, foreign keys, constraints and relationships",
+      "slug": "database-keys-constraints-relationships",
+      "minutes": 180,
+      "objectives": [
+        "Define primary, foreign and composite keys.",
+        "Use UNIQUE, NOT NULL, CHECK and DEFAULT correctly.",
+        "Demonstrate rejected duplicate, orphan and invalid records."
+      ],
+      "sections": [
+        {
+          "title": "Primary and candidate keys",
+          "paragraphs": [
+            "A primary key is the chosen identifier of each row, and its values are both unique and non-null. A candidate key is another possible unique identifier. PostgreSQL supports a composite primary key across columns. Choose stable IDs rather than names that may change or repeat."
+          ]
+        },
+        {
+          "title": "Foreign keys",
+          "paragraphs": [
+            "A foreign key references a primary or otherwise suitable unique key in another table (or the same table). This enforces referential integrity: a non-null referenced value must exist. Deleting a referenced parent normally fails unless a configured action applies. CASCADE can delete related rows and must be designed with care; do not use it indiscriminately."
+          ]
+        },
+        {
+          "title": "Integrity rules",
+          "paragraphs": [
+            "NOT NULL requires a value, UNIQUE prevents duplicate constrained values subject to null-handling rules, and CHECK requires a condition not to be false. Combine CHECK with NOT NULL when absence is invalid. DEFAULT supplies a value if none is supplied, but is not itself a constraint. A foreign key alone may allow NULL; use NOT NULL when a relationship is mandatory."
+          ]
+        },
+        {
+          "title": "Relationship enforcement",
+          "paragraphs": [
+            "Use a unique foreign key to help enforce one-to-one relationships, a foreign key on the many side for one-to-many relationships, and a junction table with a unique pair for many-to-many. Some cross-row rules (such as total enrolments not exceeding capacity) need additional transaction-safe logic, not merely a simple CHECK."
+          ]
+        },
+        {
+          "title": "Industry integrity",
+          "paragraphs": [
+            "An order must reference a known customer; a stock count cannot be negative; a registration pair must not duplicate. Application validation improves user feedback, but database constraints protect integrity even if another authorized writer bypasses application logic. Handle constraint failures without exposing internal data."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked PostgreSQL example",
+        "description": "Run in psql in a disposable practice database, not on a live system. Temporary tables are session-scoped. Read the expected result before running.",
+        "format": "SQL",
+        "code": "CREATE TEMP TABLE bde_students (id text PRIMARY KEY, name text NOT NULL);\nCREATE TEMP TABLE bde_courses (code text PRIMARY KEY, credits integer NOT NULL CHECK (credits > 0));\nCREATE TEMP TABLE bde_enrolments (student_id text REFERENCES bde_students(id), course_code text REFERENCES bde_courses(code), registered_on date NOT NULL DEFAULT CURRENT_DATE, PRIMARY KEY (student_id, course_code));\nINSERT INTO bde_students VALUES ('ST001','Amina');\nINSERT INTO bde_courses VALUES ('BDE101',12);\nINSERT INTO bde_enrolments (student_id,course_code) VALUES ('ST001','BDE101');\nSELECT student_id, course_code FROM bde_enrolments ORDER BY student_id, course_code;",
+        "expected_output": "ST001 | BDE101",
+        "explanation": "The composite primary key makes both identifiers non-null and unique as a pair. The foreign keys require existing rows; the credits rule rejects zero or negative values.",
+        "sql_check": {
+          "setup": "CREATE TEMP TABLE bde_students (id text PRIMARY KEY, name text NOT NULL);\nCREATE TEMP TABLE bde_courses (code text PRIMARY KEY, credits integer NOT NULL CHECK (credits > 0));\nCREATE TEMP TABLE bde_enrolments (student_id text REFERENCES bde_students(id), course_code text REFERENCES bde_courses(code), registered_on date NOT NULL DEFAULT CURRENT_DATE, PRIMARY KEY (student_id, course_code));\nINSERT INTO bde_students VALUES ('ST001','Amina');\nINSERT INTO bde_courses VALUES ('BDE101',12);\nINSERT INTO bde_enrolments (student_id,course_code) VALUES ('ST001','BDE101');",
+          "query": "SELECT student_id, course_code FROM bde_enrolments ORDER BY student_id, course_code;",
+          "expected": [
+            [
+              "ST001",
+              "BDE101"
+            ]
+          ],
+          "rejections": [
+            "INSERT INTO bde_enrolments (student_id,course_code) VALUES ('ST001','BDE101');",
+            "INSERT INTO bde_enrolments (student_id,course_code) VALUES ('UNKNOWN','BDE101');",
+            "INSERT INTO bde_courses VALUES ('BAD',0);",
+            "INSERT INTO bde_students VALUES ('ST002',NULL);"
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "title": "Integrity gates",
+          "caption": "All applicable constraints must pass before an enrolment is stored.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Incoming row",
+              "detail": "ST001, BDE101"
+            },
+            {
+              "label": "Required and valid types",
+              "detail": "Both identifiers are present"
+            },
+            {
+              "label": "Foreign keys",
+              "detail": "Student and course exist"
+            },
+            {
+              "label": "Unique pair",
+              "detail": "Combination has not been enrolled"
+            },
+            {
+              "label": "Stored",
+              "detail": "A valid relationship persists"
+            }
+          ]
+        },
+        {
+          "title": "Constraint decision table",
+          "caption": "Examples evaluated against the worked schema.",
+          "kind": "table",
+          "headers": [
+            "Input",
+            "Rule",
+            "Outcome"
+          ],
+          "rows": [
+            [
+              "ST001, BDE101 (first)",
+              "Existing parents, unique",
+              "Accept"
+            ],
+            [
+              "ST001, BDE101 (repeat)",
+              "Composite PK",
+              "Reject"
+            ],
+            [
+              "UNKNOWN, BDE101",
+              "Foreign key",
+              "Reject"
+            ],
+            [
+              "BAD course, 0 credits",
+              "CHECK",
+              "Reject"
+            ],
+            [
+              "ST002, NULL name",
+              "NOT NULL",
+              "Reject"
+            ]
+          ]
+        },
+        {
+          "title": "Keys and relationships",
+          "caption": "A foreign key belongs on the referencing side.",
+          "kind": "table",
+          "headers": [
+            "Relationship",
+            "Implementation"
+          ],
+          "rows": [
+            [
+              "Student profile",
+              "Unique student FK"
+            ],
+            [
+              "Department courses",
+              "Department FK in courses"
+            ],
+            [
+              "Student courses",
+              "Two FKs, composite PK in enrolments"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional industry case. Predict the outcome, then trace the database operations. These are deterministic models, not a live database.",
+        "scenarios": [
+          {
+            "label": "University — duplicate enrolment",
+            "outcome": "Rejected; original record survives.",
+            "steps": [
+              {
+                "name": "Input",
+                "detail": "ST001 already registered for BDE101."
+              },
+              {
+                "name": "Check",
+                "detail": "Composite key conflicts."
+              },
+              {
+                "name": "Respond",
+                "detail": "Return a duplicate registration message."
+              }
+            ]
+          },
+          {
+            "label": "Retail — orphan order",
+            "outcome": "Rejected by required customer relationship.",
+            "steps": [
+              {
+                "name": "Input",
+                "detail": "Order references customer C999, who does not exist."
+              },
+              {
+                "name": "Check",
+                "detail": "Foreign key cannot find the parent."
+              },
+              {
+                "name": "Respond",
+                "detail": "Reject and request correction."
+              }
+            ]
+          },
+          {
+            "label": "Warehouse — invalid count",
+            "outcome": "Rejected by NOT NULL and CHECK rules as appropriate.",
+            "steps": [
+              {
+                "name": "Input",
+                "detail": "Stock count is -5."
+              },
+              {
+                "name": "Check",
+                "detail": "CHECK (stock >= 0) fails."
+              },
+              {
+                "name": "Respond",
+                "detail": "Do not change inventory."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Test database constraints",
+        "steps": [
+          "Create parent tables and a junction table in a practice session.",
+          "Insert valid parent and relationship rows.",
+          "Try a duplicate pair, missing parent, invalid credit count and null required name separately.",
+          "Record the error category and confirm existing data survived."
+        ],
+        "expected": "A positive test and four negative cases.",
+        "challenge": "Explain why enforcing a course capacity across concurrent registrations may require transaction-safe logic."
+      },
+      "questions": [
+        {
+          "prompt": "What identifies one row uniquely?",
+          "options": [
+            "Primary key",
+            "Default",
+            "Comment"
+          ],
+          "answer": 0,
+          "explanation": "A primary key identifies a row and is non-null."
+        },
+        {
+          "prompt": "Which ensures that a referenced parent exists?",
+          "options": [
+            "DEFAULT",
+            "FOREIGN KEY",
+            "ORDER BY"
+          ],
+          "answer": 1,
+          "explanation": "A foreign key enforces references."
+        },
+        {
+          "prompt": "Does CHECK alone reject a null in every case?",
+          "options": [
+            "Always",
+            "Only on text",
+            "No"
+          ],
+          "answer": 2,
+          "explanation": "A check may pass on unknown; add NOT NULL if needed."
+        },
+        {
+          "prompt": "What prevents duplicate student/course pairs?",
+          "options": [
+            "Separate nonunique indexes",
+            "Composite primary key",
+            "A display label"
+          ],
+          "answer": 1,
+          "explanation": "The combination must be unique."
+        }
+      ],
+      "competency": [
+        "Implement primary and foreign keys.",
+        "Choose appropriate constraints.",
+        "Explain default vs integrity rule.",
+        "Prove rejected and accepted cases."
+      ],
+      "references": [
+        {
+          "label": "Constraints",
+          "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+        },
+        {
+          "label": "CREATE TABLE",
+          "url": "https://www.postgresql.org/docs/current/sql-createtable.html"
+        }
+      ],
+      "visual_model": {
+        "title": "Enrolment integrity explorer",
+        "instruction": "Choose an attempted insert. Each case starts from the same independent practice state, where ST001 is enrolled in BDE101 and ST002 exists.",
+        "cases": [
+          {
+            "label": "New valid pair",
+            "input": "ST002 registers for BDE101.",
+            "headers": [
+              "Student",
+              "Course"
+            ],
+            "rows": [
+              [
+                "ST001",
+                "BDE101"
+              ],
+              [
+                "ST002",
+                "BDE101"
+              ]
+            ],
+            "result": "Accepted: unique pair and existing parents."
+          },
+          {
+            "label": "Duplicate pair",
+            "input": "ST001 registers again for BDE101.",
+            "headers": [
+              "Student",
+              "Course"
+            ],
+            "rows": [
+              [
+                "ST001",
+                "BDE101"
+              ]
+            ],
+            "result": "Rejected: composite primary key violation."
+          },
+          {
+            "label": "Unknown student",
+            "input": "ST999 registers for BDE101.",
+            "headers": [
+              "Student",
+              "Course"
+            ],
+            "rows": [
+              [
+                "ST001",
+                "BDE101"
+              ]
+            ],
+            "result": "Rejected: foreign key violation."
+          },
+          {
+            "label": "Unknown course",
+            "input": "ST002 registers for XYZ999.",
+            "headers": [
+              "Student",
+              "Course"
+            ],
+            "rows": [
+              [
+                "ST001",
+                "BDE101"
+              ]
+            ],
+            "result": "Rejected: foreign key violation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "02.07",
+      "title": "SQL joins, aggregation and subqueries",
+      "slug": "sql-joins-aggregation-subqueries",
+      "minutes": 240,
+      "objectives": [
+        "Predict INNER, LEFT, RIGHT and FULL OUTER JOIN results.",
+        "Use aggregate functions, GROUP BY and HAVING.",
+        "Write scalar and set-returning subqueries for reports."
+      ],
+      "sections": [
+        {
+          "title": "Joining tables",
+          "paragraphs": [
+            "A join combines rows according to a match condition. INNER JOIN returns matching combinations. LEFT JOIN retains every row of the left table and fills unmatched right columns with NULL. RIGHT JOIN reverses the preserved side. FULL OUTER JOIN retains both sides, including unmatched rows. Multiple matching rows can create multiple output rows; a Venn diagram alone cannot show this multiplicity."
+          ]
+        },
+        {
+          "title": "Aliases and grouping",
+          "paragraphs": [
+            "Aliases such as s for students and e for enrolments make queries readable. COUNT(*) counts output rows, while COUNT(column) counts non-null values; a LEFT JOIN report should count a non-null child key to yield zero for parents without children. SUM, AVG, MIN and MAX summarize values. GROUP BY combines rows by a grouping key. WHERE filters before grouping; HAVING filters groups after aggregation."
+          ]
+        },
+        {
+          "title": "Subqueries",
+          "paragraphs": [
+            "A subquery is embedded in a larger SQL statement. IN can test membership in a set of values; EXISTS tests whether related rows exist; a scalar subquery must return at most one row (zero rows yields NULL). Use a suitable join or subquery rather than retrieving every row and implementing relational logic in Python."
+          ]
+        },
+        {
+          "title": "Industry analytics",
+          "paragraphs": [
+            "Retail reports can group revenue by product and date; logistics reports can count shipments by route; education reports can show registration counts including courses with no students. Carefully decide whether unmatched entities, NULL and duplicates should be included. Reports must preserve privacy and avoid unintended double-counting."
+          ]
+        },
+        {
+          "title": "Verification",
+          "paragraphs": [
+            "Create small datasets whose answers you can calculate manually. Include zero matches, multiple matches and unmatched rows. Compare output against expected counts. Always order when presenting a deterministic result."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked PostgreSQL example",
+        "description": "Run in psql in a disposable practice database, not on a live system. Temporary tables are session-scoped. Read the expected result before running.",
+        "format": "SQL",
+        "code": "CREATE TEMP TABLE bde_courses (code text PRIMARY KEY, title text NOT NULL);\nCREATE TEMP TABLE bde_enrolments (student_id text, course_code text REFERENCES bde_courses(code), PRIMARY KEY(student_id,course_code));\nINSERT INTO bde_courses VALUES ('BDE101','Backend'),('DVE101','DevOps'),('FED101','Frontend');\nINSERT INTO bde_enrolments VALUES ('ST001','BDE101'),('ST002','BDE101'),('ST001','DVE101');\nSELECT c.code, COUNT(e.student_id) AS registered FROM bde_courses c LEFT JOIN bde_enrolments e ON c.code = e.course_code GROUP BY c.code ORDER BY c.code;",
+        "expected_output": "BDE101 | 2\nDVE101 | 1\nFED101 | 0",
+        "explanation": "LEFT JOIN preserves FED101 even without an enrolment; COUNT(e.student_id) ignores the NULL from the unmatched row. COUNT(*) would incorrectly give FED101 one in this report.",
+        "sql_check": {
+          "setup": "CREATE TEMP TABLE bde_courses (code text PRIMARY KEY, title text NOT NULL);\nCREATE TEMP TABLE bde_enrolments (student_id text, course_code text REFERENCES bde_courses(code), PRIMARY KEY(student_id,course_code));\nINSERT INTO bde_courses VALUES ('BDE101','Backend'),('DVE101','DevOps'),('FED101','Frontend');\nINSERT INTO bde_enrolments VALUES ('ST001','BDE101'),('ST002','BDE101'),('ST001','DVE101');",
+          "query": "SELECT c.code, COUNT(e.student_id) AS registered FROM bde_courses c LEFT JOIN bde_enrolments e ON c.code = e.course_code GROUP BY c.code ORDER BY c.code;",
+          "expected": [
+            [
+              "BDE101",
+              2
+            ],
+            [
+              "DVE101",
+              1
+            ],
+            [
+              "FED101",
+              0
+            ]
+          ],
+          "additional": [
+            {
+              "query": "SELECT c.code, e.student_id FROM bde_courses c INNER JOIN bde_enrolments e ON c.code=e.course_code ORDER BY c.code,e.student_id;",
+              "expected": [
+                [
+                  "BDE101",
+                  "ST001"
+                ],
+                [
+                  "BDE101",
+                  "ST002"
+                ],
+                [
+                  "DVE101",
+                  "ST001"
+                ]
+              ]
+            },
+            {
+              "query": "SELECT code FROM bde_courses WHERE code IN (SELECT course_code FROM bde_enrolments) ORDER BY code;",
+              "expected": [
+                [
+                  "BDE101"
+                ],
+                [
+                  "DVE101"
+                ]
+              ]
+            },
+            {
+              "query": "SELECT course_code, COUNT(*) FROM bde_enrolments GROUP BY course_code HAVING COUNT(*) >= 2 ORDER BY course_code;",
+              "expected": [
+                [
+                  "BDE101",
+                  2
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "title": "Join comparison: matching rows",
+          "caption": "A left join preserves an unmatched course; repeated matches generate repeated rows.",
+          "kind": "table",
+          "headers": [
+            "Course",
+            "INNER JOIN student",
+            "LEFT JOIN student"
+          ],
+          "rows": [
+            [
+              "BDE101",
+              "ST001",
+              "ST001"
+            ],
+            [
+              "BDE101",
+              "ST002",
+              "ST002"
+            ],
+            [
+              "DVE101",
+              "ST001",
+              "ST001"
+            ],
+            [
+              "FED101",
+              "No output row",
+              "NULL"
+            ]
+          ]
+        },
+        {
+          "title": "Result of GROUP BY",
+          "caption": "Count of non-null enrolment keys by course. Each bar uses the same scale; FED101 has zero.",
+          "kind": "bars",
+          "bars": [
+            {
+              "label": "BDE101",
+              "value": 2,
+              "width": 100
+            },
+            {
+              "label": "DVE101",
+              "value": 1,
+              "width": 50
+            },
+            {
+              "label": "FED101",
+              "value": 0,
+              "width": 0
+            }
+          ]
+        },
+        {
+          "title": "Reporting pipeline",
+          "caption": "Filters and groups have different purposes.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "FROM / JOIN",
+              "detail": "Combine related rows, retain intended unmatched rows"
+            },
+            {
+              "label": "WHERE",
+              "detail": "Filter individual rows"
+            },
+            {
+              "label": "GROUP BY",
+              "detail": "Create summary groups"
+            },
+            {
+              "label": "HAVING",
+              "detail": "Filter aggregated groups"
+            },
+            {
+              "label": "SELECT / ORDER BY",
+              "detail": "Present ordered report"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional industry case. Predict the outcome, then trace the database operations. These are deterministic models, not a live database.",
+        "scenarios": [
+          {
+            "label": "Education — courses with no registrations",
+            "outcome": "FED101 is shown with zero, not omitted or one.",
+            "steps": [
+              {
+                "name": "Join",
+                "detail": "Preserve every course with LEFT JOIN."
+              },
+              {
+                "name": "Group",
+                "detail": "Group by course code."
+              },
+              {
+                "name": "Count",
+                "detail": "COUNT of non-null enrolment key yields 0 for FED101."
+              }
+            ]
+          },
+          {
+            "label": "Retail — products without sales",
+            "outcome": "A left join includes unsold products.",
+            "steps": [
+              {
+                "name": "Collect",
+                "detail": "Products may have no order_items."
+              },
+              {
+                "name": "Join",
+                "detail": "Preserve products and join their order items."
+              },
+              {
+                "name": "Summarize",
+                "detail": "Show zero sales using appropriate NULL handling."
+              }
+            ]
+          },
+          {
+            "label": "Logistics — busy courier routes",
+            "outcome": "HAVING retains only qualifying route groups.",
+            "steps": [
+              {
+                "name": "Join",
+                "detail": "Relate routes and shipment rows."
+              },
+              {
+                "name": "Group",
+                "detail": "Count shipments per route."
+              },
+              {
+                "name": "Filter",
+                "detail": "Use HAVING COUNT(...) >= threshold, not a row filter on aggregate."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Build registration reports",
+        "steps": [
+          "Create fictional courses and enrolments including a zero-enrolment course.",
+          "Write INNER JOIN and LEFT JOIN queries and compare row counts.",
+          "Group by course and count non-null enrolment keys.",
+          "Use HAVING to find courses with at least two registrations.",
+          "Write a subquery to select courses with registrations."
+        ],
+        "expected": "Four verified queries and expected tables including zero counts.",
+        "challenge": "Create a product-sales report that includes products without sales and explain the treatment of null totals."
+      },
+      "questions": [
+        {
+          "prompt": "Which join keeps every left-table course?",
+          "options": [
+            "LEFT JOIN",
+            "INNER JOIN",
+            "A WHERE filter alone"
+          ],
+          "answer": 0,
+          "explanation": "LEFT JOIN preserves left rows."
+        },
+        {
+          "prompt": "Which count ignores NULL child keys?",
+          "options": [
+            "COUNT(*)",
+            "COUNT(child_key)",
+            "SUM(*)"
+          ],
+          "answer": 1,
+          "explanation": "COUNT(column) counts non-null values."
+        },
+        {
+          "prompt": "Which clause filters groups?",
+          "options": [
+            "FROM",
+            "WHERE",
+            "HAVING"
+          ],
+          "answer": 2,
+          "explanation": "HAVING filters aggregate groups."
+        },
+        {
+          "prompt": "What can a join with two matches produce?",
+          "options": [
+            "Exactly one row always",
+            "Two matched output rows",
+            "No rows"
+          ],
+          "answer": 1,
+          "explanation": "Joins return matching combinations."
+        }
+      ],
+      "competency": [
+        "Predict join output including NULL.",
+        "Group and aggregate records.",
+        "Write grouped filters and subqueries.",
+        "Validate report results manually."
+      ],
+      "references": [
+        {
+          "label": "Joins",
+          "url": "https://www.postgresql.org/docs/current/tutorial-join.html"
+        },
+        {
+          "label": "Aggregates",
+          "url": "https://www.postgresql.org/docs/current/tutorial-agg.html"
+        },
+        {
+          "label": "Subquery expressions",
+          "url": "https://www.postgresql.org/docs/current/functions-subquery.html"
+        }
+      ],
+      "visual_model": {
+        "title": "Join and aggregation explorer",
+        "instruction": "Switch query types against the fictional course and enrolment dataset above; compare the real row shapes.",
+        "cases": [
+          {
+            "label": "INNER JOIN",
+            "input": "Match courses to existing enrolments.",
+            "headers": [
+              "Course",
+              "Student"
+            ],
+            "rows": [
+              [
+                "BDE101",
+                "ST001"
+              ],
+              [
+                "BDE101",
+                "ST002"
+              ],
+              [
+                "DVE101",
+                "ST001"
+              ]
+            ],
+            "result": "3 matched rows. FED101 has no enrolments."
+          },
+          {
+            "label": "LEFT JOIN",
+            "input": "Preserve every course, including unmatched rows.",
+            "headers": [
+              "Course",
+              "Student"
+            ],
+            "rows": [
+              [
+                "BDE101",
+                "ST001"
+              ],
+              [
+                "BDE101",
+                "ST002"
+              ],
+              [
+                "DVE101",
+                "ST001"
+              ],
+              [
+                "FED101",
+                "NULL"
+              ]
+            ],
+            "result": "4 output rows, including one null-extended row."
+          },
+          {
+            "label": "GROUP BY + COUNT(child key)",
+            "input": "Group the left join by course and count non-null child keys.",
+            "headers": [
+              "Course",
+              "Count"
+            ],
+            "rows": [
+              [
+                "BDE101",
+                "2"
+              ],
+              [
+                "DVE101",
+                "1"
+              ],
+              [
+                "FED101",
+                "0"
+              ]
+            ],
+            "result": "3 groups; FED101 correctly has zero registrations."
+          },
+          {
+            "label": "HAVING count >= 2",
+            "input": "Filter groups by their aggregate result.",
+            "headers": [
+              "Course",
+              "Count"
+            ],
+            "rows": [
+              [
+                "BDE101",
+                "2"
+              ]
+            ],
+            "result": "Only BDE101 meets the threshold."
+          }
+        ]
+      }
+    },
+    {
+      "id": "02.08",
+      "title": "Normalization, transactions and indexes",
+      "slug": "normalization-transactions-indexes",
+      "minutes": 240,
+      "objectives": [
+        "Identify insertion, update and deletion anomalies.",
+        "Explain 1NF, 2NF and 3NF using functional dependencies.",
+        "Demonstrate rollback and identify suitable index candidates."
+      ],
+      "sections": [
+        {
+          "title": "Normalization and anomalies",
+          "paragraphs": [
+            "A table repeating student and course names across enrolments can become inconsistent when a course is renamed in only some rows. Insertion anomalies prevent adding a new course without an enrolment; deletion anomalies can erase the last copy of course information. Normalize by separating facts according to their functional dependencies, while preserving valid joins and constraints."
+          ]
+        },
+        {
+          "title": "Normal forms",
+          "paragraphs": [
+            "First normal form (1NF) represents each attribute as a single value for the modeled relation rather than repeated groups. Second normal form (2NF) eliminates partial dependencies of non-key attributes on a proper subset of a candidate key. In a table keyed by (student_id, course_code), student name depends only on student_id, so move it to students. Third normal form (3NF) removes inappropriate transitive dependencies of non-key attributes on a key; department name belongs with department_id, rather than repeating it on every course."
+          ]
+        },
+        {
+          "title": "Transactions and ACID",
+          "paragraphs": [
+            "A transaction groups operations into a logical unit. BEGIN starts a transaction, COMMIT makes successful changes durable within the configured guarantees, and ROLLBACK cancels changes. A savepoint allows part of an active transaction to be undone. Atomicity means all-or-nothing; consistency means integrity rules are maintained; isolation governs concurrent interactions; durability preserves committed results within configured guarantees. Transactions do not automatically make faulty business rules correct."
+          ]
+        },
+        {
+          "title": "Concurrency concerns",
+          "paragraphs": [
+            "Two concurrent registration requests can both see a vacant seat before either writes. Validate shared state with a transaction-safe design, for example appropriate locking or a guarded update and constraints, and test the behavior. This lesson models rollback on fictional data; production isolation and contention handling require further study."
+          ]
+        },
+        {
+          "title": "Indexes and query plans",
+          "paragraphs": [
+            "An index can improve suitable reads and joins at the cost of extra storage and maintenance on writes. Primary and unique constraints typically create indexes in PostgreSQL. Foreign keys do not automatically get an index on the referencing columns. Use EXPLAIN to inspect the planner's strategy; an index is not guaranteed to be used, especially on tiny tables. EXPLAIN ANALYZE actually executes its statement, so only use it appropriately in a safe environment."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked PostgreSQL example",
+        "description": "Run this complete example in a disposable psql session. BEGIN starts the enclosing transaction; COMMIT finishes it after inspecting the restored balances. The temporary table is session-scoped.",
+        "format": "SQL",
+        "code": "BEGIN;\nCREATE TEMP TABLE bde_accounts (id text PRIMARY KEY, balance integer NOT NULL CHECK (balance >= 0));\nINSERT INTO bde_accounts VALUES ('A',1000),('B',500);\nSAVEPOINT before_transfer;\nUPDATE bde_accounts SET balance = balance - 200 WHERE id = 'A';\n-- Simulated failure before credit: undo the debit.\nROLLBACK TO SAVEPOINT before_transfer;\nCREATE INDEX bde_accounts_balance_idx ON bde_accounts(balance);\nSELECT id, balance FROM bde_accounts ORDER BY id;\nCOMMIT;",
+        "expected_output": "A | 1000\nB | 500",
+        "explanation": "The savepoint restores both balances to their original state after the simulated failure. The index is an illustrative example; the primary key already indexes id.",
+        "sql_check": {
+          "setup": "CREATE TEMP TABLE bde_accounts (id text PRIMARY KEY, balance integer NOT NULL CHECK (balance >= 0));\nINSERT INTO bde_accounts VALUES ('A',1000),('B',500);\nSAVEPOINT before_transfer;\nUPDATE bde_accounts SET balance = balance - 200 WHERE id = 'A';\n-- Simulated failure before credit: undo the debit.\nROLLBACK TO SAVEPOINT before_transfer;\nCREATE INDEX bde_accounts_balance_idx ON bde_accounts(balance);",
+          "query": "SELECT id, balance FROM bde_accounts ORDER BY id;",
+          "expected": [
+            [
+              "A",
+              1000
+            ],
+            [
+              "B",
+              500
+            ]
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "title": "Normalization: before and after",
+          "caption": "Separate student and course facts from the relationship facts.",
+          "kind": "table",
+          "headers": [
+            "Before: repeated enrolment row",
+            "After: normalized table"
+          ],
+          "rows": [
+            [
+              "ST001, Amina, BDE101, Backend",
+              "students: ST001, Amina"
+            ],
+            [
+              "ST002, Lebo, BDE101, Backend",
+              "students: ST002, Lebo"
+            ],
+            [
+              "ST001, Amina, DVE101, DevOps",
+              "courses: BDE101, Backend; DVE101, DevOps"
+            ],
+            [
+              "Repeated names/titles",
+              "enrolments: three ID pairs"
+            ]
+          ]
+        },
+        {
+          "title": "Transaction failure and rollback",
+          "caption": "The simulated debit must not remain committed on its own.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Initial",
+              "detail": "A=1000; B=500"
+            },
+            {
+              "label": "Savepoint",
+              "detail": "Record the pre-transfer transaction state"
+            },
+            {
+              "label": "Debit",
+              "detail": "A=800; B=500 (unfinalized)"
+            },
+            {
+              "label": "Simulated failure",
+              "detail": "Credit did not execute"
+            },
+            {
+              "label": "Rollback",
+              "detail": "A=1000; B=500 (total 1500)"
+            }
+          ]
+        },
+        {
+          "title": "Index trade-off",
+          "caption": "Index candidates should follow query patterns.",
+          "kind": "table",
+          "headers": [
+            "Pattern",
+            "Candidate",
+            "Trade-off"
+          ],
+          "rows": [
+            [
+              "Lookup unique ID",
+              "Primary key index",
+              "Already maintained"
+            ],
+            [
+              "Filter frequent status",
+              "Consider status index",
+              "May not help low selectivity"
+            ],
+            [
+              "Join course registrations",
+              "Consider enrolments(course_code)",
+              "Extra write cost"
+            ],
+            [
+              "Tiny practice table",
+              "Sequential scan may win",
+              "Measure with EXPLAIN"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional industry case. Predict the outcome, then trace the database operations. These are deterministic models, not a live database.",
+        "scenarios": [
+          {
+            "label": "Banking — interrupted transfer",
+            "outcome": "No partial debit survives the rollback.",
+            "steps": [
+              {
+                "name": "Begin",
+                "detail": "A=1000 and B=500."
+              },
+              {
+                "name": "Simulate",
+                "detail": "Debit 200 from A; credit fails."
+              },
+              {
+                "name": "Rollback",
+                "detail": "Restore A=1000, B=500; total remains 1500."
+              }
+            ]
+          },
+          {
+            "label": "Education — course rename anomaly",
+            "outcome": "One course record is changed rather than many enrolment rows.",
+            "steps": [
+              {
+                "name": "Detect",
+                "detail": "Repeated course titles differ across records."
+              },
+              {
+                "name": "Normalize",
+                "detail": "Store title in courses keyed by course_code."
+              },
+              {
+                "name": "Update",
+                "detail": "Change the course row once; join reports use current title."
+              }
+            ]
+          },
+          {
+            "label": "Logistics — query performance",
+            "outcome": "Candidate index is evaluated with query plans, not assumed faster.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "Frequent query filters shipments by tracking status."
+              },
+              {
+                "name": "Evaluate",
+                "detail": "Check cardinality and EXPLAIN output."
+              },
+              {
+                "name": "Decide",
+                "detail": "Add and measure a suitable index only when it helps the workload."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Normalize and test a transaction",
+        "steps": [
+          "Split an unnormalized register into students, courses and enrolments.",
+          "Explain partial and transitive dependencies.",
+          "Run the worked savepoint example and verify both account balances.",
+          "Create an index and inspect EXPLAIN for a read-only query.",
+          "Document index trade-offs and why tiny datasets may use sequential scans."
+        ],
+        "expected": "Normalized design, restored balances and explained query plan.",
+        "challenge": "Design a transaction-safe registration capacity rule and explain how two simultaneous requests could otherwise oversubscribe."
+      },
+      "questions": [
+        {
+          "prompt": "Which problem occurs when repeated course titles disagree?",
+          "options": [
+            "Update anomaly",
+            "A required join",
+            "A primary key"
+          ],
+          "answer": 0,
+          "explanation": "Duplicated facts can become inconsistent."
+        },
+        {
+          "prompt": "What cancels changes in a transaction?",
+          "options": [
+            "COMMIT",
+            "ROLLBACK",
+            "ORDER BY"
+          ],
+          "answer": 1,
+          "explanation": "Rollback undoes transaction work."
+        },
+        {
+          "prompt": "Does an index always make a query faster?",
+          "options": [
+            "Yes",
+            "Only if unique",
+            "No"
+          ],
+          "answer": 2,
+          "explanation": "The planner may prefer a scan, and indexes cost maintenance."
+        },
+        {
+          "prompt": "What is a partial dependency?",
+          "options": [
+            "A display setting",
+            "A non-key attribute depends on part of a candidate key",
+            "An extra database"
+          ],
+          "answer": 1,
+          "explanation": "Second normal form removes partial dependencies."
+        }
+      ],
+      "competency": [
+        "Explain 1NF, 2NF and 3NF.",
+        "Identify anomalies and normalize a design.",
+        "Trace atomicity and rollback.",
+        "Explain index trade-offs and query plans."
+      ],
+      "references": [
+        {
+          "label": "Transactions",
+          "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+        },
+        {
+          "label": "Indexes",
+          "url": "https://www.postgresql.org/docs/current/indexes.html"
+        },
+        {
+          "label": "Using EXPLAIN",
+          "url": "https://www.postgresql.org/docs/current/using-explain.html"
+        }
+      ],
+      "visual_model": {
+        "title": "Transaction outcome explorer",
+        "instruction": "Each independent case starts with A=1000 and B=500; compare the final state of a 200-unit transfer.",
+        "cases": [
+          {
+            "label": "Successful transfer",
+            "input": "BEGIN → debit A → credit B → COMMIT",
+            "headers": [
+              "Account",
+              "Before",
+              "After"
+            ],
+            "rows": [
+              [
+                "A",
+                "1000",
+                "800"
+              ],
+              [
+                "B",
+                "500",
+                "700"
+              ],
+              [
+                "Total",
+                "1500",
+                "1500"
+              ]
+            ],
+            "result": "Committed: complete transfer, total unchanged."
+          },
+          {
+            "label": "Simulated credit failure",
+            "input": "BEGIN → debit A → failure → ROLLBACK",
+            "headers": [
+              "Account",
+              "Before",
+              "After"
+            ],
+            "rows": [
+              [
+                "A",
+                "1000",
+                "1000"
+              ],
+              [
+                "B",
+                "500",
+                "500"
+              ],
+              [
+                "Total",
+                "1500",
+                "1500"
+              ]
+            ],
+            "result": "Rolled back: both balances unchanged."
+          },
+          {
+            "label": "Insufficient funds",
+            "input": "BEGIN → validate request for 1200 → reject → ROLLBACK",
+            "headers": [
+              "Account",
+              "Before",
+              "After"
+            ],
+            "rows": [
+              [
+                "A",
+                "1000",
+                "1000"
+              ],
+              [
+                "B",
+                "500",
+                "500"
+              ],
+              [
+                "Total",
+                "1500",
+                "1500"
+              ]
+            ],
+            "result": "No transfer: validation rejects insufficient funds."
+          }
+        ]
+      }
+    }
+  ],
+  "project": {
+    "title": "University course registration database",
+    "description": "Build a local PostgreSQL database for a fictional university. This optional, ungraded project demonstrates relational design, integrity, reporting and transaction reasoning. Use synthetic data only; no formal submission or grading is enabled.",
+    "deliverables": [
+      "ERD covering students, lecturers, departments, programmes, courses and enrolments, including cardinalities and optionality.",
+      "Normalized schema and PostgreSQL creation script defining keys, relationships, required fields and domain constraints.",
+      "Fictional seed records and CRUD queries that include safe targeting and verification.",
+      "Reports using JOIN, aggregation, HAVING and subqueries, including courses with zero registrations.",
+      "Positive and negative integrity tests: duplicate enrolment, missing parent, invalid numeric data and required fields.",
+      "Transaction rollback demonstration, index choice with EXPLAIN reasoning, and README documenting local setup and execution without secrets."
+    ],
+    "review": [
+      "Can a learner explain why each entity and relationship exists?",
+      "Does the database reject invalid references and duplicate enrolments without relying solely on a frontend?",
+      "Do reports include the intended unmatched entities and avoid double counting?",
+      "Does rollback prevent a partially applied operation?",
+      "Are normalization and index choices explained against actual requirements?",
+      "Can a peer reproduce the database using only the documented local setup and synthetic scripts?"
+    ]
+  }
+}
