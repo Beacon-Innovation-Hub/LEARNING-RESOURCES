@@ -2,7 +2,7 @@
 
 > **Difficulty:** Advanced
 
-[← Previous](<06 - Level 6 - Advanced JavaScript.md>) · [Next Level →](<08 - Level 8 - Real World Projects.md>)
+[← Previous](Level%206%20%E2%80%94%20Advanced%20JavaScript.md) · [Next Level →](Level%208%20%E2%80%94%20Real-World%20JavaScript%20Projects.md)
 
 ---
 
@@ -155,4 +155,4 @@ Use:
 - [ ] I can explain the major concepts without relying on a tutorial.
 - [ ] I can apply the concepts to a new problem.
 
-[Next Level →](<08 - Level 8 - Real World Projects.md>)
+[Next Level →](Level%208%20%E2%80%94%20Real-World%20JavaScript%20Projects.md)

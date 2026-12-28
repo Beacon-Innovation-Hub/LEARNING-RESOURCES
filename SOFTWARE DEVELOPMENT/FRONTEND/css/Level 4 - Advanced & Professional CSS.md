@@ -111,4 +111,4 @@ components, accessible states, modern CSS and justified animation.
 
 **Progression requirement: 70%**
 
-[Continue to Level 5 →](CSS-Level-5-Junior-Frontend-Readiness.md)
+[Continue to Level 5 →](Level%205%20-%20Junior%20Frontend%20CSS%20Readiness.md)

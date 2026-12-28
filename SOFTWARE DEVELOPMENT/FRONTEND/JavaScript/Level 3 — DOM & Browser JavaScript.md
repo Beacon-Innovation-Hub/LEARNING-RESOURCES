@@ -2,7 +2,7 @@
 
 > **Difficulty:** Intermediate
 
-[← Previous](<02 - Level 2 - Programming Logic and Data.md>) · [Next Level →](<04 - Level 4 - Modern JavaScript ES6.md>)
+[← Previous](Level%202%20%E2%80%94%20Programming%20Logic%20%26%20Data.md) · [Next Level →](Level%204%20%E2%80%94%20Modern%20JavaScript%20%28ES6%2B%29.md)
 
 ---
 
@@ -163,4 +163,4 @@ Try storing application data using `localStorage`.
 - [ ] I can explain the major concepts without relying on a tutorial.
 - [ ] I can apply the concepts to a new problem.
 
-[Next Level →](<04 - Level 4 - Modern JavaScript ES6.md>)
+[Next Level →](Level%204%20%E2%80%94%20Modern%20JavaScript%20%28ES6%2B%29.md)

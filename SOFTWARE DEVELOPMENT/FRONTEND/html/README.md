@@ -19,12 +19,12 @@ Copy the contents into a .md file in the BIH learning repository to render it on
 
 | Level | Focus | Difficulty |
 |---|---|---|
-| 1 | [HTML Foundations](<Level 1 - HTML Foundations.md>) | Beginner |
-| 2 | [Semantic HTML](<Level 2 - Semantic HTML.md>) | Intermediate |
-| 3 | [Forms & Data Collection](<Level 3 - Forms and Data Collection.md>) | Intermediate |
-| 4 | [HTML Accessibility](<Level 4 - HTML Accessibility.md>) | Intermediate → Advanced |
-| 5 | [HTML for SEO](<Level 5 - HTML for SEO.md>) | Advanced |
-| 6 | [Professional HTML](<Level 6 - Professional HTML.md>) | Advanced |
+| 1 | [HTML Foundations](Level%201%20%E2%80%94%20HTML%20Foundations.md) | Beginner |
+| 2 | [Semantic HTML](Level%202%20%E2%80%94%20Semantic%20HTML.md) | Intermediate |
+| 3 | [Forms & Data Collection](Level%203%20%E2%80%94%20Forms%20%26%20Data%20Collection.md) | Intermediate |
+| 4 | [HTML Accessibility](Level%204%20%E2%80%94%20HTML%20Accessibility.md) | Intermediate → Advanced |
+| 5 | [HTML for SEO](Level%205%20%E2%80%94%20HTML%20for%20SEO.md) | Advanced |
+| 6 | [Professional HTML](Level%206%20%E2%80%94%20Professional%20HTML.md) | Advanced |
 | Final | [Production-Quality Website](<Final HTML Practice Project.md>) | Applied Project |
 
 ## Progression

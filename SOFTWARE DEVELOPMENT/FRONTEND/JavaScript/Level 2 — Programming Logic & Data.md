@@ -2,7 +2,7 @@
 
 > **Difficulty:** Beginner → Intermediate
 
-[← Previous](<Level 1 - JavaScript Foundations.md>) · [Next Level →](<03 - Level 3 - DOM and Browser JavaScript.md>)
+[← Previous](<Level 1 - JavaScript Foundations.md>) · [Next Level →](Level%203%20%E2%80%94%20DOM%20%26%20Browser%20JavaScript.md)
 
 ---
 
@@ -140,4 +140,4 @@ Example:
 - [ ] I can explain the major concepts without relying on a tutorial.
 - [ ] I can apply the concepts to a new problem.
 
-[Next Level →](<03 - Level 3 - DOM and Browser JavaScript.md>)
+[Next Level →](Level%203%20%E2%80%94%20DOM%20%26%20Browser%20JavaScript.md)

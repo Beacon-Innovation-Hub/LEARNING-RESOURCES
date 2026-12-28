@@ -122,4 +122,4 @@ states and confirmation panel.
 
 **Progression requirement: 70%**
 
-[Continue to Level 4 →](CSS-Level-4-Advanced-Professional-CSS.md)
+[Continue to Level 4 →](Level%204%20-%20Advanced%20%26%20Professional%20CSS.md)

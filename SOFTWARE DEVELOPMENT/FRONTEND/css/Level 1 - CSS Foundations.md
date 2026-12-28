@@ -91,4 +91,4 @@ css-level-1/
 
 **Progression requirement: 70%**
 
-[Continue to Level 2 →](CSS-Level-2-Layouts-Responsive-Design.md)
+[Continue to Level 2 →](Level%202%20-%20Layouts%20%26%20Responsive%20Design.md)
