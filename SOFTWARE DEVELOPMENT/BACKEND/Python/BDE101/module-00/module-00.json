@@ -1,0 +1,1252 @@
+{
+  "course": "BDE101",
+  "release": "1.1",
+  "module": "00",
+  "title": "Introduction to Backend Development",
+  "minutes": 720,
+  "description": "The first teaching release: public study notes, deterministic scenario walkthroughs, guided self-study and ungraded knowledge checks. Formal member laboratories and assessments are planned for later releases.",
+  "lessons": [
+    {
+      "id": "00.01",
+      "slug": "software-and-web-development",
+      "title": "Introduction to software and web development",
+      "minutes": 90,
+      "objectives": [
+        "Distinguish software, a program, a web page and a web application.",
+        "Explain the input–process–output–storage model using a real service.",
+        "Identify functional and non-functional requirements before writing code.",
+        "Describe the development lifecycle and evidence that a solution works."
+      ],
+      "sections": [
+        {
+          "title": "What is software?",
+          "paragraphs": [
+            "Software is a collection of instructions and supporting data that makes a computer perform useful tasks. A program is a set of instructions that can be executed to solve a particular problem. Software may combine many programs, configuration files, data and user interfaces.",
+            "A web page is a document or interface accessed with a browser. A web application is software accessed over the web that supports tasks such as signing in, searching, booking or submitting assignments. A static page can present information without storing user actions; an application often processes and stores information. A static page can still have JavaScript, and a web application may combine static and dynamic pages."
+          ]
+        },
+        {
+          "title": "From business problem to software",
+          "paragraphs": [
+            "Start with a need, not a programming language. A university wants students to register for available courses without duplicated enrolments. A functional requirement tells us what the system must do: accept a course choice or return the available places. A non-functional requirement describes how well it must work: for example, respond reliably, protect student records and remain usable under demand.",
+            "A backend developer turns requirements into business rules. One rule might say that the registration is allowed only if a course has a free seat and the student is eligible. Such a rule must be enforced by the server even if the website also checks it."
+          ]
+        },
+        {
+          "title": "Input, process, output and storage",
+          "paragraphs": [
+            "Input is information received by the system, such as a student ID and a course code. Processing checks the input and applies rules. Output communicates a result, such as a registration confirmation or a reason for rejection. Storage keeps the durable facts that must survive closing the browser or restarting the application.",
+            "These stages are not always a single straight line. A process can read stored information, make a decision and then update storage. If registration is rejected, the registration record should not be written. A database is one common way to manage such persistent data."
+          ]
+        },
+        {
+          "title": "A practical software lifecycle",
+          "paragraphs": [
+            "First define requirements and measurable acceptance criteria; next design the components and data flow. Implement a small change, test valid and invalid inputs, review the change, deploy it to a suitable environment, and monitor its behavior. Maintenance includes fixing defects and adjusting to new requirements.",
+            "An acceptance criterion is observable. 'A student cannot enrol twice in the same course' can be tested by submitting a second registration and checking that there is only one stored enrollment. 'The website looks good' by itself is not a precise testable functional requirement."
+          ]
+        },
+        {
+          "title": "Where this matters in industry",
+          "paragraphs": [
+            "Banking applications process transactions, logistics systems track shipments, shops manage stock and education platforms manage accounts. A backend developer is responsible for dependable rules and data handling across these domains. Later BDE101 modules cover implementation, database constraints, API design and testing in depth."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked example: a campus course registration",
+        "description": "A student requests a place in a course with one seat available. Use this simplified model to identify input, process, storage and output. The example assumes eligibility has passed; a production system must handle concurrent requests.",
+        "format": "Text",
+        "code": "Input: student_id = S104, course = CHM101\nRead: available_seats = 1\nRule: eligible and a seat is available and no duplicate\nProcess: accept registration\nStorage: save enrollment; adjust available seats consistently\nOutput: registration confirmed, 0 seats remaining\n\nIf no seats are available: reject the request; do not save an enrollment.",
+        "explanation": "The same method handles a success and a failure. A real system should make the seat check and update consistent in a database transaction so two concurrent requests do not both claim the final seat."
+      },
+      "simulation": {
+        "title": "Registration decision walkthrough",
+        "instruction": "Select a scenario and step forward through input, processing, storage and output. Compare the stored state after the decision.",
+        "scenarios": [
+          {
+            "label": "Seat available",
+            "steps": [
+              {
+                "name": "Input",
+                "detail": "S104 requests CHM101; one place is available."
+              },
+              {
+                "name": "Process",
+                "detail": "The student is eligible, has not registered before, and capacity permits registration."
+              },
+              {
+                "name": "Storage",
+                "detail": "Record the enrollment and reduce the remaining capacity from 1 to 0."
+              },
+              {
+                "name": "Output",
+                "detail": "Registration confirmed."
+              }
+            ],
+            "outcome": "Accepted; a registration was stored."
+          },
+          {
+            "label": "Course full",
+            "steps": [
+              {
+                "name": "Input",
+                "detail": "S104 requests CHM101; zero places remain."
+              },
+              {
+                "name": "Process",
+                "detail": "The capacity rule rejects the request."
+              },
+              {
+                "name": "Storage",
+                "detail": "Keep enrollment and capacity unchanged."
+              },
+              {
+                "name": "Output",
+                "detail": "Course full. Choose another course."
+              }
+            ],
+            "outcome": "Rejected; no new enrollment was stored."
+          },
+          {
+            "label": "Already registered",
+            "steps": [
+              {
+                "name": "Input",
+                "detail": "S104 requests CHM101 again."
+              },
+              {
+                "name": "Process",
+                "detail": "Find an existing enrollment; reject the duplicate."
+              },
+              {
+                "name": "Storage",
+                "detail": "Keep the existing enrollment; do not add another or deduct capacity."
+              },
+              {
+                "name": "Output",
+                "detail": "Already registered."
+              }
+            ],
+            "outcome": "Rejected; the existing enrollment remains valid."
+          }
+        ]
+      },
+      "practice": {
+        "title": "Model a library loan",
+        "steps": [
+          "Write a one-sentence problem statement for a campus library loan service.",
+          "Identify its user, inputs, processing rules, durable data and outputs.",
+          "Describe two acceptance tests: a successful loan and a rejected loan when no copies are available.",
+          "Draw the input → process → storage → output flow, including the rejected branch."
+        ],
+        "expected": "A valid loan creates one loan record and changes available copies. A rejected loan leaves both unchanged. Include at least one measurable functional and one non-functional requirement.",
+        "challenge": "Extend the model to reject an expired account and a duplicate active loan without changing the stored inventory."
+      },
+      "questions": [
+        {
+          "prompt": "Which statement is a functional requirement?",
+          "options": [
+            "Use blue headings",
+            "Reject duplicate enrolments",
+            "Minimise memory use"
+          ],
+          "answer": 1,
+          "explanation": "Rejecting duplicates specifies a behavior; memory is a non-functional concern."
+        },
+        {
+          "prompt": "Where should durable enrolment records be kept?",
+          "options": [
+            "Only in the browser display",
+            "In a persistent data store",
+            "Only in a temporary message"
+          ],
+          "answer": 1,
+          "explanation": "Persistent storage must survive a browser close or application restart."
+        },
+        {
+          "prompt": "What changes when the full-course request is rejected?",
+          "options": [
+            "A second enrollment is still created",
+            "Capacity must become negative",
+            "No new registration is stored"
+          ],
+          "answer": 2,
+          "explanation": "The failure path communicates a rejection without incorrectly modifying data."
+        },
+        {
+          "prompt": "What is a testable acceptance criterion?",
+          "options": [
+            "A duplicate registration leaves exactly one record",
+            "The developer likes the interface",
+            "The project is modern"
+          ],
+          "answer": 0,
+          "explanation": "The first criterion has an observable expected result."
+        }
+      ],
+      "competency": [
+        "I can distinguish a website document and an application.",
+        "I can translate a need into requirements and rules.",
+        "I can trace success and failure through input, process, storage and output.",
+        "I can define acceptance criteria before implementation."
+      ],
+      "references": [
+        {
+          "label": "MDN — How the web works",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+        }
+      ]
+    },
+    {
+      "id": "00.02",
+      "slug": "frontend-backend-fullstack",
+      "title": "Frontend, backend and full-stack development",
+      "minutes": 100,
+      "objectives": [
+        "Distinguish client-side presentation from server-side logic and persistent storage.",
+        "Identify appropriate responsibility for validation, authorization and rendering.",
+        "Explain what a full-stack developer does and why responsibilities still remain distinct.",
+        "Trace a real feature across frontend, backend and database."
+      ],
+      "sections": [
+        {
+          "title": "Frontend development",
+          "paragraphs": [
+            "The frontend is the part of a web application that a person directly interacts with, normally in a browser or mobile application. Web frontends commonly use HTML for structure, CSS for appearance and JavaScript for behavior. They collect input, show information, manage immediate interface state and request services from the backend.",
+            "An example is an Edu-ca-te course search box. Its interface can display a loading indicator and show matching courses or an error. The browser should not need database credentials to draw that list."
+          ]
+        },
+        {
+          "title": "Backend development",
+          "paragraphs": [
+            "The backend is software that receives requests, processes rules, controls access and coordinates data and services. It can calculate a fare, validate registration or assemble an API response. A backend often uses a programming language such as Python, a framework such as Django and a data store such as PostgreSQL.",
+            "The database is not the same thing as the backend. The backend application decides what to query and which operations to permit; the database stores information and enforces its own data constraints. Backend code must not trust values merely because the browser provided them."
+          ]
+        },
+        {
+          "title": "Full-stack development",
+          "paragraphs": [
+            "A full-stack developer works across frontend and backend responsibilities. That does not mean everything must be placed in one file or language. The developer still agrees on an interface contract, separates presentation from authoritative business rules, and protects data at the server boundary.",
+            "A team may include frontend developers, backend developers, database specialists and DevOps engineers. A small team can combine roles, but the system architecture still separates responsibilities."
+          ]
+        },
+        {
+          "title": "Where validation belongs",
+          "paragraphs": [
+            "Client-side validation can give faster feedback: a form shows that a required field is empty before sending it. Server-side validation independently checks the request because clients can be modified or different applications can call the same service.",
+            "Authorization is the decision that an authenticated or otherwise identified actor may perform a particular operation. Hiding an edit button in a page improves the interface but does not grant or deny permission on the server. The backend must check the actor's permission and the resource they are trying to access."
+          ]
+        },
+        {
+          "title": "Example: inventory and orders",
+          "paragraphs": [
+            "The frontend displays the item name and a quantity selector. The backend determines whether the requested quantity is allowed, calculates the actual price from trusted stored values, and updates stock consistently when an order is accepted. The database maintains the records for products, orders and quantities.",
+            "In Module 02 learners design structured records; Modules 03–05 implement business logic, APIs and access control. Do not store payment credentials or sensitive information in ordinary classroom examples."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked example: ordering two items",
+        "description": "Trace a learner-facing store feature using sample data. An item costs R40 according to the server's inventory record and three units are available.",
+        "format": "Text",
+        "code": "Frontend: display Product A; user selects quantity 2\nRequest: product_id = A, quantity = 2\nBackend: check quantity, permission and stored price\nDatabase: read stock = 3 and price = R40\nBackend: total = 2 × R40 = R80\nDatabase: save the order; stock becomes 1\nResponse: order accepted, total = R80\nFrontend: render confirmation",
+        "explanation": "The final total is calculated from server-controlled price and valid quantity, not a total supplied by the frontend. When a rule fails, the server returns a clear result and avoids an incorrect data change."
+      },
+      "simulation": {
+        "title": "Assign responsibilities while tracing an order",
+        "instruction": "Select the order condition. Read each stage to observe which component owns the responsibility.",
+        "scenarios": [
+          {
+            "label": "Valid order",
+            "steps": [
+              {
+                "name": "Frontend",
+                "detail": "Collect a quantity of 2."
+              },
+              {
+                "name": "Backend",
+                "detail": "Validate the request and apply inventory rules."
+              },
+              {
+                "name": "Database",
+                "detail": "Read price R40 and stock 3; save the accepted order and stock 1 consistently."
+              },
+              {
+                "name": "Frontend",
+                "detail": "Display the R80 confirmation returned by the server."
+              }
+            ],
+            "outcome": "Accepted: total R80, one unit left."
+          },
+          {
+            "label": "Insufficient inventory",
+            "steps": [
+              {
+                "name": "Frontend",
+                "detail": "Collect a quantity of 4."
+              },
+              {
+                "name": "Backend",
+                "detail": "Reject the request because only 3 units are available."
+              },
+              {
+                "name": "Database",
+                "detail": "Keep stock at 3 and create no order."
+              },
+              {
+                "name": "Frontend",
+                "detail": "Show the reason and allow the user to correct the quantity."
+              }
+            ],
+            "outcome": "Rejected: no order or stock change."
+          },
+          {
+            "label": "Not authorized",
+            "steps": [
+              {
+                "name": "Frontend",
+                "detail": "A user opens a restricted order management operation."
+              },
+              {
+                "name": "Backend",
+                "detail": "Check permission for this specific operation."
+              },
+              {
+                "name": "Database",
+                "detail": "Do not perform the restricted update."
+              },
+              {
+                "name": "Frontend",
+                "detail": "Display an access-denied message."
+              }
+            ],
+            "outcome": "The server enforces the access decision."
+          }
+        ]
+      },
+      "practice": {
+        "title": "Responsibility design for an appointment system",
+        "steps": [
+          "List five tasks in a clinic appointment booking interface: form display, availability lookup, eligibility check, booking, and confirmation.",
+          "Assign each task to browser, backend or database; some tasks involve more than one component.",
+          "Explain why the backend must check availability even if the frontend already displayed a free slot.",
+          "Write a failure scenario where two people try to reserve the same last slot."
+        ],
+        "expected": "The frontend presents information; server-side logic validates and controls the operation; the database persists the booking and constrains conflicting records. The UI should communicate rejection when the slot is no longer available.",
+        "challenge": "Add a staff-only cancellation function and explain how interface visibility differs from server-side authorization."
+      },
+      "questions": [
+        {
+          "prompt": "Which layer decides whether an order may change inventory?",
+          "options": [
+            "Browser styling",
+            "Authoritative backend logic",
+            "A loading spinner"
+          ],
+          "answer": 1,
+          "explanation": "The server applies the trusted operation rules."
+        },
+        {
+          "prompt": "What is the purpose of client-side validation?",
+          "options": [
+            "Provide immediate user feedback",
+            "Replace all server validation",
+            "Store database passwords"
+          ],
+          "answer": 0,
+          "explanation": "It improves usability but is not a trust boundary."
+        },
+        {
+          "prompt": "What does a full-stack developer do?",
+          "options": [
+            "Only configures CSS",
+            "Only manages databases",
+            "Works across client and server responsibilities"
+          ],
+          "answer": 2,
+          "explanation": "The responsibilities stay distinct even when one person implements both."
+        },
+        {
+          "prompt": "If an edit button is hidden, is the resource secured?",
+          "options": [
+            "Yes, automatically",
+            "No; the backend must check permissions",
+            "Yes, if the user closes the browser"
+          ],
+          "answer": 1,
+          "explanation": "Server-side permission checks protect resources independently of the user interface."
+        }
+      ],
+      "competency": [
+        "I can choose the correct layer for a responsibility.",
+        "I can explain the need for independent server-side validation.",
+        "I can trace a request across frontend, backend and data storage.",
+        "I can distinguish authentication-related identity from authorization decisions."
+      ],
+      "references": [
+        {
+          "label": "MDN — How the web works",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+        }
+      ]
+    },
+    {
+      "id": "00.03",
+      "slug": "client-server-architecture",
+      "title": "Client-server architecture",
+      "minutes": 130,
+      "objectives": [
+        "Define a client, server, request, response and endpoint.",
+        "Trace a typical browser-to-server-to-database lifecycle.",
+        "Identify stateless communication, session state and common failure points.",
+        "Read a simple illustrative HTTP request and JSON response."
+      ],
+      "sections": [
+        {
+          "title": "Client and server",
+          "paragraphs": [
+            "A client is a program that initiates a request for a service. A server is a program that listens for requests and returns responses or performs work on behalf of clients. A browser is a common client; a mobile app or another backend can also be a client. Server software can run on a laptop during development or on remote infrastructure in production.",
+            "Client and server describe roles within an interaction, not necessarily separate computers. A backend may act as a server to a mobile app and as a client when it calls an external service. A server is not always a single physical machine."
+          ]
+        },
+        {
+          "title": "The request-response lifecycle",
+          "paragraphs": [
+            "A client identifies a URL and sends a request. A receiving server accepts the connection and routes the request to application logic. The application validates relevant input, checks permissions when required, applies rules, reads or writes data where needed, and constructs a response. The client interprets the result and updates its interface.",
+            "Some requests are handled without a database: a health endpoint can return a simple status and a web server may directly return an image. In a database-driven application only the backend typically communicates with its data store; ordinary users need not connect to it directly."
+          ]
+        },
+        {
+          "title": "Anatomy of a request and response",
+          "paragraphs": [
+            "A request communicates a method, a target resource, metadata called headers and sometimes content called a body. A response communicates a status, headers and often a body. In HTTP/1.1 these elements can be illustrated as text; newer HTTP versions encode the messages differently while using the same semantics.",
+            "An endpoint is a service interface identified by its route and often its method. For example, GET /api/courses/42 asks to retrieve a course representation; the response may contain JSON, a text-based data interchange format. Not all endpoints return JSON."
+          ]
+        },
+        {
+          "title": "Stateless messages and application state",
+          "paragraphs": [
+            "HTTP does not automatically remember the meaning of previous requests. An application can relate requests using cookies, sessions or credentials according to its design. The server may store durable application data in a database; short-lived session data may be managed separately.",
+            "Two different students requesting the same course may receive different responses based on their identity or permissions. Caching must respect that distinction. Authentication and caching implementation will be covered in later modules."
+          ]
+        },
+        {
+          "title": "Diagnose failures by layer",
+          "paragraphs": [
+            "A client may not reach a server because DNS, connectivity or a listening service is unavailable. A reachable server may reject invalid input or an unauthorized operation. A resource may be absent. An application may encounter an unexpected internal failure. A useful response distinguishes the failure category without exposing private internal details.",
+            "Observe what actually happened: did the browser receive an HTTP response? If so, which status and body were returned? If not, check the connection to the service rather than assuming that an HTTP 500 was returned."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked example: retrieve a course",
+        "description": "A synthetic GET request for public course 42. The exchange is illustrative HTTP/1.1 text, not a request sent by the teaching page.",
+        "format": "HTTP",
+        "code": "GET /api/courses/42 HTTP/1.1\nHost: academy.example\nAccept: application/json\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{\"id\":42,\"title\":\"Backend Foundations\",\"available\":true}",
+        "explanation": "The method requests a representation; the Host header identifies the intended host; the response reports success and supplies JSON. A missing course could instead return 404 with a safe error message. The illustrated domain is fictional."
+      },
+      "simulation": {
+        "title": "Request-response trace",
+        "instruction": "Choose an outcome, then trace the request from the client to the response. This is a synthetic model; it performs no network requests.",
+        "scenarios": [
+          {
+            "label": "Course exists",
+            "steps": [
+              {
+                "name": "Client",
+                "detail": "Send GET /api/courses/42."
+              },
+              {
+                "name": "Application",
+                "detail": "Route the request and validate the course identifier."
+              },
+              {
+                "name": "Data store",
+                "detail": "Find the record for course 42."
+              },
+              {
+                "name": "Response",
+                "detail": "200 OK; return the course representation."
+              },
+              {
+                "name": "Client",
+                "detail": "Render the course information."
+              }
+            ],
+            "outcome": "200 OK — resource retrieved."
+          },
+          {
+            "label": "Course missing",
+            "steps": [
+              {
+                "name": "Client",
+                "detail": "Send GET /api/courses/99."
+              },
+              {
+                "name": "Application",
+                "detail": "Validate the ID and look up the resource."
+              },
+              {
+                "name": "Data store",
+                "detail": "No record matches course 99."
+              },
+              {
+                "name": "Response",
+                "detail": "404 Not Found; return a safe message."
+              },
+              {
+                "name": "Client",
+                "detail": "Show course not found."
+              }
+            ],
+            "outcome": "404 Not Found — service reachable, resource missing."
+          },
+          {
+            "label": "Service unavailable",
+            "steps": [
+              {
+                "name": "Client",
+                "detail": "Attempt to connect to the known service."
+              },
+              {
+                "name": "Connection",
+                "detail": "No listening server accepts the connection."
+              },
+              {
+                "name": "Response",
+                "detail": "No HTTP response is received."
+              },
+              {
+                "name": "Client",
+                "detail": "Show a connectivity error."
+              }
+            ],
+            "outcome": "Connection failure — no HTTP status code was returned."
+          }
+        ]
+      },
+      "practice": {
+        "title": "Observe a loopback web server",
+        "steps": [
+          "Create a new empty folder for public dummy files only. Add an index.html file containing a short heading, for example <h1>BDE101 local request</h1>. Do not put private files in this folder.",
+          "In that folder, run python -m http.server 8000 --bind 127.0.0.1 (use python3 or py -3 if that is how your installed Python 3 starts). This is a development-only server; keep it on loopback.",
+          "Open http://127.0.0.1:8000/ in your browser. Open Developer Tools → Network, reload, and inspect the document request.",
+          "Request a filename that does not exist in your test folder, such as /missing.html. Compare the observed status with the successful document request.",
+          "Stop the server with Ctrl+C in its terminal."
+        ],
+        "expected": "The existing document normally returns 200 and the missing file returns 404. If you stop the server and refresh, the browser normally reports a connection failure instead of an HTTP status. Note differences caused by browser caching.",
+        "challenge": "Record the method, path, response status and content type for both document requests. Explain which role Python played, which role the browser played and why this example does not require a database."
+      },
+      "questions": [
+        {
+          "prompt": "Which describes the client in a course search?",
+          "options": [
+            "The browser making a request",
+            "The storage engine reading a table",
+            "The status code itself"
+          ],
+          "answer": 0,
+          "explanation": "The browser initiates that interaction."
+        },
+        {
+          "prompt": "A reachable server reports that a course does not exist. Which is appropriate?",
+          "options": [
+            "200 OK for a returned course",
+            "404 Not Found",
+            "A connection failure with no response"
+          ],
+          "answer": 1,
+          "explanation": "404 describes a missing or undisclosed resource on a reachable server."
+        },
+        {
+          "prompt": "Which statement about HTTP is most accurate?",
+          "options": [
+            "All HTTP messages automatically remember the user",
+            "Only mobile devices can be clients",
+            "Applications can associate requests using sessions or credentials"
+          ],
+          "answer": 2,
+          "explanation": "HTTP messages do not themselves carry automatic application memory."
+        },
+        {
+          "prompt": "Does every request require a database lookup?",
+          "options": [
+            "Yes, always",
+            "No; static or simple health responses may not need one",
+            "Yes, even a connectivity failure"
+          ],
+          "answer": 1,
+          "explanation": "A database is a component, not a requirement for every response."
+        }
+      ],
+      "competency": [
+        "I can identify client, server and data store roles.",
+        "I can explain each stage of a request-response trace.",
+        "I can distinguish a missing resource from a connection failure.",
+        "I can inspect a local request safely and record its result."
+      ],
+      "references": [
+        {
+          "label": "MDN — Overview of HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+        },
+        {
+          "label": "Python — http.server",
+          "url": "https://docs.python.org/3/library/http.server.html"
+        }
+      ]
+    },
+    {
+      "id": "00.04",
+      "slug": "internet-http-https",
+      "title": "Internet fundamentals: IP, DNS, ports and HTTP/HTTPS",
+      "minutes": 140,
+      "objectives": [
+        "Explain IP addresses, DNS, ports, URLs and the difference between HTTP and HTTPS.",
+        "Identify the scheme, host, optional port, path, query and fragment of a URL.",
+        "Associate common HTTP methods and status code classes with their purpose.",
+        "Explain what TLS protects and what it does not establish."
+      ],
+      "sections": [
+        {
+          "title": "Internet versus web",
+          "paragraphs": [
+            "The internet is a network of interconnected networks. The web is one service built on that infrastructure. Other services, such as email, also use the internet. Networks transfer data using protocols: agreed rules for communication. IP provides addressing and packet delivery across interconnected networks.",
+            "An IP address is a network-layer address of an interface; IPv4 and IPv6 are two address families. Many services can share a host or address, and addresses may change over time. An IP address alone does not identify a specific application or prove the identity of a person."
+          ]
+        },
+        {
+          "title": "DNS and ports",
+          "paragraphs": [
+            "The Domain Name System (DNS) helps clients resolve domain names to relevant information, including IP addresses. A recursive resolver may answer from its cache or consult other DNS servers. DNS is not itself the webpage, and resolving a name does not guarantee that the service is reachable.",
+            "A port is a transport-layer identifier used to identify a communication endpoint on a host. An application can listen on a port; different services can use different ports. HTTP commonly uses port 80 and HTTPS commonly uses 443 when no explicit port is specified. Development servers frequently use alternatives such as 8000. The scheme and service configuration matter, not just the port number."
+          ]
+        },
+        {
+          "title": "Read a URL",
+          "paragraphs": [
+            "Consider https://academy.example:443/api/courses?level=beginner#overview. The scheme is https, the hostname is academy.example, the explicitly written port is 443, the path is /api/courses, the query is level=beginner and the fragment is overview. A query parameter is not automatically valid just because it occurs in a URL.",
+            "The browser uses the fragment locally; it is not sent as part of the ordinary HTTP request target. Query strings often express filters and search terms. Do not put passwords, tokens or sensitive personal details into URLs because URLs can be retained in logs, history and other systems."
+          ]
+        },
+        {
+          "title": "HTTP methods and status codes",
+          "paragraphs": [
+            "HTTP defines request method semantics. GET retrieves a representation; POST submits content for processing and often creates something; PUT replaces a resource representation according to the API; PATCH applies a partial change; DELETE requests removal of a resource. Real APIs document their supported methods and behavior; avoid assuming that every resource implements every method.",
+            "Status code families communicate response outcomes: 1xx informational, 2xx success, 3xx redirection or conditional result, 4xx client-side/request-related error, 5xx server-side error. Common examples are 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized when authentication is required or invalid, 403 Forbidden, 404 Not Found and 500 Internal Server Error. Status codes must match the actual result."
+          ]
+        },
+        {
+          "title": "HTTPS and TLS",
+          "paragraphs": [
+            "HTTPS carries HTTP using encrypted, authenticated transport. TLS helps protect information from interception and tampering in transit and allows clients to check the server identity through certificates and hostname validation. With HTTP/3, TLS is integrated into QUIC rather than layered over TCP as with common HTTP/1.1 or HTTP/2 deployments.",
+            "HTTPS does not ensure the application is honest, authorize a user to see another user's records, validate all submitted data or prevent application bugs. Never treat a certificate as a substitute for server-side permissions. Do not ignore certificate warnings when using real sites."
+          ]
+        },
+        {
+          "title": "A typical URL journey",
+          "paragraphs": [
+            "For a new HTTPS connection, the client commonly resolves the host, connects to the selected service, establishes protected transport and sends HTTP messages. Cached resolution, reused connections, proxies and protocol versions can change the implementation details. At this level we focus on the observable roles and results."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked example: inspect a URL and choose a method",
+        "description": "A fictional learning service documents course listing and registration endpoints.",
+        "format": "Text",
+        "code": "URL: https://academy.example:443/api/courses?level=beginner#overview\nScheme: https\nHost: academy.example\nPort: 443 (explicit)\nPath: /api/courses\nQuery: level=beginner\nFragment: overview (browser-side)\n\nGET  /api/courses?level=beginner   → 200 OK, list of courses\nPOST /api/enrolments               → 201 Created, if registration succeeds\nGET  /api/courses/999              → 404 Not Found, if absent",
+        "explanation": "The path and method identify what the learner wants from the API. The query can filter the result; the fragment helps the browser navigate. The chosen response status follows the documented outcome."
+      },
+      "simulation": {
+        "title": "URL-to-service walkthrough",
+        "instruction": "Select a URL condition and follow DNS, connection, transport and HTTP. These are fictional scenarios, not network probes.",
+        "scenarios": [
+          {
+            "label": "HTTPS service reachable",
+            "steps": [
+              {
+                "name": "URL",
+                "detail": "https://academy.example/api/courses?level=beginner#overview"
+              },
+              {
+                "name": "DNS",
+                "detail": "Resolve academy.example to an address (or use a cached answer)."
+              },
+              {
+                "name": "Connection",
+                "detail": "Connect to the HTTPS service, normally port 443."
+              },
+              {
+                "name": "TLS",
+                "detail": "Verify the server identity and establish protected communication."
+              },
+              {
+                "name": "HTTP",
+                "detail": "Send GET /api/courses?level=beginner; fragment stays in the browser."
+              },
+              {
+                "name": "Result",
+                "detail": "200 OK; display returned course data."
+              }
+            ],
+            "outcome": "Secure transport established; HTTP response received."
+          },
+          {
+            "label": "DNS cannot resolve host",
+            "steps": [
+              {
+                "name": "URL",
+                "detail": "https://missing.example/api/courses"
+              },
+              {
+                "name": "DNS",
+                "detail": "The configured resolver cannot obtain an address."
+              },
+              {
+                "name": "Connection",
+                "detail": "No service connection is established."
+              },
+              {
+                "name": "Result",
+                "detail": "Browser indicates a name resolution problem; no HTTP status."
+              }
+            ],
+            "outcome": "Name resolution failure."
+          },
+          {
+            "label": "HTTP development loopback",
+            "steps": [
+              {
+                "name": "URL",
+                "detail": "http://127.0.0.1:8000/"
+              },
+              {
+                "name": "DNS",
+                "detail": "An IP literal is supplied, so name resolution is unnecessary for it."
+              },
+              {
+                "name": "Connection",
+                "detail": "Connect to the local server at port 8000."
+              },
+              {
+                "name": "HTTP",
+                "detail": "Send a request over plain HTTP; this example is local only."
+              },
+              {
+                "name": "Result",
+                "detail": "A local file response may return 200 OK."
+              }
+            ],
+            "outcome": "Loopback practice only; do not infer production security."
+          }
+        ]
+      },
+      "practice": {
+        "title": "URL and status-code classification",
+        "steps": [
+          "Break https://academy.example:443/api/courses?level=beginner#overview into its six parts.",
+          "Select a suitable method for listing courses, registering a course enrollment and changing an enrollment note.",
+          "Explain why a DNS failure does not have an HTTP 404 response.",
+          "For each fictional condition choose a likely status: successful retrieval, created record, invalid request, missing record, and unexpected internal failure."
+        ],
+        "expected": "GET, POST and PATCH are reasonable method choices given those operations. Typical statuses are 200, 201, 400, 404 and 500 respectively. The API contract may define more specific statuses.",
+        "challenge": "Explain why an HTTPS site still needs authentication, authorization and input validation. Describe one problem HTTPS helps prevent and one it does not."
+      },
+      "questions": [
+        {
+          "prompt": "Which component translates a name into addressing information?",
+          "options": [
+            "DNS",
+            "HTML",
+            "Django ORM"
+          ],
+          "answer": 0,
+          "explanation": "DNS provides name-to-address and other name-related records."
+        },
+        {
+          "prompt": "In https://academy.example:443/api/courses?level=beginner#overview, which component is not sent in the request target?",
+          "options": [
+            "/api/courses",
+            "level=beginner",
+            "#overview"
+          ],
+          "answer": 2,
+          "explanation": "The fragment is interpreted by the client."
+        },
+        {
+          "prompt": "Which status family indicates server-side errors?",
+          "options": [
+            "2xx",
+            "5xx",
+            "3xx"
+          ],
+          "answer": 1,
+          "explanation": "5xx responses indicate server-side failure classes."
+        },
+        {
+          "prompt": "What does HTTPS help protect?",
+          "options": [
+            "Transport confidentiality and integrity",
+            "All business logic from defects",
+            "Each user's authorization automatically"
+          ],
+          "answer": 0,
+          "explanation": "TLS protects communication, not application correctness or all access controls."
+        }
+      ],
+      "competency": [
+        "I can explain the role of IP, DNS and a port.",
+        "I can identify URL parts and common methods/statuses.",
+        "I can distinguish network failures from HTTP errors.",
+        "I can explain HTTPS accurately without overstating it."
+      ],
+      "references": [
+        {
+          "label": "MDN — How the web works",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+        },
+        {
+          "label": "MDN — HTTP overview",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+        },
+        {
+          "label": "MDN — HTTP request methods",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+        }
+      ]
+    },
+    {
+      "id": "00.05",
+      "slug": "apis-web-application-servers",
+      "title": "APIs, web servers and application servers",
+      "minutes": 130,
+      "objectives": [
+        "Define an API and describe why an interface contract matters.",
+        "Compare web servers, application servers, backend frameworks and databases.",
+        "Distinguish static file handling from dynamic API handling.",
+        "Explain JSON objects, arrays and basic values using a small API contract."
+      ],
+      "sections": [
+        {
+          "title": "A contract between programs",
+          "paragraphs": [
+            "An application programming interface (API) is a defined way for software components to interact. APIs are not limited to the web: a Python module exposes functions as an interface. A web API uses network protocols such as HTTP to exchange information between programs.",
+            "A contract describes what callers can send, how requests identify operations or resources, what response to expect, and how errors are expressed. For example, an API may specify that a course ID must be an integer and that a missing course returns 404. A documented contract lets the frontend and backend develop independently."
+          ]
+        },
+        {
+          "title": "Data representations: JSON",
+          "paragraphs": [
+            "JSON represents values in text. An object contains named fields, an array contains an ordered list of values, and values can be strings, numbers, booleans, null, objects or arrays. Unlike a Python dictionary literal, JSON requires double-quoted strings and object keys; its booleans are true and false, and its null is written null.",
+            "A response containing a list of course objects is useful to many different clients. The client should parse JSON and handle missing fields or errors according to the contract. JSON is a format, not a database or an access-control mechanism."
+          ]
+        },
+        {
+          "title": "Web server versus application server",
+          "paragraphs": [
+            "A web server accepts HTTP traffic and may return static files or forward requests to an application. A reverse proxy is a server that receives requests on behalf of one or more downstream services. It can be used to route traffic, terminate TLS or serve static assets, depending on deployment design.",
+            "An application server executes or manages the backend application runtime and forwards requests to application logic. Examples of Python application-serving interfaces are WSGI for synchronous applications and ASGI for asynchronous-capable communication. Django is a web application framework rather than a production web server itself. Some software combines several roles, so the actual topology depends on deployment."
+          ]
+        },
+        {
+          "title": "Static and dynamic handling",
+          "paragraphs": [
+            "A request for /static/logo.png can often be answered directly from a static file or cache. A request for /api/courses/42 may need application logic to query stored data, enforce permissions, and serialize a response. A POST creating an enrollment may also change persistent records.",
+            "Do not assume that all backend requests are expensive or every static request must pass through Django. The key is to identify which component is responsible for each request and guarantee consistent behavior."
+          ]
+        },
+        {
+          "title": "Example service contract and failures",
+          "paragraphs": [
+            "Define GET /api/courses/42 to return an object with id, title and available. If no visible record exists, the API can return 404. An invalid enrollment request may return 400; a forbidden request may return 403. Internal errors should communicate failure without exposing stack traces or credentials.",
+            "Document expected fields and types, status codes, authentication requirements and behavior for invalid inputs. In Module 04 this foundation becomes a working REST API with serializers, validation and API documentation."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked example: course catalogue contract",
+        "description": "Two illustrative JSON responses. These are authored examples from a fictional course service.",
+        "format": "JSON and HTTP",
+        "code": "GET /api/courses/42 → 200 OK\nContent-Type: application/json\n{\"id\":42,\"title\":\"Backend Foundations\",\"available\":true,\"tags\":[\"python\",\"web\"]}\n\nGET /api/courses/999 → 404 Not Found\nContent-Type: application/json\n{\"error\":\"Course not found\"}",
+        "explanation": "The success object has an integer ID, text title, boolean availability and an array of strings. The error object communicates the failure in a predictable shape. Note that 404 concerns the resource visibility or existence, not a DNS failure."
+      },
+      "simulation": {
+        "title": "Route a request through server components",
+        "instruction": "Choose a request kind and trace the components it reaches. Model behavior only; no actual HTTP requests are sent.",
+        "scenarios": [
+          {
+            "label": "Static logo",
+            "steps": [
+              {
+                "name": "Client",
+                "detail": "GET /static/logo.png."
+              },
+              {
+                "name": "Web server",
+                "detail": "Find the public image file or a cached representation."
+              },
+              {
+                "name": "Response",
+                "detail": "Return the image with an appropriate content type."
+              }
+            ],
+            "outcome": "Static response; no application/database work is required in this design."
+          },
+          {
+            "label": "Dynamic API lookup",
+            "steps": [
+              {
+                "name": "Client",
+                "detail": "GET /api/courses/42."
+              },
+              {
+                "name": "Web server",
+                "detail": "Forward the API request to the application runtime."
+              },
+              {
+                "name": "Application",
+                "detail": "Apply route and relevant access rules."
+              },
+              {
+                "name": "Database",
+                "detail": "Read the selected course."
+              },
+              {
+                "name": "Application",
+                "detail": "Serialize the record as JSON."
+              },
+              {
+                "name": "Response",
+                "detail": "200 OK; application/json."
+              }
+            ],
+            "outcome": "Dynamic response through backend logic."
+          },
+          {
+            "label": "Invalid enrollment",
+            "steps": [
+              {
+                "name": "Client",
+                "detail": "POST /api/enrolments with a missing required course ID."
+              },
+              {
+                "name": "Web server",
+                "detail": "Forward the request to the application."
+              },
+              {
+                "name": "Application",
+                "detail": "Validate the request and reject it."
+              },
+              {
+                "name": "Response",
+                "detail": "400 Bad Request; safe structured error."
+              }
+            ],
+            "outcome": "Invalid input rejected without creating an enrollment."
+          }
+        ]
+      },
+      "practice": {
+        "title": "Design a simple API contract",
+        "steps": [
+          "Choose a school library or university inventory system.",
+          "Describe one endpoint that reads an item and one that submits a new loan or order.",
+          "For each endpoint write method, path, request fields if any, and one sample success response.",
+          "Write a sample error status and JSON error object for a missing item or invalid quantity.",
+          "Draw client → web server → application → data store and identify which component validates the operation."
+        ],
+        "expected": "Your contract has clear routes and methods, consistent field names and types, and a documented outcome for success and failure. Static responses may bypass application logic; dynamic operations apply rules in the application.",
+        "challenge": "Add a list endpoint with an array of two objects. Explain why a frontend should not depend on undocumented fields or be given direct database credentials."
+      },
+      "questions": [
+        {
+          "prompt": "Which best describes a web API?",
+          "options": [
+            "A physical network cable",
+            "A documented program-to-program interface",
+            "A CSS design file"
+          ],
+          "answer": 1,
+          "explanation": "The API communicates a supported contract to callers."
+        },
+        {
+          "prompt": "Which is valid JSON?",
+          "options": [
+            "{\"available\":true}",
+            "{'available': True}",
+            "{available: TRUE}"
+          ],
+          "answer": 0,
+          "explanation": "JSON requires quoted keys and lowercase true/false."
+        },
+        {
+          "prompt": "Which component often forwards a dynamic request to application logic?",
+          "options": [
+            "A CSS stylesheet",
+            "A browser's font file",
+            "A web server or reverse proxy"
+          ],
+          "answer": 2,
+          "explanation": "Web servers and proxies may route traffic to the backend runtime."
+        },
+        {
+          "prompt": "A POST is missing a required field. What should happen?",
+          "options": [
+            "Return a clear validation error without storing an invalid record",
+            "Create the record anyway",
+            "Return raw database credentials"
+          ],
+          "answer": 0,
+          "explanation": "The application must validate data and reject an invalid operation safely."
+        }
+      ],
+      "competency": [
+        "I can describe an API contract and simple JSON fields.",
+        "I can explain static and dynamic server handling.",
+        "I can distinguish the web server, application runtime, framework and database.",
+        "I can document a successful and an unsuccessful API operation."
+      ],
+      "references": [
+        {
+          "label": "MDN — HTTP overview",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+        },
+        {
+          "label": "MDN — HTTP methods",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+        }
+      ]
+    },
+    {
+      "id": "00.06",
+      "slug": "development-environment-git-github",
+      "title": "Development environment, Linux terminal, Git and GitHub",
+      "minutes": 130,
+      "objectives": [
+        "Prepare and verify a local Python and Git development environment.",
+        "Navigate a terminal safely and distinguish a virtual environment from source files.",
+        "Explain Git working tree, staging area, commit, branch and remote repository.",
+        "Create and inspect a local commit without including secrets or generated files."
+      ],
+      "sections": [
+        {
+          "title": "The tools of a backend developer",
+          "paragraphs": [
+            "A development environment is a combination of an operating system, editor, terminal, interpreter or runtime, libraries, version control and supporting services. In BDE101 we use Python, Git, a browser and a code editor first. Django and PostgreSQL will be introduced when they are needed. Developers do not have to install every production component on day one.",
+            "Use the official Python and Git installers or your operating system's trusted package sources. Confirm the installed tools with python --version (or python3 --version on many Linux/macOS systems, or py -3 --version where the Windows launcher is installed) and git --version. A command not found error means that command is unavailable in the current terminal or its PATH; check the installation rather than installing random executable files."
+          ]
+        },
+        {
+          "title": "Work with a terminal",
+          "paragraphs": [
+            "A terminal is a text-based interface where a shell interprets commands. pwd shows the current directory in Bash, cd changes directory, ls lists entries, and mkdir creates a directory. In PowerShell the equivalent commands include Get-Location, Set-Location, Get-ChildItem and New-Item. Many common short aliases also exist but learn what the commands do first.",
+            "Use a dedicated learning directory and check your location before changing files. Keep each project in its own directory. Avoid running unexplained commands with administrator privileges. A shell executes commands locally; the website's illustrative walkthrough does not execute terminal commands."
+          ]
+        },
+        {
+          "title": "Python virtual environments",
+          "paragraphs": [
+            "A virtual environment isolates project-specific Python packages. Two projects may need different library versions; keeping environments separate reduces conflicts. The environment is normally recreated from a declared dependency list rather than committed to Git.",
+            "Create a virtual environment with python -m venv .venv (or your appropriate Python 3 command). In Bash use source .venv/bin/activate; in PowerShell use .\\.venv\\Scripts\\Activate.ps1 when permitted. Activation is optional: call the environment's interpreter explicitly if activation is blocked by system policy. Do not disable device security policy merely for a classroom task."
+          ]
+        },
+        {
+          "title": "Git versus GitHub",
+          "paragraphs": [
+            "Git is a distributed version-control tool that records changes in a local repository. GitHub hosts repositories and adds collaboration tools such as issues, pull requests, reviews and automation. You can use Git locally without a GitHub account or network connection.",
+            "A working tree contains your current project files. Staging selects the file contents for the next commit. A commit is a snapshot with a message and history relationship. A branch is a movable reference to a commit. A remote is a configured repository location; a push sends suitable local commits to that remote when you have permission."
+          ]
+        },
+        {
+          "title": "A safe first commit",
+          "paragraphs": [
+            "Inspect git status to see tracked, changed and untracked files. Use git add with explicit project filenames to stage intended changes. Inspect git diff --cached to check the staged changes; commit with a clear message. Use git log --oneline to inspect the resulting history.",
+            "Create .gitignore before staging and exclude virtual environments, temporary bytecode and .env files. A .gitignore entry does not retroactively remove already tracked content. Never commit database credentials, API tokens or private learner records; if a real secret is accidentally published, revoke or rotate it instead of merely making another commit that hides it."
+          ]
+        },
+        {
+          "title": "Collaboration and the development lifecycle",
+          "paragraphs": [
+            "A typical workflow is to create a branch for a change, make small commits, test and review the changes, push to a repository you are authorized to use, open a pull request, and merge after the team's review and checks. A pull request is a proposal to integrate changes, not a guarantee that those changes are already deployed.",
+            "Keep a meaningful README explaining how to run the project and what has been tested. Later modules add dependency management, automated testing, CI/CD and production deployment."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked example: create a local learning repository",
+        "description": "Use a fresh empty directory and your own local Git identity. Run only the commands matching your shell; do not upload private files.",
+        "format": "Bash",
+        "code": "mkdir bde101-module00\ncd bde101-module00\npython3 --version\ngit --version\npython3 -m venv .venv\nsource .venv/bin/activate\n# Create README.md and .gitignore in your editor first.\ngit init\ngit status\ngit add README.md .gitignore\ngit diff --cached\ngit commit -m \"Document module 00 practice\"\ngit log --oneline\n# Stop using the environment when finished.\ndeactivate",
+        "explanation": "For Windows PowerShell substitute py -3 for python3 if available, and .\\.venv\\Scripts\\Activate.ps1 for Bash activation, or run .\\.venv\\Scripts\\python.exe directly. In .gitignore add one line each for .venv/, .env and __pycache__/. Git may ask you to set a local user.name and user.email; use your own appropriate Git identity. If the folder already exists, choose a different empty folder. No push is needed."
+      },
+      "simulation": {
+        "title": "Trace a Git workflow",
+        "instruction": "Select a file-change scenario. Step through working tree, staging and history. All files and snapshots are fictional.",
+        "scenarios": [
+          {
+            "label": "Commit README only",
+            "steps": [
+              {
+                "name": "Working tree",
+                "detail": "README.md contains a new project description; .gitignore lists .venv/ and .env."
+              },
+              {
+                "name": "Stage",
+                "detail": "Stage only README.md and .gitignore."
+              },
+              {
+                "name": "Review",
+                "detail": "git diff --cached shows the intended text files."
+              },
+              {
+                "name": "Commit",
+                "detail": "Record a documented snapshot."
+              }
+            ],
+            "outcome": "The current project history records only the intended files."
+          },
+          {
+            "label": "Edited after staging",
+            "steps": [
+              {
+                "name": "Working tree",
+                "detail": "README.md is edited to version A."
+              },
+              {
+                "name": "Stage",
+                "detail": "git add README.md selects version A."
+              },
+              {
+                "name": "Working tree",
+                "detail": "README.md is edited again to version B."
+              },
+              {
+                "name": "Review",
+                "detail": "Inspect staged and unstaged changes; stage again if B should be included."
+              },
+              {
+                "name": "Commit",
+                "detail": "Commit the selected snapshot."
+              }
+            ],
+            "outcome": "Staging and the latest working tree are not always identical."
+          },
+          {
+            "label": "Sensitive file excluded",
+            "steps": [
+              {
+                "name": "Working tree",
+                "detail": "A local .env file exists with dummy configuration."
+              },
+              {
+                "name": "Ignore",
+                "detail": "An untracked .env file matches the ignore rule."
+              },
+              {
+                "name": "Stage",
+                "detail": "Use explicit filenames and inspect git status and staged diff."
+              },
+              {
+                "name": "Commit",
+                "detail": "Commit only safe project documentation and configuration examples."
+              }
+            ],
+            "outcome": "The untracked ignored file does not enter this commit."
+          }
+        ]
+      },
+      "practice": {
+        "title": "Prepare your development environment",
+        "steps": [
+          "Verify Python 3 and Git using version commands; record their output without publishing machine-specific sensitive details.",
+          "Make a new folder, add a README.md and .gitignore containing .venv/, .env and __pycache__/ on separate lines.",
+          "Create a virtual environment and verify its Python using activation or the explicit interpreter path.",
+          "Initialize Git, stage the two text files explicitly, inspect git status and git diff --cached, and create a descriptive commit.",
+          "Modify the README with a sentence explaining the client-server model; inspect git diff, stage and commit it. Record git log --oneline."
+        ],
+        "expected": "Your project has a README, ignore rules and two meaningful local commits; the virtual environment and secrets are not tracked. If Python or Git are unavailable, document the blocker and use the official installer or an approved learning computer before continuing.",
+        "challenge": "Create a branch with git switch -c module00-reflection, add a short acceptance criterion to the README and commit it. Explain the difference between a branch, a commit, and a future authorized remote pull request."
+      },
+      "questions": [
+        {
+          "prompt": "Why use a Python virtual environment?",
+          "options": [
+            "Separate package dependencies for each project",
+            "Replace Git history",
+            "Automatically deploy a service"
+          ],
+          "answer": 0,
+          "explanation": "Virtual environments help avoid conflicts between project dependencies."
+        },
+        {
+          "prompt": "What does git add do?",
+          "options": [
+            "Publishes to a remote automatically",
+            "Stages selected contents for a later commit",
+            "Deletes all ignored files"
+          ],
+          "answer": 1,
+          "explanation": "Staging identifies the snapshot content, not necessarily every current edit."
+        },
+        {
+          "prompt": "Which file must not be published if it contains real secrets?",
+          "options": [
+            "README.md with safe documentation",
+            "A suitable sample configuration with placeholders",
+            ".env with real credentials"
+          ],
+          "answer": 2,
+          "explanation": "Never commit actual credentials; ignore and inspect files before committing."
+        },
+        {
+          "prompt": "What is a pull request?",
+          "options": [
+            "A proposal to review and integrate changes",
+            "The command to start Python",
+            "Proof a deployment has finished"
+          ],
+          "answer": 0,
+          "explanation": "Review and automation may be required before integration or deployment."
+        }
+      ],
+      "competency": [
+        "I can verify the tools and navigate to a project folder.",
+        "I can create or use a virtual environment safely.",
+        "I can stage, inspect and commit intended files.",
+        "I understand local Git versus GitHub and can avoid committing secrets."
+      ],
+      "references": [
+        {
+          "label": "Python — Virtual environments",
+          "url": "https://docs.python.org/3/tutorial/venv.html"
+        },
+        {
+          "label": "Git — Tutorial",
+          "url": "https://git-scm.com/docs/gittutorial"
+        },
+        {
+          "label": "GitHub — What is GitHub?",
+          "url": "https://docs.github.com/en/get-started/start-your-journey/what-is-github"
+        }
+      ]
+    }
+  ],
+  "project": {
+    "title": "Investigate the request-response lifecycle of a simple web application",
+    "description": "Use your own isolated loopback server with public dummy files. Connect the six lessons by modelling a small learning service, tracing requests and recording your findings in a local Git repository. This is an optional readiness exercise, not a graded laboratory.",
+    "deliverables": [
+      "A short problem statement, functional requirement, non-functional requirement and two acceptance criteria.",
+      "A component and request-response diagram identifying client, server, application and data store; distinguish the observed static server from the proposed dynamic system.",
+      "A table recording the successful and missing-file local requests (URL components, method, status, and content type), with an explanation of a stopped-server connection failure.",
+      "A proposed GET endpoint and response JSON for a fictional course service; document success and error behavior.",
+      "A README, .gitignore and at least two meaningful local commits, with no credentials or personal data."
+    ],
+    "review": [
+      "Explain the role of each component and which parts were simulated rather than implemented.",
+      "Explain why validation takes place on the server and why HTTPS alone does not authorize a user.",
+      "Verify the local server was stopped and private files were never served.",
+      "Check evidence is reproducible and no secret or virtual environment was tracked."
+    ]
+  }
+}

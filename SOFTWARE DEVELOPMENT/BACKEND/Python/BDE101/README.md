@@ -2,7 +2,7 @@
 
 **Curriculum V1.0** · Beacon Innovation Hub
 
-**Status:** Curriculum defined — teaching materials in development. This document defines the curriculum; lesson notes, laboratories, assessment delivery and enrolment are not yet released.
+**Teaching release V1.1:** Module 00 is available as public study material. [Open Module 00](module-00/README.md). Modules 01–09, formal laboratories, graded assessment delivery and enrolment remain in development. The V1.0 curriculum specification remains unchanged.
 
 ## Course specification
 
@@ -246,6 +246,6 @@ BDE201 and BDE301 are future curriculum proposals, not open courses. Advanced ev
 
 ## Delivery and versioning
 
-Each lesson is intended to include learning objectives, detailed study notes, real-world applications, interactive diagrams or simulations, guided examples, knowledge assessment, a guided laboratory, an independent challenge and a competency checklist. These resources are planned, not yet available.
+Each lesson is intended to include learning objectives, detailed study notes, real-world applications, interactive diagrams or simulations, guided examples, knowledge assessment, a guided laboratory, an independent challenge and a competency checklist. V1.1 releases Module 00 study notes, interactive scenario walkthroughs on BIH Learning, guided self-study, ungraded knowledge checks, independent challenges and competency checklists. Formal member laboratories and graded assessments remain planned.
 
 The machine-readable [curriculum.json](curriculum.json) is the curriculum source. Keep the public overview and this readable syllabus synchronized with it. V1.0 does not replace the existing five-level Python backend pathway.
