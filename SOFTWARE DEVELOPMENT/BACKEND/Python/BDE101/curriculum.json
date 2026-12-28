@@ -1,0 +1,437 @@
+{
+  "code": "BDE101",
+  "title": "Backend Development Foundations",
+  "version": "1.0",
+  "status": "Curriculum defined — teaching materials in development",
+  "institution": "Beacon Innovation Hub",
+  "entry_level": "Beginner",
+  "exit_level": "Intermediate",
+  "prerequisites": "Basic computer literacy",
+  "stack": [
+    "Python",
+    "Django",
+    "Django REST Framework",
+    "PostgreSQL",
+    "Git and GitHub"
+  ],
+  "modules": [
+    {
+      "id": "00",
+      "title": "Introduction to Backend Development",
+      "level": "Beginner",
+      "hours": 12,
+      "competency": "Explain how a web application operates and prepare a backend development environment.",
+      "project": "Investigate the request-response lifecycle of a simple web application.",
+      "lessons": [
+        {
+          "id": "00.01",
+          "title": "Introduction to software and web development"
+        },
+        {
+          "id": "00.02",
+          "title": "Frontend, backend and full-stack development"
+        },
+        {
+          "id": "00.03",
+          "title": "Client-server architecture"
+        },
+        {
+          "id": "00.04",
+          "title": "Internet fundamentals: IP, DNS, ports and HTTP/HTTPS"
+        },
+        {
+          "id": "00.05",
+          "title": "APIs, web servers and application servers"
+        },
+        {
+          "id": "00.06",
+          "title": "Development environment, Linux terminal, Git and GitHub"
+        }
+      ]
+    },
+    {
+      "id": "01",
+      "title": "Python Programming for Backend Development",
+      "level": "Beginner",
+      "hours": 36,
+      "competency": "Develop reusable Python programs capable of processing and storing information.",
+      "project": "Python-based student management application.",
+      "lessons": [
+        {
+          "id": "01.01",
+          "title": "Python syntax, variables and data types"
+        },
+        {
+          "id": "01.02",
+          "title": "Operators and expressions"
+        },
+        {
+          "id": "01.03",
+          "title": "Conditional statements"
+        },
+        {
+          "id": "01.04",
+          "title": "Loops and iterations"
+        },
+        {
+          "id": "01.05",
+          "title": "Lists, tuples, dictionaries and sets"
+        },
+        {
+          "id": "01.06",
+          "title": "Functions, parameters and scope"
+        },
+        {
+          "id": "01.07",
+          "title": "Object-oriented programming"
+        },
+        {
+          "id": "01.08",
+          "title": "Exception handling and debugging"
+        },
+        {
+          "id": "01.09",
+          "title": "File handling and CSV, JSON and XML"
+        },
+        {
+          "id": "01.10",
+          "title": "Modules, packages, virtual environments and dependencies"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Database Management and SQL",
+      "level": "Beginner",
+      "hours": 26,
+      "competency": "Independently design and implement a relational database.",
+      "project": "University course registration database.",
+      "lessons": [
+        {
+          "id": "02.01",
+          "title": "Introduction to databases and database management systems"
+        },
+        {
+          "id": "02.02",
+          "title": "Relational and non-relational databases"
+        },
+        {
+          "id": "02.03",
+          "title": "PostgreSQL installation and configuration"
+        },
+        {
+          "id": "02.04",
+          "title": "Database design and entity-relationship diagrams"
+        },
+        {
+          "id": "02.05",
+          "title": "SQL: creating, reading, updating and deleting data"
+        },
+        {
+          "id": "02.06",
+          "title": "Primary keys, foreign keys, constraints and relationships"
+        },
+        {
+          "id": "02.07",
+          "title": "SQL joins, aggregation and subqueries"
+        },
+        {
+          "id": "02.08",
+          "title": "Normalization, transactions and indexes"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Backend Development with Django",
+      "level": "Beginner–Intermediate",
+      "hours": 28,
+      "competency": "Develop a functional database-driven web application using Django.",
+      "project": "Learning management backend.",
+      "lessons": [
+        {
+          "id": "03.01",
+          "title": "Introduction to web frameworks and Django"
+        },
+        {
+          "id": "03.02",
+          "title": "Django installation, projects, apps and settings"
+        },
+        {
+          "id": "03.03",
+          "title": "Model-View-Template architecture"
+        },
+        {
+          "id": "03.04",
+          "title": "URL routing, views and HTTP responses"
+        },
+        {
+          "id": "03.05",
+          "title": "Django models and database migrations"
+        },
+        {
+          "id": "03.06",
+          "title": "Django ORM and database queries"
+        },
+        {
+          "id": "03.07",
+          "title": "Forms, validation, templates and administration"
+        },
+        {
+          "id": "03.08",
+          "title": "Middleware, application organization and reusable components"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "REST API Development",
+      "level": "Intermediate",
+      "hours": 30,
+      "competency": "Design, implement, test and document RESTful APIs.",
+      "project": "Inventory management REST API.",
+      "lessons": [
+        {
+          "id": "04.01",
+          "title": "API architecture and REST principles"
+        },
+        {
+          "id": "04.02",
+          "title": "HTTP methods, headers and status codes"
+        },
+        {
+          "id": "04.03",
+          "title": "Introduction to Django REST Framework"
+        },
+        {
+          "id": "04.04",
+          "title": "Serializers and data validation"
+        },
+        {
+          "id": "04.05",
+          "title": "API views, ViewSets and routers"
+        },
+        {
+          "id": "04.06",
+          "title": "CRUD API endpoints and error handling"
+        },
+        {
+          "id": "04.07",
+          "title": "Filtering, searching, pagination and API versioning"
+        },
+        {
+          "id": "04.08",
+          "title": "OpenAPI documentation and API clients"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Authentication, Authorization and Backend Security",
+      "level": "Intermediate",
+      "hours": 24,
+      "competency": "Develop backend applications that protect user accounts, data and restricted resources.",
+      "project": "Secure authentication and authorization system.",
+      "lessons": [
+        {
+          "id": "05.01",
+          "title": "Introduction to application security"
+        },
+        {
+          "id": "05.02",
+          "title": "User management and secure password storage"
+        },
+        {
+          "id": "05.03",
+          "title": "Session-based authentication"
+        },
+        {
+          "id": "05.04",
+          "title": "Token-based and JWT authentication"
+        },
+        {
+          "id": "05.05",
+          "title": "Authorization, permissions and role-based access control"
+        },
+        {
+          "id": "05.06",
+          "title": "Input validation, CSRF, CORS and common vulnerabilities"
+        },
+        {
+          "id": "05.07",
+          "title": "Secrets management, rate limiting and security auditing"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Testing and Software Quality Assurance",
+      "level": "Intermediate",
+      "hours": 20,
+      "competency": "Verify backend functionality and maintain software quality through automated testing.",
+      "project": "Automated test suite for a REST API.",
+      "lessons": [
+        {
+          "id": "06.01",
+          "title": "Software testing principles"
+        },
+        {
+          "id": "06.02",
+          "title": "Unit testing with Python"
+        },
+        {
+          "id": "06.03",
+          "title": "Django integration and database testing"
+        },
+        {
+          "id": "06.04",
+          "title": "Automated REST API testing"
+        },
+        {
+          "id": "06.05",
+          "title": "Logging, debugging and error handling"
+        },
+        {
+          "id": "06.06",
+          "title": "Code quality, GitHub workflows and continuous integration"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "title": "Backend Architecture and Performance",
+      "level": "Intermediate",
+      "hours": 18,
+      "competency": "Improve application maintainability, responsiveness and resource efficiency.",
+      "project": "Performance optimization of an existing API.",
+      "lessons": [
+        {
+          "id": "07.01",
+          "title": "Monolithic, modular and microservice architectures"
+        },
+        {
+          "id": "07.02",
+          "title": "Separation of concerns and software design principles"
+        },
+        {
+          "id": "07.03",
+          "title": "Database query optimization"
+        },
+        {
+          "id": "07.04",
+          "title": "Caching and Redis"
+        },
+        {
+          "id": "07.05",
+          "title": "Background tasks and asynchronous processing"
+        },
+        {
+          "id": "07.06",
+          "title": "Performance monitoring and scalability fundamentals"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Backend Deployment and Operations",
+      "level": "Intermediate",
+      "hours": 18,
+      "competency": "Deploy and maintain a backend application in a production-like environment.",
+      "project": "Deploy a containerized Django REST API.",
+      "lessons": [
+        {
+          "id": "08.01",
+          "title": "Development, staging and production environments"
+        },
+        {
+          "id": "08.02",
+          "title": "Linux servers and production application servers"
+        },
+        {
+          "id": "08.03",
+          "title": "Environment configuration and database management"
+        },
+        {
+          "id": "08.04",
+          "title": "Containerization with Docker"
+        },
+        {
+          "id": "08.05",
+          "title": "CI/CD pipelines and cloud deployment"
+        },
+        {
+          "id": "08.06",
+          "title": "Monitoring, backups, recovery and application maintenance"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "title": "Independent Capstone Project",
+      "level": "Competency assessment",
+      "hours": 20,
+      "competency": "Independently demonstrate the competencies acquired throughout the course.",
+      "project": "Develop, secure, test, document, deploy and present a complete backend system.",
+      "lessons": [
+        {
+          "id": "09.01",
+          "title": "Requirements analysis and system architecture"
+        },
+        {
+          "id": "09.02",
+          "title": "Database, application and API implementation"
+        },
+        {
+          "id": "09.03",
+          "title": "Security, testing and deployment"
+        },
+        {
+          "id": "09.04",
+          "title": "Technical documentation and project presentation"
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    {
+      "name": "Knowledge assessments",
+      "weight": 15
+    },
+    {
+      "name": "Practical laboratories",
+      "weight": 35
+    },
+    {
+      "name": "Module projects",
+      "weight": 30
+    },
+    {
+      "name": "Capstone project",
+      "weight": 20
+    }
+  ],
+  "completion": [
+    "Minimum overall mark of 70%.",
+    "Completion of all compulsory laboratories.",
+    "Successful demonstration of required competencies.",
+    "Submission and successful assessment of the independent capstone project.",
+    "GitHub portfolio containing completed projects and technical documentation."
+  ],
+  "pathway": [
+    {
+      "code": "BDE101",
+      "title": "Backend Development Foundations",
+      "level": "Beginner–Intermediate"
+    },
+    {
+      "code": "BDE201",
+      "title": "Advanced Backend Engineering",
+      "level": "Intermediate–Advanced"
+    },
+    {
+      "code": "BDE301",
+      "title": "Distributed Systems and Backend Architecture",
+      "level": "Advanced"
+    }
+  ]
+}

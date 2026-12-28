@@ -1,5 +1,9 @@
 # Python Backend Development
 
+## Formal course curriculum
+
+**[BDE101 — Backend Development Foundations (Curriculum V1.0)](BDE101/README.md)** — 10 modules, 69 lessons, 232 estimated learning hours and 10 competency projects. The curriculum has been defined; teaching materials and laboratories are in development. This is separate from the five-level self-study pathway below.
+
 > A structured Beacon Innovation Hub learning pathway for progressing from Python programming foundations to production-ready backend development.
 
 **Track:** Software Development  
