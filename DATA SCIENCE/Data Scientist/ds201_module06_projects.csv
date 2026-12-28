@@ -1,0 +1,14 @@
+project_id,department,planned_hours,actual_hours,review_score,on_time,deadline_result
+P01,Data Science,10,9,82,1,met
+P02,Data Science,12,14,75,0,missed
+P03,Data Science,8,8,88,1,met
+P04,Data Science,10,10,91,1,met
+P05,Data Engineering,12,11,80,1,met
+P06,Data Engineering,15,17,72,0,missed
+P07,Data Engineering,10,,85,1,met
+P08,Data Engineering,11,12,78,1,met
+P09,DevOps,8,7,93,1,met
+P10,DevOps,9,8,87,1,met
+P11,DevOps,10,30,65,0,missed
+P12,DevOps,12,10,110,1,met
+P04,Data Science,10,10,91,1,met
