@@ -1,0 +1,556 @@
+{
+  "schema_version": "2.0.1",
+  "curriculum_version": "1.7",
+  "assessment_state": "not_active",
+  "labs": [
+    {
+      "id": "DS201-LAB-00.01",
+      "legacy_label": "LAB 00.01",
+      "module": 0,
+      "title": "Statistical Problem Framing",
+      "competence": "Formulate answerable statistical questions",
+      "source_version": "1.0",
+      "state": "pilot_specified"
+    },
+    {
+      "id": "DS201-LAB-00.02",
+      "legacy_label": "LAB 00.02",
+      "module": 0,
+      "title": "Population and Sample Investigation",
+      "competence": "Evaluate sample representativeness",
+      "source_version": "1.0",
+      "state": "pilot_specified"
+    },
+    {
+      "id": "DS201-LAB-00.03",
+      "legacy_label": "LAB 00.03",
+      "module": 0,
+      "title": "Variable Classification",
+      "competence": "Identify variable types and measurement scales",
+      "source_version": "1.0",
+      "state": "pilot_specified"
+    },
+    {
+      "id": "DS201-LAB-00.04",
+      "legacy_label": "LAB 00.04",
+      "module": 0,
+      "title": "Comparative Statistical Analysis",
+      "competence": "Analyse and compare groups using Pandas",
+      "source_version": "1.0",
+      "state": "pilot_specified"
+    },
+    {
+      "id": "DS201-LAB-00.05",
+      "legacy_label": "LAB 00.05",
+      "module": 0,
+      "title": "Research Design and Bias Detection",
+      "competence": "Evaluate investigation quality",
+      "source_version": "1.0",
+      "state": "pilot_specified"
+    },
+    {
+      "id": "DS201-LAB-00.06",
+      "legacy_label": "LAB 00.06",
+      "module": 0,
+      "title": "Independent Statistical Investigation",
+      "competence": "Complete a reproducible investigation",
+      "source_version": "1.0",
+      "state": "pilot_specified"
+    },
+    {
+      "id": "DS201-LAB-01.01",
+      "legacy_label": "LAB 01.01",
+      "module": 1,
+      "title": "Frequency Distribution and Histogram Analysis",
+      "competence": "Construct and interpret frequency distributions.",
+      "source_version": "1.1",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-01.02",
+      "legacy_label": "LAB 01.02",
+      "module": 1,
+      "title": "Central Tendency and Weighted Statistics",
+      "competence": "Choose and calculate appropriate summary measures.",
+      "source_version": "1.1",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-01.03",
+      "legacy_label": "LAB 01.03",
+      "module": 1,
+      "title": "Variance and Standard Deviation",
+      "competence": "Compare population and sample variability.",
+      "source_version": "1.1",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-01.04",
+      "legacy_label": "LAB 01.04",
+      "module": 1,
+      "title": "Quartile and Box Plot Analysis",
+      "competence": "Calculate quantiles and interpret box plots.",
+      "source_version": "1.1",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-01.05",
+      "legacy_label": "LAB 01.05",
+      "module": 1,
+      "title": "Skewness and Outlier Investigation",
+      "competence": "Flag and investigate unusual observations.",
+      "source_version": "1.1",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-01.06",
+      "legacy_label": "LAB 01.06",
+      "module": 1,
+      "title": "Z-Score Standardisation",
+      "competence": "Interpret standardised values and relative variability.",
+      "source_version": "1.1",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-01.07",
+      "legacy_label": "LAB 01.07",
+      "module": 1,
+      "title": "Independent Industrial Statistical Investigation",
+      "competence": "Complete a reproducible descriptive analysis.",
+      "source_version": "1.1",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-02.01",
+      "legacy_label": "LAB 02.01",
+      "module": 2,
+      "title": "Probability Sampling Methods",
+      "competence": "Implement and compare probability sampling designs.",
+      "source_version": "1.2",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-02.02",
+      "legacy_label": "LAB 02.02",
+      "module": 2,
+      "title": "Sampling Bias Investigation",
+      "competence": "Identify selection limitations and propose improvements.",
+      "source_version": "1.2",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-02.03",
+      "legacy_label": "LAB 02.03",
+      "module": 2,
+      "title": "Sampling Distribution Simulation",
+      "competence": "Compute and interpret repeated-sample statistics.",
+      "source_version": "1.2",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-02.04",
+      "legacy_label": "LAB 02.04",
+      "module": 2,
+      "title": "Central Limit Theorem Experiment",
+      "competence": "Investigate distribution shape across sample sizes.",
+      "source_version": "1.2",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-02.05",
+      "legacy_label": "LAB 02.05",
+      "module": 2,
+      "title": "Standard Error and Sample-Size Planning",
+      "competence": "Quantify precision and plan sample sizes.",
+      "source_version": "1.2",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-02.06",
+      "legacy_label": "LAB 02.06",
+      "module": 2,
+      "title": "Confidence Interval Analysis",
+      "competence": "Construct and interpret appropriate confidence intervals.",
+      "source_version": "1.2",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-02.07",
+      "legacy_label": "LAB 02.07",
+      "module": 2,
+      "title": "Independent Statistical Inference Investigation",
+      "competence": "Produce reproducible evidence and limitations.",
+      "source_version": "1.2",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-03.01",
+      "legacy_label": "DS201-LAB-03.01",
+      "module": 3,
+      "title": "Hypothesis formulation",
+      "competence": "Define the estimand, hypotheses, direction and assumptions before data analysis.",
+      "source_version": "1.3",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-03.02",
+      "legacy_label": "DS201-LAB-03.02",
+      "module": 3,
+      "title": "Significance simulation",
+      "competence": "Compute and interpret p-values under changing thresholds.",
+      "source_version": "1.3",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-03.03",
+      "legacy_label": "DS201-LAB-03.03",
+      "module": 3,
+      "title": "Power and effect size",
+      "competence": "Investigate power for plausible effects and sample sizes.",
+      "source_version": "1.3",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-03.04",
+      "legacy_label": "DS201-LAB-03.04",
+      "module": 3,
+      "title": "Selecting t-tests",
+      "competence": "Choose and execute mean tests with assumptions and intervals.",
+      "source_version": "1.3",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-03.05",
+      "legacy_label": "DS201-LAB-03.05",
+      "module": 3,
+      "title": "Categorical association",
+      "competence": "Build observed and expected count tables; interpret association.",
+      "source_version": "1.3",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-03.06",
+      "legacy_label": "DS201-LAB-03.06",
+      "module": 3,
+      "title": "Comparing training groups",
+      "competence": "Run ANOVA and specify adjusted comparisons.",
+      "source_version": "1.3",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-03.07",
+      "legacy_label": "DS201-LAB-03.07",
+      "module": 3,
+      "title": "Rank-based investigation",
+      "competence": "Justify a rank-based test and its interpretation.",
+      "source_version": "1.3",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-03.08",
+      "legacy_label": "DS201-LAB-03.08",
+      "module": 3,
+      "title": "Independent statistical report",
+      "competence": "Prespecify comparisons, adjust multiplicity and present evidence with limitations.",
+      "source_version": "1.3",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-04.01",
+      "legacy_label": "DS201-LAB-04.01",
+      "module": 4,
+      "title": "Define an experiment",
+      "competence": "Specify population, unit, treatment, comparison and outcome.",
+      "source_version": "1.4",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-04.02",
+      "legacy_label": "DS201-LAB-04.02",
+      "module": 4,
+      "title": "Randomization and blocking",
+      "competence": "Generate reproducible allocation and inspect baseline balance.",
+      "source_version": "1.4",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-04.03",
+      "legacy_label": "DS201-LAB-04.03",
+      "module": 4,
+      "title": "Confounding investigation",
+      "competence": "Compare crude and stratified fictional outcomes; explain confounding.",
+      "source_version": "1.4",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-04.04",
+      "legacy_label": "DS201-LAB-04.04",
+      "module": 4,
+      "title": "Experimental protocol",
+      "competence": "Prespecify outcomes, guardrails, missingness, stopping and analysis.",
+      "source_version": "1.4",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-04.05",
+      "legacy_label": "DS201-LAB-04.05",
+      "module": 4,
+      "title": "A/B conversion analysis",
+      "competence": "Estimate uplift, two-sided p-value and confidence interval in Python.",
+      "source_version": "1.4",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-04.06",
+      "legacy_label": "DS201-LAB-04.06",
+      "module": 4,
+      "title": "Power and sample-size planning",
+      "competence": "Calculate sample size under plausible alternatives and document limitations.",
+      "source_version": "1.4",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-04.07",
+      "legacy_label": "DS201-LAB-04.07",
+      "module": 4,
+      "title": "Experiment integrity audit",
+      "competence": "Investigate synthetic assignment, missingness, non-compliance and interference.",
+      "source_version": "1.4",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-04.08",
+      "legacy_label": "DS201-LAB-04.08",
+      "module": 4,
+      "title": "BIH mentorship investigation",
+      "competence": "Deliver preregistered design, reproducible synthetic analysis and a defensible report.",
+      "source_version": "1.4",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-05.01",
+      "legacy_label": "DS201-LAB-05.01",
+      "module": 5,
+      "title": "Simple linear regression",
+      "competence": "Fit a regression, calculate residuals and explain slope and R².",
+      "source_version": "1.5",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-05.02",
+      "legacy_label": "DS201-LAB-05.02",
+      "module": 5,
+      "title": "Multiple regression",
+      "competence": "Estimate and interpret coefficients holding included predictors constant.",
+      "source_version": "1.5",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-05.03",
+      "legacy_label": "DS201-LAB-05.03",
+      "module": 5,
+      "title": "Omitted-variable bias investigation",
+      "competence": "Compare crude and adjusted coefficients using synthetic data.",
+      "source_version": "1.5",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-05.04",
+      "legacy_label": "DS201-LAB-05.04",
+      "module": 5,
+      "title": "Multicollinearity and VIF",
+      "competence": "Compute VIF, assess predictor redundancy and report uncertainty.",
+      "source_version": "1.5",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-05.05",
+      "legacy_label": "DS201-LAB-05.05",
+      "module": 5,
+      "title": "Residual analysis and heteroskedasticity",
+      "competence": "Inspect residuals and compare conventional and robust standard errors.",
+      "source_version": "1.5",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-05.06",
+      "legacy_label": "DS201-LAB-05.06",
+      "module": 5,
+      "title": "Dummy variables and interactions",
+      "competence": "Encode categories and interpret interactions at specified predictor values.",
+      "source_version": "1.5",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-05.07",
+      "legacy_label": "DS201-LAB-05.07",
+      "module": 5,
+      "title": "Panel and time-series exploration",
+      "competence": "Recognize repeated entities, temporal dependence, and generalization limits.",
+      "source_version": "1.5",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-05.08",
+      "legacy_label": "DS201-LAB-05.08",
+      "module": 5,
+      "title": "Independent econometric investigation",
+      "competence": "Fit and diagnose a synthetic observational model, report evidence and limitations.",
+      "source_version": "1.5",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-06.01",
+      "legacy_label": "DS201-LAB-06.01",
+      "module": 6,
+      "title": "EDA foundations and data dictionaries",
+      "competence": "Build a data dictionary and load reproducible synthetic data.",
+      "source_version": "1.6",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-06.02",
+      "legacy_label": "DS201-LAB-06.02",
+      "module": 6,
+      "title": "Dataset profiling",
+      "competence": "Inspect dimensions, types, unique values and summaries.",
+      "source_version": "1.6",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-06.03",
+      "legacy_label": "DS201-LAB-06.03",
+      "module": 6,
+      "title": "Missing-data investigation",
+      "competence": "Quantify missingness and justify a strategy.",
+      "source_version": "1.6",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-06.04",
+      "legacy_label": "DS201-LAB-06.04",
+      "module": 6,
+      "title": "Duplicate and invalid-value handling",
+      "competence": "Audit and validate duplicates, ranges and domain rules.",
+      "source_version": "1.6",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-06.05",
+      "legacy_label": "DS201-LAB-06.05",
+      "module": 6,
+      "title": "Univariate analysis",
+      "competence": "Summarize and visualize numerical and categorical variables.",
+      "source_version": "1.6",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-06.06",
+      "legacy_label": "DS201-LAB-06.06",
+      "module": 6,
+      "title": "Bivariate analysis",
+      "competence": "Generate scatter plots, group summaries and contingency tables.",
+      "source_version": "1.6",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-06.07",
+      "legacy_label": "DS201-LAB-06.07",
+      "module": 6,
+      "title": "Multivariate and correlation analysis",
+      "competence": "Interpret a correlation matrix with complete-pair counts.",
+      "source_version": "1.6",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-06.08",
+      "legacy_label": "DS201-LAB-06.08",
+      "module": 6,
+      "title": "Outlier and sensitivity analysis",
+      "competence": "Apply IQR fences and compare summary statistics with and without outliers.",
+      "source_version": "1.6",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-06.09",
+      "legacy_label": "DS201-LAB-06.09",
+      "module": 6,
+      "title": "Target imbalance and leakage",
+      "competence": "Evaluate a majority baseline and audit prediction-time feature availability.",
+      "source_version": "1.6",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-06.10",
+      "legacy_label": "DS201-LAB-06.10",
+      "module": 6,
+      "title": "Independent comprehensive EDA project",
+      "competence": "Deliver a reproducible notebook with findings, decisions and limitations.",
+      "source_version": "1.6",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-07.01",
+      "legacy_label": "DS201-LAB-07.01",
+      "module": 7,
+      "title": "Audience-appropriate statistical communication",
+      "competence": "Explain a common result to technical and non-technical audiences without changing its meaning.",
+      "source_version": "1.7",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-07.02",
+      "legacy_label": "DS201-LAB-07.02",
+      "module": 7,
+      "title": "Association and causal interpretation",
+      "competence": "Distinguish supported associations, possible confounding and unsupported causal claims.",
+      "source_version": "1.7",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-07.03",
+      "legacy_label": "DS201-LAB-07.03",
+      "module": 7,
+      "title": "Communicating uncertainty and effect sizes",
+      "competence": "Report a reproducible estimate, interval, p-value and appropriate limitations.",
+      "source_version": "1.7",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-07.04",
+      "legacy_label": "DS201-LAB-07.04",
+      "module": 7,
+      "title": "Statistical versus practical significance",
+      "competence": "Compare uncertainty against a prespecified practical threshold and defend a recommendation.",
+      "source_version": "1.7",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-07.05",
+      "legacy_label": "DS201-LAB-07.05",
+      "module": 7,
+      "title": "Data visualization integrity",
+      "competence": "Compare misleading and appropriate visualizations of the same data and repair labels/scales.",
+      "source_version": "1.7",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-07.06",
+      "legacy_label": "DS201-LAB-07.06",
+      "module": 7,
+      "title": "Research limitations, ethics and reproducibility",
+      "competence": "Document analytical choices, reproducibility, data provenance and limitations.",
+      "source_version": "1.7",
+      "state": "planned"
+    },
+    {
+      "id": "DS201-LAB-07.07",
+      "legacy_label": "DS201-LAB-07.07",
+      "module": 7,
+      "title": "Independent professional statistical report",
+      "competence": "Prepare a reproducible statistical investigation and audience-appropriate report.",
+      "source_version": "1.7",
+      "state": "planned"
+    }
+  ]
+}
