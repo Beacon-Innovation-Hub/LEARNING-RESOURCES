@@ -1,0 +1,2635 @@
+{
+  "teaching_version": "2.0.0-rc.1",
+  "assessment_contract": "1.0.0-rc.1",
+  "units": {
+    "W00": {
+      "sections": [
+        {
+          "title": "Follow a web request",
+          "paragraphs": [
+            "A browser is a client: it initiates communication. An origin combines scheme, host and port. In https://learn.example.test/courses/html, https is the scheme, learn.example.test is the host and /courses/html is the path. DNS resolves the host; an HTTPS connection transports an HTTP request securely. The server can respond with an HTML document, JSON data, an error or a redirect.",
+            "A GET request typically reads a resource; a POST commonly sends data for a state-changing operation. A 200 response indicates success, a 404 indicates a resource was not found, and a 500 indicates an unexpected server error. Status and response content are different: a response can arrive successfully at the network layer yet contain a 404."
+          ]
+        },
+        {
+          "title": "From response to visible interface",
+          "paragraphs": [
+            "The browser parses HTML into the DOM, loads permitted resources, applies CSS and paints a layout. JavaScript can subscribe to an event and update the DOM without a new full page navigation. It can also request data later. This explains why viewing a page source and inspecting the DOM are not identical: scripts can change the live document.",
+            "An online enrolment application must validate permissions and data on its server. A client can be modified by its user. HTTPS protects the transport, not the correctness of data or permissions. In DevTools, the Network tab shows the URL, method and status; the Elements tab shows the DOM; the Console shows script messages and errors."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Client",
+          "definition": "Program requesting a resource."
+        },
+        {
+          "term": "Server",
+          "definition": "Program receiving requests and sending responses."
+        },
+        {
+          "term": "HTTP status",
+          "definition": "Numeric code describing the result of an HTTP request."
+        },
+        {
+          "term": "DOM",
+          "definition": "Tree representing document elements."
+        }
+      ],
+      "worked": {
+        "language": "text",
+        "code": "GET /courses/html HTTP/1.1\nHost: learn.example.test\n\nHTTP/1.1 200 OK\nContent-Type: text/html\n\n<h1>HTML course</h1>",
+        "output": "Browser displays the heading HTML course; the status is 200.",
+        "steps": [
+          "Separate the request line from the response status line.",
+          "Identify the path and host: the path selects the resource, while the host identifies the server.",
+          "Content-Type describes the returned representation. The browser interprets the HTML body."
+        ]
+      },
+      "mistake": "A browser alert saying 'Saved' does not demonstrate that server data changed.",
+      "debug": "Inspect the actual response and reload the page to investigate persistence; avoid exposing credentials in screenshots.",
+      "application": "A front-end developer uses Network and Elements to isolate whether a dashboard failure is a request problem, an incorrect response, or a rendering problem.",
+      "retrieval": {
+        "question": "A request returns a 404 with an HTML error page. Did the connection necessarily fail?",
+        "answer": "No. The server responded; the requested resource was not found. Distinguish HTTP status from network failure."
+      },
+      "visual": {
+        "kind": "scenario",
+        "title": "Trace the request and response",
+        "prompt": "Choose each stage to see where the information changes.",
+        "states": [
+          {
+            "label": "1 · Resolve address",
+            "explanation": "The browser identifies the host and resolves an address.",
+            "nodes": [
+              {
+                "name": "URL",
+                "value": "https://learn.example.test/courses"
+              },
+              {
+                "name": "DNS",
+                "value": "Host → IP address"
+              },
+              {
+                "name": "Request",
+                "value": "Not yet sent"
+              }
+            ]
+          },
+          {
+            "label": "2 · Request",
+            "explanation": "The client sends a request for the path on the server.",
+            "nodes": [
+              {
+                "name": "Browser",
+                "value": "GET /courses"
+              },
+              {
+                "name": "HTTPS",
+                "value": "Protected transport"
+              },
+              {
+                "name": "Server",
+                "value": "Find resource"
+              }
+            ]
+          },
+          {
+            "label": "3 · Response",
+            "explanation": "A response may contain an HTTP success or error status.",
+            "nodes": [
+              {
+                "name": "Server",
+                "value": "200 OK"
+              },
+              {
+                "name": "Body",
+                "value": "HTML document"
+              },
+              {
+                "name": "Browser",
+                "value": "Parse HTML"
+              }
+            ]
+          },
+          {
+            "label": "4 · Render",
+            "explanation": "HTML provides structure, CSS changes appearance, JS responds to events.",
+            "nodes": [
+              {
+                "name": "DOM",
+                "value": "Course heading"
+              },
+              {
+                "name": "CSS",
+                "value": "Card layout"
+              },
+              {
+                "name": "JavaScript",
+                "value": "Handle click"
+              }
+            ]
+          }
+        ]
+      },
+      "try_it": "Open a public page in your own browser. Find one document request and one stylesheet in Network. Record their status and type without recording sensitive headers."
+    },
+    "H01": {
+      "sections": [
+        {
+          "title": "Read an HTML document like a tree",
+          "paragraphs": [
+            "A document shell establishes standards mode, language, encoding, viewport and page title. The head contains metadata and linked resources; the body holds the visible document. Indentation is for humans, but correct nesting determines parent-child relationships.",
+            "A heading describes an information hierarchy, not font size. Paragraphs express text, lists express items, tables express relationships between rows and columns. Use CSS for visual changes. For links, href identifies a destination. For images, src identifies the image resource and alt describes its purpose when the image adds meaning."
+          ]
+        },
+        {
+          "title": "Attributes and content",
+          "paragraphs": [
+            "Attributes appear in the start tag. An id should be unique within a document; classes can be reused. A void element such as img or input has no closing tag. A link to a heading can use a fragment such as #schedule, where the target has id='schedule'.",
+            "A data table should have a caption and header cells with scope for simple tables. Do not use a table only to position a page; CSS layouts solve that problem. A complete local page needs its own document shell even though the course preview already supplies one."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Element",
+          "definition": "A structured HTML node such as a heading or paragraph."
+        },
+        {
+          "term": "Attribute",
+          "definition": "Additional information in an opening tag."
+        },
+        {
+          "term": "Void element",
+          "definition": "Element without child content or closing tag."
+        },
+        {
+          "term": "Fragment",
+          "definition": "Part of a URL identifying a target within the page."
+        }
+      ],
+      "worked": {
+        "language": "html",
+        "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Workshop schedule</title>\n</head>\n<body>\n  <main><h1>Workshop</h1><p><a href=\"#time\">Session time</a></p>\n  <h2 id=\"time\">Session time</h2><p>09:00</p></main>\n</body>\n</html>",
+        "output": "A heading, a link to Session time, and its target heading and text; the tab title is Workshop schedule.",
+        "steps": [
+          "The doctype selects standards mode and lang identifies the document language.",
+          "The link fragment matches the second heading's unique id.",
+          "The heading order reflects the relationship between Workshop and Session time."
+        ]
+      },
+      "mistake": "A visually large paragraph is not automatically a heading.",
+      "debug": "Inspect the DOM tree in DevTools and check the document with a validator. Fix duplicate ids and incorrectly nested tags.",
+      "application": "An HTML developer builds reusable content templates that retain understandable structure when CSS is disabled.",
+      "retrieval": {
+        "question": "Why should two elements not share the same id?",
+        "answer": "An id identifies a unique element; duplicate ids make fragments, labels and DOM selection ambiguous."
+      },
+      "visual": {
+        "kind": "scenario",
+        "title": "Explore the document tree",
+        "prompt": "Select an element to inspect how the source maps to the visible document.",
+        "states": [
+          {
+            "label": "Document shell",
+            "explanation": "Metadata describes the document; body contains displayed content.",
+            "nodes": [
+              {
+                "name": "html",
+                "value": "lang=en"
+              },
+              {
+                "name": "head",
+                "value": "title + meta"
+              },
+              {
+                "name": "body",
+                "value": "main"
+              }
+            ]
+          },
+          {
+            "label": "Heading and paragraph",
+            "explanation": "main contains the heading and paragraph siblings.",
+            "nodes": [
+              {
+                "name": "main",
+                "value": "parent"
+              },
+              {
+                "name": "h1",
+                "value": "Workshop"
+              },
+              {
+                "name": "p",
+                "value": "Session information"
+              }
+            ]
+          },
+          {
+            "label": "Internal link",
+            "explanation": "The fragment in href matches the target id.",
+            "nodes": [
+              {
+                "name": "a",
+                "value": "href=#time"
+              },
+              {
+                "name": "fragment",
+                "value": "time"
+              },
+              {
+                "name": "h2",
+                "value": "id=time"
+              }
+            ]
+          },
+          {
+            "label": "Table structure",
+            "explanation": "Headers describe data; rows and cells express actual relationships.",
+            "nodes": [
+              {
+                "name": "table",
+                "value": "caption + thead + tbody"
+              },
+              {
+                "name": "tr",
+                "value": "row"
+              },
+              {
+                "name": "th / td",
+                "value": "header / data"
+              }
+            ]
+          }
+        ]
+      },
+      "try_it": "Add another section to the original editor example, give it a unique id and link to it from the first paragraph."
+    },
+    "H02": {
+      "sections": [
+        {
+          "title": "Landmarks describe the page",
+          "paragraphs": [
+            "Semantic HTML gives browsers, assistive technology and maintainers meaningful structure. The main landmark identifies the primary content. A header at the top can contain branding and navigation; a footer provides related information. A nav represents a major group of links, not every incidental link.",
+            "Use article for self-contained content such as a course announcement. Use section for a group with a heading. An aside is complementary material; do not use it merely because a visual element appears beside something. A div is a neutral grouping when no more meaningful element applies."
+          ]
+        },
+        {
+          "title": "Buttons, links and headings",
+          "paragraphs": [
+            "A link navigates to a destination; a button performs an action. Native semantics provide keyboard and accessible-name behaviour with less custom code. A heading communicates structure; CSS controls how the heading looks. Pick the element based on intent first.",
+            "Refactor one region at a time. Verify the hierarchy remains understandable with styles disabled and inspect how landmarks and headings appear in accessibility tools. If the page has two navigation regions, label them distinctly, e.g. Primary and Course contents."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Landmark",
+          "definition": "Region with a semantic navigational role."
+        },
+        {
+          "term": "Article",
+          "definition": "Independent piece of content."
+        },
+        {
+          "term": "Section",
+          "definition": "Thematic grouping, usually with a heading."
+        }
+      ],
+      "worked": {
+        "language": "html",
+        "code": "<header><p>BIH Learning</p><nav aria-label=\"Primary\"><a href=\"/courses\">Courses</a></nav></header>\n<main>\n  <h1>Announcements</h1>\n  <article><h2>New workshop</h2><p>Saturday morning.</p></article>\n  <aside><h2>Related events</h2><p>Review session on Friday.</p></aside>\n</main>\n<footer><p>Contact the learning team.</p></footer>",
+        "output": "A logical landmark structure and a heading hierarchy remain available independently of CSS.",
+        "steps": [
+          "Separate site navigation from primary content.",
+          "Identify the workshop notice as an article because it stands alone.",
+          "The aside is related information, not simply a right column."
+        ]
+      },
+      "mistake": "Replacing every div with section is not automatically semantic.",
+      "debug": "Ask what role the content plays; remove redundant regions and provide descriptive headings.",
+      "application": "A front-end engineer improves screen-reader navigation and long-term maintainability of institutional websites.",
+      "retrieval": {
+        "question": "A course card has a Show details interaction that expands text without navigating. Which control fits?",
+        "answer": "A native button, because the user performs an action rather than navigating to a destination."
+      },
+      "visual": {
+        "kind": "scenario",
+        "title": "Compare semantic choices",
+        "prompt": "Choose a content purpose and inspect the appropriate structure.",
+        "states": [
+          {
+            "label": "Major navigation",
+            "explanation": "Use nav and a descriptive accessible label.",
+            "nodes": [
+              {
+                "name": "Purpose",
+                "value": "Find site sections"
+              },
+              {
+                "name": "Element",
+                "value": "nav"
+              },
+              {
+                "name": "Contents",
+                "value": "a links"
+              }
+            ]
+          },
+          {
+            "label": "Independent notice",
+            "explanation": "Use article when the announcement is meaningful on its own.",
+            "nodes": [
+              {
+                "name": "Purpose",
+                "value": "Workshop notice"
+              },
+              {
+                "name": "Element",
+                "value": "article"
+              },
+              {
+                "name": "Heading",
+                "value": "h2"
+              }
+            ]
+          },
+          {
+            "label": "Related material",
+            "explanation": "Use aside for complementary information.",
+            "nodes": [
+              {
+                "name": "Purpose",
+                "value": "Related resources"
+              },
+              {
+                "name": "Element",
+                "value": "aside"
+              },
+              {
+                "name": "Relationship",
+                "value": "Supports main"
+              }
+            ]
+          },
+          {
+            "label": "Action vs navigation",
+            "explanation": "A button acts, a link navigates.",
+            "nodes": [
+              {
+                "name": "Show details",
+                "value": "button"
+              },
+              {
+                "name": "Course URL",
+                "value": "a href"
+              },
+              {
+                "name": "Generic wrapper",
+                "value": "div only if needed"
+              }
+            ]
+          }
+        ]
+      },
+      "try_it": "Inspect a fictional announcements page with styles disabled. Label one major navigation region, an article and a related-information region."
+    },
+    "H03": {
+      "sections": [
+        {
+          "title": "Understand the form contract",
+          "paragraphs": [
+            "A form control has an accessible label, a name used for submitted data and an optional constraint. A label's for matches the input id. Email inputs provide a basic syntax check, required prevents empty submission, and number min/max constrain numeric ranges. Placeholder text is not a substitute for a label.",
+            "A successful browser validation does not imply that the data is true. A server independently validates values, identity, authorisation and state. On a POST form, a server may require CSRF protection. On a search form GET is usually appropriate because the query is a retrieval request; avoid putting sensitive data in the URL."
+          ]
+        },
+        {
+          "title": "Feedback and grouping",
+          "paragraphs": [
+            "Group related controls with fieldset and legend. A form needs visible instructions and clear feedback: explain which value is invalid and how to fix it. If a local demo intercepts submission, preventDefault avoids navigation and can display a status message. Never use a real email address in this public simulation.",
+            "Test a blank value, a malformed address, a valid-looking fictional address, and missing consent. With keyboard-only navigation, ensure the label and focus sequence are understandable. Server validation remains essential even if all browser constraints pass."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Constraint validation",
+          "definition": "Browser checks based on HTML control attributes."
+        },
+        {
+          "term": "name",
+          "definition": "Key used when a successful form control is submitted."
+        },
+        {
+          "term": "CSRF",
+          "definition": "Unwanted state-changing request made through an authenticated browser."
+        }
+      ],
+      "worked": {
+        "language": "html",
+        "code": "<form id=\"rsvp\">\n <label for=\"mail\">Demo email</label>\n <input id=\"mail\" name=\"email\" type=\"email\" required>\n <label><input name=\"consent\" type=\"checkbox\" required> Agree to demo terms</label>\n <button type=\"submit\">Check form</button>\n</form>",
+        "output": "The browser blocks normal form submission if constraints fail (with no custom bypass).",
+        "steps": [
+          "The email control has a label, type and key.",
+          "The checkbox is required and has an implicit label.",
+          "A real application still checks the request on its server."
+        ]
+      },
+      "mistake": "A checked box in a browser alone does not prove valid server-side consent.",
+      "debug": "Use checkValidity() or inspect validity properties; test invalid cases and the backend validation separately.",
+      "application": "A developer building registration workflows protects data integrity by pairing usable forms with server-side validation.",
+      "retrieval": {
+        "question": "Can a malicious client bypass required?",
+        "answer": "Yes. The server must validate the incoming request independently."
+      },
+      "visual": {
+        "kind": "form",
+        "title": "Form validation experiment",
+        "prompt": "Enter a fictional email and toggle consent; check the browser's validation result.",
+        "fallback": "Try blank input, a malformed address, a valid-looking address with consent absent, and a valid-looking address with consent present. Browser checks do not store data."
+      },
+      "try_it": "Add a labelled required session choice to the original demo, then test empty, malformed and complete states."
+    },
+    "H04": {
+      "sections": [
+        {
+          "title": "Accessible names and native behaviour",
+          "paragraphs": [
+            "A control can be visually obvious yet have no accessible name. Native buttons have built-in keyboard activation; links have navigation semantics. A visible label on an input connects the intended text to its accessible name. Images that convey meaning need concise alternatives; purely decorative images normally use empty alt.",
+            "Keyboard focus should follow a sensible document order. Avoid removing focus outlines unless a visible replacement is provided. When information changes after an interaction, a role=status region can communicate a non-urgent result. Do not rely only on colour: use text and icons with meaning."
+          ]
+        },
+        {
+          "title": "Audit using complementary methods",
+          "paragraphs": [
+            "Accessibility is not a single score. Start with a keyboard-only test, follow with a heading/landmark inspection, check contrast and zoom, then test with appropriate assistive technology where available. Automated tooling can find some failures but cannot decide whether the language, context or workflow makes sense.",
+            "Avoid unnecessary ARIA when native HTML works. Incorrect roles can make valid controls harder to operate. The intended user should be able to identify a control, reach it, understand how to operate it and recover from an error."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Accessible name",
+          "definition": "Text used by assistive technologies to identify an element."
+        },
+        {
+          "term": "Focus",
+          "definition": "Current element receiving keyboard interaction."
+        },
+        {
+          "term": "Status region",
+          "definition": "Semantic location for non-urgent dynamic feedback."
+        }
+      ],
+      "worked": {
+        "language": "html",
+        "code": "<button id=\"save\">Save preference</button>\n<p id=\"feedback\" role=\"status\">Not saved</p>\n<!-- JS updates feedback.textContent after a local demo action. -->",
+        "output": "The button is keyboard operable by default; non-urgent feedback can be announced when updated.",
+        "steps": [
+          "The button text gives a meaningful accessible name.",
+          "Role=status conveys updates without requiring users to find a new element.",
+          "The status text itself states the outcome, independent of colour."
+        ]
+      },
+      "mistake": "A colour contrast checker does not prove that every user can finish a task.",
+      "debug": "Test a button using Tab and Enter/Space; inspect name and role. Check focus visibility and reflow at increased zoom.",
+      "application": "Accessibility specialists and front-end developers combine manual and automated evidence to improve real products.",
+      "retrieval": {
+        "question": "A red border marks an invalid field but no error text appears. What is missing?",
+        "answer": "Provide an understandable text error linked to the field and a clear path to correction; colour is not sufficient."
+      },
+      "visual": {
+        "kind": "scenario",
+        "title": "Inspect an interaction for accessibility",
+        "prompt": "Compare failures and improved states; choose a scenario.",
+        "states": [
+          {
+            "label": "Unlabelled control",
+            "explanation": "A placeholder alone may disappear and does not replace the visible label.",
+            "nodes": [
+              {
+                "name": "Control",
+                "value": "Input"
+              },
+              {
+                "name": "Visible label",
+                "value": "Missing"
+              },
+              {
+                "name": "Improvement",
+                "value": "label for=id"
+              }
+            ]
+          },
+          {
+            "label": "Keyboard focus",
+            "explanation": "Native buttons work with keyboard; focus must remain visible.",
+            "nodes": [
+              {
+                "name": "Control",
+                "value": "button"
+              },
+              {
+                "name": "Tab",
+                "value": "Reach"
+              },
+              {
+                "name": "Enter / Space",
+                "value": "Activate"
+              }
+            ]
+          },
+          {
+            "label": "Status update",
+            "explanation": "Meaning must not rely on a red or green colour alone.",
+            "nodes": [
+              {
+                "name": "Before",
+                "value": "Saving…"
+              },
+              {
+                "name": "After",
+                "value": "Saved (text)"
+              },
+              {
+                "name": "Announcement",
+                "value": "role=status"
+              }
+            ]
+          },
+          {
+            "label": "Audit",
+            "explanation": "Automated tests assist but do not replace real interaction.",
+            "nodes": [
+              {
+                "name": "Keyboard",
+                "value": "Tab + activate"
+              },
+              {
+                "name": "Zoom",
+                "value": "Check reflow"
+              },
+              {
+                "name": "Assistive tech",
+                "value": "Inspect names/roles"
+              }
+            ]
+          }
+        ]
+      },
+      "try_it": "Use Tab to navigate the original demo, then activate its button with the keyboard. Describe the focus indicator and the resulting status."
+    },
+    "H05": {
+      "sections": [
+        {
+          "title": "Search discoverability and meaning",
+          "paragraphs": [
+            "A descriptive title identifies the page in browser tabs and can inform search results. The meta description summarises the content; search systems may select different snippets. Headings and useful, original content help readers and crawlers understand the topic. Repetition of keywords does not guarantee search ranking.",
+            "Internal links should have meaningful labels and actual href targets. Use stable URLs, avoid unnecessary duplication, and make intended public content reachable from navigation. A canonical URL can identify a preferred version of similar pages, but it is a signal rather than a guaranteed indexing outcome."
+          ]
+        },
+        {
+          "title": "Keep public discovery separate from private access",
+          "paragraphs": [
+            "Robots directives concern crawling and indexing, not permission. A noindex directive may prevent indexing when a crawler can read it; robots.txt can limit crawling, but neither protects confidential material. Protected assessments need server-side authentication and authorisation.",
+            "Audit a lesson page by checking unique title, description, heading hierarchy, link destinations and canonical choice. When previews should not be indexed, mark them intentionally. Do not accidentally place member answers or personal records in public HTML or metadata."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Metadata",
+          "definition": "Information about a document, usually in its head."
+        },
+        {
+          "term": "Canonical",
+          "definition": "Preferred URL for duplicate or similar content."
+        },
+        {
+          "term": "Crawlable link",
+          "definition": "A navigation link a crawler can follow."
+        }
+      ],
+      "worked": {
+        "language": "html",
+        "code": "<head>\n <title>HTML Forms and Validation | BIH Learning</title>\n <meta name=\"description\" content=\"Practise labels, input types and browser validation.\">\n <link rel=\"canonical\" href=\"https://learn.example.test/html-forms/\">\n</head>",
+        "output": "A descriptive document title and consistent preferred public URL.",
+        "steps": [
+          "Title states the topic and brand.",
+          "Description summarises the actual learning content.",
+          "Canonical points to a stable preferred public page; use a real domain in production."
+        ]
+      },
+      "mistake": "Putting private assessment URLs in robots.txt is not a security measure.",
+      "debug": "Check the response status and visible metadata; verify unauthorised access is actually denied by the server.",
+      "application": "A web developer or SEO engineer improves discoverability without sacrificing privacy or accessibility.",
+      "retrieval": {
+        "question": "Can a title and description promise that a page will rank first?",
+        "answer": "No. They describe a page; search ranking depends on many signals and is not guaranteed."
+      },
+      "visual": {
+        "kind": "scenario",
+        "title": "Analyse page discoverability",
+        "prompt": "Choose a page type and inspect its appropriate behaviour.",
+        "states": [
+          {
+            "label": "Public lesson",
+            "explanation": "Public content can have a canonical URL and useful description.",
+            "nodes": [
+              {
+                "name": "Title",
+                "value": "HTML Forms"
+              },
+              {
+                "name": "Canonical",
+                "value": "/html-forms/"
+              },
+              {
+                "name": "Access",
+                "value": "Public"
+              }
+            ]
+          },
+          {
+            "label": "Duplicate URL",
+            "explanation": "Choose a preferred version when the content is substantially identical.",
+            "nodes": [
+              {
+                "name": "Variant",
+                "value": "/html-forms/?source=menu"
+              },
+              {
+                "name": "Canonical",
+                "value": "/html-forms/"
+              },
+              {
+                "name": "Content",
+                "value": "Same lesson"
+              }
+            ]
+          },
+          {
+            "label": "Preview",
+            "explanation": "A development preview should not be indexed inadvertently.",
+            "nodes": [
+              {
+                "name": "Robots",
+                "value": "noindex"
+              },
+              {
+                "name": "Content",
+                "value": "Preview only"
+              },
+              {
+                "name": "Visibility",
+                "value": "Depends on deployment access"
+              }
+            ]
+          },
+          {
+            "label": "Assessment",
+            "explanation": "Search directives are not access controls.",
+            "nodes": [
+              {
+                "name": "Route",
+                "value": "/competency/"
+              },
+              {
+                "name": "Indexing",
+                "value": "Noindex appropriate"
+              },
+              {
+                "name": "Security",
+                "value": "Server authorisation"
+              }
+            ]
+          }
+        ]
+      },
+      "try_it": "Write a title, description and descriptive related-lesson link for an original page. Explain why the assessment route needs separate access control."
+    },
+    "H06": {
+      "sections": [
+        {
+          "title": "Production document organisation",
+          "paragraphs": [
+            "A readable page uses consistent semantics, names and formatting. Separate shared CSS and JS into maintainable assets where appropriate. A script with defer runs after HTML parsing in document order (for classic scripts); unnecessary blocking scripts can delay parsing.",
+            "Images are often large resources. Width and height attributes reserve aspect ratio space and reduce unexpected movement. Responsive image candidates let the browser choose a resource suited to the display; use sizes and srcset appropriately. Lazy loading can be useful for below-the-fold media, but do not blindly defer essential first content."
+          ]
+        },
+        {
+          "title": "Progressive enhancement and review evidence",
+          "paragraphs": [
+            "Start with useful HTML and native features. Add CSS and JavaScript only where they improve the interface. A disclosure element can work without JS; an enhanced workflow should still present meaningful information if a script fails. Evaluate third-party embeds for privacy, accessibility and performance.",
+            "Before declaring readiness, validate local documents, check broken links, test without JavaScript where appropriate, inspect the Network panel and keyboard interactions, and document limitations. Reproducible evidence is more useful to a reviewer than a claim that the page 'looks perfect'."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "defer",
+          "definition": "Attribute that delays execution of a classic external script until after parsing."
+        },
+        {
+          "term": "Progressive enhancement",
+          "definition": "Start with useful baseline content, then add supported improvements."
+        },
+        {
+          "term": "Layout shift",
+          "definition": "Unexpected movement of displayed elements."
+        }
+      ],
+      "worked": {
+        "language": "html",
+        "code": "<head>\n <link rel=\"stylesheet\" href=\"styles.css\">\n <script src=\"main.js\" defer></script>\n</head>\n<body>\n <article><h1>Project review</h1>\n  <details><summary>Evidence checklist</summary><p>Validation, accessible controls and a README.</p></details>\n </article>\n</body>",
+        "output": "A native disclosure remains functional even if main.js fails.",
+        "steps": [
+          "The stylesheet and script are separate files.",
+          "defer avoids executing the classic script before content has been parsed.",
+          "details and summary provide a meaningful baseline interaction."
+        ]
+      },
+      "mistake": "Do not claim a site is accessible merely because its HTML validates.",
+      "debug": "Disable JavaScript in a local test profile and record which core content and controls remain usable.",
+      "application": "Production teams need maintainable HTML, verified resource loading and clear review evidence.",
+      "retrieval": {
+        "question": "Why might a large image cause content to jump?",
+        "answer": "If its dimensions or aspect ratio are unknown before loading, the browser may need to re-layout surrounding content."
+      },
+      "visual": {
+        "kind": "scenario",
+        "title": "Run a readiness review",
+        "prompt": "Select a review condition and see what to inspect.",
+        "states": [
+          {
+            "label": "Document parse",
+            "explanation": "Malformatted or duplicate identifiers can hinder predictable selection.",
+            "nodes": [
+              {
+                "name": "HTML",
+                "value": "Semantic + valid"
+              },
+              {
+                "name": "IDs",
+                "value": "Unique"
+              },
+              {
+                "name": "Check",
+                "value": "Validator + Elements"
+              }
+            ]
+          },
+          {
+            "label": "Resources",
+            "explanation": "CSS and JavaScript should be predictable and organised.",
+            "nodes": [
+              {
+                "name": "CSS",
+                "value": "External asset"
+              },
+              {
+                "name": "Script",
+                "value": "defer"
+              },
+              {
+                "name": "Network",
+                "value": "Status + type"
+              }
+            ]
+          },
+          {
+            "label": "JavaScript unavailable",
+            "explanation": "Useful baseline content should remain.",
+            "nodes": [
+              {
+                "name": "Native details",
+                "value": "Works"
+              },
+              {
+                "name": "Enhancement",
+                "value": "Unavailable"
+              },
+              {
+                "name": "Outcome",
+                "value": "Still understandable"
+              }
+            ]
+          },
+          {
+            "label": "Release review",
+            "explanation": "Submit reproducible evidence rather than unsupported claims.",
+            "nodes": [
+              {
+                "name": "Keyboard",
+                "value": "Operate controls"
+              },
+              {
+                "name": "Responsive media",
+                "value": "Check layout"
+              },
+              {
+                "name": "README",
+                "value": "Known limitations"
+              }
+            ]
+          }
+        ]
+      },
+      "try_it": "Build a small standalone document that uses a details element without JS. Validate the source, inspect resource status and document a failure scenario."
+    },
+    "C01": {
+      "sections": [
+        {
+          "title": "Predict the cascade",
+          "paragraphs": [
+            "A CSS selector matches elements; declaration blocks assign properties. For ordinary author rules in the same origin, importance and layer, compare specificity: ID selectors outrank class selectors, which outrank type selectors. If specificity ties, the later declaration wins. Inheritance applies some properties from a parent when no competing declaration sets them.",
+            "Do not solve each conflict by adding !important. Determine which declaration wins in computed styles. Keep component rules low in specificity, use reusable classes and order rules intentionally."
+          ]
+        },
+        {
+          "title": "Measure the box model",
+          "paragraphs": [
+            "A box has content, padding, border and margin. For content-box width W, horizontal occupied area before margins is W + left/right padding + left/right border. For border-box, padding and border are included in specified W, provided they can fit. Margins sit outside either model.",
+            "For width 200px, padding 16px and border 2px on each side, content-box draws 236px before margins. Border-box draws 200px and leaves 164px for content. Actual layouts may be influenced by min/max width and box constraints; inspect computed dimensions to confirm."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Cascade",
+          "definition": "Rules for resolving competing CSS declarations."
+        },
+        {
+          "term": "Specificity",
+          "definition": "Selector weight in the relevant cascade context."
+        },
+        {
+          "term": "Box sizing",
+          "definition": "Determines whether specified size includes padding and border."
+        }
+      ],
+      "worked": {
+        "language": "css",
+        "code": ".card { width: 200px; padding: 16px; border: 2px solid; }\n.card { color: black; }\n.card.highlight { color: teal; }\n/* .card.highlight has greater specificity than .card. */",
+        "output": "The ordinary content-box is 236px wide before margins; a card with both classes has teal text.",
+        "steps": [
+          "Calculate 200 + 2×16 + 2×2 = 236.",
+          "The compound class selector is more specific than one class.",
+          "Use box-sizing: border-box to include padding/border within the 200px width."
+        ]
+      },
+      "mistake": "Specified width is not always the drawn outer width.",
+      "debug": "Use the box-model/computed panel to inspect padding, border and applied rules instead of guessing.",
+      "application": "UI developers use predictable sizing and component styles to prevent layout overflow and inconsistent behaviour.",
+      "retrieval": {
+        "question": "A box is 240px border-box with 20px padding and 4px border on each side. How wide is the content?",
+        "answer": "240 − 40 − 8 = 192px."
+      },
+      "visual": {
+        "kind": "box",
+        "title": "Interactive CSS box model",
+        "prompt": "Change width, padding and border, and compare content-box with border-box.",
+        "fallback": "For 200px specified width, 16px padding and 2px border on each side, content-box total = 236px; border-box total = 200px, content = 164px."
+      },
+      "try_it": "In the original preview, change padding and box-sizing. Predict the drawn width before running it and compare with calculated values."
+    },
+    "C02": {
+      "sections": [
+        {
+          "title": "One axis or two axes?",
+          "paragraphs": [
+            "Flexbox arranges items along one main axis and aligns them on the cross axis. flex-wrap allows additional lines; gap adds spacing between items. Grid controls shared row/column tracks. Use grid for card galleries with consistent columns, flexbox for navigation and compact toolbars.",
+            "Start mobile-first. A CSS breakpoint should respond to content needs rather than device brand. Flexible sizing, min/max widths and wrapping allow responsive layout. CSS Grid's repeat(auto-fit, minmax(...)) adapts columns to available width; guard a minimum track size with min(100%, value) when needed."
+          ]
+        },
+        {
+          "title": "Model the layout before testing",
+          "paragraphs": [
+            "Suppose a container's content width is 600px, minimum card width 180px and gap 12px. Three cards need 3×180 + 2×12 = 564px, so they can fit; four need 756px. At 350px only one 180px track fits with these constraints. A wider card may grow to fill available space.",
+            "This simplified calculation assumes uniform cards and no extra margins. Check real layouts at narrow widths, enlarged text, long words and keyboard focus. Use DevTools layout inspectors to identify the track or item causing overflow."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Main axis",
+          "definition": "Direction along which flex items are arranged."
+        },
+        {
+          "term": "Track",
+          "definition": "Grid row or column sizing unit."
+        },
+        {
+          "term": "Breakpoint",
+          "definition": "Point where available space calls for a different layout."
+        }
+      ],
+      "worked": {
+        "language": "css",
+        "code": ".courses { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%,180px),1fr)); }\n.toolbar { display: flex; flex-wrap: wrap; gap: 12px; }",
+        "output": "Gallery columns adapt to available width; toolbar items wrap when needed.",
+        "steps": [
+          "Choose Grid for shared columns.",
+          "Use min(100%,180px) to avoid an oversized minimum on very narrow displays.",
+          "Use a separate Flexbox toolbar because items flow along a row."
+        ]
+      },
+      "mistake": "Do not use a fixed desktop width for every card or rely on a single device screenshot.",
+      "debug": "Test 320px, larger widths and increased text. Inspect computed grid track sizes and overflow.",
+      "application": "A front-end engineer turns designs into layouts usable on phones, tablets and desktops.",
+      "retrieval": {
+        "question": "With width 390px, gap 12px and minimum track 180px, how many tracks fit?",
+        "answer": "Two: 180 + 12 + 180 = 372px. Three require 564px."
+      },
+      "visual": {
+        "kind": "layout",
+        "title": "Resize a responsive card gallery",
+        "prompt": "Drag the container-width control and compare the computed number of grid tracks.",
+        "fallback": "At 320px one minimum 180px track fits. At 390px two fit. At 600px three fit; the actual layout also depends on content and constraints."
+      },
+      "try_it": "In the original preview, change the minimum card width and observe wrapping. Test a long course name at a narrow browser width."
+    },
+    "C03": {
+      "sections": [
+        {
+          "title": "Design tokens and reusable components",
+          "paragraphs": [
+            "A design token gives a named value a shared purpose, such as --surface, --accent or --space. CSS custom properties inherit by default and can be overridden on a component. var(--accent, fallback) reads the token or a fallback if missing. Tokens improve consistency and make later changes easier.",
+            "Component styles should express patterns: .btn provides the base, .btn.secondary supplies an intentional variation. Keep state styles for :hover, :focus-visible and :disabled. Hover alone excludes some touch and keyboard users. Do not put essential text only in pseudo-elements."
+          ]
+        },
+        {
+          "title": "Positioning and organisation",
+          "paragraphs": [
+            "Normal layout flow is resilient. Relative positioning preserves an element's flow position; absolute positioning removes it from normal flow and uses its containing block. Fixed positioning is viewport-related in typical cases. Avoid fixed-position design everywhere: long text, zoom and different screen widths require flexible content.",
+            "Organise styles by tokens, base, layout, components and utilities. Compare two repeated interfaces and identify common patterns before extracting classes. A style that can be extended by another developer without excessive overrides demonstrates engineering, not just visual polish."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Token",
+          "definition": "Named design value shared by components."
+        },
+        {
+          "term": "Modifier",
+          "definition": "Variation class or state on a base component."
+        },
+        {
+          "term": "Pseudo-class",
+          "definition": "Selector describing a state, such as :focus-visible."
+        }
+      ],
+      "worked": {
+        "language": "css",
+        "code": ":root { --accent: #087985; --space: .75rem; }\n.btn { padding: var(--space); border: 2px solid var(--accent); background: var(--accent); color: white; }\n.btn.secondary { background: white; color: var(--accent); }\n.btn:focus-visible { outline: 3px solid #c28a00; outline-offset: 3px; }",
+        "output": "Primary and secondary buttons share spacing, border and accent; focus has a visible indicator.",
+        "steps": [
+          "Define shared values once.",
+          "Reuse base rules, then override only variation properties.",
+          "Keep a separate visible keyboard-focus state."
+        ]
+      },
+      "mistake": "A different class and repeated values for every button creates fragile duplication.",
+      "debug": "Change one token and inspect each affected component. Test focus and disabled state.",
+      "application": "Design-system developers and UI engineers build consistent reusable patterns across applications.",
+      "retrieval": {
+        "question": "What changes if --space is overridden inside one card?",
+        "answer": "Descendant components resolving that custom property can use the local value while other cards keep the shared value."
+      },
+      "visual": {
+        "kind": "scenario",
+        "title": "Trace reusable button styles",
+        "prompt": "Choose a button variant or interaction state.",
+        "states": [
+          {
+            "label": "Base token",
+            "explanation": "Both variants share the same design value.",
+            "nodes": [
+              {
+                "name": "--accent",
+                "value": "#087985"
+              },
+              {
+                "name": ".btn",
+                "value": "Shared border + padding"
+              },
+              {
+                "name": ".btn.secondary",
+                "value": "Inherits base"
+              }
+            ]
+          },
+          {
+            "label": "Primary",
+            "explanation": "The base component defines primary presentation.",
+            "nodes": [
+              {
+                "name": "Background",
+                "value": "Accent"
+              },
+              {
+                "name": "Text",
+                "value": "White"
+              },
+              {
+                "name": "Border",
+                "value": "Accent"
+              }
+            ]
+          },
+          {
+            "label": "Secondary",
+            "explanation": "Modifier overrides only necessary properties.",
+            "nodes": [
+              {
+                "name": "Background",
+                "value": "White"
+              },
+              {
+                "name": "Text",
+                "value": "Accent"
+              },
+              {
+                "name": "Border",
+                "value": "Accent (shared)"
+              }
+            ]
+          },
+          {
+            "label": "Keyboard focus",
+            "explanation": "State adds a visible indicator regardless of variant.",
+            "nodes": [
+              {
+                "name": "Trigger",
+                "value": ":focus-visible"
+              },
+              {
+                "name": "Outline",
+                "value": "3px"
+              },
+              {
+                "name": "Meaning",
+                "value": "Active keyboard target"
+              }
+            ]
+          }
+        ]
+      },
+      "try_it": "Change --accent and --radius in the original editor. Add a disabled button and make sure its meaning is not communicated by colour alone."
+    },
+    "C04": {
+      "sections": [
+        {
+          "title": "Choose enhancements that fail gracefully",
+          "paragraphs": [
+            "Modern CSS features can make design more expressive. clamp(min, preferred, max) bounds a fluid value: clamp(1rem, 4vw, 2rem) grows with viewport width until its upper bound. @supports tests CSS declaration support before applying enhancements. Define a useful baseline first.",
+            "Motion should communicate a state change or relationship, not distract. Transitions interpolate between values and keyframes describe steps. Avoid unnecessary layout-changing animation; transform and opacity are often useful. Respect prefers-reduced-motion and maintain the same essential information without animation."
+          ]
+        },
+        {
+          "title": "Review compatibility and user needs",
+          "paragraphs": [
+            "Browser support varies by feature and version. Check support for your audience and test on real devices. Include fallback design, visible focus, sufficient contrast, text enlargement, touch behaviour and reduced-motion mode. A stylish hover effect is not a usable alternative to an accessible action.",
+            "A reduced-motion preference does not mean disable every change; remove or reduce non-essential motion, and avoid depending on movement to convey information. Document the reason for each enhancement and the fallback result."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "clamp",
+          "definition": "CSS function bounding a preferred value between min and max."
+        },
+        {
+          "term": "@supports",
+          "definition": "Feature query testing whether CSS is supported."
+        },
+        {
+          "term": "Reduced motion",
+          "definition": "User preference for fewer non-essential animations."
+        }
+      ],
+      "worked": {
+        "language": "css",
+        "code": ".title { font-size: clamp(1rem, 4vw, 2rem); }\n.card { transition: transform 160ms ease; }\n.card:hover, .card:focus-within { transform: translateY(-2px); }\n@media (prefers-reduced-motion: reduce) { .card { transition: none; transform: none; } }",
+        "output": "Fluid type within bounds; motion is removed when reduced motion is preferred.",
+        "steps": [
+          "A baseline layout already works without the animation.",
+          "Focus-within allows keyboard interaction to receive useful feedback.",
+          "The media query removes motion without removing content."
+        ]
+      },
+      "mistake": "Animation must not be the only indication that an operation succeeded.",
+      "debug": "Enable reduced motion in DevTools or system settings and re-test. Verify the content and status remain understandable.",
+      "application": "Professional front-end teams use progressive enhancement to keep interfaces robust across devices and preferences.",
+      "retrieval": {
+        "question": "At viewport 400px, 4vw is 16px. If 1rem is 16px and 2rem is 32px, what does clamp choose?",
+        "answer": "16px (the preferred value equals the minimum)."
+      },
+      "visual": {
+        "kind": "scenario",
+        "title": "Compare enhancement and fallback",
+        "prompt": "Choose the environment and inspect how the same content behaves.",
+        "states": [
+          {
+            "label": "Baseline",
+            "explanation": "The content and controls are available first.",
+            "nodes": [
+              {
+                "name": "Typography",
+                "value": "Readable baseline"
+              },
+              {
+                "name": "Motion",
+                "value": "Not required"
+              },
+              {
+                "name": "Meaning",
+                "value": "Text + controls"
+              }
+            ]
+          },
+          {
+            "label": "Supported enhancement",
+            "explanation": "The enhanced behaviour is allowed when suitable.",
+            "nodes": [
+              {
+                "name": "@supports",
+                "value": "Feature available"
+              },
+              {
+                "name": "Font",
+                "value": "Bounded fluid size"
+              },
+              {
+                "name": "Transition",
+                "value": "Subtle"
+              }
+            ]
+          },
+          {
+            "label": "Reduced motion",
+            "explanation": "Non-essential motion is removed.",
+            "nodes": [
+              {
+                "name": "Preference",
+                "value": "reduce"
+              },
+              {
+                "name": "Transition",
+                "value": "none"
+              },
+              {
+                "name": "Meaning",
+                "value": "Unchanged"
+              }
+            ]
+          },
+          {
+            "label": "Unsupported feature",
+            "explanation": "The original baseline remains usable.",
+            "nodes": [
+              {
+                "name": "@supports",
+                "value": "false"
+              },
+              {
+                "name": "Layout",
+                "value": "Baseline style"
+              },
+              {
+                "name": "Result",
+                "value": "Content remains available"
+              }
+            ]
+          }
+        ]
+      },
+      "try_it": "Modify the original demo's clamp values; predict behaviour at a small and large width. Test reduced motion and explain what stays the same."
+    },
+    "C05": {
+      "sections": [
+        {
+          "title": "Translate a brief into acceptance criteria",
+          "paragraphs": [
+            "Start by understanding who uses the interface, what content matters and what the user must accomplish. Sketch the heading hierarchy, navigation, cards, form controls and states before styling. Choose a baseline small-screen layout, identify where extra width helps and define a reason for each breakpoint.",
+            "Use reusable tokens and components, then test content variation. A card title may be twice as long as the sample; a missing image must not break information; a label may wrap. Do not use a screenshot as the only acceptance criterion. Test semantics, usability and maintenance."
+          ]
+        },
+        {
+          "title": "Evidence and defence",
+          "paragraphs": [
+            "A useful review matrix lists cases, expected behaviour, actual behaviour and result. Include keyboard-only operation, small width, desktop width, enlarged text and long data. If a check fails, reproduce it, isolate the cause and write the correction. Record any remaining limitation.",
+            "In a technical defence, explain a layout decision, not just a line of CSS. Show why a grid or flex layout was chosen, how it handles unexpected text, how the focus state works and how another developer could extend it without copying styles."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Acceptance criterion",
+          "definition": "Observable condition that demonstrates a requirement is met."
+        },
+        {
+          "term": "Regression",
+          "definition": "Previously working behaviour broken by a change."
+        },
+        {
+          "term": "Reproducibility",
+          "definition": "Ability to follow evidence and repeat a result."
+        }
+      ],
+      "worked": {
+        "language": "text",
+        "code": "Case                Expected                Actual                  Result\n320px wide          No horizontal overflow  Cards stack             Pass\nLong course title   Text wraps              Text wraps              Pass\nKeyboard focus      Focus visible           Outline missing         Fail",
+        "output": "Two cases pass; keyboard focus needs a fix and re-test.",
+        "steps": [
+          "Translate the requirement into an observable expectation.",
+          "Record the actual observation separately from the expectation.",
+          "Do not mark a failed case as passed just because the interface looks good."
+        ]
+      },
+      "mistake": "A designer's desktop screenshot cannot demonstrate keyboard or small-screen usability.",
+      "debug": "Reproduce the failure at a documented width and inspect the responsible rule. Add a test after fixing.",
+      "application": "Junior front-end developers contribute reviewable UI changes, receive feedback and defend design decisions.",
+      "retrieval": {
+        "question": "A long title overflows a card at 320px even though the desktop layout passes. What should happen?",
+        "answer": "Treat it as a failed responsive requirement, diagnose the constraint, fix and re-test."
+      },
+      "visual": {
+        "kind": "scenario",
+        "title": "Review a UI acceptance matrix",
+        "prompt": "Choose a case and inspect expected behaviour, observation and result.",
+        "states": [
+          {
+            "label": "320px width",
+            "explanation": "Stack layout and reflow instead of hiding useful information.",
+            "nodes": [
+              {
+                "name": "Expected",
+                "value": "No overflow"
+              },
+              {
+                "name": "Actual",
+                "value": "Cards stack"
+              },
+              {
+                "name": "Result",
+                "value": "Pass"
+              }
+            ]
+          },
+          {
+            "label": "Long course title",
+            "explanation": "A responsive component must handle realistic text variation.",
+            "nodes": [
+              {
+                "name": "Expected",
+                "value": "Wrap"
+              },
+              {
+                "name": "Actual",
+                "value": "Clipped title"
+              },
+              {
+                "name": "Result",
+                "value": "Fail — fix"
+              }
+            ]
+          },
+          {
+            "label": "Keyboard focus",
+            "explanation": "A visible focus indicator is required for keyboard operation.",
+            "nodes": [
+              {
+                "name": "Expected",
+                "value": "Visible"
+              },
+              {
+                "name": "Actual",
+                "value": "Outline removed"
+              },
+              {
+                "name": "Result",
+                "value": "Fail — fix"
+              }
+            ]
+          },
+          {
+            "label": "After corrections",
+            "explanation": "Re-run failed cases and a prior passing case.",
+            "nodes": [
+              {
+                "name": "Long title",
+                "value": "Wraps"
+              },
+              {
+                "name": "Keyboard",
+                "value": "Visible focus"
+              },
+              {
+                "name": "Regression",
+                "value": "320px still passes"
+              }
+            ]
+          }
+        ]
+      },
+      "try_it": "Write a five-row test matrix for your previous responsive card or site. Include at least one realistic failure and its correction."
+    },
+    "J01": {
+      "sections": [
+        {
+          "title": "Values, conversion and variables",
+          "paragraphs": [
+            "A const binding cannot be reassigned; properties of an object referenced by const may still change. Let is appropriate when a binding must be reassigned. Primitive values include numbers, strings and booleans. An input element's value is typically a string; Number converts numeric text, and an invalid conversion can produce NaN.",
+            "Be careful: Number('') returns 0, so detect empty input before converting. Use Number.isFinite or Number.isInteger as appropriate. Strict equality === compares without implicit type coercion; assignment uses =. The + operator may concatenate strings rather than add numbers."
+          ]
+        },
+        {
+          "title": "Reason about branches",
+          "paragraphs": [
+            "An if statement chooses one branch using a condition. Write boundary checks deliberately: a number of sessions may need to be an integer from zero through twenty. Return a meaningful error for blank, invalid or out-of-range values before calculation.",
+            "Trace inputs and outputs rather than guessing from a single case. For raw '3', the converted number is 3, the integer/range checks pass and price = 3×50. For '-1', conversion succeeds but range validation fails. A user should see an error rather than an apparently valid negative price."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Binding",
+          "definition": "Named reference to a value."
+        },
+        {
+          "term": "NaN",
+          "definition": "Number value representing an invalid numeric result."
+        },
+        {
+          "term": "Strict equality",
+          "definition": "Comparison without implicit type coercion."
+        }
+      ],
+      "worked": {
+        "language": "javascript",
+        "code": "function fee(raw) {\n  if (raw.trim() === '') return 'Enter sessions';\n  const n = Number(raw);\n  if (!Number.isInteger(n) || n < 0 || n > 20) return 'Invalid sessions';\n  return n * 50;\n}\nconsole.log(fee('3'), fee(''), fee('-1'));",
+        "output": "150, Enter sessions, Invalid sessions.",
+        "steps": [
+          "Reject blank text before conversion.",
+          "Check integer and permitted range.",
+          "Multiply only validated input."
+        ]
+      },
+      "mistake": "Number('') equals 0, not NaN; do not classify blank as a legitimate zero silently.",
+      "debug": "Log the raw input, converted value and branch result with fictional inputs.",
+      "application": "A front-end developer writes validation and calculation logic for quotes, grades and administrative tools.",
+      "retrieval": {
+        "question": "Why does '3' + 2 produce a different result from Number('3') + 2?",
+        "answer": "The first concatenates a string and number as text ('32'); the second performs numeric addition (5)."
+      },
+      "visual": {
+        "kind": "logic",
+        "title": "Trace a session-fee calculation",
+        "prompt": "Change the raw input to see conversion, validation and output.",
+        "fallback": "Raw '3' → number 3 → valid → R150. Blank → do not calculate; negative or non-integer values → invalid."
+      },
+      "try_it": "Modify the original calculator to experiment with a different fee, then test zero, 20, blank, 2.5 and -1."
+    },
+    "J02": {
+      "sections": [
+        {
+          "title": "Represent related data",
+          "paragraphs": [
+            "An array stores an ordered sequence and uses zero-based indices. An object groups named properties. A course dataset is naturally an array of objects: each record shares a shape such as title and seats. Decide how missing or invalid values should be handled before transforming the data.",
+            "Use filter for elements matching a condition, map for transformations and reduce for accumulation. A reduce with a numeric initial value works for an empty list. A loop may be preferable when an operation has several steps or requires early exit. Avoid unintended mutation: methods differ in whether they change the original array."
+          ]
+        },
+        {
+          "title": "Decompose and trace a function",
+          "paragraphs": [
+            "A function accepts parameters and returns a result. Separate calculation from DOM display so that the calculation can be tested independently. First select available records; then calculate total seats; finally render the result. Think about empty input, duplicate records and invalid seat counts.",
+            "Suppose records have seat counts 3, 0 and 2. Filtering seats >0 retains two records and reduce with initial 0 accumulates 0 → 3 → 5. If no rows pass, the total is 0; don't report an invented course or fail because the array is empty."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Array",
+          "definition": "Ordered collection indexed by position."
+        },
+        {
+          "term": "Object",
+          "definition": "Collection of named properties."
+        },
+        {
+          "term": "Reducer",
+          "definition": "Function combining accumulator and next input."
+        }
+      ],
+      "worked": {
+        "language": "javascript",
+        "code": "const courses = [{name:'HTML',seats:3},{name:'CSS',seats:0},{name:'JS',seats:2}];\nconst open = courses.filter(c => c.seats > 0);\nconst names = open.map(c => c.name);\nconst total = open.reduce((sum,c) => sum+c.seats, 0);\nconsole.log(names, total);",
+        "output": "['HTML', 'JS']; 5 total seats.",
+        "steps": [
+          "Filter produces records that meet availability condition.",
+          "Map transforms records into course names.",
+          "Reduce combines counts starting from zero."
+        ]
+      },
+      "mistake": "Array.map does not filter records; filter does not return transformed properties by itself.",
+      "debug": "Log intermediate arrays and test empty input with an initial accumulator.",
+      "application": "UI developers and application engineers process lists of records and derive visible data independently of rendering.",
+      "retrieval": {
+        "question": "Why provide an initial value of 0 for a numeric reduce?",
+        "answer": "It defines the starting accumulator and permits an empty array to return the intended total of zero."
+      },
+      "visual": {
+        "kind": "scenario",
+        "title": "Trace a data transformation",
+        "prompt": "Select the stage and compare the intermediate arrays.",
+        "states": [
+          {
+            "label": "Input",
+            "explanation": "Three records include an unavailable course.",
+            "nodes": [
+              {
+                "name": "HTML",
+                "value": "3 seats"
+              },
+              {
+                "name": "CSS",
+                "value": "0 seats"
+              },
+              {
+                "name": "JS",
+                "value": "2 seats"
+              }
+            ]
+          },
+          {
+            "label": "filter",
+            "explanation": "Keep only seats greater than zero.",
+            "nodes": [
+              {
+                "name": "HTML",
+                "value": "3 — keep"
+              },
+              {
+                "name": "CSS",
+                "value": "0 — drop"
+              },
+              {
+                "name": "JS",
+                "value": "2 — keep"
+              }
+            ]
+          },
+          {
+            "label": "map",
+            "explanation": "Transform the selected records into names.",
+            "nodes": [
+              {
+                "name": "Input",
+                "value": "2 objects"
+              },
+              {
+                "name": "Result",
+                "value": "['HTML', 'JS']"
+              },
+              {
+                "name": "Length",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "label": "reduce",
+            "explanation": "Combine accepted counts from initial 0.",
+            "nodes": [
+              {
+                "name": "Start",
+                "value": "0"
+              },
+              {
+                "name": "Add HTML",
+                "value": "+3"
+              },
+              {
+                "name": "Add JS",
+                "value": "+2 = 5"
+              }
+            ]
+          },
+          {
+            "label": "Empty input",
+            "explanation": "An initial accumulator defines the empty result.",
+            "nodes": [
+              {
+                "name": "Input",
+                "value": "[]"
+              },
+              {
+                "name": "Initial",
+                "value": "0"
+              },
+              {
+                "name": "Total",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "try_it": "Add one new available course to the original dataset and one unavailable record. Predict and verify the total."
+    },
+    "J03": {
+      "sections": [
+        {
+          "title": "Connect events to the DOM",
+          "paragraphs": [
+            "The DOM is a tree containing elements and their relationships. querySelector uses CSS selector syntax and returns the first match or null. Store references only when the targeted elements exist. Add event listeners using addEventListener, and pass the function rather than calling it during registration.",
+            "A browser event may have a default action: submitting a form normally navigates or sends data. preventDefault cancels a cancelable event's default action. Event propagation can let a listener on a parent handle interactions from children. Ensure the actual target matches the intended control."
+          ]
+        },
+        {
+          "title": "Render state safely",
+          "paragraphs": [
+            "DOM operations can create elements and change their text. textContent treats input as plain text. In contrast, innerHTML interprets markup and should not receive unsanitised user-controlled content. A task list needs clear state, an empty state and accessible feedback after changes.",
+            "Separate the action from display: validate a string, update an array if needed, render the new list and communicate status. Test text containing angle brackets; it should appear literally, not become an element. Keep focus useful after adding or removing items."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "DOM",
+          "definition": "Live document object tree."
+        },
+        {
+          "term": "Event listener",
+          "definition": "Callback registered for a browser event."
+        },
+        {
+          "term": "Event delegation",
+          "definition": "Handling matching child interactions through a parent listener."
+        }
+      ],
+      "worked": {
+        "language": "javascript",
+        "code": "const list = document.querySelector('#items');\nfunction renderTask(name) {\n  const li = document.createElement('li');\n  li.textContent = name;\n  list.append(li);\n}\nrenderTask('<b>Read notes</b>');",
+        "output": "The list displays literal <b>Read notes</b> text; it does not create a bold element.",
+        "steps": [
+          "Select an existing ul or ol node.",
+          "Create a list item in memory and set plain text.",
+          "Append the node to the document."
+        ]
+      },
+      "mistake": "Do not concatenate unsanitised input into HTML strings.",
+      "debug": "If querySelector returns null, verify selector and script timing; use textContent for untrusted labels.",
+      "application": "Front-end application engineers connect user actions to state and render updates without relying on unsafe HTML injection.",
+      "retrieval": {
+        "question": "Why might a listener not fire when a button appears on screen?",
+        "answer": "The code may target the wrong element, run before it exists, or attach to a different event; inspect the DOM and listener setup."
+      },
+      "visual": {
+        "kind": "scenario",
+        "title": "Trace a task-list interaction",
+        "prompt": "Step through a submitted form to see how the display changes.",
+        "states": [
+          {
+            "label": "1 · User input",
+            "explanation": "The field contains text, not trusted markup.",
+            "nodes": [
+              {
+                "name": "Input",
+                "value": "<b>Read notes</b>"
+              },
+              {
+                "name": "State",
+                "value": "Unvalidated"
+              },
+              {
+                "name": "DOM",
+                "value": "Existing list"
+              }
+            ]
+          },
+          {
+            "label": "2 · Event",
+            "explanation": "Handle the form event without a page reload.",
+            "nodes": [
+              {
+                "name": "Event",
+                "value": "submit"
+              },
+              {
+                "name": "Default",
+                "value": "preventDefault"
+              },
+              {
+                "name": "Validation",
+                "value": "Trim and check"
+              }
+            ]
+          },
+          {
+            "label": "3 · Create node",
+            "explanation": "Construct a real node and insert plain text.",
+            "nodes": [
+              {
+                "name": "createElement",
+                "value": "li"
+              },
+              {
+                "name": "textContent",
+                "value": "Literal input"
+              },
+              {
+                "name": "append",
+                "value": "List"
+              }
+            ]
+          },
+          {
+            "label": "4 · Feedback",
+            "explanation": "The visible list and status update.",
+            "nodes": [
+              {
+                "name": "DOM",
+                "value": "Task item"
+              },
+              {
+                "name": "Status",
+                "value": "Task added"
+              },
+              {
+                "name": "Focus",
+                "value": "Input ready"
+              }
+            ]
+          }
+        ]
+      },
+      "try_it": "Enter a string containing HTML-like markup in the original task-list demo. Add a clear/remove action and explain what state changes."
+    },
+    "J04": {
+      "sections": [
+        {
+          "title": "Use concise syntax intentionally",
+          "paragraphs": [
+            "Destructuring extracts named properties or positions into variables. Template literals use backticks and interpolate expressions with dollar-brace syntax. Arrow functions are useful for small callbacks, but this is lexically captured, so they are not interchangeable with every ordinary function.",
+            "Spread copies the top-level fields or array elements. It is shallow: nested object references can still be shared. To update nested state without affecting the original, copy the relevant nested structure too. Choose clarity rather than reducing every operation to a dense expression."
+          ]
+        },
+        {
+          "title": "Organise code with modules",
+          "paragraphs": [
+            "An export makes a binding available to other modules; import consumes it. Separate data, calculation and rendering files. Browser modules use type=module and normally load from an HTTP server. The simple course preview executes a single script and intentionally restricts network loading, so multi-file modules are a local-project exercise.",
+            "Read data transformations left-to-right: extract needed properties, construct a new object and pass it to rendering. Test whether the original value actually stays unchanged. A shallow nested mutation is a common bug in component-based applications."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Destructuring",
+          "definition": "Extracting elements or properties into named bindings."
+        },
+        {
+          "term": "Spread",
+          "definition": "Syntax copying top-level array elements or object properties."
+        },
+        {
+          "term": "Module",
+          "definition": "File with its own scope and explicit imports/exports."
+        }
+      ],
+      "worked": {
+        "language": "javascript",
+        "code": "const old = {name:'CSS', details:{room:'A'}};\nconst updated = {...old, details:{...old.details, room:'B'}};\nconst {name,details} = updated;\nconsole.log(name + ' in room ' + details.room, old.details.room);",
+        "output": "CSS in room B; original room A.",
+        "steps": [
+          "Copy the outer object with spread.",
+          "Copy the nested details object before changing room.",
+          "Destructure the new object and compare with the old."
+        ]
+      },
+      "mistake": "A spread at only the outer level does not deep-copy nested records.",
+      "debug": "Compare old.details === updated.details for shared reference behaviour.",
+      "application": "Developers preparing for modern UI frameworks use predictable state updates and explicit module boundaries.",
+      "retrieval": {
+        "question": "What happens if you mutate updated.details.room after const updated = {...old}?",
+        "answer": "The nested details reference is shared, so the original nested object may change too."
+      },
+      "visual": {
+        "kind": "scenario",
+        "title": "Inspect object copy behaviour",
+        "prompt": "Choose an update strategy and compare identity.",
+        "states": [
+          {
+            "label": "Original",
+            "explanation": "The object contains a nested details object.",
+            "nodes": [
+              {
+                "name": "old.name",
+                "value": "CSS"
+              },
+              {
+                "name": "old.details.room",
+                "value": "A"
+              },
+              {
+                "name": "Reference",
+                "value": "details → object A"
+              }
+            ]
+          },
+          {
+            "label": "Shallow outer copy",
+            "explanation": "The outer objects differ, but the nested object is shared.",
+            "nodes": [
+              {
+                "name": "old",
+                "value": "Object 1"
+              },
+              {
+                "name": "updated",
+                "value": "Object 2"
+              },
+              {
+                "name": "details",
+                "value": "Same reference"
+              }
+            ]
+          },
+          {
+            "label": "Mutate shared nested state",
+            "explanation": "Both outer objects observe a mutation through the shared nested reference.",
+            "nodes": [
+              {
+                "name": "updated.details.room",
+                "value": "B"
+              },
+              {
+                "name": "old.details.room",
+                "value": "B"
+              },
+              {
+                "name": "Result",
+                "value": "Unexpected change"
+              }
+            ]
+          },
+          {
+            "label": "Copy nested state",
+            "explanation": "Copy the relevant nested object for an independent update.",
+            "nodes": [
+              {
+                "name": "old.details.room",
+                "value": "A"
+              },
+              {
+                "name": "updated.details.room",
+                "value": "B"
+              },
+              {
+                "name": "details",
+                "value": "Different references"
+              }
+            ]
+          }
+        ]
+      },
+      "try_it": "Create a nested course object and perform an independent update. Print both original and new objects and explain what must be copied."
+    },
+    "J05": {
+      "sections": [
+        {
+          "title": "Reason about asynchronous work",
+          "paragraphs": [
+            "A Promise represents a result that may not be available yet: pending, fulfilled or rejected. An async function returns a promise; await suspends that function until the awaited promise settles, not the entire browser. Use try/catch for failures and finally where cleanup is required.",
+            "fetch returns a Promise resolving to a Response when an HTTP response arrives, even for many error statuses. Check response.ok, then parse JSON and validate expected shape. A network rejection, an HTTP error, invalid JSON and an empty successful result are different situations requiring distinct feedback."
+          ]
+        },
+        {
+          "title": "Model user-visible states",
+          "paragraphs": [
+            "A service-driven interface should communicate loading, success, empty and error. Prevent overlapping requests from confusing the UI; disable repeated action or track the current request. Provide useful retry behaviour. An authorised real API can use CORS and backend authentication; never embed secrets in client code.",
+            "The teaching simulation uses local fixed outcomes rather than making live requests. It demonstrates state transitions independently of network conditions and lets you observe errors repeatably. In actual code, test status checks and unexpected data using a mock response."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Promise",
+          "definition": "Object representing pending or settled asynchronous result."
+        },
+        {
+          "term": "response.ok",
+          "definition": "True for successful HTTP response statuses in the 200–299 range."
+        },
+        {
+          "term": "CORS",
+          "definition": "Browser mechanism enforcing allowed cross-origin resource access."
+        }
+      ],
+      "worked": {
+        "language": "javascript",
+        "code": "async function readCourses(response) {\n  if (!response.ok) throw new Error('HTTP ' + response.status);\n  const data = await response.json();\n  if (!Array.isArray(data)) throw new Error('Invalid shape');\n  return data;\n}",
+        "output": "A successful array returns data; an HTTP error or unexpected shape throws to the caller.",
+        "steps": [
+          "Check status before consuming JSON.",
+          "Await parsing and validate the shape.",
+          "Caller catches the error and sets a helpful interface state."
+        ]
+      },
+      "mistake": "A fulfilled fetch promise does not prove the HTTP request succeeded.",
+      "debug": "Test success (200 with records), successful empty array, 404 and malformed data using authorised local fixtures.",
+      "application": "Front-end API integration engineers make asynchronous interfaces predictable and protect credentials by keeping secrets on the server.",
+      "retrieval": {
+        "question": "What is the difference between a successful empty response and a network failure?",
+        "answer": "An empty successful response is valid data containing no results. A failure means the request or its data could not be used."
+      },
+      "visual": {
+        "kind": "scenario",
+        "title": "Explore request outcomes",
+        "prompt": "Choose the response condition; inspect the UI state and reason.",
+        "states": [
+          {
+            "label": "Loading",
+            "explanation": "The request is pending; duplicate actions should be prevented or managed.",
+            "nodes": [
+              {
+                "name": "Promise",
+                "value": "pending"
+              },
+              {
+                "name": "List",
+                "value": "Not ready"
+              },
+              {
+                "name": "UI",
+                "value": "Loading…"
+              }
+            ]
+          },
+          {
+            "label": "200 · records",
+            "explanation": "Valid array of courses. Render safely.",
+            "nodes": [
+              {
+                "name": "HTTP",
+                "value": "200 OK"
+              },
+              {
+                "name": "JSON",
+                "value": "[{title: 'HTML'}]"
+              },
+              {
+                "name": "UI",
+                "value": "1 course loaded"
+              }
+            ]
+          },
+          {
+            "label": "200 · empty",
+            "explanation": "An empty valid response is not a request error.",
+            "nodes": [
+              {
+                "name": "HTTP",
+                "value": "200 OK"
+              },
+              {
+                "name": "JSON",
+                "value": "[]"
+              },
+              {
+                "name": "UI",
+                "value": "No courses"
+              }
+            ]
+          },
+          {
+            "label": "404",
+            "explanation": "Received HTTP response, but status is not successful.",
+            "nodes": [
+              {
+                "name": "HTTP",
+                "value": "404"
+              },
+              {
+                "name": "response.ok",
+                "value": "false"
+              },
+              {
+                "name": "UI",
+                "value": "Unable to load — retry"
+              }
+            ]
+          },
+          {
+            "label": "Rejected request",
+            "explanation": "No usable response arrived; catch the rejection.",
+            "nodes": [
+              {
+                "name": "Promise",
+                "value": "rejected"
+              },
+              {
+                "name": "Response",
+                "value": "Unavailable"
+              },
+              {
+                "name": "UI",
+                "value": "Connection error — retry"
+              }
+            ]
+          }
+        ]
+      },
+      "try_it": "Use the original mock service. Test success and failure, then modify the fixture to return an empty array and implement distinct feedback."
+    },
+    "J06": {
+      "sections": [
+        {
+          "title": "Scope, references and closures",
+          "paragraphs": [
+            "Lexical scope determines which bindings are visible where code is defined. A returned function can retain access to its enclosing environment; this is a closure. Invoking a factory twice produces independent environments, so each counter can keep private state.",
+            "Object assignment copies the reference value, not the complete object. Mutating one reference can affect another variable that points to the same object. Copying nested state intentionally helps keep changes local. Use console comparisons and observable outputs to verify reference behaviour."
+          ]
+        },
+        {
+          "title": "Trace the event loop",
+          "paragraphs": [
+            "Synchronous JavaScript runs to completion within its task. Promise reactions are queued as microtasks, while timer callbacks are scheduled as tasks. After the current task yields, microtasks are typically drained before the next task; new microtasks can be queued while draining. A zero-delay timer is not guaranteed an immediate run.",
+            "For synchronous A, timer D, promise C and synchronous B, predict A, B, C, D. This trace assumes normal scheduling in an otherwise idle browser. Long synchronous work can delay rendering and interaction. Avoid blocking loops, split appropriate tasks and consider workers for CPU-intensive work."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Closure",
+          "definition": "Function retaining access to its lexical environment."
+        },
+        {
+          "term": "Microtask",
+          "definition": "Queue category used for promise reactions."
+        },
+        {
+          "term": "Task",
+          "definition": "Scheduled work such as an eligible timer callback."
+        }
+      ],
+      "worked": {
+        "language": "javascript",
+        "code": "function makeCounter(){ let n=0; return () => ++n; }\nconst a=makeCounter(), b=makeCounter();\nconsole.log(a(), a(), b());\nconsole.log('A');\nsetTimeout(()=>console.log('D'),0);\nPromise.resolve().then(()=>console.log('C'));\nconsole.log('B');",
+        "output": "1, 2, 1; then A, B, C, D in the ordinary example.",
+        "steps": [
+          "Each factory call creates independent state.",
+          "The synchronous messages run before queued callbacks.",
+          "Promise microtask runs before the eligible timer task."
+        ]
+      },
+      "mistake": "setTimeout(...,0) does not interrupt running synchronous code.",
+      "debug": "Log a numbered trace and compare with your predicted order; don't infer ordering from timer delay alone.",
+      "application": "Front-end engineers diagnose timing bugs, UI freezes and stale responses by understanding execution order.",
+      "retrieval": {
+        "question": "Why does calling the second counter start at one?",
+        "answer": "The second factory invocation creates a separate captured n binding."
+      },
+      "visual": {
+        "kind": "scenario",
+        "title": "Step through the event loop",
+        "prompt": "Inspect the call stack, microtask and timer queues at each stage.",
+        "states": [
+          {
+            "label": "A · Start task",
+            "explanation": "The synchronous log runs now.",
+            "nodes": [
+              {
+                "name": "Call stack",
+                "value": "Script"
+              },
+              {
+                "name": "Microtasks",
+                "value": "Empty"
+              },
+              {
+                "name": "Timer tasks",
+                "value": "Empty"
+              },
+              {
+                "name": "Output",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "label": "Queue callbacks",
+            "explanation": "Timer callback and promise reaction wait.",
+            "nodes": [
+              {
+                "name": "Call stack",
+                "value": "Script"
+              },
+              {
+                "name": "Microtasks",
+                "value": "C"
+              },
+              {
+                "name": "Timer tasks",
+                "value": "D"
+              },
+              {
+                "name": "Output",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "label": "B · End sync",
+            "explanation": "The script logs B and yields.",
+            "nodes": [
+              {
+                "name": "Call stack",
+                "value": "Empty"
+              },
+              {
+                "name": "Microtasks",
+                "value": "C"
+              },
+              {
+                "name": "Timer tasks",
+                "value": "D"
+              },
+              {
+                "name": "Output",
+                "value": "A, B"
+              }
+            ]
+          },
+          {
+            "label": "C · Microtask",
+            "explanation": "The promise reaction runs first.",
+            "nodes": [
+              {
+                "name": "Call stack",
+                "value": "Promise reaction"
+              },
+              {
+                "name": "Microtasks",
+                "value": "Empty"
+              },
+              {
+                "name": "Timer tasks",
+                "value": "D"
+              },
+              {
+                "name": "Output",
+                "value": "A, B, C"
+              }
+            ]
+          },
+          {
+            "label": "D · Timer",
+            "explanation": "An eligible timer task runs next.",
+            "nodes": [
+              {
+                "name": "Call stack",
+                "value": "Timer callback"
+              },
+              {
+                "name": "Microtasks",
+                "value": "Empty"
+              },
+              {
+                "name": "Timer tasks",
+                "value": "Empty"
+              },
+              {
+                "name": "Output",
+                "value": "A, B, C, D"
+              }
+            ]
+          }
+        ]
+      },
+      "try_it": "Predict then run the original trace. Add a second Promise.resolve().then callback and explain its position relative to the timer."
+    },
+    "J07": {
+      "sections": [
+        {
+          "title": "Design for testable behaviour",
+          "paragraphs": [
+            "Separate pure calculation from input reading and DOM updates. A function taking numeric inputs and returning a result is easier to test than one manipulating globals. Unit tests verify focused behaviour; integration tests exercise collaborating parts; browser tests check visible user interactions.",
+            "Choose expected, boundary, empty and invalid cases. A test should state input, expected result and actual result. A failing test can reveal an incorrect assumption in the code or the test. Linting checks some style and common errors but cannot prove functional correctness."
+          ]
+        },
+        {
+          "title": "Professional maintenance and secure defaults",
+          "paragraphs": [
+            "npm and other package tools help manage dependencies; lockfiles record resolved versions for reproducible installation. Review packages for necessity, maintenance and integrity. Do not commit confidential configuration or run arbitrary code from unknown sources.",
+            "Debug systematically. Reproduce the issue, inspect console messages or breakpoints, identify a minimal failing input, fix the cause and re-run passing cases. Treat untrusted input as data rather than code. Authorisation belongs on the server, while front-end validation improves usability."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Unit test",
+          "definition": "Focused check of an individual function or behaviour."
+        },
+        {
+          "term": "Lockfile",
+          "definition": "Record of dependency resolutions for repeatable builds."
+        },
+        {
+          "term": "Regression test",
+          "definition": "Check guarding previously corrected behaviour."
+        }
+      ],
+      "worked": {
+        "language": "javascript",
+        "code": "function rate(part,total){\n if(!Number.isFinite(part)||!Number.isFinite(total)||total<=0||part<0||part>total) return null;\n return Math.round(part/total*100);\n}\nconst cases=[[2,4,50],[0,4,0],[1,0,null],[5,4,null]];\nfor(const [part,total,expected] of cases){console.log(rate(part,total) === expected);}",
+        "output": "true, true, true, true.",
+        "steps": [
+          "Define validation and expected return values.",
+          "Test ordinary and boundary inputs, including division by zero.",
+          "Compare actual and expected using strict equality."
+        ]
+      },
+      "mistake": "Only testing a successful case misses important failures.",
+      "debug": "Introduce a deliberate boundary bug, observe a failing test, correct it and re-run all cases.",
+      "application": "Software QA and front-end developers use deterministic evidence to review changes before deployment.",
+      "retrieval": {
+        "question": "If a test expected 50 but actual is 40, what is the first useful action?",
+        "answer": "Reproduce the failing input and inspect both the expected assumption and implementation before changing either."
+      },
+      "visual": {
+        "kind": "scenario",
+        "title": "Inspect a test matrix",
+        "prompt": "Choose a test and compare input, expected, actual and result.",
+        "states": [
+          {
+            "label": "Normal case",
+            "explanation": "2 out of 4 gives 50%.",
+            "nodes": [
+              {
+                "name": "Input",
+                "value": "2, 4"
+              },
+              {
+                "name": "Expected",
+                "value": "50"
+              },
+              {
+                "name": "Actual",
+                "value": "50"
+              },
+              {
+                "name": "Result",
+                "value": "Pass"
+              }
+            ]
+          },
+          {
+            "label": "Zero part",
+            "explanation": "Zero is valid when total is positive.",
+            "nodes": [
+              {
+                "name": "Input",
+                "value": "0, 4"
+              },
+              {
+                "name": "Expected",
+                "value": "0"
+              },
+              {
+                "name": "Actual",
+                "value": "0"
+              },
+              {
+                "name": "Result",
+                "value": "Pass"
+              }
+            ]
+          },
+          {
+            "label": "Zero denominator",
+            "explanation": "Guard division by zero.",
+            "nodes": [
+              {
+                "name": "Input",
+                "value": "1, 0"
+              },
+              {
+                "name": "Expected",
+                "value": "null"
+              },
+              {
+                "name": "Actual",
+                "value": "null"
+              },
+              {
+                "name": "Result",
+                "value": "Pass"
+              }
+            ]
+          },
+          {
+            "label": "Intentional bug",
+            "explanation": "A missing upper-bound check would return 125; investigate.",
+            "nodes": [
+              {
+                "name": "Input",
+                "value": "5, 4"
+              },
+              {
+                "name": "Expected",
+                "value": "null"
+              },
+              {
+                "name": "Actual (bug)",
+                "value": "125"
+              },
+              {
+                "name": "Result",
+                "value": "Fail"
+              }
+            ]
+          },
+          {
+            "label": "Regression after fix",
+            "explanation": "Reject the out-of-range part and re-run the suite.",
+            "nodes": [
+              {
+                "name": "Input",
+                "value": "5, 4"
+              },
+              {
+                "name": "Expected",
+                "value": "null"
+              },
+              {
+                "name": "Actual",
+                "value": "null"
+              },
+              {
+                "name": "Result",
+                "value": "Pass"
+              }
+            ]
+          }
+        ]
+      },
+      "try_it": "Add two tests to the original runner for negative values and a fractional result. Explain what each protects and show the expected outputs."
+    },
+    "J08": {
+      "sections": [
+        {
+          "title": "Build around data, state and rendering",
+          "paragraphs": [
+            "A small application should solve a defined user problem. A course directory has data (course records), state (search query, category and selected items), actions (search or filter changes) and a render function that derives the visible results. Avoid storing duplicated derived state that can become inconsistent.",
+            "Start with one working feature before adding complexity. Filter source records without mutating them unless mutation is intended. Make empty results clear, add understandable controls and maintain helpful focus. Use safe DOM APIs to insert user text. Keep calculations independently testable."
+          ]
+        },
+        {
+          "title": "Review product behaviour",
+          "paragraphs": [
+            "Define acceptance criteria: case-insensitive search, category filtering, no-results feedback, keyboard access and responsive layout. Test all relevant combinations. Handle long titles and missing records deliberately. If adding local persistence, do not store secrets; consider storage limitations and privacy.",
+            "Present a README with setup, feature behaviour, known limitations and tests. During defence, modify a filter or add a new record, then show the result. This demonstrates transfer beyond copying a tutorial."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "State",
+          "definition": "Current application information that changes over time."
+        },
+        {
+          "term": "Derived data",
+          "definition": "Computed view of source data and state."
+        },
+        {
+          "term": "Render",
+          "definition": "Generate UI from current data and state."
+        }
+      ],
+      "worked": {
+        "language": "javascript",
+        "code": "const courses=[{name:'HTML Basics',type:'Structure'},{name:'CSS Grid',type:'Style'},{name:'CSS Focus',type:'Style'}];\nfunction matching(query,category){\n const q=query.trim().toLowerCase();\n return courses.filter(c=>c.name.toLowerCase().includes(q) && (category==='All'||c.type===category));\n}\nconsole.log(matching('CSS','Style').length);",
+        "output": "2 matching records.",
+        "steps": [
+          "Normalise the search text.",
+          "Require both a name match and selected category (or All).",
+          "Render matches or a clear empty-result message."
+        ]
+      },
+      "mistake": "Do not show 'No results' by deleting the original dataset.",
+      "debug": "Test uppercase, blank, no-match and category changes. Confirm the original records stay unchanged.",
+      "application": "Application developers build catalogue, task and dashboard interfaces from reusable data, state and rendering logic.",
+      "retrieval": {
+        "question": "Search is blank and the category filter is Style. What should appear?",
+        "answer": "All Style records; blank search does not mean no match."
+      },
+      "visual": {
+        "kind": "search",
+        "title": "Interactive course directory",
+        "prompt": "Type a search query and change the category; the result count updates from the same immutable data.",
+        "fallback": "Fixture: HTML Basics (Structure), CSS Grid and CSS Focus (Style), JavaScript APIs (Logic). Search CSS + Style returns two; an unknown query returns zero."
+      },
+      "try_it": "Extend the original directory example with a category filter and an empty state. Test upper-case search, blank and unmatched inputs."
+    },
+    "G01": {
+      "sections": [
+        {
+          "title": "Understand what Git records",
+          "paragraphs": [
+            "A Git repository stores history. The working tree holds current files, the staging area selects the snapshot for the next commit and HEAD identifies the currently checked-out commit or branch tip. git status summarises changed/staged files and git diff inspects differences. git add selects intended changes; git commit records them with a useful message.",
+            "A branch provides an independent pointer for changes. Commit logically cohesive edits, push a feature branch and open a pull request for review. When another branch advances, integrate changes carefully and resolve conflicts by understanding both versions. Do not commit credentials, private records or unrelated build artefacts."
+          ]
+        },
+        {
+          "title": "Reproducible collaboration and AI assistance",
+          "paragraphs": [
+            "A pull request should explain motivation, scope, checks and limitations. A README helps another developer run and verify the work. Use .gitignore for appropriate generated files and sensitive local files; ignoring a file does not remove a previously committed secret. Follow your organisation's incident procedures if a secret was exposed.",
+            "AI-assisted coding is optional. Use assistance to learn or review, not to replace understanding. Inspect every proposed change, verify tests, disclose material assistance and do not upload confidential data. Technical defence requires the ability to explain and modify your own work."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Working tree",
+          "definition": "Files as currently edited."
+        },
+        {
+          "term": "Staging area",
+          "definition": "Selected content for next commit."
+        },
+        {
+          "term": "Pull request",
+          "definition": "Reviewable proposal to integrate branch changes."
+        }
+      ],
+      "worked": {
+        "language": "bash",
+        "code": "git status\ngit switch -c feature/course-card\ngit diff\ngit add index.html styles.css\ngit diff --cached\ngit commit -m \"Build responsive course card\"\ngit log --oneline -3",
+        "output": "A feature branch containing a reviewable commit of the selected files (when run in a valid local repository).",
+        "steps": [
+          "Inspect changes before selecting files.",
+          "Review staged content using git diff --cached.",
+          "Commit with a concise message, then review history."
+        ]
+      },
+      "mistake": "git add . can stage files you did not intend to publish.",
+      "debug": "Use git status and git diff --cached. If a sensitive value was exposed, do not assume deletion from the latest commit is sufficient.",
+      "application": "Engineers use small commits and independent peer review to reduce regressions and document decisions.",
+      "retrieval": {
+        "question": "If you edit a file again after staging it, does the previous staged snapshot automatically include that edit?",
+        "answer": "No. Stage the new change if you intend to include it; inspect working and staged differences separately."
+      },
+      "visual": {
+        "kind": "scenario",
+        "title": "Trace a Git change",
+        "prompt": "Select the stage and inspect working tree, index and history.",
+        "states": [
+          {
+            "label": "Initial",
+            "explanation": "All files match the current commit.",
+            "nodes": [
+              {
+                "name": "Working tree",
+                "value": "Clean"
+              },
+              {
+                "name": "Staging area",
+                "value": "Empty"
+              },
+              {
+                "name": "History",
+                "value": "Commit A"
+              }
+            ]
+          },
+          {
+            "label": "Edit",
+            "explanation": "The file changes in the working tree.",
+            "nodes": [
+              {
+                "name": "Working tree",
+                "value": "index.html modified"
+              },
+              {
+                "name": "Staging area",
+                "value": "Empty"
+              },
+              {
+                "name": "History",
+                "value": "Commit A"
+              }
+            ]
+          },
+          {
+            "label": "Stage",
+            "explanation": "Select the intended version for the next commit.",
+            "nodes": [
+              {
+                "name": "Working tree",
+                "value": "Edited file"
+              },
+              {
+                "name": "Staging area",
+                "value": "index.html selected"
+              },
+              {
+                "name": "History",
+                "value": "Commit A"
+              }
+            ]
+          },
+          {
+            "label": "Commit",
+            "explanation": "Record the staged snapshot with a meaningful message.",
+            "nodes": [
+              {
+                "name": "Working tree",
+                "value": "Clean if no other edits"
+              },
+              {
+                "name": "Staging area",
+                "value": "No pending change"
+              },
+              {
+                "name": "History",
+                "value": "A → B"
+              }
+            ]
+          },
+          {
+            "label": "Pull request",
+            "explanation": "A reviewable branch is pushed and proposed for integration.",
+            "nodes": [
+              {
+                "name": "Feature branch",
+                "value": "Commit B"
+              },
+              {
+                "name": "Base branch",
+                "value": "Commit A (example)"
+              },
+              {
+                "name": "Evidence",
+                "value": "Checks + review"
+              }
+            ]
+          }
+        ]
+      },
+      "try_it": "Use a personal demo repository to create a small feature branch and two logical commits. Explain what changed; do not include private or secret data."
+    },
+    "P01": {
+      "sections": [
+        {
+          "title": "Define an independent engineering brief",
+          "paragraphs": [
+            "Choose an original small application for a real user problem, such as a learning directory, event finder or inventory view using fictional data. Start with problem statement, stakeholders, functional requirements and acceptance criteria. Identify data shape, interactions, loading/empty/error cases and the layout constraints.",
+            "Plan meaningful HTML, flexible CSS and JavaScript state/render boundaries. Keep framework libraries out of this foundation capstone unless specifically instructed otherwise. Use native controls, text status and safe rendering. If simulating an API use a deterministic fixture; keep real credentials and personal data out of client code and evidence."
+          ]
+        },
+        {
+          "title": "Evidence, defence and transfer",
+          "paragraphs": [
+            "Test the typical flow, invalid inputs, empty and error outcomes, narrow and wide widths, zoom and keyboard interaction. A README should state setup steps, design tradeoffs, data assumptions, known limitations, test evidence and any material assistance. A clear commit history supports independent review.",
+            "During technical defence, expect to adapt the project to a new small requirement rather than simply repeat a prepared demonstration. The assessed capstone is gated by prior competencies and independent review. Public example results cannot award a grade. Professional readiness is a combination of working behaviour, explanation and reliable documentation."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Capstone",
+          "definition": "Integrated project demonstrating transfer of prior skills."
+        },
+        {
+          "term": "Technical defence",
+          "definition": "Independent explanation and adaptation of an implementation."
+        },
+        {
+          "term": "Rubric",
+          "definition": "Defined assessment dimensions and standards."
+        }
+      ],
+      "worked": {
+        "language": "text",
+        "code": "Requirement: filter workshops by topic and name.\nAcceptance: query 'css' shows matching workshops case-insensitively.\nEdge case: unmatched query shows a visible 'No workshops found' status.\nEvidence: test matrix, mobile screenshot, README, and commit demonstrating implementation.",
+        "output": "A testable requirement linked to evidence, not just a visual claim.",
+        "steps": [
+          "Specify behaviour before implementation.",
+          "Express observable success and exceptional state.",
+          "Record reproducible evidence and explain limitations."
+        ]
+      },
+      "mistake": "A project that builds or looks polished is not necessarily independently understood.",
+      "debug": "Compare actual results against acceptance criteria; record failures honestly and demonstrate a new requirement.",
+      "application": "A junior front-end candidate uses the capstone as reviewable portfolio evidence of problem-solving, accessibility and collaboration.",
+      "retrieval": {
+        "question": "Why should acceptance criteria be written before implementing?",
+        "answer": "They define the intended result, guide tests and make review more objective."
+      },
+      "visual": {
+        "kind": "scenario",
+        "title": "Plan and review a capstone",
+        "prompt": "Choose a project phase and inspect its expected evidence.",
+        "states": [
+          {
+            "label": "Problem framing",
+            "explanation": "Choose one original project and define scope.",
+            "nodes": [
+              {
+                "name": "User",
+                "value": "Learner"
+              },
+              {
+                "name": "Problem",
+                "value": "Find relevant resources"
+              },
+              {
+                "name": "Criteria",
+                "value": "Search + responsive + accessible"
+              }
+            ]
+          },
+          {
+            "label": "Implementation",
+            "explanation": "Connect structure, style, data and interaction.",
+            "nodes": [
+              {
+                "name": "HTML",
+                "value": "Meaningful regions"
+              },
+              {
+                "name": "CSS",
+                "value": "Flexible components"
+              },
+              {
+                "name": "JS",
+                "value": "State → render"
+              }
+            ]
+          },
+          {
+            "label": "Verification",
+            "explanation": "Review varied data, responsive layout and keyboard interaction.",
+            "nodes": [
+              {
+                "name": "Normal",
+                "value": "Matching query"
+              },
+              {
+                "name": "Edge",
+                "value": "No matches / error"
+              },
+              {
+                "name": "Evidence",
+                "value": "Test matrix"
+              }
+            ]
+          },
+          {
+            "label": "Technical defence",
+            "explanation": "Show understanding by adapting the implementation independently.",
+            "nodes": [
+              {
+                "name": "Practical",
+                "value": "/60"
+              },
+              {
+                "name": "Defence",
+                "value": "/30"
+              },
+              {
+                "name": "Documentation",
+                "value": "/10"
+              }
+            ]
+          },
+          {
+            "label": "Review outcome",
+            "explanation": "The official result depends on the independent assessor and prior competency gates.",
+            "nodes": [
+              {
+                "name": "Practice",
+                "value": "Formative only"
+              },
+              {
+                "name": "Capstone",
+                "value": "Independent submission"
+              },
+              {
+                "name": "Qualification",
+                "value": "BIH confirmation"
+              }
+            ]
+          }
+        ]
+      },
+      "try_it": "Write a one-page problem brief with three functional and three non-functional requirements. Plan acceptance tests before implementing your independent capstone."
+    }
+  }
+}
