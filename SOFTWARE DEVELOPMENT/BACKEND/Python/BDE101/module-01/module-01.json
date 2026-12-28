@@ -1,0 +1,1818 @@
+{
+  "course": "BDE101",
+  "release": "1.2",
+  "module": "01",
+  "title": "Python Programming for Backend Development",
+  "minutes": 2160,
+  "description": "Develop Python programming competence through backend-oriented records, validation, reusable code, file processing and reproducible project structure.",
+  "lessons": [
+    {
+      "id": "01.01",
+      "title": "Python syntax, variables and data types",
+      "slug": "python-syntax-variables-data-types",
+      "minutes": 180,
+      "objectives": [
+        "Run a Python script and identify statements and indentation.",
+        "Use str, int, float, bool and None to represent backend data.",
+        "Convert and inspect values received as text."
+      ],
+      "sections": [
+        {
+          "title": "From instructions to a program",
+          "paragraphs": [
+            "Python reads source code and executes statements. A backend service is built from smaller operations such as reading a request, validating values and returning a result. Start with a file called student.py, run python student.py in its directory, and read the terminal output. On systems that require it, use python3 instead.",
+            "A comment starts with #; it explains intent but is not executed. Indentation groups related statements into blocks. Use four spaces per level and consistent names such as student_id."
+          ]
+        },
+        {
+          "title": "Variables and types",
+          "paragraphs": [
+            "Assignment binds a name to a value: credits = 12. Python determines the type from the value; you do not declare it before use. A variable can be rebound, but consistent types make later operations easier to reason about.",
+            "A str represents text, an int a whole number, a float an approximate decimal, a bool True or False, and None an absent value. Store identifiers with leading zeroes as strings; do not treat them as quantities."
+          ]
+        },
+        {
+          "title": "Conversion and input",
+          "paragraphs": [
+            "input() returns text even when digits are typed. int('12') produces 12; float('72.5') produces 72.5. int('abc') raises ValueError. Do not assume text from another system is valid; later lessons cover validation and errors.",
+            "Use type(value).__name__ to inspect a value. An f-string such as f'{credits} credits' inserts a value into a string. Use Decimal rather than binary floats where exact financial calculations are needed."
+          ]
+        },
+        {
+          "title": "Backend design habit",
+          "paragraphs": [
+            "Keep sample input separate from derived values. Avoid printing real credentials or personal information; use fictional records during learning. A script that prints a summary is a starting point, not yet an HTTP server."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked Python example",
+        "description": "Save this example in a .py file and run it with Python 3. Predict the output before running it.",
+        "format": "Python",
+        "code": "student_id = \"007\"\nname = \"Amina\"\ncredits_text = \"12\"\ncredits = int(credits_text)\naverage = float(\"74.5\")\nactive = True\ngraduation_date = None\nprint(f\"{student_id}: {name}, {credits} credits\")\nprint(f\"Average: {average}; active: {active}\")\nprint(type(student_id).__name__, type(credits).__name__)\nprint(graduation_date is None)",
+        "expected_output": "007: Amina, 12 credits\nAverage: 74.5; active: True\nstr int\nTrue",
+        "explanation": "Conversion makes credits numeric; the identifier remains text, retaining leading zeroes. The final expression checks that the date has not been supplied."
+      },
+      "simulation": {
+        "title": "Trace the execution",
+        "instruction": "Choose a scenario. Predict the result, then step through the program state. These are precomputed examples, not a live Python interpreter.",
+        "scenarios": [
+          {
+            "label": "Numeric text",
+            "outcome": "12 is an integer.",
+            "steps": [
+              {
+                "name": "Receive",
+                "detail": "credits_text = '12'"
+              },
+              {
+                "name": "Convert",
+                "detail": "int('12') returns 12"
+              },
+              {
+                "name": "Inspect",
+                "detail": "type(credits).__name__ is 'int'"
+              }
+            ]
+          },
+          {
+            "label": "Identifier with leading zeroes",
+            "outcome": "The identifier stays '007'.",
+            "steps": [
+              {
+                "name": "Receive",
+                "detail": "student_id = '007'"
+              },
+              {
+                "name": "Choose type",
+                "detail": "An identifier is text, not a count."
+              },
+              {
+                "name": "Display",
+                "detail": "The original digits are preserved."
+              }
+            ]
+          },
+          {
+            "label": "Invalid number",
+            "outcome": "ValueError: conversion cannot proceed.",
+            "steps": [
+              {
+                "name": "Receive",
+                "detail": "credits_text = 'twelve'"
+              },
+              {
+                "name": "Convert",
+                "detail": "int('twelve') cannot parse an integer."
+              },
+              {
+                "name": "Result",
+                "detail": "Without handling, the script stops."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Build a student record",
+        "steps": [
+          "Create student.py with a fictional identifier, name and course.",
+          "Add numeric credit and average values, active status and absent date.",
+          "Print a formatted summary and inspect the types.",
+          "Change a numeric input to invalid text and record the resulting exception."
+        ],
+        "expected": "A script and output showing correct types and preserved identifier.",
+        "challenge": "Accept a name and credit count using input(); explain why the count must be converted before adding 3."
+      },
+      "questions": [
+        {
+          "prompt": "Which type retains '007' exactly?",
+          "options": [
+            "int",
+            "str",
+            "float"
+          ],
+          "answer": 1,
+          "explanation": "A string preserves all characters, including leading zeroes."
+        },
+        {
+          "prompt": "What type does input() return?",
+          "options": [
+            "str",
+            "int",
+            "bool"
+          ],
+          "answer": 0,
+          "explanation": "Input is text until explicitly converted."
+        },
+        {
+          "prompt": "What represents an absent value?",
+          "options": [
+            "False",
+            "0",
+            "None"
+          ],
+          "answer": 2,
+          "explanation": "None denotes an absent value, distinct from false and zero."
+        },
+        {
+          "prompt": "Why does int('twelve') fail?",
+          "options": [
+            "The name is reserved",
+            "The text is not an integer literal",
+            "Integers cannot be assigned"
+          ],
+          "answer": 1,
+          "explanation": "Python cannot parse the word as digits."
+        }
+      ],
+      "competency": [
+        "Run a .py file from a terminal.",
+        "Choose suitable types for fictional student fields.",
+        "Convert valid numeric text.",
+        "Explain why invalid conversion raises an exception."
+      ],
+      "references": [
+        {
+          "label": "Python tutorial: using Python as a calculator",
+          "url": "https://docs.python.org/3/tutorial/introduction.html"
+        },
+        {
+          "label": "Built-in types",
+          "url": "https://docs.python.org/3/library/stdtypes.html"
+        }
+      ]
+    },
+    {
+      "id": "01.02",
+      "title": "Operators and expressions",
+      "slug": "operators-and-expressions",
+      "minutes": 180,
+      "objectives": [
+        "Evaluate arithmetic, comparison and Boolean expressions.",
+        "Distinguish assignment from equality and apply precedence.",
+        "Calculate and validate backend totals."
+      ],
+      "sections": [
+        {
+          "title": "Arithmetic expressions",
+          "paragraphs": [
+            "An expression produces a value. Python supports addition (+), subtraction (-), multiplication (*), division (/), floor division (//), remainder (%) and exponentiation (**). For nonnegative integer counts, // counts complete groups and % gives the remainder. Division by zero raises ZeroDivisionError.",
+            "Parentheses make intent clear: 2 + 3 * 4 gives 14, while (2 + 3) * 4 gives 20. The / operator produces a float even when the quotient is whole."
+          ]
+        },
+        {
+          "title": "Comparisons",
+          "paragraphs": [
+            "= assigns a value; == compares two values. != tests inequality, and <, <=, >, >= compare comparable values. A comparison gives True or False. A range check such as 0 <= mark <= 100 is more readable than two separate comparisons."
+          ]
+        },
+        {
+          "title": "Boolean expressions",
+          "paragraphs": [
+            "and requires both conditions to be true; or allows at least one; not reverses truth. Python short-circuits: in remaining > 0 and used / remaining > 1, the division is skipped when remaining is zero or negative. Prefer straightforward conditions with explicit names."
+          ]
+        },
+        {
+          "title": "Backend calculations",
+          "paragraphs": [
+            "A service may use page size and record count to calculate complete pages and a remainder. Handle a zero page size before dividing. For a fee, use integer minor units or Decimal, not imprecise floating-point values."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked Python example",
+        "description": "Save this example in a .py file and run it with Python 3. Predict the output before running it.",
+        "format": "Python",
+        "code": "completed = 23\npage_size = 10\nfull_pages = completed // page_size\nremaining = completed % page_size\npages = full_pages + int(remaining > 0)\nmark = 74\nactive = True\neligible = active and 0 <= mark <= 100 and mark >= 50\nprint(f\"Full pages: {full_pages}, remainder: {remaining}\")\nprint(f\"Total pages: {pages}\")\nprint(f\"Eligible: {eligible}\")",
+        "expected_output": "Full pages: 2, remainder: 3\nTotal pages: 3\nEligible: True",
+        "explanation": "Integer division and remainder give pagination. int(True) is 1 and int(False) is 0; a partial page adds one. Eligibility combines three requirements."
+      },
+      "simulation": {
+        "title": "Trace the execution",
+        "instruction": "Choose a scenario. Predict the result, then step through the program state. These are precomputed examples, not a live Python interpreter.",
+        "scenarios": [
+          {
+            "label": "23 records, page size 10",
+            "outcome": "3 pages.",
+            "steps": [
+              {
+                "name": "Divide",
+                "detail": "23 // 10 = 2"
+              },
+              {
+                "name": "Remainder",
+                "detail": "23 % 10 = 3"
+              },
+              {
+                "name": "Add",
+                "detail": "A partial page adds one."
+              }
+            ]
+          },
+          {
+            "label": "20 records, page size 10",
+            "outcome": "2 pages.",
+            "steps": [
+              {
+                "name": "Divide",
+                "detail": "20 // 10 = 2"
+              },
+              {
+                "name": "Remainder",
+                "detail": "20 % 10 = 0"
+              },
+              {
+                "name": "Add",
+                "detail": "No partial page is needed."
+              }
+            ]
+          },
+          {
+            "label": "Inactive student",
+            "outcome": "Eligibility is False.",
+            "steps": [
+              {
+                "name": "Evaluate",
+                "detail": "active = False"
+              },
+              {
+                "name": "Short-circuit",
+                "detail": "and stops at False."
+              },
+              {
+                "name": "Result",
+                "detail": "The record is not eligible."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Calculate course capacity",
+        "steps": [
+          "Choose a total enrolment and group size.",
+          "Compute complete groups and leftover students.",
+          "Calculate total groups needed.",
+          "Test zero enrolment and an exact multiple."
+        ],
+        "expected": "Correct group totals for 0, 20 and 23 with size 10.",
+        "challenge": "Reject a zero or negative group size before calculating; explain the conditions."
+      },
+      "questions": [
+        {
+          "prompt": "What is 23 % 10?",
+          "options": [
+            "2",
+            "3",
+            "2.3"
+          ],
+          "answer": 1,
+          "explanation": "The remainder after two groups of ten is three."
+        },
+        {
+          "prompt": "What does == produce?",
+          "options": [
+            "A comparison result",
+            "An assignment",
+            "A string"
+          ],
+          "answer": 0,
+          "explanation": "Equality is a comparison."
+        },
+        {
+          "prompt": "What is 2 + 3 * 4?",
+          "options": [
+            "20",
+            "24",
+            "14"
+          ],
+          "answer": 2,
+          "explanation": "Multiplication has higher precedence than addition."
+        },
+        {
+          "prompt": "What is False and True?",
+          "options": [
+            "True",
+            "False",
+            "None"
+          ],
+          "answer": 1,
+          "explanation": "Both operands must be true."
+        }
+      ],
+      "competency": [
+        "Use integer quotient and remainder.",
+        "Calculate with clear precedence.",
+        "Write Boolean eligibility rules.",
+        "Test boundary values."
+      ],
+      "references": [
+        {
+          "label": "Expressions",
+          "url": "https://docs.python.org/3/reference/expressions.html"
+        },
+        {
+          "label": "More control flow",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        }
+      ]
+    },
+    {
+      "id": "01.03",
+      "title": "Conditional statements",
+      "slug": "conditional-statements",
+      "minutes": 210,
+      "objectives": [
+        "Write if, elif and else blocks.",
+        "Validate ranges before applying business rules.",
+        "Test branch boundaries and explain execution paths."
+      ],
+      "sections": [
+        {
+          "title": "Making decisions",
+          "paragraphs": [
+            "An if statement runs its indented block when the condition is true. elif checks a further condition only when earlier conditions did not match. else is the fallback. Only one branch in an if/elif/else chain runs."
+          ]
+        },
+        {
+          "title": "Order and boundaries",
+          "paragraphs": [
+            "Order matters when conditions overlap. If a grade of 82 matches mark >= 50 before mark >= 75, it is classified into the wrong band. Test the highest threshold first after validating the range. Distinguish > from >=: at 50, mark >= 50 is true."
+          ]
+        },
+        {
+          "title": "Validation and business rules",
+          "paragraphs": [
+            "Validate the input before applying the rule. A mark outside 0–100 is invalid, not simply a fail or distinction. Separate invalid-input handling from academic classification. Use explicit conditions rather than relying on truthiness for a number that may legitimately be zero."
+          ]
+        },
+        {
+          "title": "Nested decisions and readable code",
+          "paragraphs": [
+            "A branch may contain another if, for example to check whether a valid student has permission to register. Deep nesting makes reasoning difficult; keep independent rules separate and name conditions. Never use a displayed status as proof of authorization in a real service."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked Python example",
+        "description": "Save this example in a .py file and run it with Python 3. Predict the output before running it.",
+        "format": "Python",
+        "code": "for mark in (82, 50, 49, 105):\n    if not 0 <= mark <= 100:\n        status = \"Invalid\"\n    elif mark >= 75:\n        status = \"Distinction\"\n    elif mark >= 50:\n        status = \"Pass\"\n    else:\n        status = \"Not yet competent\"\n    print(f\"{mark}: {status}\")",
+        "expected_output": "82: Distinction\n50: Pass\n49: Not yet competent\n105: Invalid",
+        "explanation": "The loop runs the same branch logic for four sample inputs; iteration is explained in Lesson 01.04. Validation comes first, then the higher grade band and the pass boundary."
+      },
+      "simulation": {
+        "title": "Trace the execution",
+        "instruction": "Choose a scenario. Predict the result, then step through the program state. These are precomputed examples, not a live Python interpreter.",
+        "scenarios": [
+          {
+            "label": "Mark 75",
+            "outcome": "Distinction.",
+            "steps": [
+              {
+                "name": "Validate",
+                "detail": "75 is within 0–100."
+              },
+              {
+                "name": "Check",
+                "detail": "75 >= 75 is True."
+              },
+              {
+                "name": "Select",
+                "detail": "The distinction branch runs."
+              }
+            ]
+          },
+          {
+            "label": "Mark 50",
+            "outcome": "Pass.",
+            "steps": [
+              {
+                "name": "Validate",
+                "detail": "50 is valid."
+              },
+              {
+                "name": "Check",
+                "detail": "50 >= 75 is False; 50 >= 50 is True."
+              },
+              {
+                "name": "Select",
+                "detail": "The pass branch runs."
+              }
+            ]
+          },
+          {
+            "label": "Mark 101",
+            "outcome": "Invalid, not graded.",
+            "steps": [
+              {
+                "name": "Validate",
+                "detail": "101 is outside the allowed range."
+              },
+              {
+                "name": "Select",
+                "detail": "The invalid branch runs."
+              },
+              {
+                "name": "Skip",
+                "detail": "Remaining branches are not evaluated."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Registration decision",
+        "steps": [
+          "Represent fictional age, active status and seats available.",
+          "Reject invalid negative values first.",
+          "Permit registration only if active and seats remain.",
+          "Test 0 seats, 1 seat and an inactive record."
+        ],
+        "expected": "Documented decision outputs for each case.",
+        "challenge": "Write a distinct reason for rejection rather than only printing False."
+      },
+      "questions": [
+        {
+          "prompt": "Which branch runs when the first condition is true?",
+          "options": [
+            "Every branch",
+            "The first if block only",
+            "The else block"
+          ],
+          "answer": 1,
+          "explanation": "An if/elif/else chain chooses one matching branch."
+        },
+        {
+          "prompt": "Why validate marks first?",
+          "options": [
+            "To reject impossible values",
+            "To make all marks pass",
+            "To skip all checks"
+          ],
+          "answer": 0,
+          "explanation": "A value outside the domain is invalid."
+        },
+        {
+          "prompt": "Does 50 satisfy mark >= 50?",
+          "options": [
+            "No",
+            "Only as text",
+            "Yes"
+          ],
+          "answer": 2,
+          "explanation": "The boundary is inclusive."
+        },
+        {
+          "prompt": "Where should the >=75 classification appear?",
+          "options": [
+            "After >=50",
+            "Before >=50, after validation",
+            "Only in else"
+          ],
+          "answer": 1,
+          "explanation": "The more specific band must be tested first."
+        }
+      ],
+      "competency": [
+        "Write mutually exclusive condition chains.",
+        "Place validation before classification.",
+        "Explain branch order.",
+        "Test the exact thresholds."
+      ],
+      "references": [
+        {
+          "label": "If statements",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#if-statements"
+        },
+        {
+          "label": "Comparisons",
+          "url": "https://docs.python.org/3/reference/expressions.html#comparisons"
+        }
+      ]
+    },
+    {
+      "id": "01.04",
+      "title": "Loops and iterations",
+      "slug": "loops-and-iterations",
+      "minutes": 210,
+      "objectives": [
+        "Iterate through records with for and range.",
+        "Use while, break and continue safely.",
+        "Accumulate counts and totals using loops."
+      ],
+      "sections": [
+        {
+          "title": "For loops",
+          "paragraphs": [
+            "A for loop visits each item from an iterable. For example, for mark in marks: assigns each mark in turn. range(3) supplies 0, 1 and 2, not 3. Use enumerate(records, start=1) for human-readable numbering and zip for aligned sequences when their relationship is known."
+          ]
+        },
+        {
+          "title": "While loops",
+          "paragraphs": [
+            "A while loop repeats while a condition remains true. A counter or other state must move toward termination. For example, increment attempts after each failed attempt. A loop with no progress may run forever; never demonstrate an unbounded loop on production systems."
+          ]
+        },
+        {
+          "title": "Skip, stop and accumulate",
+          "paragraphs": [
+            "continue skips the remainder of the current iteration; break exits the nearest loop. Start an accumulator before looping: total = 0; total += mark. A count of valid items may differ from the number received. Compute an average only if the valid count is nonzero."
+          ]
+        },
+        {
+          "title": "Backend batch processing",
+          "paragraphs": [
+            "When processing a batch, identify invalid data and decide whether to skip it, report it, or abort based on requirements. Track accepted and rejected counts. Avoid modifying a list while iterating over it; build a new result instead. For large datasets later use streaming or database queries."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked Python example",
+        "description": "Save this example in a .py file and run it with Python 3. Predict the output before running it.",
+        "format": "Python",
+        "code": "marks = [75, -1, 60, 101, 45]\nvalid_count = 0\ntotal = 0\nfor mark in marks:\n    if not 0 <= mark <= 100:\n        continue\n    valid_count += 1\n    total += mark\nprint(f\"Accepted: {valid_count}\")\nprint(f\"Rejected: {len(marks) - valid_count}\")\nif valid_count:\n    print(f\"Average: {total / valid_count:.2f}\")",
+        "expected_output": "Accepted: 3\nRejected: 2\nAverage: 60.00",
+        "explanation": "Invalid values are skipped. The accumulator adds 75 + 60 + 45, and the average divides by the count of valid marks, not all records."
+      },
+      "simulation": {
+        "title": "Trace the execution",
+        "instruction": "Choose a scenario. Predict the result, then step through the program state. These are precomputed examples, not a live Python interpreter.",
+        "scenarios": [
+          {
+            "label": "Valid batch",
+            "outcome": "Total 150, count 2.",
+            "steps": [
+              {
+                "name": "Start",
+                "detail": "marks = [80, 70], total = 0"
+              },
+              {
+                "name": "First item",
+                "detail": "Add 80; count 1."
+              },
+              {
+                "name": "Second item",
+                "detail": "Add 70; count 2."
+              }
+            ]
+          },
+          {
+            "label": "Invalid item in batch",
+            "outcome": "Total 50, count 1.",
+            "steps": [
+              {
+                "name": "Start",
+                "detail": "marks = [-1, 50]"
+              },
+              {
+                "name": "First item",
+                "detail": "continue skips -1."
+              },
+              {
+                "name": "Second item",
+                "detail": "Add 50; count 1."
+              }
+            ]
+          },
+          {
+            "label": "Empty batch",
+            "outcome": "No average is calculated.",
+            "steps": [
+              {
+                "name": "Start",
+                "detail": "marks = [], count = 0"
+              },
+              {
+                "name": "Iterate",
+                "detail": "There are no items."
+              },
+              {
+                "name": "Guard",
+                "detail": "The count is zero; skip division."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Batch enrolment summary",
+        "steps": [
+          "Create a list of five fictional credit counts.",
+          "Use a loop to reject negatives and sum valid credits.",
+          "Report accepted and rejected records.",
+          "Try an empty list and a list containing only invalid counts."
+        ],
+        "expected": "A summary with correct totals and no division-by-zero error.",
+        "challenge": "Use a while loop with an explicit maximum of three attempts to process a fixed list of simulated responses."
+      },
+      "questions": [
+        {
+          "prompt": "Which numbers does range(3) yield?",
+          "options": [
+            "1, 2, 3",
+            "0, 1, 2",
+            "0, 1, 2, 3"
+          ],
+          "answer": 1,
+          "explanation": "The stop argument is excluded."
+        },
+        {
+          "prompt": "What does continue do?",
+          "options": [
+            "Skips this iteration",
+            "Exits the entire program",
+            "Restarts the interpreter"
+          ],
+          "answer": 0,
+          "explanation": "The next iteration begins."
+        },
+        {
+          "prompt": "Why must a while loop progress?",
+          "options": [
+            "To change the type",
+            "To print more",
+            "To reach a terminating condition"
+          ],
+          "answer": 2,
+          "explanation": "Otherwise it may repeat indefinitely."
+        },
+        {
+          "prompt": "Which count divides a valid-only total?",
+          "options": [
+            "All input records",
+            "Accepted records",
+            "Rejected records"
+          ],
+          "answer": 1,
+          "explanation": "Use the count matching the accumulated values."
+        }
+      ],
+      "competency": [
+        "Trace for and while loops.",
+        "Use continue and break appropriately.",
+        "Accumulate values and counts.",
+        "Handle empty batches safely."
+      ],
+      "references": [
+        {
+          "label": "For statements",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#for-statements"
+        },
+        {
+          "label": "Range",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#the-range-function"
+        }
+      ]
+    },
+    {
+      "id": "01.05",
+      "title": "Lists, tuples, dictionaries and sets",
+      "slug": "python-collections",
+      "minutes": 240,
+      "objectives": [
+        "Choose lists, tuples, dictionaries and sets by purpose.",
+        "Read, update and iterate through collections.",
+        "Explain mutability, membership and identity keys."
+      ],
+      "sections": [
+        {
+          "title": "Lists and tuples",
+          "paragraphs": [
+            "A list is an ordered, mutable sequence: ['Ada', 'Amina']. Indexing starts at zero; negative indices count backward. append adds an item. A tuple is an ordered, immutable sequence, useful for a fixed pair such as ('CS101', 12). Tuple items cannot be reassigned, although an item can itself refer to a mutable object."
+          ]
+        },
+        {
+          "title": "Dictionaries",
+          "paragraphs": [
+            "A dictionary maps unique hashable keys to values. A student record can be {'id': '007', 'name': 'Amina'}. Use record['name'] when the key is required and record.get('email') when it may be missing. Assigning an existing key replaces its value. Use keys that identify records, not mutable names."
+          ]
+        },
+        {
+          "title": "Sets",
+          "paragraphs": [
+            "A set stores unique hashable items without a guaranteed display order. Use membership tests, union (|) and intersection (&) to compare groups. Use set() for an empty set; {} creates an empty dictionary. Sort a set before presenting deterministic output."
+          ]
+        },
+        {
+          "title": "Nested records and copies",
+          "paragraphs": [
+            "A list of dictionaries represents multiple structured records. A dictionary keyed by student ID supports direct lookup and avoids scanning every record. Assignment shares the same object: b = a does not copy a list. list(a) or a.copy() is a shallow copy; nested mutable objects remain shared. In backend programs, be clear about what may change."
+          ]
+        },
+        {
+          "title": "Data choice",
+          "paragraphs": [
+            "Lists preserve order and duplicates, tuples describe fixed groups, dictionaries represent fields and lookup tables, and sets represent uniqueness. A Python collection is in memory: it is not durable database storage and does not automatically enforce application-level rules."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked Python example",
+        "description": "Save this example in a .py file and run it with Python 3. Predict the output before running it.",
+        "format": "Python",
+        "code": "students = [\n    {\"id\": \"007\", \"name\": \"Amina\", \"modules\": [\"BDE101\", \"DVE101\"]},\n    {\"id\": \"008\", \"name\": \"Lebo\", \"modules\": [\"BDE101\"]},\n]\nby_id = {student[\"id\"]: student for student in students}\nby_id[\"008\"][\"modules\"].append(\"CDF101\")\nall_modules = set()\nfor student in students:\n    all_modules.update(student[\"modules\"])\nfirst = (students[0][\"id\"], students[0][\"name\"])\nprint(first)\nprint(by_id[\"008\"][\"modules\"])\nprint(sorted(all_modules))",
+        "expected_output": "('007', 'Amina')\n['BDE101', 'CDF101']\n['BDE101', 'CDF101', 'DVE101']",
+        "explanation": "A list holds records; the dictionary comprehension creates a lookup by ID. Its values refer to the same record objects. The set collects unique module codes; sorting makes the output stable."
+      },
+      "simulation": {
+        "title": "Trace the execution",
+        "instruction": "Choose a scenario. Predict the result, then step through the program state. These are precomputed examples, not a live Python interpreter.",
+        "scenarios": [
+          {
+            "label": "Lookup by ID",
+            "outcome": "Lebo's record is returned.",
+            "steps": [
+              {
+                "name": "Create",
+                "detail": "by_id contains '007' and '008'."
+              },
+              {
+                "name": "Lookup",
+                "detail": "Select key '008'."
+              },
+              {
+                "name": "Read",
+                "detail": "The associated dictionary contains name 'Lebo'."
+              }
+            ]
+          },
+          {
+            "label": "Duplicate module code",
+            "outcome": "A set contains BDE101 once.",
+            "steps": [
+              {
+                "name": "Start",
+                "detail": "modules = set()"
+              },
+              {
+                "name": "Add",
+                "detail": "Add 'BDE101'."
+              },
+              {
+                "name": "Repeat",
+                "detail": "Adding the same element does not increase size."
+              }
+            ]
+          },
+          {
+            "label": "Missing dictionary key",
+            "outcome": "get returns None by default.",
+            "steps": [
+              {
+                "name": "Start",
+                "detail": "record = {'id': '007'}"
+              },
+              {
+                "name": "Lookup",
+                "detail": "record.get('email')"
+              },
+              {
+                "name": "Result",
+                "detail": "No key exists; None is returned."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Create an in-memory student register",
+        "steps": [
+          "Represent three student records with unique string IDs.",
+          "Build a dictionary mapping IDs to records.",
+          "Collect all unique module codes with a set.",
+          "Update one record and print sorted module codes."
+        ],
+        "expected": "Correct lookup, update and deduplicated module list.",
+        "challenge": "Detect duplicate student IDs before building the lookup so that records are not silently replaced."
+      },
+      "questions": [
+        {
+          "prompt": "Which collection maps keys to values?",
+          "options": [
+            "list",
+            "dict",
+            "tuple"
+          ],
+          "answer": 1,
+          "explanation": "Dictionaries store key-value associations."
+        },
+        {
+          "prompt": "Which removes duplicate elements?",
+          "options": [
+            "set",
+            "list",
+            "str"
+          ],
+          "answer": 0,
+          "explanation": "Sets have unique elements."
+        },
+        {
+          "prompt": "Which is an immutable sequence?",
+          "options": [
+            "dict",
+            "list",
+            "tuple"
+          ],
+          "answer": 2,
+          "explanation": "Tuple items cannot be reassigned."
+        },
+        {
+          "prompt": "Does b = a copy a list?",
+          "options": [
+            "Yes, recursively",
+            "No, both names refer to the same object",
+            "Yes, shallowly"
+          ],
+          "answer": 1,
+          "explanation": "Assignment binds another name to the same object."
+        }
+      ],
+      "competency": [
+        "Choose a collection for a given requirement.",
+        "Perform dictionary lookup and update.",
+        "Deduplicate values with sets.",
+        "Explain shared mutable objects."
+      ],
+      "references": [
+        {
+          "label": "Data structures",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        },
+        {
+          "label": "Mapping and set types",
+          "url": "https://docs.python.org/3/library/stdtypes.html"
+        }
+      ]
+    },
+    {
+      "id": "01.06",
+      "title": "Functions, parameters and scope",
+      "slug": "functions-parameters-and-scope",
+      "minutes": 240,
+      "objectives": [
+        "Define reusable functions with parameters and return values.",
+        "Distinguish local variables from outer names.",
+        "Test a function using normal, boundary and invalid inputs."
+      ],
+      "sections": [
+        {
+          "title": "Function definitions",
+          "paragraphs": [
+            "A function groups related instructions under a name. def classify(mark): defines a function with a parameter. classify(74) calls it with an argument. A function body runs when called, not merely when defined. Prefer descriptive verb-based names for operations."
+          ]
+        },
+        {
+          "title": "Parameters, arguments and return",
+          "paragraphs": [
+            "Positional arguments are matched by position; keyword arguments by name. A default value supplies an optional argument, such as def greet(name, prefix='Hello'). Avoid mutable default arguments because the same object is reused across calls. Use None and create a new object inside if needed.",
+            "return sends a value to the caller and ends the function. A function without an explicit return yields None. print displays an output; it does not return the displayed value."
+          ]
+        },
+        {
+          "title": "Scope",
+          "paragraphs": [
+            "Parameters and names assigned inside a function are normally local. A name defined at module level is global to that module. Reading an outer name can work, but assigning to a name inside a function normally creates a local binding. Pass inputs explicitly instead of depending on changing globals."
+          ]
+        },
+        {
+          "title": "Decomposition and testing",
+          "paragraphs": [
+            "Break a backend task into focused functions such as validate_mark, classify_mark and format_summary. Pure functions return a result without changing external state, making them easy to test. Validate the range at the boundary. Test just below, at and above each threshold. Assertions are useful in development tests but must not replace production validation."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked Python example",
+        "description": "Save this example in a .py file and run it with Python 3. Predict the output before running it.",
+        "format": "Python",
+        "code": "def classify_mark(mark):\n    if not 0 <= mark <= 100:\n        return \"Invalid\"\n    if mark >= 75:\n        return \"Distinction\"\n    if mark >= 50:\n        return \"Pass\"\n    return \"Not yet competent\"\n\ndef summary(student_id, mark):\n    status = classify_mark(mark)\n    return f\"{student_id}: {status}\"\n\nassert classify_mark(50) == \"Pass\"\nassert classify_mark(101) == \"Invalid\"\nprint(summary(\"007\", 75))\nprint(summary(\"008\", 49))",
+        "expected_output": "007: Distinction\n008: Not yet competent",
+        "explanation": "The classification function returns a value rather than printing. The summary function composes it, and assertions check boundary behavior."
+      },
+      "simulation": {
+        "title": "Trace the execution",
+        "instruction": "Choose a scenario. Predict the result, then step through the program state. These are precomputed examples, not a live Python interpreter.",
+        "scenarios": [
+          {
+            "label": "Function call 75",
+            "outcome": "Returns 'Distinction'.",
+            "steps": [
+              {
+                "name": "Bind",
+                "detail": "mark is local and equals 75."
+              },
+              {
+                "name": "Validate",
+                "detail": "The value is valid and >=75."
+              },
+              {
+                "name": "Return",
+                "detail": "The function ends with 'Distinction'."
+              }
+            ]
+          },
+          {
+            "label": "Function call 101",
+            "outcome": "Returns 'Invalid'.",
+            "steps": [
+              {
+                "name": "Bind",
+                "detail": "mark = 101."
+              },
+              {
+                "name": "Validate",
+                "detail": "Outside accepted range."
+              },
+              {
+                "name": "Return",
+                "detail": "Later branches are skipped."
+              }
+            ]
+          },
+          {
+            "label": "Two separate calls",
+            "outcome": "Each call has its own local parameters.",
+            "steps": [
+              {
+                "name": "Call",
+                "detail": "summary('007', 75)"
+              },
+              {
+                "name": "Call",
+                "detail": "summary('008', 49)"
+              },
+              {
+                "name": "Inspect",
+                "detail": "The first student's local values do not leak into the second call."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Extract reusable registration functions",
+        "steps": [
+          "Write a function that accepts available seats and requested seats.",
+          "Return a decision rather than printing inside it.",
+          "Write a separate function that formats the decision.",
+          "Check zero, exact capacity, overflow and negative requests with assertions."
+        ],
+        "expected": "Two reusable functions and four passing checks.",
+        "challenge": "Extend the function to return a reason alongside the decision using a tuple."
+      },
+      "questions": [
+        {
+          "prompt": "Which statement sends a value back?",
+          "options": [
+            "print",
+            "return",
+            "def"
+          ],
+          "answer": 1,
+          "explanation": "return supplies a value to the caller."
+        },
+        {
+          "prompt": "What is a parameter?",
+          "options": [
+            "A name declared in the function definition",
+            "A file extension",
+            "A return type only"
+          ],
+          "answer": 0,
+          "explanation": "Parameters receive call arguments."
+        },
+        {
+          "prompt": "What does a function without return yield?",
+          "options": [
+            "0",
+            "False",
+            "None"
+          ],
+          "answer": 2,
+          "explanation": "Python implicitly returns None."
+        },
+        {
+          "prompt": "Why avoid mutable default arguments?",
+          "options": [
+            "They cannot be used in Python",
+            "They can retain changes between calls",
+            "They always copy"
+          ],
+          "answer": 1,
+          "explanation": "The default object is evaluated once at definition time."
+        }
+      ],
+      "competency": [
+        "Define and call a reusable function.",
+        "Use explicit input and return values.",
+        "Explain local scope.",
+        "Test functions at boundaries."
+      ],
+      "references": [
+        {
+          "label": "Defining functions",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+        },
+        {
+          "label": "More on defining functions",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#more-on-defining-functions"
+        }
+      ]
+    },
+    {
+      "id": "01.07",
+      "title": "Object-oriented programming",
+      "slug": "object-oriented-programming",
+      "minutes": 240,
+      "objectives": [
+        "Define classes and create objects with instance attributes.",
+        "Use methods and composition to organise data and behavior.",
+        "Distinguish class state, instance state and inheritance."
+      ],
+      "sections": [
+        {
+          "title": "Classes and objects",
+          "paragraphs": [
+            "A class defines a type and its behavior. An instance is one concrete object. For example, Student is the class and Student('007', 'Amina') is an instance. __init__ initializes instance state after creation, and self refers to the instance on which a method is called."
+          ]
+        },
+        {
+          "title": "Attributes and methods",
+          "paragraphs": [
+            "Use self.student_id and self.name for data belonging to one student. A method acts on an instance, for example student.enrol('BDE101'). A class attribute is shared through the class; avoid a mutable class-level list of enrolments when each student should have their own list."
+          ]
+        },
+        {
+          "title": "Encapsulation and validation",
+          "paragraphs": [
+            "Group operations that protect state. A method may reject duplicate modules instead of requiring every caller to manipulate the list correctly. Python naming conventions such as _modules signal internal use but do not create a security boundary. A service must enforce authorization and validation separately."
+          ]
+        },
+        {
+          "title": "Composition and inheritance",
+          "paragraphs": [
+            "Composition means one object contains or refers to another, such as a register holding Student objects. Inheritance creates a specialized type based on a parent class, e.g. a special kind of student with genuinely shared behavior. Prefer composition when the relationship is 'has a' rather than 'is a'. Do not add inheritance just to reuse a few lines."
+          ]
+        },
+        {
+          "title": "Backend role",
+          "paragraphs": [
+            "Classes help organize domain concepts, but they are not required for every function. Use a simple function for straightforward calculations. Later database models may map objects to persisted rows; an ordinary Python class alone does not save data."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked Python example",
+        "description": "Save this example in a .py file and run it with Python 3. Predict the output before running it.",
+        "format": "Python",
+        "code": "class Student:\n    def __init__(self, student_id, name):\n        self.student_id = student_id\n        self.name = name\n        self.modules = []\n\n    def enrol(self, code):\n        if code in self.modules:\n            return False\n        self.modules.append(code)\n        return True\n\n    def summary(self):\n        return f\"{self.student_id}: {len(self.modules)} module(s)\"\n\namina = Student(\"007\", \"Amina\")\nlebo = Student(\"008\", \"Lebo\")\nprint(amina.enrol(\"BDE101\"))\nprint(amina.enrol(\"BDE101\"))\nprint(amina.summary())\nprint(lebo.summary())",
+        "expected_output": "True\nFalse\n007: 1 module(s)\n008: 0 module(s)",
+        "explanation": "Each instance has its own list initialized inside __init__. The enrol method refuses duplicates and returns whether the state changed."
+      },
+      "simulation": {
+        "title": "Trace the execution",
+        "instruction": "Choose a scenario. Predict the result, then step through the program state. These are precomputed examples, not a live Python interpreter.",
+        "scenarios": [
+          {
+            "label": "Create two students",
+            "outcome": "Two independent empty lists.",
+            "steps": [
+              {
+                "name": "Instantiate",
+                "detail": "Student('007', 'Amina')"
+              },
+              {
+                "name": "Instantiate",
+                "detail": "Student('008', 'Lebo')"
+              },
+              {
+                "name": "Inspect",
+                "detail": "Each __init__ creates a distinct modules list."
+              }
+            ]
+          },
+          {
+            "label": "Enrol first module",
+            "outcome": "True; module added.",
+            "steps": [
+              {
+                "name": "Call",
+                "detail": "amina.enrol('BDE101')"
+              },
+              {
+                "name": "Check",
+                "detail": "Code is not yet in the list."
+              },
+              {
+                "name": "Update",
+                "detail": "Append code and return True."
+              }
+            ]
+          },
+          {
+            "label": "Duplicate enrolment",
+            "outcome": "False; no state change.",
+            "steps": [
+              {
+                "name": "Call",
+                "detail": "amina.enrol('BDE101') again"
+              },
+              {
+                "name": "Check",
+                "detail": "Code is already present."
+              },
+              {
+                "name": "Return",
+                "detail": "Leave list unchanged."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Build a course class",
+        "steps": [
+          "Create a Course class with code, title and capacity.",
+          "Initialize enrolled_ids separately for each instance.",
+          "Write an enrol method that rejects duplicate IDs and full courses.",
+          "Create two courses and test that enrolling in one does not modify the other."
+        ],
+        "expected": "Separate objects and tests of duplicate/capacity rules.",
+        "challenge": "Create a Register class containing Course objects; explain why this is composition."
+      },
+      "questions": [
+        {
+          "prompt": "What does self represent?",
+          "options": [
+            "The whole application",
+            "The current instance",
+            "A global constant"
+          ],
+          "answer": 1,
+          "explanation": "Instance methods receive the current object as self."
+        },
+        {
+          "prompt": "Where should each student's mutable list initialize?",
+          "options": [
+            "Inside __init__",
+            "As a shared class list",
+            "In a global variable"
+          ],
+          "answer": 0,
+          "explanation": "An instance attribute keeps lists separate."
+        },
+        {
+          "prompt": "What describes Register containing Student objects?",
+          "options": [
+            "Inheritance",
+            "Recursion",
+            "Composition"
+          ],
+          "answer": 2,
+          "explanation": "A register has students, rather than being a student."
+        },
+        {
+          "prompt": "Does a plain class automatically persist its data?",
+          "options": [
+            "Yes",
+            "No",
+            "Only if named Model"
+          ],
+          "answer": 1,
+          "explanation": "Persistence requires a storage mechanism."
+        }
+      ],
+      "competency": [
+        "Create a class and multiple instances.",
+        "Protect state with methods.",
+        "Avoid accidental shared mutable state.",
+        "Explain composition versus inheritance."
+      ],
+      "references": [
+        {
+          "label": "Classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": "Data model",
+          "url": "https://docs.python.org/3/reference/datamodel.html"
+        }
+      ]
+    },
+    {
+      "id": "01.08",
+      "title": "Exception handling and debugging",
+      "slug": "exception-handling-and-debugging",
+      "minutes": 210,
+      "objectives": [
+        "Interpret tracebacks and identify the failing operation.",
+        "Handle specific expected exceptions.",
+        "Use assertions, reproduction cases and logging appropriately."
+      ],
+      "sections": [
+        {
+          "title": "Errors and exceptions",
+          "paragraphs": [
+            "A syntax error prevents Python from parsing a program. A runtime exception occurs during execution, such as ValueError from int('abc'), KeyError from a missing dictionary key, or FileNotFoundError from a missing file. A logic error produces the wrong result without necessarily raising an exception."
+          ]
+        },
+        {
+          "title": "Handling expected failures",
+          "paragraphs": [
+            "try contains the operation that might fail; except ValueError catches that specific exception. else runs if the try completed without an exception; finally runs when leaving the try statement, including when an exception propagates. Catch specific exceptions near the operation rather than swallowing every error with a bare except."
+          ]
+        },
+        {
+          "title": "Validation and raising",
+          "paragraphs": [
+            "Raise ValueError with a helpful message when a value violates an expected domain, such as a mark outside 0–100. An application can catch it at the boundary and provide a safe error message. Avoid exposing stack traces or private values to end users. The error should still be observable through appropriate internal diagnostic records."
+          ]
+        },
+        {
+          "title": "Debugging workflow",
+          "paragraphs": [
+            "Reproduce with the smallest failing input; read the last traceback line for the exception type and inspect relevant stack frames for location. Predict the intended behavior, inspect variables, fix the root cause and rerun normal and boundary tests. Use breakpoints in a local debugger, meaningful logs for diagnosis and tests to prevent regression."
+          ]
+        },
+        {
+          "title": "Backend reliability",
+          "paragraphs": [
+            "Do not silently return success after an exception. A failed write must not be reported as saved. Avoid logging sensitive data. Use context managers for resources such as files, which will be covered next."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked Python example",
+        "description": "Save this example in a .py file and run it with Python 3. Predict the output before running it.",
+        "format": "Python",
+        "code": "def parse_mark(text):\n    mark = int(text)\n    if not 0 <= mark <= 100:\n        raise ValueError(\"mark outside 0–100\")\n    return mark\n\nfor text in (\"75\", \"abc\", \"101\"):\n    try:\n        mark = parse_mark(text)\n    except ValueError:\n        print(\"Rejected: invalid mark\")\n    else:\n        print(f\"Accepted: {mark}\")",
+        "expected_output": "Accepted: 75\nRejected: invalid mark\nRejected: invalid mark",
+        "explanation": "Both invalid numeric text and an out-of-range integer produce a ValueError. The caller catches the expected input error and does not report success."
+      },
+      "simulation": {
+        "title": "Trace the execution",
+        "instruction": "Choose a scenario. Predict the result, then step through the program state. These are precomputed examples, not a live Python interpreter.",
+        "scenarios": [
+          {
+            "label": "Valid numeric text",
+            "outcome": "Accepted: 75.",
+            "steps": [
+              {
+                "name": "Parse",
+                "detail": "int('75') returns 75."
+              },
+              {
+                "name": "Validate",
+                "detail": "75 is in range."
+              },
+              {
+                "name": "Else",
+                "detail": "The success block runs."
+              }
+            ]
+          },
+          {
+            "label": "Non-numeric text",
+            "outcome": "Rejected: invalid mark.",
+            "steps": [
+              {
+                "name": "Parse",
+                "detail": "int('abc') raises ValueError."
+              },
+              {
+                "name": "Catch",
+                "detail": "The ValueError handler runs."
+              },
+              {
+                "name": "Skip",
+                "detail": "No success output is printed."
+              }
+            ]
+          },
+          {
+            "label": "Out-of-range text",
+            "outcome": "Rejected: invalid mark.",
+            "steps": [
+              {
+                "name": "Parse",
+                "detail": "int('101') returns 101."
+              },
+              {
+                "name": "Validate",
+                "detail": "raise ValueError is executed."
+              },
+              {
+                "name": "Catch",
+                "detail": "The boundary reports rejection."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Debug a validation script",
+        "steps": [
+          "Write a function converting text into a nonnegative credit count.",
+          "Raise ValueError for negative values.",
+          "Handle that exception at the calling boundary.",
+          "Test valid text, negative data, blank text and alphabetic text."
+        ],
+        "expected": "A record of four cases and a clear explanation of the caught exception.",
+        "challenge": "Introduce a logic error in an otherwise valid branch; reproduce it with a test and correct it."
+      },
+      "questions": [
+        {
+          "prompt": "Which error occurs for int('abc')?",
+          "options": [
+            "SyntaxError",
+            "ValueError",
+            "FileNotFoundError"
+          ],
+          "answer": 1,
+          "explanation": "The syntax is valid, but the value cannot be converted."
+        },
+        {
+          "prompt": "What does else after try/except mean?",
+          "options": [
+            "Run when try completes successfully",
+            "Run only after failure",
+            "Always run"
+          ],
+          "answer": 0,
+          "explanation": "The else block follows a successful try."
+        },
+        {
+          "prompt": "What is a logic error?",
+          "options": [
+            "Invalid syntax only",
+            "Always a KeyError",
+            "Incorrect behavior despite successful execution"
+          ],
+          "answer": 2,
+          "explanation": "The program may run but produce the wrong result."
+        },
+        {
+          "prompt": "Why catch specific exception types?",
+          "options": [
+            "Every exception is identical",
+            "To handle expected failures without hiding unrelated defects",
+            "To prevent all bugs"
+          ],
+          "answer": 1,
+          "explanation": "Specific handlers preserve visibility of unexpected failures."
+        }
+      ],
+      "competency": [
+        "Read an exception traceback.",
+        "Catch an expected exception specifically.",
+        "Raise errors for domain violations.",
+        "Reproduce and retest a defect."
+      ],
+      "references": [
+        {
+          "label": "Errors and exceptions",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        },
+        {
+          "label": "Logging HOWTO",
+          "url": "https://docs.python.org/3/howto/logging.html"
+        }
+      ]
+    },
+    {
+      "id": "01.09",
+      "title": "File handling and CSV, JSON and XML",
+      "slug": "file-handling-csv-json-xml",
+      "minutes": 240,
+      "objectives": [
+        "Read and write text using context managers and explicit encoding.",
+        "Explain and convert CSV, JSON and XML using the standard library.",
+        "Validate imported data and distinguish data files from databases."
+      ],
+      "sections": [
+        {
+          "title": "Files and paths",
+          "paragraphs": [
+            "Files can preserve data after a program ends. Use pathlib.Path for portable paths and with path.open('r', encoding='utf-8') as file: to ensure a file closes. Mode 'r' reads, 'w' creates or overwrites, and 'a' appends. Avoid overwriting valuable data; work in a temporary directory or a clearly named practice directory."
+          ]
+        },
+        {
+          "title": "CSV: tabular data",
+          "paragraphs": [
+            "Comma-separated values commonly store rows with columns. The first row often contains headings. csv.DictReader maps columns to dictionary keys and returns field values as strings; convert numbers explicitly. csv.DictWriter writes fields in a declared order. Open CSV text files with newline='' and an explicit encoding so the CSV library handles line endings and quoting. Do not simply split each line on commas, because quoted fields can contain commas."
+          ]
+        },
+        {
+          "title": "JSON: structured values",
+          "paragraphs": [
+            "JavaScript Object Notation represents objects, arrays, strings, numbers, booleans and null. Python dictionaries and lists map naturally to objects and arrays; json.load reads a file and json.dump writes to a file. The s forms, loads and dumps, operate on strings. JSON numbers can be parsed as ints or floats, and null maps to None. Validate expected fields and types after parsing."
+          ]
+        },
+        {
+          "title": "XML: hierarchical elements",
+          "paragraphs": [
+            "Extensible Markup Language describes data through named elements, attributes and text. A student record might be <student id='007'><name>Amina</name></student>. ElementTree can traverse children or find an element by path. XML may include namespaces; real integrations need to match the expected schema. For this lesson use only trusted synthetic XML. Do not accept arbitrary untrusted XML into a production parser without appropriate safeguards."
+          ]
+        },
+        {
+          "title": "Import and storage design",
+          "paragraphs": [
+            "Parsing only confirms the syntax is readable, not that the data is valid. Check required keys, ranges, unique IDs and types before saving. FileNotFoundError, malformed records and invalid encodings require clear handling. A CSV or JSON file is useful for exchange or small practice projects; it is not a concurrent transactional database."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked Python example",
+        "description": "Save this example in a .py file and run it with Python 3. Predict the output before running it.",
+        "format": "Python",
+        "code": "import csv\nimport json\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\nimport xml.etree.ElementTree as ET\n\nstudent = {\"id\": \"007\", \"name\": \"Amina\", \"credits\": 12}\nwith TemporaryDirectory() as directory:\n    folder = Path(directory)\n    with (folder / \"students.csv\").open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=[\"id\", \"name\", \"credits\"])\n        writer.writeheader()\n        writer.writerow(student)\n    with (folder / \"students.csv\").open(encoding=\"utf-8\", newline=\"\") as f:\n        csv_record = next(csv.DictReader(f))\n    (folder / \"students.json\").write_text(json.dumps([student]), encoding=\"utf-8\")\n    json_record = json.loads((folder / \"students.json\").read_text(encoding=\"utf-8\"))[0]\n    root = ET.Element(\"student\", id=student[\"id\"])\n    ET.SubElement(root, \"credits\").text = str(student[\"credits\"])\n    ET.ElementTree(root).write(folder / \"student.xml\", encoding=\"utf-8\")\n    xml_record = ET.parse(folder / \"student.xml\").getroot()\n    print(\"CSV:\", csv_record[\"id\"], type(csv_record[\"credits\"]).__name__)\n    print(\"JSON:\", json_record[\"id\"], type(json_record[\"credits\"]).__name__)\n    print(\"XML:\", xml_record.attrib[\"id\"], int(xml_record.findtext(\"credits\")))",
+        "expected_output": "CSV: 007 str\nJSON: 007 int\nXML: 007 12",
+        "explanation": "The temporary directory is automatically removed. CSV returns text fields, JSON preserves the numeric value, and XML element text must be converted explicitly."
+      },
+      "simulation": {
+        "title": "Trace the execution",
+        "instruction": "Choose a scenario. Predict the result, then step through the program state. These are precomputed examples, not a live Python interpreter.",
+        "scenarios": [
+          {
+            "label": "CSV credits field",
+            "outcome": "int('12') produces 12.",
+            "steps": [
+              {
+                "name": "Read",
+                "detail": "DictReader returns {'credits': '12'}."
+              },
+              {
+                "name": "Validate",
+                "detail": "The required field is present."
+              },
+              {
+                "name": "Convert",
+                "detail": "Transform the text to an integer."
+              }
+            ]
+          },
+          {
+            "label": "JSON credits field",
+            "outcome": "The parsed value is already an int.",
+            "steps": [
+              {
+                "name": "Read",
+                "detail": "JSON contains \"credits\": 12."
+              },
+              {
+                "name": "Parse",
+                "detail": "json.loads produces a Python dictionary."
+              },
+              {
+                "name": "Inspect",
+                "detail": "Validate the integer value and range."
+              }
+            ]
+          },
+          {
+            "label": "XML credits element",
+            "outcome": "Element text is '12'; convert explicitly.",
+            "steps": [
+              {
+                "name": "Read",
+                "detail": "Parse a trusted sample document."
+              },
+              {
+                "name": "Locate",
+                "detail": "findtext('credits') returns '12'."
+              },
+              {
+                "name": "Convert",
+                "detail": "int returns 12; validate the range."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Import and export fictional records",
+        "steps": [
+          "Create practice CSV, JSON and trusted XML files in a dedicated temporary folder.",
+          "Read each with its standard-library parser.",
+          "Normalize each record to a dictionary with string id and integer credits.",
+          "Reject missing fields, duplicate IDs and negative credits before accepting records."
+        ],
+        "expected": "Three equivalent normalized records with a clear validation report.",
+        "challenge": "Export a cleaned dataset as JSON and CSV; reopen both and compare the normalized records."
+      },
+      "questions": [
+        {
+          "prompt": "What does CSV DictReader return for numeric field text?",
+          "options": [
+            "Always int",
+            "str",
+            "bool"
+          ],
+          "answer": 1,
+          "explanation": "CSV provides text; convert as required."
+        },
+        {
+          "prompt": "Which format supports JSON objects and arrays?",
+          "options": [
+            "JSON",
+            "Only CSV",
+            "Only plain text without structure"
+          ],
+          "answer": 0,
+          "explanation": "JSON directly represents structured objects and arrays."
+        },
+        {
+          "prompt": "What is the purpose of with when opening a file?",
+          "options": [
+            "Encrypt the file",
+            "Prevent all errors",
+            "Close the resource on leaving the block"
+          ],
+          "answer": 2,
+          "explanation": "The context manager releases the resource."
+        },
+        {
+          "prompt": "Is a parsed document automatically valid business data?",
+          "options": [
+            "Yes",
+            "No, fields and values still need checks",
+            "Only if XML"
+          ],
+          "answer": 1,
+          "explanation": "Syntactic validity is different from application validity."
+        }
+      ],
+      "competency": [
+        "Use paths, encoding and context managers.",
+        "Explain CSV, JSON and XML structure.",
+        "Normalize data from trusted samples.",
+        "Validate records before saving."
+      ],
+      "references": [
+        {
+          "label": "Reading and writing files",
+          "url": "https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files"
+        },
+        {
+          "label": "CSV module",
+          "url": "https://docs.python.org/3/library/csv.html"
+        },
+        {
+          "label": "JSON module",
+          "url": "https://docs.python.org/3/library/json.html"
+        },
+        {
+          "label": "ElementTree",
+          "url": "https://docs.python.org/3/library/xml.etree.elementtree.html"
+        }
+      ]
+    },
+    {
+      "id": "01.10",
+      "title": "Modules, packages, virtual environments and dependencies",
+      "slug": "modules-packages-virtual-environments",
+      "minutes": 210,
+      "objectives": [
+        "Organize code into modules and packages.",
+        "Create an isolated Python virtual environment.",
+        "Document dependencies and run reproducible project checks."
+      ],
+      "sections": [
+        {
+          "title": "Modules and imports",
+          "paragraphs": [
+            "A module is a Python file whose definitions can be reused. Place classify_mark in grading.py and import it using from grading import classify_mark. Standard-library modules such as pathlib, csv and statistics ship with Python. Third-party libraries are distributed separately. Avoid naming local files json.py or statistics.py because they may shadow standard modules."
+          ]
+        },
+        {
+          "title": "Packages and structure",
+          "paragraphs": [
+            "A package groups related modules; ordinary packages commonly include __init__.py. A small backend project can contain app.py, a student_app/ package holding models.py and storage.py, and tests/ for checks. Keep imports predictable and avoid cycles. The if __name__ == '__main__': guard runs a script entry point only when executed directly, not when imported."
+          ]
+        },
+        {
+          "title": "Virtual environments",
+          "paragraphs": [
+            "python -m venv .venv creates a project-specific environment. Use its Python explicitly: on Linux/macOS .venv/bin/python; on Windows .venv\\Scripts\\python.exe. Alternatively activate it in your shell and verify python -m pip --version refers to that environment. Keep .venv out of version control; it is recreated rather than copied."
+          ]
+        },
+        {
+          "title": "Dependency management",
+          "paragraphs": [
+            "Use python -m pip install -r requirements.txt only for reviewed dependencies from a trusted source. Record compatible versions and document the Python version. For this module the project requires only the standard library, so there is no third-party install step. A requirements file may state that; when external packages are added, distinguish direct requirements from a resolved lock or frozen environment."
+          ]
+        },
+        {
+          "title": "Reproducibility and handover",
+          "paragraphs": [
+            "A README should explain prerequisites, creating the environment, running the program and tests, and a short sample of expected output. Use python -m unittest discover -s tests for standard-library unit tests in a tests directory. Never commit real credentials, the virtual environment or generated personal data."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked Python example",
+        "description": "Save this example in a .py file and run it with Python 3. Predict the output before running it.",
+        "format": "Python",
+        "code": "from statistics import mean\nfrom pathlib import Path\n\ndef average(marks):\n    return mean(marks) if marks else None\n\ndef main():\n    print(f\"Average: {average([60, 75, 90]):.1f}\")\n    print(f\"Empty batch: {average([])}\")\n    print(f\"Data filename: {Path('data/students.json').name}\")\n\nif __name__ == \"__main__\":\n    main()",
+        "expected_output": "Average: 75.0\nEmpty batch: None\nData filename: students.json",
+        "explanation": "The script imports two standard-library modules. main runs on direct execution, while importing the file exposes the average function without printing."
+      },
+      "simulation": {
+        "title": "Trace the execution",
+        "instruction": "Choose a scenario. Predict the result, then step through the program state. These are precomputed examples, not a live Python interpreter.",
+        "scenarios": [
+          {
+            "label": "Run a script directly",
+            "outcome": "main executes.",
+            "steps": [
+              {
+                "name": "Launch",
+                "detail": "python report.py"
+              },
+              {
+                "name": "Inspect",
+                "detail": "__name__ is '__main__'."
+              },
+              {
+                "name": "Run",
+                "detail": "The guarded main function executes."
+              }
+            ]
+          },
+          {
+            "label": "Import a module",
+            "outcome": "Definitions become available without running main.",
+            "steps": [
+              {
+                "name": "Import",
+                "detail": "import report"
+              },
+              {
+                "name": "Inspect",
+                "detail": "__name__ is 'report'."
+              },
+              {
+                "name": "Skip",
+                "detail": "The main guard is false."
+              }
+            ]
+          },
+          {
+            "label": "Create isolated environment",
+            "outcome": "The project has a separate interpreter environment.",
+            "steps": [
+              {
+                "name": "Create",
+                "detail": "python -m venv .venv"
+              },
+              {
+                "name": "Select",
+                "detail": "Use .venv's Python."
+              },
+              {
+                "name": "Verify",
+                "detail": "python -m pip --version points into the environment."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Organize the student manager",
+        "steps": [
+          "Create student_app/__init__.py and student_app/grading.py.",
+          "Move your classification function into grading.py and import it from app.py.",
+          "Create .venv and run the program with its interpreter.",
+          "Create a unittest file in tests/ and run python -m unittest discover -s tests.",
+          "Document commands and ignore .venv and generated data."
+        ],
+        "expected": "A runnable project and passing tests using only the standard library.",
+        "challenge": "Ask a peer to reproduce your setup from the README in a clean directory without copying your virtual environment."
+      },
+      "questions": [
+        {
+          "prompt": "What is a Python module?",
+          "options": [
+            "A database only",
+            "A file with importable Python definitions",
+            "An operating system"
+          ],
+          "answer": 1,
+          "explanation": "A module is a unit of Python code that can be imported."
+        },
+        {
+          "prompt": "What does venv isolate?",
+          "options": [
+            "Project Python packages",
+            "Every network request",
+            "Source code ownership"
+          ],
+          "answer": 0,
+          "explanation": "Virtual environments separate project Python installations and packages."
+        },
+        {
+          "prompt": "When does the main guard run?",
+          "options": [
+            "On every import",
+            "Never",
+            "When the file executes as the main program"
+          ],
+          "answer": 2,
+          "explanation": "The special module name is __main__ for the entry point."
+        },
+        {
+          "prompt": "Should .venv be committed to Git?",
+          "options": [
+            "Yes, always",
+            "No, recreate it from documented dependencies",
+            "Only if big"
+          ],
+          "answer": 1,
+          "explanation": "Environments are generated and platform-dependent."
+        }
+      ],
+      "competency": [
+        "Separate reusable code into modules.",
+        "Use a main guard and imports.",
+        "Create and verify a virtual environment.",
+        "Document reproducible execution and tests."
+      ],
+      "references": [
+        {
+          "label": "Modules",
+          "url": "https://docs.python.org/3/tutorial/modules.html"
+        },
+        {
+          "label": "Virtual environments and packages",
+          "url": "https://docs.python.org/3/tutorial/venv.html"
+        },
+        {
+          "label": "unittest",
+          "url": "https://docs.python.org/3/library/unittest.html"
+        }
+      ]
+    }
+  ],
+  "project": {
+    "title": "Python-based student management application",
+    "description": "Build a command-line student management application using fictional data and Python's standard library. Apply lessons 01.01–01.10 before progressing to web frameworks. This is an optional ungraded competency project; no formal submission or grading is active.",
+    "deliverables": [
+      "A menu-driven program that supports creating, viewing, updating and deleting fictional student records using unique string IDs.",
+      "Input validation for identifiers, marks and credits, with clear error messages and safe handling of invalid input.",
+      "A Student class or equivalent coherent domain structure, with reusable validation and storage functions across separate modules.",
+      "JSON persistence that reloads records between runs; CSV import/export of validated fictional records and a demonstration of parsing trusted sample XML.",
+      "A README explaining setup, virtual environment, run commands, expected output and supported operations; no real personal data or credentials.",
+      "Automated tests covering normal operations, duplicate IDs, missing records, invalid marks, empty input and save/reload behavior."
+    ],
+    "review": [
+      "Can a new user follow the README and run the project in a clean virtual environment?",
+      "Does a duplicate ID preserve the existing student rather than silently overwriting it?",
+      "Do invalid inputs produce useful feedback without claiming success?",
+      "Does saved JSON reload correctly and do CSV/XML imports validate records before modifying state?",
+      "Are the responsibilities split into understandable functions or classes, with tests covering boundaries?",
+      "Can the learner explain the design decisions without relying on a framework or live assessment system?"
+    ]
+  }
+}
