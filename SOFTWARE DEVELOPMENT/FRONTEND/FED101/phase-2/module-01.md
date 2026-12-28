@@ -1,6 +1,8 @@
 # Module 01 — HTML
 
-FED101 teaching edition 2.0.0-rc.1. The V1 assessment contract, lesson IDs and criteria remain unchanged.
+FED101 HTML Studio teaching edition 2.1.0-rc.1. The V1 assessment contract, lesson IDs and criteria remain unchanged.
+
+**Start with [HTML Studio — 18 guided live coding experiments](html-studio.md)** before reading the supporting notes. Each lesson in the tracker opens with a local, automatically updating live HTML editor and visual inspection panels.
 
 ## H01 — HTML foundations
 
