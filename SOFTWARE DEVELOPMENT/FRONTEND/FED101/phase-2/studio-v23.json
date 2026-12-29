@@ -1,0 +1,824 @@
+{
+  "version": "2.3.0-rc.1",
+  "assessment_contract": "1.0.0-rc.1",
+  "units": {
+    "W00": {
+      "idea": "A URL is like a library catalogue number: the browser uses it to request a particular page. The server replies with files or a status that explains the result.",
+      "prediction": {
+        "question": "Which part sends back the requested HTML?",
+        "options": [
+          "Browser keyboard",
+          "Web server",
+          "CSS rule"
+        ],
+        "correct": 1,
+        "explanation": "The browser asks; the server sends a response. The browser displays the response."
+      },
+      "activity": "web"
+    },
+    "H01": {
+      "idea": "HTML is the structure of a page. A tag marks a part such as a heading, paragraph, link or image. An attribute adds a detail, such as where a link goes.",
+      "prediction": {
+        "question": "If you replace an h1 tag with a p tag, what changes?",
+        "options": [
+          "The text becomes a paragraph",
+          "The server changes",
+          "The CSS file is deleted"
+        ],
+        "correct": 0,
+        "explanation": "The element now means a paragraph. The browser also uses its default paragraph styling."
+      }
+    },
+    "H02": {
+      "idea": "Think of a page as a building: header is the entrance, nav is the signpost, main is the activity area, and footer contains closing information. Semantic tags name their purpose.",
+      "prediction": {
+        "question": "Which element should contain the main lesson content?",
+        "options": [
+          "footer",
+          "nav",
+          "main"
+        ],
+        "correct": 2,
+        "explanation": "main marks the central content; nav contains navigation links."
+      }
+    },
+    "H03": {
+      "idea": "A form is a set of questions. A label explains what to type, an input collects it and a browser check can catch missing or badly formatted values.",
+      "prediction": {
+        "question": "A required email field contains hello. What should happen?",
+        "options": [
+          "It always submits",
+          "The browser flags the email format",
+          "The browser creates an email address"
+        ],
+        "correct": 1,
+        "explanation": "An email input checks basic address shape; real servers still need their own validation."
+      }
+    },
+    "H04": {
+      "idea": "Accessible pages work with different ways of reading and interacting. Test a real button with the keyboard; focus tells you where your next key press will act.",
+      "prediction": {
+        "question": "What helps someone see which control the Tab key selected?",
+        "options": [
+          "A visible focus outline",
+          "A larger server",
+          "A hidden label"
+        ],
+        "correct": 0,
+        "explanation": "A visible focus outline shows where keyboard focus is."
+      }
+    },
+    "H05": {
+      "idea": "Imagine a search result as a book listing. A meaningful title tells people what the page is about; a description summarises it. Search engines may choose different result text.",
+      "prediction": {
+        "question": "Does a meaningful title guarantee first place in search results?",
+        "options": [
+          "Yes",
+          "No, it is only one signal",
+          "Only when it is long"
+        ],
+        "correct": 1,
+        "explanation": "Titles help describe pages but do not guarantee ranking."
+      }
+    },
+    "H06": {
+      "idea": "A reliable page is like a building with stairs as well as a lift. Essential content and links should still work when optional scripts or resources fail.",
+      "prediction": {
+        "question": "What should still work if an optional enhancement fails?",
+        "options": [
+          "Only the decorative animation",
+          "Nothing",
+          "Basic content and navigation"
+        ],
+        "correct": 2,
+        "explanation": "Progressive enhancement keeps the basic experience usable."
+      }
+    },
+    "C01": {
+      "idea": "Imagine a framed picture: content is the picture, padding is the space inside the frame, border is the frame, and margin is the gap outside it.",
+      "prediction": {
+        "question": "A 200px content box has 16px padding and 2px border on each side. What is its outer width?",
+        "options": [
+          "200px",
+          "236px",
+          "218px"
+        ],
+        "correct": 1,
+        "explanation": "Both sides count: 200 + 2 × 16 + 2 × 2 = 236px."
+      },
+      "studio": {
+        "mode": "css",
+        "experiments": [
+          {
+            "title": "Measure the real box",
+            "task": "Move width, padding and border. Switch box-sizing and compare measured widths.",
+            "expected": "For a 200px width, 16px padding and 2px border, the border box is 236px with content-box and 200px with border-box.",
+            "html": "<article id=\"demo-target\" class=\"card\"><h2>Course card</h2><p>Content area</p></article>",
+            "css": ":root{--width:200px;--pad:16px;--edge:2px;--sizing:content-box;--fill:#e6e9ff;}\nbody{font:16px system-ui;margin:18px} .card{background:var(--fill);border:var(--edge) solid #6255a5;padding:var(--pad);width:var(--width);box-sizing:var(--sizing);overflow-wrap:anywhere}",
+            "js": "",
+            "controls": [
+              {
+                "label": "Width",
+                "var": "--width",
+                "kind": "range",
+                "min": 120,
+                "max": 300,
+                "value": 200,
+                "step": 1,
+                "unit": "px"
+              },
+              {
+                "label": "Padding",
+                "var": "--pad",
+                "kind": "range",
+                "min": 0,
+                "max": 32,
+                "value": 16,
+                "step": 1,
+                "unit": "px"
+              },
+              {
+                "label": "Border",
+                "var": "--edge",
+                "kind": "range",
+                "min": 0,
+                "max": 12,
+                "value": 2,
+                "step": 1,
+                "unit": "px"
+              },
+              {
+                "label": "Sizing",
+                "var": "--sizing",
+                "kind": "choice",
+                "value": "content-box",
+                "options": [
+                  "content-box",
+                  "border-box"
+                ]
+              },
+              {
+                "label": "Fill",
+                "var": "--fill",
+                "kind": "color",
+                "value": "#e6e9ff"
+              }
+            ]
+          },
+          {
+            "title": "Which selector wins?",
+            "task": "Change the two text colours. Add or remove the highlight class in HTML.",
+            "expected": "Both selectors match the second card. The more specific two-class selector wins.",
+            "html": "<p class=\"card\" id=\"demo-target\">Normal card</p><p class=\"card highlight\">Highlighted card</p>",
+            "css": ":root{--normal:#334155;--highlight:#166534;}\nbody{font:18px system-ui;padding:20px}.card{padding:12px;background:#f1f5f9;color:var(--normal)}.card.highlight{color:var(--highlight)}",
+            "js": "",
+            "controls": [
+              {
+                "label": "Base colour",
+                "var": "--normal",
+                "kind": "color",
+                "value": "#334155"
+              },
+              {
+                "label": "Highlight colour",
+                "var": "--highlight",
+                "kind": "color",
+                "value": "#166534"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "C02": {
+      "idea": "Flexbox is like arranging books on one shelf. Grid is like arranging them in a bookcase with rows and columns. Try a smaller viewport to see items move.",
+      "prediction": {
+        "question": "Which tool is usually best for a single horizontal toolbar?",
+        "options": [
+          "Flexbox",
+          "A paragraph",
+          "An image"
+        ],
+        "correct": 0,
+        "explanation": "Flexbox arranges items along one main direction."
+      },
+      "studio": {
+        "mode": "css",
+        "experiments": [
+          {
+            "title": "Responsive course grid",
+            "task": "Change minimum card width and gap. Switch preview width and watch the actual browser rearrange the cards.",
+            "expected": "When available space is too small, cards wrap to another row.",
+            "html": "<main><h2>Courses</h2><div id=\"demo-target\" class=\"grid\"><article>HTML</article><article>CSS</article><article>JavaScript</article><article>Git</article></div></main>",
+            "css": ":root{--min:130px;--gap:12px;}\nbody{font:16px system-ui;margin:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--min)),1fr));gap:var(--gap)}article{border:1px solid #94a3b8;padding:12px;background:#e0f2fe;border-radius:5px}",
+            "js": "",
+            "controls": [
+              {
+                "label": "Minimum card width",
+                "var": "--min",
+                "kind": "range",
+                "min": 90,
+                "max": 260,
+                "value": 130,
+                "step": 1,
+                "unit": "px"
+              },
+              {
+                "label": "Gap",
+                "var": "--gap",
+                "kind": "range",
+                "min": 0,
+                "max": 32,
+                "value": 12,
+                "step": 1,
+                "unit": "px"
+              }
+            ]
+          },
+          {
+            "title": "Arrange a toolbar",
+            "task": "Change alignment and gap. Compare the toolbar at 320px and 768px.",
+            "expected": "Flexbox aligns items along one dimension and wraps when necessary.",
+            "html": "<nav id=\"demo-target\"><a href=\"#courses\">Courses</a><a href=\"#help\">Help</a><a href=\"#profile\">Profile</a></nav><p id=\"courses\">Course list</p>",
+            "css": ":root{--align:space-between;--gap:10px;}\nbody{font:16px system-ui;margin:14px}nav{display:flex;flex-wrap:wrap;justify-content:var(--align);gap:var(--gap);padding:10px;background:#e2e8f0}a{padding:8px;color:#312e81;background:white;border-radius:4px}",
+            "js": "",
+            "controls": [
+              {
+                "label": "Alignment",
+                "var": "--align",
+                "kind": "choice",
+                "value": "space-between",
+                "options": [
+                  "space-between",
+                  "flex-start",
+                  "center",
+                  "flex-end"
+                ]
+              },
+              {
+                "label": "Gap",
+                "var": "--gap",
+                "kind": "range",
+                "min": 0,
+                "max": 35,
+                "value": 10,
+                "step": 1,
+                "unit": "px"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "C03": {
+      "idea": "A design token is a named value used in many places. Change one shared colour or gap and every component using that value can update.",
+      "prediction": {
+        "question": "What happens when two buttons use the same colour variable and you change it?",
+        "options": [
+          "Only the first changes",
+          "Both change",
+          "Both disappear"
+        ],
+        "correct": 1,
+        "explanation": "Both buttons read the shared value."
+      },
+      "studio": {
+        "mode": "css",
+        "experiments": [
+          {
+            "title": "Shared design tokens",
+            "task": "Change the accent colour and rounding. Both buttons use the same tokens. Tab to a button.",
+            "expected": "Tokens update shared design, and focus remains visible.",
+            "html": "<main><h2>Learning resources</h2><button id=\"demo-target\" class=\"btn\">Open course</button><button class=\"btn secondary\">Save for later</button></main>",
+            "css": ":root{--accent:#4f46e5;--radius:8px;--pad:12px;}\nbody{font:16px system-ui;padding:16px}.btn{font:inherit;background:var(--accent);color:white;border:2px solid var(--accent);border-radius:var(--radius);padding:var(--pad);margin:5px}.secondary{background:white;color:var(--accent)}.btn:focus-visible{outline:3px solid #d97706;outline-offset:3px}",
+            "js": "",
+            "controls": [
+              {
+                "label": "Accent",
+                "var": "--accent",
+                "kind": "color",
+                "value": "#4f46e5"
+              },
+              {
+                "label": "Corner radius",
+                "var": "--radius",
+                "kind": "range",
+                "min": 0,
+                "max": 24,
+                "value": 8,
+                "step": 1,
+                "unit": "px"
+              },
+              {
+                "label": "Padding",
+                "var": "--pad",
+                "kind": "range",
+                "min": 6,
+                "max": 24,
+                "value": 12,
+                "step": 1,
+                "unit": "px"
+              }
+            ]
+          },
+          {
+            "title": "Style component states",
+            "task": "Use Tab to focus the enabled button. Compare it with the disabled button.",
+            "expected": "A disabled button is unavailable; focus is visible on the enabled control.",
+            "html": "<button id=\"demo-target\" class=\"btn\">Available</button><button class=\"btn\" disabled>Unavailable</button>",
+            "css": ":root{--accent:#2563eb;--focus:#b45309;}\nbody{font:16px system-ui;padding:20px}.btn{margin:8px;font:inherit;border:2px solid var(--accent);background:var(--accent);color:white;padding:12px;border-radius:6px}.btn:focus-visible{outline:3px solid var(--focus);outline-offset:4px}.btn:disabled{background:#e2e8f0;color:#475569;border-color:#94a3b8}",
+            "js": "",
+            "controls": [
+              {
+                "label": "Accent",
+                "var": "--accent",
+                "kind": "color",
+                "value": "#2563eb"
+              },
+              {
+                "label": "Focus outline",
+                "var": "--focus",
+                "kind": "color",
+                "value": "#b45309"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "C04": {
+      "idea": "Add helpful effects without making them essential. A motion-sensitive user should still be able to read and use a page with animation turned off.",
+      "prediction": {
+        "question": "If a CSS enhancement is unsupported, what should happen?",
+        "options": [
+          "The page should remain usable",
+          "All content should disappear",
+          "The user must switch browser"
+        ],
+        "correct": 0,
+        "explanation": "Start with a working layout and add optional improvements."
+      },
+      "studio": {
+        "mode": "css",
+        "experiments": [
+          {
+            "title": "Fluid text with clamp",
+            "task": "Change the maximum font size and preview width. Watch the heading grow only within its bounds.",
+            "expected": "clamp keeps the font between 18px and the chosen maximum.",
+            "html": "<h1 id=\"demo-target\">Responsive text</h1><p>Resize the preview to compare the heading.</p>",
+            "css": ":root{--max:40px;--fluid:6vw;}\nbody{font:16px system-ui;padding:14px}h1{font-size:clamp(18px,var(--fluid),var(--max));line-height:1.2;overflow-wrap:anywhere}",
+            "js": "",
+            "controls": [
+              {
+                "label": "Maximum size",
+                "var": "--max",
+                "kind": "range",
+                "min": 22,
+                "max": 60,
+                "value": 40,
+                "step": 1,
+                "unit": "px"
+              },
+              {
+                "label": "Fluid size",
+                "var": "--fluid",
+                "kind": "range",
+                "min": 3,
+                "max": 10,
+                "value": 6,
+                "step": 1,
+                "unit": "vw"
+              }
+            ]
+          },
+          {
+            "title": "Motion with a fallback",
+            "task": "Set motion duration to zero, then focus or hover over the button. Text remains available.",
+            "expected": "Motion gives optional feedback; reduced-motion preferences override the transition.",
+            "html": "<button class=\"motion\" id=\"demo-target\">Open resource</button><p>Essential instructions remain visible.</p>",
+            "css": ":root{--duration:300ms;--lift:4px;}\nbody{font:16px system-ui;padding:20px}.motion{font:inherit;padding:12px;border:2px solid #4f46e5;background:#ede9fe;border-radius:6px;transition:transform var(--duration)}.motion:hover,.motion:focus-visible{transform:translateY(calc(-1 * var(--lift)))}.motion:focus-visible{outline:3px solid #b45309}@media(prefers-reduced-motion:reduce){.motion{transition:none;transform:none}}",
+            "js": "",
+            "controls": [
+              {
+                "label": "Duration",
+                "var": "--duration",
+                "kind": "range",
+                "min": 0,
+                "max": 900,
+                "value": 300,
+                "step": 50,
+                "unit": "ms"
+              },
+              {
+                "label": "Lift",
+                "var": "--lift",
+                "kind": "range",
+                "min": 0,
+                "max": 12,
+                "value": 4,
+                "step": 1,
+                "unit": "px"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "C05": {
+      "idea": "Start with a real design requirement, such as a readable course directory on a phone. Test a long title, keyboard focus and both small and large screens.",
+      "prediction": {
+        "question": "Why test a very long course title?",
+        "options": [
+          "To make text larger",
+          "To check whether the layout breaks",
+          "To remove keyboard navigation"
+        ],
+        "correct": 1,
+        "explanation": "Real content can be long. The layout should wrap rather than clip it."
+      },
+      "studio": {
+        "mode": "css",
+        "experiments": [
+          {
+            "title": "Stress-test the design",
+            "task": "Switch to 320px. Change card minimum width, spacing and long text in the HTML.",
+            "expected": "Words wrap and cards stack; navigation remains usable.",
+            "html": "<header><strong>BIH Learning</strong><nav><a href=\"#courses\">Courses</a> <a href=\"#help\">Help</a></nav></header><h2 id=\"courses\">Course catalogue</h2><section id=\"demo-target\"><article>HTML foundations for a learner with a very long course name</article><article>JavaScript</article></section><p id=\"help\">Help</p>",
+            "css": ":root{--gap:12px;--min:180px;}\n*{box-sizing:border-box}body{font:16px system-ui;margin:12px}header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--gap)}a{color:#312e81}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--min)),1fr));gap:var(--gap)}article{padding:var(--gap);border:1px solid #94a3b8;overflow-wrap:anywhere;border-radius:6px;background:#f1f5f9}",
+            "js": "",
+            "controls": [
+              {
+                "label": "Spacing",
+                "var": "--gap",
+                "kind": "range",
+                "min": 4,
+                "max": 30,
+                "value": 12,
+                "step": 1,
+                "unit": "px"
+              },
+              {
+                "label": "Minimum card",
+                "var": "--min",
+                "kind": "range",
+                "min": 100,
+                "max": 260,
+                "value": 180,
+                "step": 1,
+                "unit": "px"
+              }
+            ]
+          },
+          {
+            "title": "Review a design requirement",
+            "task": "Change contrast and spacing; check keyboard focus and long labels.",
+            "expected": "A reusable control should survive long labels and narrow screens.",
+            "html": "<a href=\"#next\" id=\"demo-target\" class=\"action\">Continue to the next learning activity with a long name</a><p id=\"next\">Next activity</p>",
+            "css": ":root{--bg:#4338ca;--fg:#ffffff;--pad:12px;}\n*{box-sizing:border-box}body{font:16px system-ui;padding:16px}.action{display:inline-block;max-width:100%;padding:var(--pad);background:var(--bg);color:var(--fg);border-radius:6px;overflow-wrap:anywhere}.action:focus-visible{outline:3px solid #d97706;outline-offset:4px}",
+            "js": "",
+            "controls": [
+              {
+                "label": "Background",
+                "var": "--bg",
+                "kind": "color",
+                "value": "#4338ca"
+              },
+              {
+                "label": "Text",
+                "var": "--fg",
+                "kind": "color",
+                "value": "#ffffff"
+              },
+              {
+                "label": "Padding",
+                "var": "--pad",
+                "kind": "range",
+                "min": 4,
+                "max": 28,
+                "value": 12,
+                "step": 1,
+                "unit": "px"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "J01": {
+      "idea": "A variable is a named container for a value. An if statement is a decision: if the condition is true, take one action; otherwise take another.",
+      "prediction": {
+        "question": "What type is the value returned by an input field before conversion?",
+        "options": [
+          "A string",
+          "Always a number",
+          "Always a boolean"
+        ],
+        "correct": 0,
+        "explanation": "Input values are strings. Convert them when you need arithmetic."
+      },
+      "studio": {
+        "mode": "js",
+        "experiments": [
+          {
+            "title": "Calculate with input",
+            "task": "Change the session count then click Calculate. Inspect raw and converted values in the trace.",
+            "expected": "The raw value is text; valid whole numbers produce a fee. Invalid or empty input returns a message.",
+            "html": "<h2>Workshop fee</h2><label for=\"qty\">Sessions</label> <input id=\"qty\" type=\"number\" value=\"3\" min=\"0\" max=\"20\"><button id=\"go\">Calculate</button><p id=\"out\" role=\"status\"></p>",
+            "css": "body{font:16px system-ui;padding:12px} button,input,select{font:inherit;padding:6px} pre{white-space:pre-wrap}",
+            "js": "const input = document.querySelector(\"#qty\");\ndocument.querySelector(\"#go\").addEventListener(\"click\", () => {\n  const raw = input.value;\n  const n = Number(raw);\n  trace(\"raw input\", raw);\n  trace(\"number\", n);\n  if (!raw.trim() || !Number.isInteger(n) || n < 0 || n > 20) {\n    document.querySelector(\"#out\").textContent = \"Enter 0–20 whole sessions.\";\n    return;\n  }\n  const fee = n * 50;\n  trace(\"fee\", fee);\n  document.querySelector(\"#out\").textContent = \"Fee: R\" + fee;\n});",
+            "controls": []
+          },
+          {
+            "title": "String versus number",
+            "task": "Change the values at the top. Run the program and compare addition before and after conversion.",
+            "expected": "\"2\" + \"3\" produces \"23\"; Number converts both before adding.",
+            "html": "<h2>Two results</h2><pre id=\"out\"></pre>",
+            "css": "body{font:16px system-ui;padding:12px} button,input,select{font:inherit;padding:6px} pre{white-space:pre-wrap}",
+            "js": "const a = \"2\";\nconst b = \"3\";\nconst joined = a + b;\nconst sum = Number(a) + Number(b);\ntrace(\"joined\", joined);\ntrace(\"sum\", sum);\nconsole.log(\"Text:\", joined, \"Number:\", sum);\ndocument.querySelector(\"#out\").textContent = \"Text: \" + joined + \"\\nNumber: \" + sum;",
+            "controls": []
+          }
+        ]
+      }
+    },
+    "J02": {
+      "idea": "An array is an ordered list, an object is a record with named fields, and a function is a reusable set of instructions.",
+      "prediction": {
+        "question": "What is the first index of a JavaScript array?",
+        "options": [
+          "1",
+          "-1",
+          "0"
+        ],
+        "correct": 2,
+        "explanation": "JavaScript starts array indexes at zero."
+      },
+      "studio": {
+        "mode": "js",
+        "experiments": [
+          {
+            "title": "Filter records",
+            "task": "Change a course seat count. Run and inspect which records remain in the resulting array.",
+            "expected": "Only courses with positive seats appear. The original array remains unchanged.",
+            "html": "<h2>Available courses</h2><ul id=\"list\"></ul>",
+            "css": "body{font:16px system-ui;padding:12px} button,input,select{font:inherit;padding:6px} pre{white-space:pre-wrap}",
+            "js": "const courses = [{title:\"HTML\", seats:3}, {title:\"CSS\", seats:0}, {title:\"JS\", seats:2}];\nconst available = courses.filter(course => course.seats > 0);\ntrace(\"original\", courses);\ntrace(\"available\", available);\nfor (const course of available) {\n  const li = document.createElement(\"li\");\n  li.textContent = course.title + \": \" + course.seats;\n  document.querySelector(\"#list\").append(li);\n}",
+            "controls": []
+          },
+          {
+            "title": "Reuse a function",
+            "task": "Change the list of numbers. Run and inspect the returned sum, including an empty array.",
+            "expected": "A reusable function can calculate totals for different arrays without changing them.",
+            "html": "<h2>Seat totals</h2><pre id=\"out\"></pre>",
+            "css": "body{font:16px system-ui;padding:12px} button,input,select{font:inherit;padding:6px} pre{white-space:pre-wrap}",
+            "js": "function total(values) {\n  let sum = 0;\n  for (const value of values) { sum += value; }\n  return sum;\n}\nconst first = [3, 0, 2];\nconst second = [];\ntrace(\"first total\", total(first));\ntrace(\"second total\", total(second));\ndocument.querySelector(\"#out\").textContent = total(first) + \", \" + total(second);",
+            "controls": []
+          }
+        ]
+      }
+    },
+    "J03": {
+      "idea": "The browser turns HTML into a document tree (DOM). JavaScript finds an element in that tree and changes it when an event, such as a click, occurs.",
+      "prediction": {
+        "question": "Which is safer for plain user text?",
+        "options": [
+          "textContent",
+          "innerHTML with unknown markup",
+          "eval"
+        ],
+        "correct": 0,
+        "explanation": "textContent inserts literal text, not executable or interpreted markup."
+      },
+      "studio": {
+        "mode": "js",
+        "experiments": [
+          {
+            "title": "Click and update the DOM",
+            "task": "Click Add with different task names, including angle brackets. Trace the new element text.",
+            "expected": "Each event creates a new list item. Plain text is displayed literally.",
+            "html": "<h2>My tasks</h2><label for=\"task\">Task</label><input id=\"task\"><button id=\"add\">Add</button><ul id=\"list\"></ul>",
+            "css": "body{font:16px system-ui;padding:12px} button,input,select{font:inherit;padding:6px} pre{white-space:pre-wrap}",
+            "js": "const input = document.querySelector(\"#task\");\ndocument.querySelector(\"#add\").addEventListener(\"click\", () => {\n  const text = input.value.trim();\n  if (!text) return;\n  const li = document.createElement(\"li\");\n  li.textContent = text;\n  document.querySelector(\"#list\").append(li);\n  trace(\"new item\", text);\n  input.value = \"\";\n});",
+            "controls": []
+          },
+          {
+            "title": "Toggle an interface state",
+            "task": "Click the button twice. Observe the hidden state and the text that changes.",
+            "expected": "The event updates one state value and the displayed section.",
+            "html": "<h2>Course details</h2><button id=\"toggle\" aria-expanded=\"false\" aria-controls=\"details\">Show details</button><p id=\"details\" hidden>Starts Monday.</p>",
+            "css": "body{font:16px system-ui;padding:12px} button,input,select{font:inherit;padding:6px} pre{white-space:pre-wrap}",
+            "js": "let open = false;\nconst button = document.querySelector(\"#toggle\");\nbutton.addEventListener(\"click\", () => {\n  open = !open;\n  trace(\"open\", open);\n  document.querySelector(\"#details\").hidden = !open;\n  button.textContent = open ? \"Hide details\" : \"Show details\";\n  button.setAttribute(\"aria-expanded\", String(open));\n});",
+            "controls": []
+          }
+        ]
+      }
+    },
+    "J04": {
+      "idea": "Destructuring takes named values out of a record. Spread copies the top level of an object, but nested objects may still be shared.",
+      "prediction": {
+        "question": "Does copying an object using spread also copy every nested object independently?",
+        "options": [
+          "Always",
+          "No, it is a shallow copy",
+          "Only for strings"
+        ],
+        "correct": 1,
+        "explanation": "Nested references remain shared unless you copy those nested objects as well."
+      },
+      "studio": {
+        "mode": "js",
+        "experiments": [
+          {
+            "title": "Read and update an object",
+            "task": "Change the number of seats and run. Compare the original and copied record.",
+            "expected": "Spread creates a new top-level object; the original seat value is unchanged.",
+            "html": "<h2>Course update</h2><pre id=\"out\"></pre>",
+            "css": "body{font:16px system-ui;padding:12px} button,input,select{font:inherit;padding:6px} pre{white-space:pre-wrap}",
+            "js": "const course = {title:\"HTML\", seats:4};\nconst {title, seats} = course;\nconst updated = {...course, seats:seats+1};\ntrace(\"original\", course);\ntrace(\"updated\", updated);\ndocument.querySelector(\"#out\").textContent = title + \": \" + seats + \" → \" + updated.seats;",
+            "controls": []
+          },
+          {
+            "title": "See a shared nested reference",
+            "task": "Change the copy line to copy details as well. Run and inspect the original room.",
+            "expected": "A shallow copy still shares details. Copy the nested object to keep it independent.",
+            "html": "<h2>Nested object</h2><pre id=\"out\"></pre>",
+            "css": "body{font:16px system-ui;padding:12px} button,input,select{font:inherit;padding:6px} pre{white-space:pre-wrap}",
+            "js": "const original = {title:\"HTML\", details:{room:\"A\"}};\nconst copied = {...original};\ncopied.details.room = \"B\";\ntrace(\"original room\", original.details.room);\ntrace(\"copied room\", copied.details.room);\ndocument.querySelector(\"#out\").textContent = \"Original: \" + original.details.room + \", copy: \" + copied.details.room;",
+            "controls": []
+          }
+        ]
+      }
+    },
+    "J05": {
+      "idea": "A promise is like an order receipt: the result will arrive later, or the service will fail. Show waiting, success, no results and failure clearly.",
+      "prediction": {
+        "question": "Can a successful request return an empty list?",
+        "options": [
+          "Yes",
+          "No",
+          "Only when the server crashes"
+        ],
+        "correct": 0,
+        "explanation": "An empty result is different from a network or service error."
+      },
+      "studio": {
+        "mode": "js",
+        "experiments": [
+          {
+            "title": "Four request states",
+            "task": "Choose success, empty or error. Click Load. Watch the waiting message, result and trace.",
+            "expected": "Loading is followed by success, empty results or an error message; the button becomes available again.",
+            "html": "<h2>Course service</h2><label for=\"mode\">Response</label> <select id=\"mode\"><option value=\"success\">Success</option><option value=\"empty\">Empty list</option><option value=\"error\">Error</option></select> <button id=\"load\">Load courses</button><p id=\"status\" role=\"status\"></p><ul id=\"list\"></ul>",
+            "css": "body{font:16px system-ui;padding:12px} button,input,select{font:inherit;padding:6px} pre{white-space:pre-wrap}",
+            "js": "function mock(mode) {\n  return new Promise((resolve, reject) => setTimeout(() => {\n    if (mode === \"error\") reject(new Error(\"Service unavailable\"));\n    else resolve(mode === \"empty\" ? [] : [\"HTML\", \"CSS\"]);\n  }, 450));\n}\nconst load = document.querySelector(\"#load\");\nconst status = document.querySelector(\"#status\");\nconst list = document.querySelector(\"#list\");\nload.addEventListener(\"click\", async () => {\n  const mode = document.querySelector(\"#mode\").value;\n  load.disabled = true;\n  list.replaceChildren();\n  status.textContent = \"Loading…\";\n  trace(\"state\", \"loading\");\n  try {\n    const rows = await mock(mode);\n    trace(\"records\", rows);\n    for (const title of rows) {\n      const li = document.createElement(\"li\");\n      li.textContent = title;\n      list.append(li);\n    }\n    status.textContent = rows.length ? \"Loaded\" : \"No courses found\";\n  } catch (error) {\n    status.textContent = \"Unable to load. Try again.\";\n    console.error(error.message);\n  } finally {\n    load.disabled = false;\n    trace(\"state\", status.textContent);\n  }\n});",
+            "controls": []
+          },
+          {
+            "title": "Check a response before reading data",
+            "task": "Choose a status and click Check. This is a local response model, not an internet call.",
+            "expected": "A 200-like response has ok=true; 404 and 500 must be handled explicitly.",
+            "html": "<h2>HTTP response model</h2><label for=\"status-code\">Status</label><select id=\"status-code\"><option>200</option><option>404</option><option>500</option></select><button id=\"check\">Check</button><p id=\"out\"></p>",
+            "css": "body{font:16px system-ui;padding:12px} button,input,select{font:inherit;padding:6px} pre{white-space:pre-wrap}",
+            "js": "document.querySelector(\"#check\").addEventListener(\"click\", () => {\n  const status = Number(document.querySelector(\"#status-code\").value);\n  const response = {status, ok: status >= 200 && status < 300};\n  trace(\"response\", response);\n  document.querySelector(\"#out\").textContent = response.ok ? \"Read data\" : \"Handle HTTP error\";\n});",
+            "controls": []
+          }
+        ]
+      }
+    },
+    "J06": {
+      "idea": "A closure is a function that remembers variables where it was created. The event loop lets queued work run after the current work finishes.",
+      "prediction": {
+        "question": "After synchronous code, which usually runs first: a queued promise reaction or a queued timer?",
+        "options": [
+          "Timer",
+          "Both at once",
+          "Promise reaction"
+        ],
+        "correct": 2,
+        "explanation": "The microtask queue is drained before the next timer task."
+      },
+      "studio": {
+        "mode": "js",
+        "experiments": [
+          {
+            "title": "Trace the event loop",
+            "task": "Click Trace and predict the order. Inspect the console and page output.",
+            "expected": "Synchronous A/B run first, then promise C, then timer D.",
+            "html": "<h2>Execution order</h2><button id=\"run\">Trace</button><pre id=\"out\"></pre>",
+            "css": "body{font:16px system-ui;padding:12px} button,input,select{font:inherit;padding:6px} pre{white-space:pre-wrap}",
+            "js": "const out = document.querySelector(\"#out\");\nfunction show(message) { console.log(message); out.textContent += message + \"\\n\"; }\ndocument.querySelector(\"#run\").addEventListener(\"click\", () => {\n  out.textContent = \"\";\n  show(\"A: synchronous\");\n  setTimeout(() => show(\"D: timer\"), 0);\n  Promise.resolve().then(() => show(\"C: promise\"));\n  show(\"B: synchronous\");\n});",
+            "controls": []
+          },
+          {
+            "title": "Independent closures",
+            "task": "Click each counter several times. Compare count A and count B in the trace.",
+            "expected": "Each closure keeps its own count.",
+            "html": "<h2>Two counters</h2><button id=\"a\">Counter A</button> <button id=\"b\">Counter B</button><p id=\"out\"></p>",
+            "css": "body{font:16px system-ui;padding:12px} button,input,select{font:inherit;padding:6px} pre{white-space:pre-wrap}",
+            "js": "function counter() {\n  let count = 0;\n  return () => ++count;\n}\nconst a = counter(), b = counter();\nfor (const [id, next] of [[\"a\",a],[\"b\",b]]) {\n  document.querySelector(\"#\"+id).addEventListener(\"click\", () => {\n    const value = next();\n    trace(id, value);\n    document.querySelector(\"#out\").textContent = id + \": \" + value;\n  });\n}",
+            "controls": []
+          }
+        ]
+      }
+    },
+    "J07": {
+      "idea": "A test compares what code actually returns with what you expect. Test the usual input, the edge of the allowed range and an invalid value.",
+      "prediction": {
+        "question": "A test fails after a change. What is the best first step?",
+        "options": [
+          "Delete it",
+          "Inspect the expected and actual results",
+          "Ignore all errors"
+        ],
+        "correct": 1,
+        "explanation": "Use the failure to locate the problem."
+      },
+      "studio": {
+        "mode": "js",
+        "experiments": [
+          {
+            "title": "Run and interpret tests",
+            "task": "Run tests. Change the percentage function so one case fails; fix it and rerun.",
+            "expected": "Each assertion reports PASS or FAIL with its expected and actual value.",
+            "html": "<h2>Test results</h2><button id=\"run\">Run tests</button><ul id=\"list\"></ul>",
+            "css": "body{font:16px system-ui;padding:12px} button,input,select{font:inherit;padding:6px} pre{white-space:pre-wrap}",
+            "js": "function percentage(part,total) {\n  return Number.isFinite(part) && Number.isFinite(total) && total > 0 && part >= 0 && part <= total ? part / total * 100 : null;\n}\nconst cases = [[5,10,50],[0,10,0],[10,10,100],[5,0,null]];\ndocument.querySelector(\"#run\").addEventListener(\"click\", () => {\n  const list = document.querySelector(\"#list\");\n  list.replaceChildren();\n  for (const [part,total,expected] of cases) {\n    const actual = percentage(part,total);\n    const result = {part,total,expected,actual};\n    trace(\"case\", result);\n    const li = document.createElement(\"li\");\n    li.textContent = (actual === expected ? \"PASS\" : \"FAIL\") + \": \" + part + \"/\" + total + \" expected \" + expected + \", actual \" + actual;\n    list.append(li);\n  }\n});",
+            "controls": []
+          },
+          {
+            "title": "Debug one failure",
+            "task": "Run the example. Change the condition so the zero-stock case passes.",
+            "expected": "The trace shows expected and actual values, helping you locate the bug.",
+            "html": "<h2>Availability test</h2><p id=\"out\"></p>",
+            "css": "body{font:16px system-ui;padding:12px} button,input,select{font:inherit;padding:6px} pre{white-space:pre-wrap}",
+            "js": "function available(seats) { return seats >= 0; }\nconst expected = false;\nconst actual = available(0);\ntrace(\"expected\", expected);\ntrace(\"actual\", actual);\ndocument.querySelector(\"#out\").textContent = actual === expected ? \"PASS\" : \"FAIL: zero seats should not be available\";",
+            "controls": []
+          }
+        ]
+      }
+    },
+    "J08": {
+      "idea": "Keep original data separate from the selected filters and displayed results. Render a new result list whenever state changes.",
+      "prediction": {
+        "question": "When a search finds no matches, what should you do with the original data?",
+        "options": [
+          "Keep it unchanged",
+          "Delete it",
+          "Replace it with an error"
+        ],
+        "correct": 0,
+        "explanation": "Filtering changes only the visible result, not the original collection."
+      },
+      "studio": {
+        "mode": "js",
+        "experiments": [
+          {
+            "title": "Search a course directory",
+            "task": "Type a query with matches, then a query with no matches. Inspect selected state and results.",
+            "expected": "The visible results change without deleting the original data.",
+            "html": "<h2>Courses</h2><label for=\"search\">Search</label><input id=\"search\" type=\"search\"><p id=\"count\" role=\"status\"></p><ul id=\"list\"></ul>",
+            "css": "body{font:16px system-ui;padding:12px} button,input,select{font:inherit;padding:6px} pre{white-space:pre-wrap}",
+            "js": "const data = [\"HTML Essentials\",\"CSS Grid\",\"JavaScript APIs\",\"CSS Accessibility\"];\nconst input = document.querySelector(\"#search\"), list = document.querySelector(\"#list\");\nfunction render() {\n  const query = input.value.trim().toLowerCase();\n  const matches = data.filter(title => title.toLowerCase().includes(query));\n  list.replaceChildren();\n  for (const title of matches) {\n    const li = document.createElement(\"li\"); li.textContent = title; list.append(li);\n  }\n  document.querySelector(\"#count\").textContent = matches.length ? matches.length + \" course(s)\" : \"No matching courses\";\n  trace(\"filter\", {query, count:matches.length, total:data.length});\n}\ninput.addEventListener(\"input\",render);\nrender();",
+            "controls": []
+          },
+          {
+            "title": "Filter by category",
+            "task": "Choose a category and compare counts, including one with no available records.",
+            "expected": "The app renders a clear empty state without changing its dataset.",
+            "html": "<h2>Course catalogue</h2><label for=\"category\">Category</label><select id=\"category\"><option>All</option><option>Web</option><option>Data</option><option>Design</option></select><p id=\"out\"></p><ul id=\"list\"></ul>",
+            "css": "body{font:16px system-ui;padding:12px} button,input,select{font:inherit;padding:6px} pre{white-space:pre-wrap}",
+            "js": "const data=[{name:\"HTML\",category:\"Web\"},{name:\"Python\",category:\"Data\"},{name:\"CSS\",category:\"Web\"}];\nconst category=document.querySelector(\"#category\"), list=document.querySelector(\"#list\");\nfunction render(){\n  const selected=category.value;\n  const results=data.filter(row=>selected===\"All\" || row.category===selected);\n  trace(\"state\",{selected,results});\n  list.replaceChildren(...results.map(row=>{const li=document.createElement(\"li\");li.textContent=row.name;return li;}));\n  document.querySelector(\"#out\").textContent=results.length ? results.length+\" available\" : \"No results\";\n}\ncategory.addEventListener(\"change\",render);render();",
+            "controls": []
+          }
+        ]
+      }
+    },
+    "G01": {
+      "idea": "Git records snapshots. Edit a file in the working tree, choose changes with git add, then create a commit with a message. A branch lets you work separately before review.",
+      "prediction": {
+        "question": "You ran git add. Has Git made a commit?",
+        "options": [
+          "Yes",
+          "No; the changes are staged",
+          "Only if the file is HTML"
+        ],
+        "correct": 1,
+        "explanation": "Staging prepares a snapshot; git commit creates the snapshot."
+      },
+      "activity": "git"
+    },
+    "P01": {
+      "idea": "Build a small original project that solves a real problem. Plan what success looks like, implement it, test it, then explain or change your work without relying on someone else.",
+      "prediction": {
+        "question": "Which evidence best shows independent competence?",
+        "options": [
+          "A screenshot only",
+          "A copied project",
+          "Working original code, tests and an independent explanation"
+        ],
+        "correct": 2,
+        "explanation": "Implementation, testing and technical defence all matter."
+      },
+      "activity": "capstone"
+    }
+  }
+}
