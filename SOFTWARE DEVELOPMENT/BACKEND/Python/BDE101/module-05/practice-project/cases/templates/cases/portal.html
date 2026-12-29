@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Casebook practice</title></head>
+<body><main><h1>Casebook practice portal</h1><p>Signed in as {{ request.user.username }}. Local fictional information only.</p>
+<p><a href="{% url 'case-list' %}">View authorized cases (JSON)</a></p>
+<form action="{% url 'token' %}" method="post">{% csrf_token %}<button type="submit">Issue short-lived local API token</button></form>
+<p>Do not copy the credential into logs, screenshots, messages or source control. Signing out ends the browser session, not an already-issued token.</p>
+<form action="{% url 'logout' %}" method="post">{% csrf_token %}<button type="submit">Sign out</button></form></main></body></html>

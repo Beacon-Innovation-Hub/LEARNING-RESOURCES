@@ -1,0 +1,2534 @@
+{
+  "course": "BDE101",
+  "release": "1.6",
+  "module": "05",
+  "title": "Authentication, Authorization and Backend Security",
+  "minutes": 1440,
+  "description": "Develop backend applications that protect user accounts, data and restricted resources.",
+  "lessons": [
+    {
+      "id": "05.01",
+      "title": "Introduction to application security",
+      "slug": "introduction-application-security",
+      "minutes": 180,
+      "objectives": [
+        "Distinguish confidentiality, integrity and availability.",
+        "Explain assets, actors, trust boundaries and risk.",
+        "Trace authentication, authorization and validation in a backend request.",
+        "Use a threat model and defense-in-depth checklist."
+      ],
+      "sections": [
+        {
+          "title": "Protect assets and business outcomes",
+          "paragraphs": [
+            "Security is a property of the whole application, not a login screen. Confidentiality means that only authorized parties can read information; integrity means that data and operations remain correct and protected from unauthorized change; availability means legitimate users can access services when needed. A backup is useful for recovery but cannot compensate for exposing private data."
+          ]
+        },
+        {
+          "title": "Authentication versus authorization",
+          "paragraphs": [
+            "Authentication establishes the identity of the caller. Authorization decides whether that identity may perform a particular action on a particular resource. A signed-in customer may read their own support case, while another customer cannot. Treat trust boundaries between browser, API, service and database as places to check assumptions."
+          ]
+        },
+        {
+          "title": "Threat modeling before implementation",
+          "paragraphs": [
+            "Identify assets (accounts, session credentials, records, service uptime), legitimate actors and trust boundaries. List possible failures such as unintended disclosure, unauthorized changes, missing validation or excessive traffic. Estimate impact and likelihood, choose controls and define tests. Revisit the model when requirements or data flows change."
+          ]
+        },
+        {
+          "title": "Defense in depth",
+          "paragraphs": [
+            "Transport encryption protects data in transit; password hashing protects stored password verifiers; authentication and scoped permissions protect resources; validation constrains input; rate limits help maintain fairness; audit evidence supports detection and investigation. None is a substitute for the others. Fail closed when identity or permission cannot be established."
+          ]
+        },
+        {
+          "title": "Safe learning environment",
+          "paragraphs": [
+            "Casebook is a fictional support API on loopback, separate from BIH systems. The practice settings permit local HTTP for instruction only, use synthetic users and SQLite, and require independent keys. Production must use HTTPS, approved identity infrastructure, secure deployment settings, recovery and security review. Never test on systems without explicit authorization."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Run security acceptance tests",
+        "description": "Use the Module 05 Casebook practice project and its setup README in an isolated localhost environment with synthetic records. Test commands exercise the disposable Django test database; code excerpts refer to the named files.",
+        "format": "Bash",
+        "code": "python manage.py check\npython manage.py test cases.tests.CasebookTests.test_anonymous_api_denied\npython manage.py test cases.tests.CasebookTests.test_cross_owner_write_denied",
+        "expected_output": "System check identified no issues.\nAnonymous protected request: 401.\nNon-owner write: 404; original record remains unchanged.\nBoth tests pass.",
+        "explanation": "The checks show fail-closed access and resource scoping in a synthetic environment. They do not establish production security."
+      },
+      "visuals": [
+        {
+          "title": "Security objectives",
+          "caption": "An application must protect information, correctness and service access.",
+          "kind": "table",
+          "headers": [
+            "Goal",
+            "Example control",
+            "Evidence"
+          ],
+          "rows": [
+            [
+              "Confidentiality",
+              "Scoped records",
+              "Unrelated user has no access"
+            ],
+            [
+              "Integrity",
+              "Write permissions and validation",
+              "Rejected changes leave data intact"
+            ],
+            [
+              "Availability",
+              "Quota and recovery plan",
+              "Bounded traffic; tested recovery"
+            ]
+          ]
+        },
+        {
+          "title": "Request trust boundaries",
+          "caption": "Verify the caller and intended resource before business logic.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Client",
+              "detail": "Untrusted input"
+            },
+            {
+              "label": "Authentication",
+              "detail": "Who is calling?"
+            },
+            {
+              "label": "Authorization",
+              "detail": "Which resource/action?"
+            },
+            {
+              "label": "Validation",
+              "detail": "Is input acceptable?"
+            },
+            {
+              "label": "Database and response",
+              "detail": "Persist permitted effects only"
+            }
+          ]
+        },
+        {
+          "title": "Control-to-risk map",
+          "caption": "A single control cannot solve every risk.",
+          "kind": "table",
+          "headers": [
+            "Risk",
+            "Control"
+          ],
+          "rows": [
+            [
+              "Private record disclosed",
+              "Scoped query and object permission"
+            ],
+            [
+              "Password verifier stolen",
+              "Salted adaptive hash"
+            ],
+            [
+              "Unexpected service load",
+              "Limits, capacity and monitoring"
+            ],
+            [
+              "Sensitive data in logs",
+              "Allowlisted audit fields"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the safe outcome and trace each control. These are deterministic illustrations; no real accounts, services or network requests.",
+        "scenarios": [
+          {
+            "label": "Banking — fictional account overview",
+            "outcome": "A valid login does not grant access to unrelated accounts.",
+            "steps": [
+              {
+                "name": "Identify",
+                "detail": "Account records are confidential"
+              },
+              {
+                "name": "Check",
+                "detail": "Scope each lookup to the owner"
+              },
+              {
+                "name": "Verify",
+                "detail": "A second synthetic account receives no private data"
+              }
+            ]
+          },
+          {
+            "label": "Education — learner records",
+            "outcome": "Instructors need defined read rights, not global write access.",
+            "steps": [
+              {
+                "name": "Model",
+                "detail": "Student, instructor and administrator roles"
+              },
+              {
+                "name": "Restrict",
+                "detail": "Authorize each record and action"
+              },
+              {
+                "name": "Review",
+                "detail": "Test permissions using fake learner data"
+              }
+            ]
+          },
+          {
+            "label": "Logistics — service availability",
+            "outcome": "A quota and recovery plan protect normal operations.",
+            "steps": [
+              {
+                "name": "Identify",
+                "detail": "Shared capacity is limited"
+              },
+              {
+                "name": "Control",
+                "detail": "Bound requests and monitor failures"
+              },
+              {
+                "name": "Verify",
+                "detail": "Check legitimate requests still receive service"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Map a fictional support API",
+        "steps": [
+          "Draw the client, application and database.",
+          "Label data flows and trust boundaries.",
+          "Identify at least five assets and failures.",
+          "Run the two local acceptance tests and map them to controls."
+        ],
+        "expected": "A one-page threat model and evidence matrix.",
+        "challenge": "Describe a change that introduces a new trust boundary, then revise the controls and tests."
+      },
+      "questions": [
+        {
+          "prompt": "Which property protects private records from unauthorized disclosure?",
+          "options": [
+            "Integrity",
+            "Confidentiality",
+            "Availability"
+          ],
+          "answer": 1,
+          "explanation": "Confidentiality limits access to information."
+        },
+        {
+          "prompt": "What does authentication establish?",
+          "options": [
+            "A caller's identity",
+            "All write privileges",
+            "Database backup"
+          ],
+          "answer": 0,
+          "explanation": "Authorization is a separate decision."
+        },
+        {
+          "prompt": "What should happen when permission cannot be established?",
+          "options": [
+            "Approve by default",
+            "Return all records",
+            "Deny by default"
+          ],
+          "answer": 2,
+          "explanation": "Fail closed."
+        },
+        {
+          "prompt": "What is the role of a threat model?",
+          "options": [
+            "Replace all tests",
+            "Identify assets, risks and controls",
+            "Guarantee no flaws"
+          ],
+          "answer": 1,
+          "explanation": "It helps teams prioritize and verify controls."
+        }
+      ],
+      "competency": [
+        "I can explain confidentiality, integrity and availability.",
+        "I can identify trust boundaries and assets.",
+        "I can distinguish identity from permission.",
+        "I can build a risk-to-control test matrix."
+      ],
+      "references": [
+        {
+          "label": "Django security overview",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/security/"
+        },
+        {
+          "label": "OWASP REST security",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+        },
+        {
+          "label": "DRF permissions",
+          "url": "https://www.django-rest-framework.org/api-guide/permissions/"
+        }
+      ],
+      "visual_model": {
+        "title": "Security control explorer",
+        "instruction": "Choose a risk and trace its relevant control.",
+        "cases": [
+          {
+            "label": "Private data",
+            "input": "Member wants their own case",
+            "headers": [
+              "Decision",
+              "Control"
+            ],
+            "rows": [
+              [
+                "Identity",
+                "Authenticated"
+              ],
+              [
+                "Scope",
+                "Owner only"
+              ]
+            ],
+            "result": "200 for owned record"
+          },
+          {
+            "label": "Unrelated record",
+            "input": "Member requests unrelated fictional case",
+            "headers": [
+              "Decision",
+              "Control"
+            ],
+            "rows": [
+              [
+                "Identity",
+                "Authenticated"
+              ],
+              [
+                "Scope",
+                "No matching authorized record"
+              ]
+            ],
+            "result": "404; no private data"
+          },
+          {
+            "label": "Invalid update",
+            "input": "Owner sends disallowed field",
+            "headers": [
+              "Decision",
+              "Control"
+            ],
+            "rows": [
+              [
+                "Permission",
+                "Allowed resource"
+              ],
+              [
+                "Validation",
+                "Reject field"
+              ]
+            ],
+            "result": "400; no mutation"
+          },
+          {
+            "label": "Quota exceeded",
+            "input": "Authorized account reaches teaching limit",
+            "headers": [
+              "Decision",
+              "Control"
+            ],
+            "rows": [
+              [
+                "Authentication",
+                "Valid"
+              ],
+              [
+                "Limit",
+                "Exceeded"
+              ]
+            ],
+            "result": "429; respect Retry-After"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05.02",
+      "title": "User management and secure password storage",
+      "slug": "user-management-secure-password-storage",
+      "minutes": 210,
+      "objectives": [
+        "Distinguish hashing, encryption, encoding and plaintext.",
+        "Explain salts, adaptive password hashing and password validators.",
+        "Use Django user management helpers without storing plaintext.",
+        "Describe account provisioning, deactivation, reset and MFA."
+      ],
+      "sections": [
+        {
+          "title": "User lifecycle",
+          "paragraphs": [
+            "Account provisioning establishes an identity and expected role; authentication proves control of credentials; deactivation prevents further access; reset and recovery restore access through an approved verification process. Separate role assignment from account creation. Avoid granting staff or superuser rights to ordinary users."
+          ]
+        },
+        {
+          "title": "Passwords are secrets, not recoverable profile fields",
+          "paragraphs": [
+            "A password must not be recorded as plaintext in a database or logs. A password hash is a one-way verifier produced by a password hashing algorithm, whereas encryption is reversible using a key and encoding changes representation without protection. Never use a fast unsalted generic hash for password storage. The verifier must be generated and checked by a maintained password hashing library."
+          ]
+        },
+        {
+          "title": "Salt and computation cost",
+          "paragraphs": [
+            "A per-password random salt gives identical passwords different stored verifiers. An adaptive hashing algorithm imposes a configurable computation cost, making large-scale guessing more expensive. Django supports maintained hashers and upgrades stored hash formats when configured. Protect the stored hashes as sensitive data even though they are not plaintext."
+          ]
+        },
+        {
+          "title": "Django user helpers and validation",
+          "paragraphs": [
+            "Use create_user or set_password to hash a password and check_password to verify it. Directly assigning the password model field does not perform hashing. Django password validators are used by standard password forms and commands; application code calling model helpers must explicitly validate the proposed password when provisioning accounts. Casebook uses validate_password before set_password and prompts interactively through getpass."
+          ]
+        },
+        {
+          "title": "Recovery and operational protection",
+          "paragraphs": [
+            "Use generic authentication errors, protected reset flows, appropriate MFA, account deactivation, session invalidation and login attempt defenses. Do not send passwords through URLs or email, write them into source, or share a real password for an exercise. Store account credentials only through the approved identity system."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Inspect the real provisioning path",
+        "description": "Use the Module 05 Casebook practice project and its setup README in an isolated localhost environment with synthetic records. Test commands exercise the disposable Django test database; code excerpts refer to the named files.",
+        "format": "Python",
+        "code": "# cases/management/commands/provision_account.py (excerpt)\nvalidate_password(password, user=user)\nuser.set_password(password)\nuser.save()\n# Verify with a generated local-only password in the test suite:\n# python manage.py test cases.tests.CasebookTests.test_password_hash_and_check\n# python manage.py test cases.tests.CasebookTests.test_provisioning_validates_and_hashes_password",
+        "expected_output": "Weak candidate: validation rejects.\nValid fictional account: stored verifier differs from password.\ncheck_password(correct): True\ncheck_password(incorrect): False",
+        "explanation": "These are excerpts, not a command to paste with a real password. Run the named tests after setup; the test runner generates disposable credentials."
+      },
+      "visuals": [
+        {
+          "title": "Password storage pipeline",
+          "caption": "Validate, hash with a random salt and store only a verifier.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Proposed password",
+              "detail": "Local prompt; not logged"
+            },
+            {
+              "label": "Validate",
+              "detail": "Policy and common-password checks"
+            },
+            {
+              "label": "Hash",
+              "detail": "Adaptive hash with salt"
+            },
+            {
+              "label": "Persist",
+              "detail": "Store verifier, never plaintext"
+            },
+            {
+              "label": "Authenticate",
+              "detail": "Check candidate against verifier"
+            }
+          ]
+        },
+        {
+          "title": "Representation comparison",
+          "caption": "Choose the correct protection for credentials.",
+          "kind": "table",
+          "headers": [
+            "Technique",
+            "Reversible?",
+            "Use"
+          ],
+          "rows": [
+            [
+              "Encoding",
+              "Yes",
+              "Data representation only"
+            ],
+            [
+              "Encryption",
+              "Yes, with key",
+              "Confidential data needing retrieval"
+            ],
+            [
+              "Password hashing",
+              "Designed one-way",
+              "Password verification"
+            ]
+          ]
+        },
+        {
+          "title": "Lifecycle and access",
+          "caption": "Provisioning does not require elevated permissions.",
+          "kind": "table",
+          "headers": [
+            "Stage",
+            "Control"
+          ],
+          "rows": [
+            [
+              "Create",
+              "Validate and hash; assign minimum role"
+            ],
+            [
+              "Login",
+              "Verify credentials and MFA if configured"
+            ],
+            [
+              "Reset",
+              "Approved verified recovery"
+            ],
+            [
+              "Deactivate",
+              "Deny current identity; review sessions/tokens"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the safe outcome and trace each control. These are deterministic illustrations; no real accounts, services or network requests.",
+        "scenarios": [
+          {
+            "label": "Hospital — employee onboarding",
+            "outcome": "Provision a normal user with only assigned permissions.",
+            "steps": [
+              {
+                "name": "Validate",
+                "detail": "Approve identity and role"
+              },
+              {
+                "name": "Protect",
+                "detail": "Hash chosen password"
+              },
+              {
+                "name": "Verify",
+                "detail": "New user cannot access unassigned records"
+              }
+            ]
+          },
+          {
+            "label": "E-commerce — forgotten password",
+            "outcome": "Never retrieve a user's plaintext password.",
+            "steps": [
+              {
+                "name": "Verify",
+                "detail": "Use approved reset process"
+              },
+              {
+                "name": "Reset",
+                "detail": "Issue a new verifier"
+              },
+              {
+                "name": "Notify",
+                "detail": "Review active sessions and account changes"
+              }
+            ]
+          },
+          {
+            "label": "University — departing staff",
+            "outcome": "Access should end when the person leaves.",
+            "steps": [
+              {
+                "name": "Deactivate",
+                "detail": "Disable account"
+              },
+              {
+                "name": "Invalidate",
+                "detail": "Review active sessions and tokens"
+              },
+              {
+                "name": "Record",
+                "detail": "Audit deactivation without credentials"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Provision synthetic accounts",
+        "steps": [
+          "Generate keys and migrate Casebook.",
+          "Run provision_account member-a and reviewer using unique local-only passwords.",
+          "Run the two password tests.",
+          "Inspect only whether the stored verifier differs from the generated candidate, not the verifier value."
+        ],
+        "expected": "Local test evidence showing validation and hashing, without actual credential values.",
+        "challenge": "Propose a verified password-reset and deactivation lifecycle for a fictional application."
+      },
+      "questions": [
+        {
+          "prompt": "Which operation hashes a Django password?",
+          "options": [
+            "user.password = plaintext",
+            "user.set_password(candidate)",
+            "Print the candidate"
+          ],
+          "answer": 1,
+          "explanation": "set_password produces the stored verifier."
+        },
+        {
+          "prompt": "Why use a random salt?",
+          "options": [
+            "Identical passwords get different verifiers",
+            "It decrypts passwords",
+            "It replaces permissions"
+          ],
+          "answer": 0,
+          "explanation": "A distinct salt avoids identical stored verifiers."
+        },
+        {
+          "prompt": "Does create_user automatically enforce every password validator?",
+          "options": [
+            "Yes, in all contexts",
+            "Only if the username is long",
+            "No; validate proposed passwords in application provisioning"
+          ],
+          "answer": 2,
+          "explanation": "The application must invoke validation where appropriate."
+        },
+        {
+          "prompt": "What should be logged when a user resets a password?",
+          "options": [
+            "The new password",
+            "Event outcome without credentials",
+            "The stored hash"
+          ],
+          "answer": 1,
+          "explanation": "Audit metadata should not include credentials."
+        }
+      ],
+      "competency": [
+        "I can explain salted adaptive hashing.",
+        "I can use Django password helpers.",
+        "I can apply explicit password validation.",
+        "I can design least-privilege account lifecycle controls."
+      ],
+      "references": [
+        {
+          "label": "Django password management",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/auth/passwords/"
+        },
+        {
+          "label": "Django authentication system",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/auth/default/"
+        },
+        {
+          "label": "OWASP password storage",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+        }
+      ],
+      "visual_model": {
+        "title": "Password handling explorer",
+        "instruction": "Compare illustrative credential workflows; no password or hash value is produced.",
+        "cases": [
+          {
+            "label": "Valid candidate",
+            "input": "Validated fictional account",
+            "headers": [
+              "Stage",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Validation",
+                "Pass"
+              ],
+              [
+                "Hash",
+                "Salted adaptive verifier"
+              ],
+              [
+                "Storage",
+                "Verifier only"
+              ]
+            ],
+            "result": "Account can be authenticated"
+          },
+          {
+            "label": "Weak candidate",
+            "input": "Candidate fails policy",
+            "headers": [
+              "Stage",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Validation",
+                "Fail"
+              ],
+              [
+                "Storage",
+                "No user created"
+              ]
+            ],
+            "result": "Reject safely"
+          },
+          {
+            "label": "Same candidate",
+            "input": "Two fictional accounts",
+            "headers": [
+              "Stage",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Hash",
+                "Different random salts"
+              ],
+              [
+                "Storage",
+                "Different verifiers"
+              ]
+            ],
+            "result": "Same input, distinct verifiers"
+          },
+          {
+            "label": "Disabled account",
+            "input": "Previously valid credential",
+            "headers": [
+              "Stage",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Identity",
+                "Inactive"
+              ],
+              [
+                "Access",
+                "Rejected"
+              ]
+            ],
+            "result": "No API access"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05.03",
+      "title": "Session-based authentication",
+      "slug": "session-based-authentication",
+      "minutes": 210,
+      "objectives": [
+        "Explain server-side sessions and browser cookies.",
+        "Trace login, request authentication, expiry and logout.",
+        "Explain HttpOnly, Secure, SameSite and CSRF roles.",
+        "Test valid and rejected session writes."
+      ],
+      "sections": [
+        {
+          "title": "Why sessions exist",
+          "paragraphs": [
+            "HTTP is stateless: a server does not automatically remember who made a previous request. A session stores continuity between requests. Django's database session backend records session state server-side and typically sends an opaque session identifier in a browser cookie. Protect the cookie because possession can allow use of the session."
+          ]
+        },
+        {
+          "title": "Login and session lifecycle",
+          "paragraphs": [
+            "A standard Django login view checks credentials and associates the authenticated identity with a session. Django rotates the session key at login to reduce fixation risk. AuthenticationMiddleware associates subsequent requests with the current user; logout clears the session. Use expiry, secure recovery and deactivation policies. Casebook sets a 30-minute session age and uses the standard login/logout forms."
+          ]
+        },
+        {
+          "title": "Cookie attributes and transport",
+          "paragraphs": [
+            "HttpOnly restricts script access to the session cookie, but does not eliminate all cross-site scripting impact. Secure instructs browsers to send a cookie over HTTPS; SameSite controls certain cross-site transmissions, not all authorization or CSRF risks. Production needs HTTPS, Secure cookies, appropriate SameSite and bounded sessions. Loopback HTTP in this fixture is not production-safe."
+          ]
+        },
+        {
+          "title": "CSRF on browser requests",
+          "paragraphs": [
+            "Browsers automatically attach eligible cookies. A site may receive an unwanted state-changing request from another origin even when the user did not intend it. Django's CSRF middleware protects the login form and checks tokens/origin where applicable. DRF's SessionAuthentication enforces CSRF for authenticated unsafe requests. Include the token for POST, PUT, PATCH and DELETE rather than disabling middleware."
+          ]
+        },
+        {
+          "title": "Session API outcomes",
+          "paragraphs": [
+            "A logged-in user still needs authorization and valid input. Casebook's case endpoints use bearer-first then session authentication; anonymous protected calls return 401 with Bearer challenge. A session-only token endpoint uses SessionAuthentication, so anonymous or missing-CSRF POST is 403. These are fixture-specific statuses, not a universal property of all authentication implementations."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Run the session acceptance suite",
+        "description": "Use the Module 05 Casebook practice project and its setup README in an isolated localhost environment with synthetic records. Test commands exercise the disposable Django test database; code excerpts refer to the named files.",
+        "format": "Bash",
+        "code": "python manage.py test cases.tests.CasebookTests.test_login_csrf_and_session_rotation\npython manage.py test cases.tests.CasebookTests.test_session_write_needs_csrf_and_same_origin\npython manage.py test cases.tests.CasebookTests.test_logout_ends_session_not_short_lived_bearer",
+        "expected_output": "Login without CSRF: 403.\nLogin with valid form: 302; session key rotates.\nSession PATCH without CSRF or with untrusted Origin: 403.\nValid same-origin session PATCH: 200.\nAfter logout: session GET denied; unexpired independent bearer still accepted.",
+        "explanation": "The tests use a synthetic browser client with enforce_csrf_checks=True; they test real login and session behavior without exposing passwords or cookies."
+      },
+      "visuals": [
+        {
+          "title": "Session lifecycle",
+          "caption": "The server binds requests to an opaque session identifier.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Login form",
+              "detail": "CSRF + candidate credentials"
+            },
+            {
+              "label": "Authenticate",
+              "detail": "Verify password and rotate session"
+            },
+            {
+              "label": "Cookie",
+              "detail": "Browser stores session identifier"
+            },
+            {
+              "label": "Request",
+              "detail": "Middleware resolves user"
+            },
+            {
+              "label": "Logout/expiry",
+              "detail": "Session no longer authenticates"
+            }
+          ]
+        },
+        {
+          "title": "Cookie controls",
+          "caption": "Use distinct controls for distinct risks.",
+          "kind": "table",
+          "headers": [
+            "Attribute",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "HttpOnly",
+              "Restricts JavaScript access to cookie"
+            ],
+            [
+              "Secure",
+              "HTTPS transmission only"
+            ],
+            [
+              "SameSite",
+              "Limits some cross-site cookie use"
+            ],
+            [
+              "Expiry",
+              "Limits session lifetime"
+            ]
+          ]
+        },
+        {
+          "title": "Session and authorization",
+          "caption": "Identity and CSRF do not grant global privileges.",
+          "kind": "table",
+          "headers": [
+            "Request",
+            "Outcome in fixture"
+          ],
+          "rows": [
+            [
+              "Anonymous GET protected API",
+              "401"
+            ],
+            [
+              "Signed-in owner GET",
+              "200"
+            ],
+            [
+              "Signed-in PATCH without CSRF",
+              "403"
+            ],
+            [
+              "Signed-in owner PATCH with valid CSRF",
+              "200"
+            ],
+            [
+              "Signed-in non-owner detail",
+              "404"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the safe outcome and trace each control. These are deterministic illustrations; no real accounts, services or network requests.",
+        "scenarios": [
+          {
+            "label": "Online store — browser account",
+            "outcome": "A session lets a customer continue browsing after login.",
+            "steps": [
+              {
+                "name": "Sign in",
+                "detail": "Verify fictional identity"
+              },
+              {
+                "name": "Resolve",
+                "detail": "Server associates subsequent requests"
+              },
+              {
+                "name": "End",
+                "detail": "Logout clears the session"
+              }
+            ]
+          },
+          {
+            "label": "Learning portal — grade correction",
+            "outcome": "Cookie authentication alone cannot approve an update.",
+            "steps": [
+              {
+                "name": "Authenticate",
+                "detail": "Identify staff member"
+              },
+              {
+                "name": "Protect",
+                "detail": "Require valid CSRF for state change"
+              },
+              {
+                "name": "Authorize",
+                "detail": "Check resource and role"
+              }
+            ]
+          },
+          {
+            "label": "Shared device — workstation",
+            "outcome": "Protect the next person from reusing another's session.",
+            "steps": [
+              {
+                "name": "Expire",
+                "detail": "Enforce appropriate timeout"
+              },
+              {
+                "name": "Sign out",
+                "detail": "Invalidate the browser session"
+              },
+              {
+                "name": "Verify",
+                "detail": "Protected API is no longer accessible"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Trace the local session",
+        "steps": [
+          "Provision a synthetic account and visit the loopback login form.",
+          "Sign in and open the portal's case list.",
+          "Sign out using the POST form and confirm access is denied.",
+          "Run the named session tests and report status codes (never cookie values)."
+        ],
+        "expected": "A session lifecycle diagram and real positive/negative test results.",
+        "challenge": "Compare session deletion, expiry and account disabling, and explain why each matters."
+      },
+      "questions": [
+        {
+          "prompt": "What does a session cookie typically identify in this fixture?",
+          "options": [
+            "A plaintext password",
+            "A server-side session",
+            "Every user's role"
+          ],
+          "answer": 1,
+          "explanation": "The opaque identifier references session state."
+        },
+        {
+          "prompt": "What happens during standard Django login?",
+          "options": [
+            "Session key rotation",
+            "Password placed in cookie",
+            "Permissions disabled"
+          ],
+          "answer": 0,
+          "explanation": "Rotation reduces fixation risk."
+        },
+        {
+          "prompt": "Why is CSRF needed for unsafe cookie-authenticated requests?",
+          "options": [
+            "All JSON is invalid",
+            "Cookies can be automatically attached",
+            "A database cannot hash passwords"
+          ],
+          "answer": 1,
+          "explanation": "The browser may attach eligible credentials to an unwanted request."
+        },
+        {
+          "prompt": "Does HttpOnly alone eliminate cross-site scripting risk?",
+          "options": [
+            "Yes",
+            "Only on mobile",
+            "No"
+          ],
+          "answer": 2,
+          "explanation": "It restricts cookie reads but is not complete XSS protection."
+        }
+      ],
+      "competency": [
+        "I can trace login, cookie and session lookup.",
+        "I can explain cookie attributes and expiry.",
+        "I can test CSRF-protected session writes.",
+        "I can distinguish session logout from token expiry."
+      ],
+      "references": [
+        {
+          "label": "Django sessions",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/http/sessions/"
+        },
+        {
+          "label": "CSRF protection",
+          "url": "https://docs.djangoproject.com/en/6.0/howto/csrf/"
+        },
+        {
+          "label": "DRF session authentication",
+          "url": "https://www.django-rest-framework.org/api-guide/authentication/#sessionauthentication"
+        }
+      ],
+      "visual_model": {
+        "title": "Session state explorer",
+        "instruction": "Select a request and predict the access outcome.",
+        "cases": [
+          {
+            "label": "Valid login",
+            "input": "Correct fictional credentials and CSRF",
+            "headers": [
+              "Stage",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Credentials",
+                "Verified"
+              ],
+              [
+                "Session",
+                "Rotated"
+              ]
+            ],
+            "result": "302 redirect to portal"
+          },
+          {
+            "label": "Authenticated read",
+            "input": "Owner session GET",
+            "headers": [
+              "Stage",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Session",
+                "Valid"
+              ],
+              [
+                "Scope",
+                "Own record"
+              ]
+            ],
+            "result": "200"
+          },
+          {
+            "label": "Missing CSRF",
+            "input": "Owner session PATCH without token",
+            "headers": [
+              "Stage",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Session",
+                "Valid"
+              ],
+              [
+                "CSRF",
+                "Rejected"
+              ]
+            ],
+            "result": "403; no update"
+          },
+          {
+            "label": "After logout",
+            "input": "Browser attempts protected GET",
+            "headers": [
+              "Stage",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Session",
+                "Ended"
+              ],
+              [
+                "Authentication",
+                "Absent"
+              ]
+            ],
+            "result": "401 on bearer-first case API"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05.04",
+      "title": "Token-based and JWT authentication",
+      "slug": "token-based-jwt-authentication",
+      "minutes": 240,
+      "objectives": [
+        "Distinguish opaque tokens and JWTs.",
+        "Describe JWT structure and required claim checks.",
+        "Verify a token using server-configured algorithm, key, issuer and audience.",
+        "Explain expiry, revocation, transport and token handling."
+      ],
+      "sections": [
+        {
+          "title": "Bearer credentials and opaque tokens",
+          "paragraphs": [
+            "A bearer credential allows a caller who possesses it to present authorization evidence. An opaque token typically refers to state stored or resolved by a trusted server. A JWT (JSON Web Token) carries encoded claims, commonly protected by a signature or message authentication code. Neither format is inherently a complete authentication system. A JWT is not automatically encrypted: do not place sensitive data in its payload."
+          ]
+        },
+        {
+          "title": "JWT claims and verification",
+          "paragraphs": [
+            "A signed JWT commonly consists of header, payload and signature. Verification must use a trusted library with the expected configured algorithm and key; do not choose the algorithm from untrusted header values. Require and validate the expected issuer (iss), audience (aud), subject (sub), expiration (exp), issued-at (iat) and token identifier (jti) according to the token profile. Check that the subject maps to an active account; verify current authorization separately."
+          ]
+        },
+        {
+          "title": "Local design choices",
+          "paragraphs": [
+            "Casebook uses PyJWT to issue short-lived HS256 bearer tokens. A session-authenticated, CSRF-protected POST to /api/token/ issues a token for that identity; it cannot mint for another user or be called with a bearer-only credential. The demo requires distinct environment-provided Django and JWT keys, a fixed issuer, fixed audience and a five-minute maximum lifetime. It accepts a token in the Authorization header, not a URL or automatically attached cookie."
+          ]
+        },
+        {
+          "title": "Expiry, revocation and current roles",
+          "paragraphs": [
+            "The API validates tokens on each request and looks up the active user and current role in the database. A disabled account is rejected, and changed roles apply immediately. In this teaching project logout ends the browser session but does not revoke an already-issued bearer credential. A production design should use an approved identity provider, short lifetimes, explicit revocation/denylist or introspection when required, well-defined refresh rotation and incident-response procedures; no refresh token is implemented here."
+          ]
+        },
+        {
+          "title": "Safe clients and transport",
+          "paragraphs": [
+            "Use HTTPS outside localhost, avoid logging tokens or storing them in source, and carefully choose client credential storage based on the threat model. Browser storage is subject to script or CSRF risks depending on design; no storage choice solves every risk. Handle expiry gracefully with reauthentication or an approved refresh flow. An API returning 401 or 403 should not disclose secret verification details."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Review the fixture's verification contract",
+        "description": "Use the Module 05 Casebook practice project and its setup README in an isolated localhost environment with synthetic records. Test commands exercise the disposable Django test database; code excerpts refer to the named files.",
+        "format": "Python",
+        "code": "# cases/authentication.py (excerpt)\nclaims = jwt.decode(\n    encoded, settings.JWT_KEY, algorithms=[\"HS256\"],\n    issuer=settings.JWT_ISSUER, audience=settings.JWT_AUDIENCE,\n    options={\"require\": [\"sub\", \"iss\", \"aud\", \"iat\", \"exp\", \"jti\"]},\n)\n# The remaining code checks the lifetime and active user. \n# Verify the behavior with the disposable local test suite.\n# python manage.py test cases.tests.CasebookTests.test_wrong_audience_issuer_and_signature\n# python manage.py test cases.tests.CasebookTests.test_invalid_and_expired_token_rejected",
+        "expected_output": "Valid token and active subject: authenticated.\nExpired, malformed, wrong audience/issuer/key or missing exp: 401.\nNo raw token is logged.",
+        "explanation": "The project test runner creates synthetic tokens and verification cases. Do not paste real credentials into any example, browser screenshot or log."
+      },
+      "visuals": [
+        {
+          "title": "JWT structure",
+          "caption": "Claims are represented, not necessarily encrypted.",
+          "kind": "table",
+          "headers": [
+            "Part",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "Header",
+              "Format and algorithm metadata, untrusted until verified"
+            ],
+            [
+              "Payload",
+              "Claims such as issuer, audience and expiry"
+            ],
+            [
+              "Signature/MAC",
+              "Integrity protection using trusted key"
+            ]
+          ]
+        },
+        {
+          "title": "Verification pipeline",
+          "caption": "Treat all token contents as untrusted until validated.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Bearer header",
+              "detail": "Extract bounded credential"
+            },
+            {
+              "label": "Verify",
+              "detail": "Fixed algorithm and configured key"
+            },
+            {
+              "label": "Validate",
+              "detail": "Issuer, audience, lifetime and required claims"
+            },
+            {
+              "label": "Resolve user",
+              "detail": "Active subject from database"
+            },
+            {
+              "label": "Authorize",
+              "detail": "Current role and resource scope"
+            }
+          ]
+        },
+        {
+          "title": "Session versus bearer",
+          "caption": "Both require a separate authorization check.",
+          "kind": "table",
+          "headers": [
+            "Property",
+            "Session cookie",
+            "JWT bearer"
+          ],
+          "rows": [
+            [
+              "Credential",
+              "Opaque session ID",
+              "Signed claims"
+            ],
+            [
+              "Revocation",
+              "Server-side session deletion",
+              "Explicit strategy or short expiry"
+            ],
+            [
+              "Browser behavior",
+              "Cookie may be automatic",
+              "Header supplied explicitly in fixture"
+            ],
+            [
+              "Secret",
+              "Server session key",
+              "Separate signing/verification key"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the safe outcome and trace each control. These are deterministic illustrations; no real accounts, services or network requests.",
+        "scenarios": [
+          {
+            "label": "Mobile client — API access",
+            "outcome": "A bounded access token represents an authenticated identity.",
+            "steps": [
+              {
+                "name": "Issue",
+                "detail": "Trusted provider establishes identity"
+              },
+              {
+                "name": "Verify",
+                "detail": "API checks configured claims"
+              },
+              {
+                "name": "Authorize",
+                "detail": "Scope to requested resource"
+              }
+            ]
+          },
+          {
+            "label": "Partner service — audience separation",
+            "outcome": "A token intended for another service must not be accepted.",
+            "steps": [
+              {
+                "name": "Verify",
+                "detail": "Check expected audience and issuer"
+              },
+              {
+                "name": "Deny",
+                "detail": "Use generic 401 when mismatch"
+              },
+              {
+                "name": "Record",
+                "detail": "Log status, never credential"
+              }
+            ]
+          },
+          {
+            "label": "Workforce — employee deactivation",
+            "outcome": "An unexpired credential must not override current account state.",
+            "steps": [
+              {
+                "name": "Disable",
+                "detail": "Deactivate fictional account"
+              },
+              {
+                "name": "Resolve",
+                "detail": "API checks active subject"
+              },
+              {
+                "name": "Reject",
+                "detail": "Return 401 for disabled identity"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Validate token lifecycle",
+        "steps": [
+          "Run the token issuance, expiration and claim validation tests.",
+          "Trace the fixed algorithm and required claims in authentication.py.",
+          "Run disabled-account and role-change tests.",
+          "Explain why logout alone does not revoke a previously issued bearer token."
+        ],
+        "expected": "A verification table with allowed and rejected outcomes and no raw token values.",
+        "challenge": "Design a production token lifecycle with identity-provider trust, key rotation, short lifetimes and revocation."
+      },
+      "questions": [
+        {
+          "prompt": "Are JWT payloads inherently confidential?",
+          "options": [
+            "Yes",
+            "No; encoded claims may be readable",
+            "Only when issued by Django"
+          ],
+          "answer": 1,
+          "explanation": "Signature or MAC protects integrity, not confidentiality."
+        },
+        {
+          "prompt": "Who should choose the accepted algorithm?",
+          "options": [
+            "The untrusted token header",
+            "Any client",
+            "Server configuration"
+          ],
+          "answer": 2,
+          "explanation": "The verifier must enforce its configured algorithm."
+        },
+        {
+          "prompt": "Which claim identifies the intended API?",
+          "options": [
+            "aud",
+            "iat",
+            "jti"
+          ],
+          "answer": 0,
+          "explanation": "Audience identifies the intended recipient."
+        },
+        {
+          "prompt": "What happens to an existing bearer token after normal Casebook logout?",
+          "options": [
+            "Always revoked instantly",
+            "May remain valid until expiry unless account is disabled",
+            "Turns into plaintext password"
+          ],
+          "answer": 1,
+          "explanation": "The fixture does not implement per-token revocation."
+        }
+      ],
+      "competency": [
+        "I can explain opaque token and JWT differences.",
+        "I can describe mandatory verification checks.",
+        "I can test invalid, expired and disabled-user credentials.",
+        "I can propose a revocation and key-rotation strategy."
+      ],
+      "references": [
+        {
+          "label": "PyJWT verification API",
+          "url": "https://pyjwt.readthedocs.io/en/stable/api.html"
+        },
+        {
+          "label": "OWASP REST security",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+        },
+        {
+          "label": "JWT security best practices (RFC 8725)",
+          "url": "https://www.rfc-editor.org/rfc/rfc8725"
+        }
+      ],
+      "visual_model": {
+        "title": "Bearer verification explorer",
+        "instruction": "Choose an illustrative credential state; no token is generated or transmitted.",
+        "cases": [
+          {
+            "label": "Valid credential",
+            "input": "Fixed issuer/audience, valid lifetime, active subject",
+            "headers": [
+              "Check",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Integrity",
+                "Verified"
+              ],
+              [
+                "Claims",
+                "Valid"
+              ],
+              [
+                "Identity",
+                "Active"
+              ]
+            ],
+            "result": "Authenticate, then enforce permissions"
+          },
+          {
+            "label": "Expired",
+            "input": "Expiration passed",
+            "headers": [
+              "Check",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Integrity",
+                "Verified"
+              ],
+              [
+                "Lifetime",
+                "Expired"
+              ]
+            ],
+            "result": "401; reauthenticate"
+          },
+          {
+            "label": "Wrong audience",
+            "input": "Credential intended for another service",
+            "headers": [
+              "Check",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Integrity",
+                "Verified"
+              ],
+              [
+                "Audience",
+                "Mismatch"
+              ]
+            ],
+            "result": "401; reject"
+          },
+          {
+            "label": "Inactive account",
+            "input": "Unexpired valid token for disabled subject",
+            "headers": [
+              "Check",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Claims",
+                "Valid"
+              ],
+              [
+                "Identity",
+                "Inactive"
+              ]
+            ],
+            "result": "401; current account state matters"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05.05",
+      "title": "Authorization, permissions and role-based access control",
+      "slug": "authorization-permissions-rbac",
+      "minutes": 210,
+      "objectives": [
+        "Distinguish resource, action, role and owner.",
+        "Construct a role/action access matrix.",
+        "Scope querysets and enforce object permissions.",
+        "Test isolation, least privilege and role changes."
+      ],
+      "sections": [
+        {
+          "title": "Authorization is a server-side decision",
+          "paragraphs": [
+            "A client interface can hide a button, but a caller can still send a request. The server must evaluate the requested action and resource against policy every time. Deny by default; grant only the permissions a user needs. An authenticated identity alone does not authorize access to every record."
+          ]
+        },
+        {
+          "title": "Role-based and ownership-based access",
+          "paragraphs": [
+            "RBAC (role-based access control) assigns permissions to roles, and roles to users. An ownership rule is based on the relation between a user and a particular record. Real systems often combine roles, ownership, tenant boundaries and contextual requirements. Define these on the server; never trust roles or owner IDs asserted by the client."
+          ]
+        },
+        {
+          "title": "Casebook policy",
+          "paragraphs": [
+            "Every case API request requires an authenticated user. Ordinary members can list and retrieve only their own cases, create records with the server-set owner and edit their own records. Reviewers belong to a server-managed group; they can read all fictional cases but may edit only their own. DELETE is not exposed. Reviewers are not administrators."
+          ]
+        },
+        {
+          "title": "Querysets and object checks",
+          "paragraphs": [
+            "DRF object permissions are not automatically applied individually to list results, and create has no existing object. Scope get_queryset for list and detail; enforce object permission for retrieved resources; derive ownership from request.user during creation. Casebook returns 404 when another member's record is outside the scoped queryset. A reviewer can see that record but receives 403 on an unauthorized update."
+          ]
+        },
+        {
+          "title": "Test and maintain the policy",
+          "paragraphs": [
+            "Create two distinct synthetic member accounts and a reviewer. Test list scope, own record access, unrelated record access, protected owner fields, role changes and absent authentication. Keep roles as current server data, not stale client claims. Document why a particular 401, 403 or 404 is appropriate and verify denied writes do not change the database."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Scope records and derive ownership",
+        "description": "Use the Module 05 Casebook practice project and its setup README in an isolated localhost environment with synthetic records. Test commands exercise the disposable Django test database; code excerpts refer to the named files.",
+        "format": "Python",
+        "code": "# cases/views.py (excerpt)\ndef get_queryset(self):\n    queryset = super().get_queryset()\n    if can_review(self.request.user):\n        return queryset\n    return queryset.filter(owner=self.request.user)\n\ndef perform_create(self, serializer):\n    serializer.save(owner=self.request.user)\n# OwnerWritePermission checks retrieved objects separately.",
+        "expected_output": "Member list: own cases only.\nMember requests another owner's case: 404.\nReviewer reads another owner's case: 200.\nReviewer modifies another owner's case: 403.\nCreation assigns authenticated owner.",
+        "explanation": "The code is inside CaseViewSet. Tests verify both list scoping and denied writes; use role changes to verify the policy is current."
+      },
+      "visuals": [
+        {
+          "title": "Role/action matrix",
+          "caption": "Roles are separate from record ownership.",
+          "kind": "table",
+          "headers": [
+            "Action",
+            "Member",
+            "Reviewer"
+          ],
+          "rows": [
+            [
+              "List",
+              "Own",
+              "All fictional"
+            ],
+            [
+              "Read own",
+              "Allow",
+              "Allow"
+            ],
+            [
+              "Read another",
+              "Deny (404)",
+              "Allow"
+            ],
+            [
+              "Edit another",
+              "Deny (404)",
+              "Deny (403)"
+            ],
+            [
+              "Create",
+              "Owner from identity",
+              "Owner from identity"
+            ]
+          ]
+        },
+        {
+          "title": "Permission decision",
+          "caption": "Check identity and scoped resource before allowing effect.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Authenticate",
+              "detail": "Active user"
+            },
+            {
+              "label": "Scope",
+              "detail": "Filter records by current role"
+            },
+            {
+              "label": "Object check",
+              "detail": "Owner or reviewer read"
+            },
+            {
+              "label": "Validate",
+              "detail": "Input allowlist"
+            },
+            {
+              "label": "Operation",
+              "detail": "Only permitted state change"
+            }
+          ]
+        },
+        {
+          "title": "Layer comparison",
+          "caption": "Every endpoint needs appropriate protections.",
+          "kind": "table",
+          "headers": [
+            "Layer",
+            "Responsibility"
+          ],
+          "rows": [
+            [
+              "Permission class",
+              "Requires authenticated access and object rule"
+            ],
+            [
+              "get_queryset",
+              "Limits collection and detail lookup"
+            ],
+            [
+              "perform_create",
+              "Derives owner from server identity"
+            ],
+            [
+              "Serializer",
+              "Rejects client-supplied owner/id"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the safe outcome and trace each control. These are deterministic illustrations; no real accounts, services or network requests.",
+        "scenarios": [
+          {
+            "label": "Education — fictional student submissions",
+            "outcome": "A student reads their own submission while reviewer reads assigned materials.",
+            "steps": [
+              {
+                "name": "Model",
+                "detail": "Student and reviewer"
+              },
+              {
+                "name": "Scope",
+                "detail": "Student-own records only"
+              },
+              {
+                "name": "Verify",
+                "detail": "Denied update does not alter other record"
+              }
+            ]
+          },
+          {
+            "label": "Customer support — queue review",
+            "outcome": "A reviewer must see tickets without changing unrelated records.",
+            "steps": [
+              {
+                "name": "Assign",
+                "detail": "Review-read role"
+              },
+              {
+                "name": "Authorize",
+                "detail": "Read permitted; edit only owned"
+              },
+              {
+                "name": "Test",
+                "detail": "Reviewer patch another case returns 403"
+              }
+            ]
+          },
+          {
+            "label": "HR — role change",
+            "outcome": "Removing a review group should change access even with a current token.",
+            "steps": [
+              {
+                "name": "Remove",
+                "detail": "Update server-side group"
+              },
+              {
+                "name": "Resolve",
+                "detail": "Check current role each request"
+              },
+              {
+                "name": "Deny",
+                "detail": "Previously visible unrelated record is out of scope"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Test least privilege",
+        "steps": [
+          "Write a role/action matrix before running the project.",
+          "Provision the two member accounts and reviewer on disposable data.",
+          "Run test_owner_queryset_and_detail, test_reviewer_reads_only_other_owners and test_role_changes_apply_to_existing_token.",
+          "Confirm expected 200/403/404 results and no denied-write effect."
+        ],
+        "expected": "A filled access matrix and regression evidence for each role/resource.",
+        "challenge": "Extend the design to fictional departments with reviewer access confined to their own department; specify tests before coding."
+      },
+      "questions": [
+        {
+          "prompt": "Can hiding an edit button enforce authorization?",
+          "options": [
+            "Yes, always",
+            "No, the server must decide",
+            "Only with CSS"
+          ],
+          "answer": 1,
+          "explanation": "UI restrictions are not server access controls."
+        },
+        {
+          "prompt": "Which layer scopes list results?",
+          "options": [
+            "get_queryset",
+            "A token header",
+            "Cookie expiry"
+          ],
+          "answer": 0,
+          "explanation": "Collection queries must be scoped explicitly."
+        },
+        {
+          "prompt": "Who sets the owner of a newly created case?",
+          "options": [
+            "A user-supplied owner_id",
+            "The database browser",
+            "Server using request.user"
+          ],
+          "answer": 2,
+          "explanation": "Never trust the client to select ownership."
+        },
+        {
+          "prompt": "What does least privilege mean?",
+          "options": [
+            "Grant all access to reviewers",
+            "Grant only necessary access",
+            "Disable all auditing"
+          ],
+          "answer": 1,
+          "explanation": "Roles should have only required permissions."
+        }
+      ],
+      "competency": [
+        "I can design a role/action matrix.",
+        "I can implement queryset and object scope.",
+        "I can assign ownership from authenticated identity.",
+        "I can verify denied actions leave data unchanged."
+      ],
+      "references": [
+        {
+          "label": "DRF permissions",
+          "url": "https://www.django-rest-framework.org/api-guide/permissions/"
+        },
+        {
+          "label": "Django groups and permissions",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/auth/default/#groups"
+        },
+        {
+          "label": "OWASP authorization",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+        }
+      ],
+      "visual_model": {
+        "title": "Role and resource explorer",
+        "instruction": "Choose a fictional action; compare role, scope and object check.",
+        "cases": [
+          {
+            "label": "Member reads own",
+            "input": "GET owned case",
+            "headers": [
+              "Check",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Scope",
+                "Included"
+              ],
+              [
+                "Object",
+                "Owner"
+              ]
+            ],
+            "result": "200"
+          },
+          {
+            "label": "Member reads other",
+            "input": "GET unrelated case",
+            "headers": [
+              "Check",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Scope",
+                "Excluded"
+              ],
+              [
+                "Object",
+                "Not reached"
+              ]
+            ],
+            "result": "404"
+          },
+          {
+            "label": "Reviewer reads other",
+            "input": "GET unrelated case",
+            "headers": [
+              "Check",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Scope",
+                "Included"
+              ],
+              [
+                "Object",
+                "Safe method + reviewer"
+              ]
+            ],
+            "result": "200"
+          },
+          {
+            "label": "Reviewer edits other",
+            "input": "PATCH unrelated case",
+            "headers": [
+              "Check",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Scope",
+                "Included"
+              ],
+              [
+                "Object",
+                "Not owner"
+              ]
+            ],
+            "result": "403; no state change"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05.06",
+      "title": "Input validation, CSRF, CORS and common vulnerabilities",
+      "slug": "input-validation-csrf-cors-vulnerabilities",
+      "minutes": 210,
+      "objectives": [
+        "Validate request shape, length, type and allowed fields.",
+        "Explain CSRF and CORS as distinct browser controls.",
+        "Explain common injection, unsafe rendering and access-control risks.",
+        "Use positive and negative acceptance tests on local synthetic data."
+      ],
+      "sections": [
+        {
+          "title": "Treat client input as untrusted",
+          "paragraphs": [
+            "Validate data at the application boundary with explicit schema, field types, lengths, permitted values and required fields. Reject unknown or server-managed attributes where appropriate. A serializer is not an authorization mechanism. Only authorized records should reach validation and persistence. Database constraints and safe transaction handling provide an additional protection layer."
+          ]
+        },
+        {
+          "title": "Injection and rendering risks",
+          "paragraphs": [
+            "Injection occurs when untrusted input is interpreted as instructions instead of data. Prefer ORM operations or parameterized SQL, not concatenation; validate meaning as well as shape. Cross-site scripting is unsafe rendering of untrusted data as active content. Use framework escaping and context-appropriate encoding, and avoid marking untrusted content as safe. This module teaches safe construction, not exploitation."
+          ]
+        },
+        {
+          "title": "CSRF (cross-site request forgery)",
+          "paragraphs": [
+            "A browser can automatically send eligible cookies with requests. CSRF controls help ensure that unsafe cookie-authenticated operations come from the intended application context. Use Django's middleware and DRF SessionAuthentication for authenticated unsafe actions; protect login and logout forms as well. An invalid token or Origin in Casebook causes 403. Protect every state-changing endpoint according to its authentication mechanism."
+          ]
+        },
+        {
+          "title": "CORS (cross-origin resource sharing)",
+          "paragraphs": [
+            "An origin is scheme, host and port. Browsers enforce a same-origin policy and CORS headers allow specific cross-origin response access. CORS is not an authentication or authorization rule and not a substitute for CSRF. Server-to-server clients are not governed by browser CORS restrictions. The local fixture opens no cross-origin response access; any production exception needs an explicit narrow policy."
+          ]
+        },
+        {
+          "title": "Other common failures and defensive tests",
+          "paragraphs": [
+            "Broken access control exposes unauthorized records; insecure configuration exposes debug output or uses weak secrets; poor error handling leaks system details; unchecked resource consumption harms availability. Casebook rejects blank/oversized fields and unknown owner/id input, scopes records, disables DEBUG, avoids permissive CORS, returns generic credential errors, and tests CSRF. Controls still require production review across configuration, dependencies, availability and monitoring."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Reject unauthorized attributes and invalid lengths",
+        "description": "Use the Module 05 Casebook practice project and its setup README in an isolated localhost environment with synthetic records. Test commands exercise the disposable Django test database; code excerpts refer to the named files.",
+        "format": "Python",
+        "code": "# cases/serializers.py (excerpt)\ndef to_internal_value(self, data):\n    if isinstance(data, Mapping) and set(data) - {\"title\", \"summary\"}:\n        raise serializers.ValidationError(\n            {\"detail\": \"Only title and summary may be supplied.\"}\n        )\n    return super().to_internal_value(data)\n\n# python manage.py test cases.tests.CasebookTests.test_reject_server_managed_fields\n# python manage.py test cases.tests.CasebookTests.test_reject_blank_oversized_invalid_input",
+        "expected_output": "Allowed title and summary: accepted for authorized actor.\nClient-supplied owner_id: 400.\nBlank or oversized values: 400.\nDatabase unchanged for rejected inputs.",
+        "explanation": "The serializer checks field allowlist and field constraints from the model serializer. Queryset and object authorization remain separate. Run only the named synthetic tests."
+      },
+      "visuals": [
+        {
+          "title": "Validation boundary",
+          "caption": "Treat input as data at every layer.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Request",
+              "detail": "Untrusted structured input"
+            },
+            {
+              "label": "Authorize",
+              "detail": "Check caller and scope"
+            },
+            {
+              "label": "Parse / validate",
+              "detail": "Field allowlist, types and bounds"
+            },
+            {
+              "label": "Persist",
+              "detail": "ORM and constraints"
+            },
+            {
+              "label": "Render",
+              "detail": "Escaped/JSON-safe output"
+            }
+          ]
+        },
+        {
+          "title": "CSRF versus CORS",
+          "caption": "Two different browser concerns.",
+          "kind": "table",
+          "headers": [
+            "Control",
+            "Purpose",
+            "Not a substitute for"
+          ],
+          "rows": [
+            [
+              "CSRF",
+              "Validate intent of cookie-authenticated writes",
+              "Authorization"
+            ],
+            [
+              "CORS",
+              "Control cross-origin response access in browser",
+              "CSRF or authentication"
+            ],
+            [
+              "Authorization",
+              "Verify resource/action permission",
+              "Input validation"
+            ]
+          ]
+        },
+        {
+          "title": "Common risk and control",
+          "caption": "Choose defensive construction patterns.",
+          "kind": "table",
+          "headers": [
+            "Class",
+            "Control"
+          ],
+          "rows": [
+            [
+              "Injection",
+              "Parameterization; ORM"
+            ],
+            [
+              "Unsafe rendering",
+              "Context-aware escaping"
+            ],
+            [
+              "Mass assignment",
+              "Explicit writable fields"
+            ],
+            [
+              "Broken access control",
+              "Scoped queryset and object checks"
+            ],
+            [
+              "Sensitive error details",
+              "Generic response; restricted logs"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the safe outcome and trace each control. These are deterministic illustrations; no real accounts, services or network requests.",
+        "scenarios": [
+          {
+            "label": "Retail form — invalid quantity",
+            "outcome": "Reject values outside documented constraints.",
+            "steps": [
+              {
+                "name": "Parse",
+                "detail": "Check type and bounds"
+              },
+              {
+                "name": "Reject",
+                "detail": "Return safe 400"
+              },
+              {
+                "name": "Verify",
+                "detail": "No database mutation"
+              }
+            ]
+          },
+          {
+            "label": "Browser portal — state-changing form",
+            "outcome": "Protect cookie-authenticated actions from unintended requests.",
+            "steps": [
+              {
+                "name": "Require",
+                "detail": "CSRF token and origin checks"
+              },
+              {
+                "name": "Deny",
+                "detail": "Missing or invalid context receives 403"
+              },
+              {
+                "name": "Verify",
+                "detail": "Original data unchanged"
+              }
+            ]
+          },
+          {
+            "label": "Partner frontend — cross-origin access",
+            "outcome": "A separate origin needs an explicit reviewed browser policy.",
+            "steps": [
+              {
+                "name": "Identify",
+                "detail": "Scheme, host and port"
+              },
+              {
+                "name": "Allowlist",
+                "detail": "Only approved origins if needed"
+              },
+              {
+                "name": "Authorize",
+                "detail": "Server still verifies every request"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Verify defensive boundaries",
+        "steps": [
+          "Run input allowlist and invalid-length tests.",
+          "Run session CSRF and same-origin tests.",
+          "Run test_same_origin_policy_no_permissive_cors.",
+          "Explain why the CORS test expects a server response yet no cross-origin permission header."
+        ],
+        "expected": "Positive and negative test evidence plus a control map; no real network probing.",
+        "challenge": "Propose safe data validation and display rules for a fictional comments API, including parameterized persistence and escaping."
+      },
+      "questions": [
+        {
+          "prompt": "What is the safest way to construct SQL with user values?",
+          "options": [
+            "Concatenate strings",
+            "Use parameterized queries/ORM",
+            "Trust client validation"
+          ],
+          "answer": 1,
+          "explanation": "Separate data values from query instructions."
+        },
+        {
+          "prompt": "Does CORS authorize server-to-server requests?",
+          "options": [
+            "No",
+            "Yes, always",
+            "Only POST"
+          ],
+          "answer": 0,
+          "explanation": "CORS governs browser cross-origin response access."
+        },
+        {
+          "prompt": "An authenticated cookie POST fails CSRF; what happens in Casebook?",
+          "options": [
+            "200",
+            "201",
+            "403"
+          ],
+          "answer": 2,
+          "explanation": "The unsafe request is rejected."
+        },
+        {
+          "prompt": "Why reject client-submitted owner fields?",
+          "options": [
+            "To avoid arbitrary ownership changes",
+            "To disable logging",
+            "To eliminate validation"
+          ],
+          "answer": 0,
+          "explanation": "The server sets ownership from verified identity."
+        }
+      ],
+      "competency": [
+        "I can define allowed fields, types and lengths.",
+        "I can explain CSRF and CORS separately.",
+        "I can explain safe query and output handling.",
+        "I can prove invalid requests do not change records."
+      ],
+      "references": [
+        {
+          "label": "Django security",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/security/"
+        },
+        {
+          "label": "Django CSRF",
+          "url": "https://docs.djangoproject.com/en/6.0/ref/csrf/"
+        },
+        {
+          "label": "DRF AJAX, CSRF and CORS",
+          "url": "https://www.django-rest-framework.org/topics/ajax-csrf-cors/"
+        },
+        {
+          "label": "OWASP input validation",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+        }
+      ],
+      "visual_model": {
+        "title": "Request boundary explorer",
+        "instruction": "Choose a synthetic request and identify which control decides the outcome.",
+        "cases": [
+          {
+            "label": "Valid owner update",
+            "input": "Session + correct CSRF + allowed title",
+            "headers": [
+              "Check",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Authorization",
+                "Allowed"
+              ],
+              [
+                "CSRF",
+                "Valid"
+              ],
+              [
+                "Validation",
+                "Valid"
+              ]
+            ],
+            "result": "200"
+          },
+          {
+            "label": "Unexpected field",
+            "input": "Authenticated create with owner_id",
+            "headers": [
+              "Check",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Authorization",
+                "Allowed create"
+              ],
+              [
+                "Validation",
+                "Unknown field"
+              ]
+            ],
+            "result": "400"
+          },
+          {
+            "label": "Missing token",
+            "input": "Session PATCH without CSRF",
+            "headers": [
+              "Check",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Session",
+                "Valid"
+              ],
+              [
+                "CSRF",
+                "Rejected"
+              ]
+            ],
+            "result": "403"
+          },
+          {
+            "label": "Separate origin",
+            "input": "Browser reads API from another origin",
+            "headers": [
+              "Check",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "CORS",
+                "No allow-origin header"
+              ],
+              [
+                "Authorization",
+                "Independent server check"
+              ]
+            ],
+            "result": "Browser cannot expose response through CORS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05.07",
+      "title": "Secrets management, rate limiting and security auditing",
+      "slug": "secrets-rate-limiting-security-auditing",
+      "minutes": 180,
+      "objectives": [
+        "Explain secret lifecycle and least privilege.",
+        "Describe per-account quotas, 429 and Retry-After.",
+        "Create privacy-aware audit evidence and monitoring plans.",
+        "Explain limitations of local throttling and production hardening."
+      ],
+      "sections": [
+        {
+          "title": "Manage secrets outside source code",
+          "paragraphs": [
+            "A secret is a credential or key whose possession can confer access or cryptographic capability. Use a dedicated secrets manager or approved environment injection; keep local practice keys in the shell environment and exclude databases and environment files from version control. Use distinct keys for distinct purposes. Never put real tokens, passwords or keys in examples, logs, screenshots or commits."
+          ]
+        },
+        {
+          "title": "Lifecycle and rotation",
+          "paragraphs": [
+            "Generate high-entropy keys, restrict access, record ownership, rotate according to policy and revoke compromised credentials. Separate development and production environments, keep access scoped, and plan secure rollover for signed tokens. In Casebook missing or short keys or identical Django/JWT keys prevent startup. Local regeneration invalidates corresponding credentials; a production multi-instance system needs coordinated rollout and recovery."
+          ]
+        },
+        {
+          "title": "Rate limiting protects fairness, not everything",
+          "paragraphs": [
+            "A quota defines a request budget over a time window. Casebook uses DRF UserRateThrottle (20 requests/minute per account) shared across the case API and token issuance. Accepted requests consume the account budget; a rejected quota request returns 429 and Retry-After. The in-process cache is useful for a single local demo but is not a distributed exact counter. Built-in throttle races may allow extra requests under concurrency."
+          ]
+        },
+        {
+          "title": "Login protection and service resilience",
+          "paragraphs": [
+            "Application throttling is not a complete anti-abuse, brute-force or DDoS defense. The fixture does not throttle the standard Django login form. Production must address login attempts at the identity provider/gateway, avoid unsafe account-lockout designs, configure trusted proxy handling, and use shared rate controls, capacity, timeout policies and operational monitoring. Clients should respect Retry-After, not repeatedly submit rejected requests."
+          ]
+        },
+        {
+          "title": "Audit safe metadata",
+          "paragraphs": [
+            "Security evidence should describe the event, timestamp and outcome without capturing secrets or unnecessary personal data. Casebook emits console metadata for API errors and mutations: route name, method, status and synthetic actor ID. It excludes raw tokens, passwords, body and query text; the log is not persistent or tamper-evident. Production needs protected log collection, retention policy, restricted access, incident alerting and review. Avoid logging sensitive path parameters or request bodies and define evidence that is safe to share."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Run quota and audit tests",
+        "description": "Use the Module 05 Casebook practice project and its setup README in an isolated localhost environment with synthetic records. Test commands exercise the disposable Django test database; code excerpts refer to the named files.",
+        "format": "Bash",
+        "code": "python manage.py test cases.tests.CasebookTests.test_account_rate_limit_and_retry_after\npython manage.py test cases.tests.CasebookTests.test_safe_audit_metadata_only",
+        "expected_output": "Requests 1–20 by one account: 200.\nRequest 21 during the local minute: 429 + Retry-After.\nA different account retains its budget.\nAudit event contains route, method, status and actor; no token, body or query text.",
+        "explanation": "The rate test is bounded, targets the disposable local API only, and proves sequential teaching behavior, not distributed production guarantees."
+      },
+      "visuals": [
+        {
+          "title": "Secret lifecycle",
+          "caption": "Control creation, storage, rotation and revocation.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Generate",
+              "detail": "Strong independent random key"
+            },
+            {
+              "label": "Inject",
+              "detail": "Environment or secret manager"
+            },
+            {
+              "label": "Use",
+              "detail": "Least permitted scope"
+            },
+            {
+              "label": "Rotate",
+              "detail": "Coordinate rollout"
+            },
+            {
+              "label": "Revoke / audit",
+              "detail": "Respond to incidents safely"
+            }
+          ]
+        },
+        {
+          "title": "Quota accounting",
+          "caption": "Sequential synthetic demo: 20 requests per minute.",
+          "kind": "table",
+          "headers": [
+            "Request",
+            "Budget remaining",
+            "Status"
+          ],
+          "rows": [
+            [
+              "1",
+              "19",
+              "200"
+            ],
+            [
+              "10",
+              "10",
+              "200"
+            ],
+            [
+              "20",
+              "0",
+              "200"
+            ],
+            [
+              "21",
+              "0",
+              "429; Retry-After"
+            ]
+          ]
+        },
+        {
+          "title": "Audit allowlist",
+          "caption": "Log what supports investigation, not secrets.",
+          "kind": "table",
+          "headers": [
+            "Include",
+            "Exclude"
+          ],
+          "rows": [
+            [
+              "Event timestamp (collector)",
+              "Password or stored verifier"
+            ],
+            [
+              "Route name and method",
+              "Authorization header or raw token"
+            ],
+            [
+              "Status and synthetic actor ID",
+              "Case body or URL query"
+            ],
+            [
+              "Retention/alerts in production",
+              "Unnecessary personal data"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the safe outcome and trace each control. These are deterministic illustrations; no real accounts, services or network requests.",
+        "scenarios": [
+          {
+            "label": "Service desk — burst traffic",
+            "outcome": "Fair account quotas reduce disproportionate resource use.",
+            "steps": [
+              {
+                "name": "Measure",
+                "detail": "Budget per account"
+              },
+              {
+                "name": "Limit",
+                "detail": "429 after local quota"
+              },
+              {
+                "name": "Recover",
+                "detail": "Client waits for Retry-After"
+              }
+            ]
+          },
+          {
+            "label": "Application delivery — secret rotation",
+            "outcome": "Keys must be managed independently of code.",
+            "steps": [
+              {
+                "name": "Inventory",
+                "detail": "Identify secret owner and dependencies"
+              },
+              {
+                "name": "Rotate",
+                "detail": "Approved coordinated replacement"
+              },
+              {
+                "name": "Verify",
+                "detail": "New credentials work; old access ends by policy"
+              }
+            ]
+          },
+          {
+            "label": "Operations dashboard — incident review",
+            "outcome": "Useful evidence does not require storing private request content.",
+            "steps": [
+              {
+                "name": "Collect",
+                "detail": "Route, method, status and actor"
+              },
+              {
+                "name": "Protect",
+                "detail": "Restrict access and define retention"
+              },
+              {
+                "name": "Respond",
+                "detail": "Investigate abnormal outcomes without leaking credentials"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Verify operational controls",
+        "steps": [
+          "Set independent random shell keys following the README.",
+          "Run the two rate and audit tests.",
+          "Inspect only allowlisted audit metadata, not credentials.",
+          "Document the local cache and login-limiting limitations."
+        ],
+        "expected": "Quota status sequence, safe event format and a production-hardening checklist.",
+        "challenge": "Design a production incident playbook for suspected signing-key compromise and distributed quota monitoring."
+      },
+      "questions": [
+        {
+          "prompt": "Where should production secrets live?",
+          "options": [
+            "Hard-coded in a repository",
+            "An approved secret manager/environment injection",
+            "Client-side public HTML"
+          ],
+          "answer": 1,
+          "explanation": "Keep secrets outside code and control access."
+        },
+        {
+          "prompt": "Which status communicates quota rejection?",
+          "options": [
+            "200",
+            "404",
+            "429"
+          ],
+          "answer": 2,
+          "explanation": "429 Too Many Requests."
+        },
+        {
+          "prompt": "Does the local DRF throttle guarantee exact global rate enforcement?",
+          "options": [
+            "No",
+            "Yes on all servers",
+            "Only for JWTs"
+          ],
+          "answer": 0,
+          "explanation": "It uses a local cache and is not a distributed security boundary."
+        },
+        {
+          "prompt": "Which audit field should be excluded?",
+          "options": [
+            "Status code",
+            "Route name",
+            "Raw bearer token"
+          ],
+          "answer": 2,
+          "explanation": "Never log raw credentials."
+        }
+      ],
+      "competency": [
+        "I can load and separate secrets safely.",
+        "I can interpret 429 and Retry-After.",
+        "I can design minimal audit metadata.",
+        "I can explain production limits and rotation needs."
+      ],
+      "references": [
+        {
+          "label": "Django deployment checklist",
+          "url": "https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/"
+        },
+        {
+          "label": "DRF throttling",
+          "url": "https://www.django-rest-framework.org/api-guide/throttling/"
+        },
+        {
+          "label": "OWASP secrets management",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+        },
+        {
+          "label": "OWASP logging",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+        }
+      ],
+      "visual_model": {
+        "title": "Rate and audit explorer",
+        "instruction": "Choose an illustration using one synthetic account's one-minute budget.",
+        "cases": [
+          {
+            "label": "First request",
+            "input": "Request 1, valid owner read",
+            "headers": [
+              "Metric",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Budget before",
+                "20"
+              ],
+              [
+                "Budget after",
+                "19"
+              ],
+              [
+                "Status",
+                "200"
+              ]
+            ],
+            "result": "Allowed"
+          },
+          {
+            "label": "Last allowed",
+            "input": "Request 20",
+            "headers": [
+              "Metric",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Budget before",
+                "1"
+              ],
+              [
+                "Budget after",
+                "0"
+              ],
+              [
+                "Status",
+                "200"
+              ]
+            ],
+            "result": "Allowed"
+          },
+          {
+            "label": "Limit reached",
+            "input": "Request 21 before window clears",
+            "headers": [
+              "Metric",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Budget",
+                "0"
+              ],
+              [
+                "Status",
+                "429"
+              ],
+              [
+                "Header",
+                "Retry-After"
+              ]
+            ],
+            "result": "Wait before next request"
+          },
+          {
+            "label": "Audit event",
+            "input": "A permitted create or rejected API call",
+            "headers": [
+              "Field",
+              "Recorded?"
+            ],
+            "rows": [
+              [
+                "Route, status, actor",
+                "Yes"
+              ],
+              [
+                "Token, body, query",
+                "No"
+              ]
+            ],
+            "result": "Useful evidence without credentials"
+          }
+        ]
+      }
+    }
+  ],
+  "project": {
+    "title": "Secure authentication and authorization system",
+    "description": "Build an independent fictional secure case or service-ticket backend using an isolated local system and authorized local database. Casebook is the runnable SQLite teaching fixture, not a production system or the independent submission. This readiness project is ungraded self-study.",
+    "deliverables": [
+      "Prepare a threat model, trust boundaries and a least-privilege role/action matrix for synthetic accounts and records.",
+      "Implement validated account provisioning using maintained password hashers and a CSRF-protected session login/logout flow.",
+      "Implement or integrate approved short-lived token verification with strict claim checks, active user resolution and a documented revocation/expiry policy.",
+      "Enforce queryset scope, object-level permissions, server-derived ownership and explicit writable-field validation.",
+      "Test allowed and denied session and bearer requests, cross-owner isolation, invalid inputs, missing CSRF and role/deactivation changes.",
+      "Implement bounded local quota behavior and safe audit metadata; keep keys out of source and document production deployment controls including HTTPS, login protection, secret rotation and distributed rate limits."
+    ],
+    "review": [
+      "Ensure no real credentials, user data, external targets or BIH production systems are used.",
+      "Check the permission matrix against automated positive and negative evidence and verify rejected actions do not mutate records.",
+      "Explain the distinction between authentication, authorization, CSRF, CORS, token expiry and actual token revocation.",
+      "Document practice limitations and identify controls requiring a separate production security review."
+    ]
+  }
+}
