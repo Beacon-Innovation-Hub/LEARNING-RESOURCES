@@ -1,0 +1,9 @@
+.env
+.env.*
+.venv/
+db.sqlite3
+backups/
+.git
+__pycache__/
+**/__pycache__/
+.ruff_cache/

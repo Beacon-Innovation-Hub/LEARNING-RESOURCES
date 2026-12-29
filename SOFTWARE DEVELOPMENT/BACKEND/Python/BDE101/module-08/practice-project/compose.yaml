@@ -1,0 +1,60 @@
+name: bde101-deploylab
+x-app-env: &app-env
+  DEPLOYLAB_SECRET_KEY: ${DEPLOYLAB_SECRET_KEY:?Run python scripts/init_env.py first}
+  DEPLOYLAB_DB_ENGINE: postgresql
+  DEPLOYLAB_DB_HOST: db
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: deploylab
+      POSTGRES_USER: deploylab_owner
+      POSTGRES_PASSWORD: ${DEPLOYLAB_OWNER_PASSWORD:?Run python scripts/init_env.py first}
+      DEPLOYLAB_READER_PASSWORD: ${DEPLOYLAB_READER_PASSWORD:?Run python scripts/init_env.py first}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./docker/01-reader.sh:/docker-entrypoint-initdb.d/01-reader.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U deploylab_owner -d deploylab"]
+      interval: 2s
+      timeout: 3s
+      retries: 45
+  migrate:
+    image: bde101-deploylab:local
+    pull_policy: never
+    environment:
+      <<: *app-env
+      DEPLOYLAB_DB_USER: deploylab_owner
+      DEPLOYLAB_DB_PASSWORD: ${DEPLOYLAB_OWNER_PASSWORD:?Run python scripts/init_env.py first}
+    command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py seed_demo"]
+    depends_on:
+      db:
+        condition: service_healthy
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+  web:
+    image: bde101-deploylab:local
+    build: .
+    pull_policy: never
+    environment:
+      <<: *app-env
+      DEPLOYLAB_DB_USER: deploylab_reader
+      DEPLOYLAB_DB_PASSWORD: ${DEPLOYLAB_READER_PASSWORD:?Run python scripts/init_env.py first}
+    ports:
+      - "127.0.0.1:${DEPLOYLAB_PORT:-18080}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/ready/', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+volumes:
+  db-data:

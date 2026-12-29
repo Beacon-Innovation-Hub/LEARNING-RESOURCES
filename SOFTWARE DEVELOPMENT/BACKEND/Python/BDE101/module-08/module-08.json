@@ -1,0 +1,2164 @@
+{
+  "course": "BDE101",
+  "release": "1.9",
+  "module": "08",
+  "title": "Backend Deployment and Operations",
+  "minutes": 1080,
+  "description": "Operate a production-like backend using six three-hour lessons and DeployLab, a local Django REST Framework/Gunicorn/PostgreSQL Compose project with secure configuration, CI, health checks, dependency recovery and verified logical database restore.",
+  "lessons": [
+    {
+      "id": "08.01",
+      "title": "Development, staging and production environments",
+      "slug": "deployment-environments",
+      "minutes": 180,
+      "objectives": [
+        "Distinguish development, staging and production environments.",
+        "Explain configuration, dataset and access isolation.",
+        "Plan artifact promotion and release gates.",
+        "Run DeployLab and identify gaps from real production readiness."
+      ],
+      "sections": [
+        {
+          "title": "Environment boundaries",
+          "paragraphs": [
+            "Development supports building and debugging with disposable data and fast feedback. Staging resembles production enough to rehearse integration, migration and releases without exposing real customers. Production serves actual users and requires stricter access, reliability, privacy, audit and change controls. A staging name alone does not guarantee parity."
+          ]
+        },
+        {
+          "title": "Same code, different configuration",
+          "paragraphs": [
+            "Promote the same reviewed artifact through environments while database endpoints, credentials, allowed hosts and role permissions differ. Rebuilding from a moving branch or maintaining different code can hide drift. Supply configuration at runtime; never copy production credentials into a learning environment. Use synthetic or properly authorized sanitized data."
+          ]
+        },
+        {
+          "title": "Controlled releases",
+          "paragraphs": [
+            "Identify the candidate revision/artifact, owner, schema migration, acceptance checks, monitoring and rollback criteria. Verify staging readiness, permissions and data recovery before approval. A failed gate blocks promotion. Rolling back the app may not reverse a database change; check compatibility and plan safe recovery."
+          ]
+        },
+        {
+          "title": "The DeployLab boundary",
+          "paragraphs": [
+            "The local Compose stack starts Gunicorn, Django REST Framework and PostgreSQL, with generated local secrets and a named volume. The development unit tests use SQLite. This production-like exercise uses loopback only; it has no public domain, real TLS termination, managed cloud database, high availability or complete production security review. Do not promote its credentials or data into production."
+          ]
+        },
+        {
+          "title": "Record evidence",
+          "paragraphs": [
+            "An environment register includes purpose, owner, artifact identity, configuration names (not secrets), database, access restrictions, health probes and gates. Identify differences that invalidate test assumptions. Keep actual command results, not just a screenshot showing a URL opened."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Start your local environment",
+        "description": "Follow the Module 08 DeployLab setup README in a dedicated local learning environment. Never run practice commands against actual customer, learner or production systems.",
+        "format": "Bash",
+        "code": "python scripts/init_env.py\ndocker compose config --quiet\ndocker compose build web\ndocker compose up -d --no-build\npython scripts/probe.py",
+        "expected_output": "Generated private .env (if missing), validated Compose, started services. DeployLab healthy HTTP contract verified.",
+        "explanation": "The app binds host loopback. The generator refuses to overwrite existing configuration."
+      },
+      "visuals": [
+        {
+          "title": "Environment promotion",
+          "caption": "Promote reviewed artifacts, not credentials.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Development",
+              "detail": "Local build and tests"
+            },
+            {
+              "label": "CI",
+              "detail": "Validate candidate"
+            },
+            {
+              "label": "Staging",
+              "detail": "Acceptance rehearsal"
+            },
+            {
+              "label": "Approval",
+              "detail": "Review risks"
+            },
+            {
+              "label": "Production",
+              "detail": "Controlled rollout and monitoring"
+            }
+          ]
+        },
+        {
+          "title": "Environment comparison",
+          "caption": "Isolation and purpose differ.",
+          "kind": "table",
+          "headers": [
+            "Environment",
+            "Data",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "Development",
+              "Synthetic",
+              "Fast iteration"
+            ],
+            [
+              "Staging",
+              "Authorized synthetic/sanitized",
+              "Release rehearsal"
+            ],
+            [
+              "Production",
+              "Real authorized workload",
+              "Serve users under controls"
+            ]
+          ]
+        },
+        {
+          "title": "Release gate",
+          "caption": "Stop if essential evidence is absent.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Candidate",
+              "detail": "Record revision and identity"
+            },
+            {
+              "label": "Check",
+              "detail": "Tests and migration"
+            },
+            {
+              "label": "Rehearse",
+              "detail": "Staging and restore"
+            },
+            {
+              "label": "Decide",
+              "detail": "Approve or block"
+            },
+            {
+              "label": "Observe",
+              "detail": "Verify post-release"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the operational decision and trace the steps. These are deterministic illustrations, not live infrastructure.",
+        "scenarios": [
+          {
+            "label": "Education — course registration",
+            "outcome": "Validate enrolment without real learner records.",
+            "steps": [
+              {
+                "name": "Prepare",
+                "detail": "Synthetic learners"
+              },
+              {
+                "name": "Rehearse",
+                "detail": "Migration and permitted flows"
+              },
+              {
+                "name": "Gate",
+                "detail": "Approve only on readiness and correctness"
+              }
+            ]
+          },
+          {
+            "label": "Retail — catalogue update",
+            "outcome": "Promote the tested artifact, not credentials.",
+            "steps": [
+              {
+                "name": "Build",
+                "detail": "Record artifact identity"
+              },
+              {
+                "name": "Stage",
+                "detail": "Separate configuration"
+              },
+              {
+                "name": "Promote",
+                "detail": "Approved artifact and live configuration"
+              }
+            ]
+          },
+          {
+            "label": "Logistics — schema change",
+            "outcome": "A code rollback does not automatically roll back DB data.",
+            "steps": [
+              {
+                "name": "Review",
+                "detail": "Compatibility"
+              },
+              {
+                "name": "Rehearse",
+                "detail": "Old and new versions"
+              },
+              {
+                "name": "Decide",
+                "detail": "Block if recovery unclear"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Create an environment register",
+        "steps": [
+          "Initialize .env once, validate Compose and start the stack.",
+          "Run the probe and docker compose ps -a.",
+          "Create a development/staging/production matrix without secrets.",
+          "Write a release gate and rollback decision for a fictional schema change."
+        ],
+        "expected": "Working local read-only API, environment matrix and clear production gaps.",
+        "challenge": "Plan approved promotion of one immutable image to a separate staging environment."
+      },
+      "questions": [
+        {
+          "prompt": "Which environment contains real users?",
+          "options": [
+            "Development",
+            "Production under controls",
+            "Every staging system"
+          ],
+          "answer": 1,
+          "explanation": "Production serves the real workload."
+        },
+        {
+          "prompt": "What moves through environments?",
+          "options": [
+            "Passwords",
+            "Unreviewed builds",
+            "Reviewed artifact with separate configuration"
+          ],
+          "answer": 2,
+          "explanation": "Promote tested artifacts, not credentials."
+        },
+        {
+          "prompt": "Does staging prove all production reliability?",
+          "options": [
+            "No, scope and workload differ",
+            "Yes",
+            "Only with real passwords"
+          ],
+          "answer": 0,
+          "explanation": "Evidence is limited to exercised conditions."
+        },
+        {
+          "prompt": "Why inspect migration compatibility?",
+          "options": [
+            "Containers undo schema changes",
+            "Prior app may not work with changed schema",
+            "Migrations never change data"
+          ],
+          "answer": 1,
+          "explanation": "Code and schema must be compatible."
+        }
+      ],
+      "competency": [
+        "I can distinguish environments.",
+        "I can document data and configuration boundaries.",
+        "I can specify release gates.",
+        "I can distinguish the lab from production."
+      ],
+      "references": [
+        {
+          "label": "Django deployment overview",
+          "url": "https://docs.djangoproject.com/en/6.0/howto/deployment/"
+        },
+        {
+          "label": "Django deployment checklist",
+          "url": "https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/"
+        },
+        {
+          "label": "GitHub environments",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+        }
+      ],
+      "visual_model": {
+        "title": "Environment gate explorer",
+        "instruction": "Select a fictional candidate and decide promotion.",
+        "cases": [
+          {
+            "label": "Local only",
+            "input": "Local tests pass",
+            "headers": [
+              "Evidence",
+              "Status"
+            ],
+            "rows": [
+              [
+                "CI",
+                "Passed"
+              ],
+              [
+                "Staging",
+                "Missing"
+              ]
+            ],
+            "result": "Do not promote to production."
+          },
+          {
+            "label": "Staging ready",
+            "input": "Same tested artifact",
+            "headers": [
+              "Evidence",
+              "Status"
+            ],
+            "rows": [
+              [
+                "Health",
+                "Pass"
+              ],
+              [
+                "Migration",
+                "Rehearsed"
+              ]
+            ],
+            "result": "Proceed to formal approval if other gates pass."
+          },
+          {
+            "label": "Wrong credentials",
+            "input": "Production DB URL in staging",
+            "headers": [
+              "Evidence",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "Isolation",
+                "Failed"
+              ],
+              [
+                "Action",
+                "Block"
+              ]
+            ],
+            "result": "Restore isolation and rotate if exposed."
+          },
+          {
+            "label": "Incompatible schema",
+            "input": "Old app cannot use schema",
+            "headers": [
+              "Evidence",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "Rollback",
+                "Unsafe"
+              ],
+              [
+                "Action",
+                "Replan"
+              ]
+            ],
+            "result": "Block until a safe recovery path exists."
+          }
+        ]
+      }
+    },
+    {
+      "id": "08.02",
+      "title": "Linux servers and production application servers",
+      "slug": "linux-production-servers",
+      "minutes": 180,
+      "objectives": [
+        "Describe Linux processes, users, ports and permissions.",
+        "Distinguish reverse proxy, WSGI/ASGI server and application.",
+        "Explain workers, supervision, liveness and readiness.",
+        "Inspect the non-root Gunicorn runtime and health routes."
+      ],
+      "sections": [
+        {
+          "title": "Linux backend hosts",
+          "paragraphs": [
+            "Processes have user/group identities, consume CPU and memory and open sockets on ports. File ownership and permissions define access; network binding and firewall policy determine reachable interfaces. A service manager such as systemd on a Linux VM, or a container supervisor, controls startup, status and termination. Run app code using the least permissions it needs, not casually as root."
+          ]
+        },
+        {
+          "title": "Web proxy and application server",
+          "paragraphs": [
+            "A production reverse proxy or managed gateway terminates TLS, routes requests and may serve static assets. Gunicorn is a WSGI application server that invokes the synchronous Python application. ASGI supports async-friendly protocols when both server and app are configured appropriately. Django runserver is not a production server. The lab has local plain HTTP only, with no external proxy."
+          ]
+        },
+        {
+          "title": "Workers and lifecycle",
+          "paragraphs": [
+            "Gunicorn has a master and worker processes. More workers can increase concurrency but consume memory and database connections; measure rather than apply a universal worker count. A timeout limits some stalled worker behavior, not all request failures. Graceful shutdown attempts to finish in-flight work within a time budget; supervisors handle exit while readiness controls routing."
+          ]
+        },
+        {
+          "title": "Liveness versus readiness",
+          "paragraphs": [
+            "A running process is not necessarily ready. The lab liveness endpoint does not query the DB; readiness attempts a bounded table read and returns generic 503 on DB error. Inventory also returns generic 503 when dependency is unavailable. Host loopback port 18080 maps to container 8000; db is reached via the internal network and not published externally."
+          ]
+        },
+        {
+          "title": "Logs and privileges",
+          "paragraphs": [
+            "Inspect status, logs and process identity. The web app runs as UID/GID 10001 with read-only root and temporary /tmp. Gunicorn logs method, path, status and duration without the query string; paths can contain sensitive identifiers in real services. Real public deployment needs trusted TLS gateway and forwarded-header policy, host validation, access controls, monitoring and approved redaction/retention."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Inspect Gunicorn and HTTP health",
+        "description": "Follow the Module 08 DeployLab setup README in a dedicated local learning environment. Never run practice commands against actual customer, learner or production systems.",
+        "format": "Bash",
+        "code": "docker compose ps -a\ndocker compose exec -T web id\ndocker compose logs --tail 30 web\npython scripts/probe.py",
+        "expected_output": "UID/GID 10001; healthy probes return 200 and the three-item API contract.",
+        "explanation": "Use only the lab logs, and do not print raw settings, environment variables or credentials."
+      },
+      "visuals": [
+        {
+          "title": "Request path",
+          "caption": "Production-like flow; the lab lacks a public TLS gateway.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Client",
+              "detail": "HTTPS in production"
+            },
+            {
+              "label": "Proxy/gateway",
+              "detail": "TLS and routing"
+            },
+            {
+              "label": "Gunicorn",
+              "detail": "WSGI worker"
+            },
+            {
+              "label": "Django",
+              "detail": "Request logic"
+            },
+            {
+              "label": "PostgreSQL",
+              "detail": "Persistence"
+            }
+          ]
+        },
+        {
+          "title": "Process roles",
+          "caption": "Different components perform different work.",
+          "kind": "table",
+          "headers": [
+            "Component",
+            "Role"
+          ],
+          "rows": [
+            [
+              "Linux",
+              "Host processes and resources"
+            ],
+            [
+              "Gunicorn",
+              "WSGI app workers"
+            ],
+            [
+              "PostgreSQL",
+              "Database server"
+            ],
+            [
+              "Supervisor",
+              "Lifecycle"
+            ]
+          ]
+        },
+        {
+          "title": "Health states",
+          "caption": "Live and ready are not identical.",
+          "kind": "table",
+          "headers": [
+            "Condition",
+            "Liveness",
+            "Readiness"
+          ],
+          "rows": [
+            [
+              "App and DB healthy",
+              "200",
+              "200"
+            ],
+            [
+              "App live, DB stopped",
+              "200",
+              "503"
+            ],
+            [
+              "App stopped",
+              "No response",
+              "No response"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the operational decision and trace the steps. These are deterministic illustrations, not live infrastructure.",
+        "scenarios": [
+          {
+            "label": "Retail — slow checkout",
+            "outcome": "Adding workers can worsen a saturated DB.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "Connection waits"
+              },
+              {
+                "name": "Diagnose",
+                "detail": "DB bottleneck"
+              },
+              {
+                "name": "Act",
+                "detail": "Tune and measure"
+              }
+            ]
+          },
+          {
+            "label": "Education — release startup",
+            "outcome": "Wait for migrations and readiness before traffic.",
+            "steps": [
+              {
+                "name": "Start",
+                "detail": "Apply migrations"
+              },
+              {
+                "name": "Probe",
+                "detail": "Readiness"
+              },
+              {
+                "name": "Route",
+                "detail": "Only when ready"
+              }
+            ]
+          },
+          {
+            "label": "Logistics — DB outage",
+            "outcome": "Do not repeatedly restart a healthy app because its dependency is down.",
+            "steps": [
+              {
+                "name": "Detect",
+                "detail": "Live 200 / ready 503"
+              },
+              {
+                "name": "Isolate",
+                "detail": "Pause affected traffic"
+              },
+              {
+                "name": "Recover",
+                "detail": "Restore dependency and probe"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Inspect process and service boundaries",
+        "steps": [
+          "Inspect Compose status and web user.",
+          "Explain host and container ports plus DB service address.",
+          "Compare liveness and readiness when healthy.",
+          "Review logs and describe safe diagnostic fields."
+        ],
+        "expected": "A request path diagram, actual non-root identity and health evidence.",
+        "challenge": "Design a VM deployment with systemd and a trusted TLS reverse proxy without changing a real server."
+      },
+      "questions": [
+        {
+          "prompt": "Which is a production WSGI server?",
+          "options": [
+            "runserver",
+            "Gunicorn",
+            "PostgreSQL"
+          ],
+          "answer": 1,
+          "explanation": "Gunicorn serves WSGI applications."
+        },
+        {
+          "prompt": "Live 200, ready 503 means?",
+          "options": [
+            "App responds but dependency-backed work is unavailable",
+            "All systems healthy",
+            "Database necessarily corrupt"
+          ],
+          "answer": 0,
+          "explanation": "Health probes distinguish processes from readiness."
+        },
+        {
+          "prompt": "Why run non-root?",
+          "options": [
+            "Guaranteed speed",
+            "Avoid all failures",
+            "Limit unnecessary OS privileges"
+          ],
+          "answer": 2,
+          "explanation": "Least privilege limits risk."
+        },
+        {
+          "prompt": "Does 0.0.0.0 inside a container publish host ports?",
+          "options": [
+            "Always",
+            "No, publishing is separate",
+            "It listens on no interfaces"
+          ],
+          "answer": 1,
+          "explanation": "Host mapping is explicit."
+        }
+      ],
+      "competency": [
+        "I can explain Linux process identity.",
+        "I can trace the deployment request path.",
+        "I can distinguish liveness and readiness.",
+        "I can inspect runtime logs safely."
+      ],
+      "references": [
+        {
+          "label": "Django WSGI deployment",
+          "url": "https://docs.djangoproject.com/en/6.0/howto/deployment/wsgi/"
+        },
+        {
+          "label": "Gunicorn settings",
+          "url": "https://docs.gunicorn.org/en/stable/settings.html"
+        },
+        {
+          "label": "Docker port publishing",
+          "url": "https://docs.docker.com/engine/network/port-publishing/"
+        }
+      ],
+      "visual_model": {
+        "title": "Server health explorer",
+        "instruction": "Select a server state.",
+        "cases": [
+          {
+            "label": "Healthy",
+            "input": "Gunicorn active; DB readable",
+            "headers": [
+              "Probe",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Live",
+                "200"
+              ],
+              [
+                "Ready",
+                "200"
+              ]
+            ],
+            "result": "Ready for local traffic."
+          },
+          {
+            "label": "Dependency failure",
+            "input": "DB stopped",
+            "headers": [
+              "Probe",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Live",
+                "200"
+              ],
+              [
+                "Ready",
+                "503"
+              ]
+            ],
+            "result": "Recover dependency, not random restarts."
+          },
+          {
+            "label": "Stopped app",
+            "input": "No listener",
+            "headers": [
+              "Probe",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Live",
+                "Connection failure"
+              ],
+              [
+                "Ready",
+                "Connection failure"
+              ]
+            ],
+            "result": "Investigate service process."
+          },
+          {
+            "label": "Saturation",
+            "input": "Workers queue; DB busy",
+            "headers": [
+              "Signal",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "Latency",
+                "Rising"
+              ],
+              [
+                "More workers",
+                "May add DB pressure"
+              ]
+            ],
+            "result": "Measure before increasing concurrency."
+          }
+        ]
+      }
+    },
+    {
+      "id": "08.03",
+      "title": "Environment configuration and database management",
+      "slug": "environment-config-database-management",
+      "minutes": 180,
+      "objectives": [
+        "Separate configuration and secrets.",
+        "Distinguish migration credentials from runtime database credentials.",
+        "Explain schema migration and connection settings.",
+        "Exercise least-privilege runtime role verification."
+      ],
+      "sections": [
+        {
+          "title": "Settings and secrets",
+          "paragraphs": [
+            "Configuration includes environment name, host, database address, port and logging policy. Secrets include signing keys and database passwords. Supply secrets securely at runtime; never commit or package them in an image, or print them in logs. A local private .env is an exercise convenience, not a production secret manager. DeployLab generates a random key and passwords without printing values, and refuses missing/short signing keys."
+          ]
+        },
+        {
+          "title": "Database roles",
+          "paragraphs": [
+            "The disposable PostgreSQL owner initializes the database and migrates; it is privileged and must not be used by web. A separate login deploylab_reader can connect and read owner-created tables but cannot write inventory, create schema objects or create databases/roles. Default privileges apply to future tables created by the grant-setting owner. A production migration identity should be narrowly reviewed; a write API needs only the specific necessary write permissions."
+          ]
+        },
+        {
+          "title": "Schema migration",
+          "paragraphs": [
+            "Django makemigrations creates versioned migration files; migrate applies them to the chosen database. makemigrations --check --dry-run detects unrepresented model changes. Inspect database identity, history, permissions and a tested backup before migration. Use compatible transitions: add compatible schema, deploy supporting code, backfill under a plan and remove obsolete fields only after verifying no active dependency."
+          ]
+        },
+        {
+          "title": "Startup and persistent data",
+          "paragraphs": [
+            "The DB volume runs initialization scripts only when empty; changing .env does not rotate an existing DB role password. The migration container waits for database TCP readiness, migrates and creates missing fictional seed rows without overwriting existing stock. Web starts only after migration success using its separate reader login. A bounded connection timeout and a read probe support diagnosis."
+          ]
+        },
+        {
+          "title": "Verify access and change controls",
+          "paragraphs": [
+            "Run check_runtime_role inside the web container. It checks current role, read access, lack of writes, schema create and administrative rights using PostgreSQL privilege functions. Verify actual response data as a separate check. Record roles, names and results without secret values. If a secret is exposed, follow authorized rotation and revocation procedures; merely editing .env is not revocation."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Check the runtime role",
+        "description": "Follow the Module 08 DeployLab setup README in a dedicated local learning environment. Never run practice commands against actual customer, learner or production systems.",
+        "format": "Bash",
+        "code": "docker compose ps -a\ndocker compose exec -T web python manage.py check_runtime_role\npython scripts/probe.py",
+        "expected_output": "Migration service exits successfully; Runtime role verified: read-only inventory and no schema-create/admin privileges. API probe passes.",
+        "explanation": "The runtime and privileged disposable migration credentials are separate."
+      },
+      "visuals": [
+        {
+          "title": "Secret boundary",
+          "caption": "Names are documented; values stay private.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Source",
+              "detail": "Code and variable names"
+            },
+            {
+              "label": "Runtime secrets",
+              "detail": "Environment values"
+            },
+            {
+              "label": "App",
+              "detail": "Validate and connect"
+            },
+            {
+              "label": "Diagnostics",
+              "detail": "Status, not values"
+            }
+          ]
+        },
+        {
+          "title": "Role matrix",
+          "caption": "Keep web privileges limited.",
+          "kind": "table",
+          "headers": [
+            "Role",
+            "Allowed",
+            "Restriction"
+          ],
+          "rows": [
+            [
+              "Fixture owner",
+              "Migrate and seed",
+              "Never used by web"
+            ],
+            [
+              "Reader",
+              "Connect/read",
+              "No writes/schema/admin"
+            ],
+            [
+              "Production migration",
+              "Reviewed required grants",
+              "Do not copy fixture owner"
+            ]
+          ]
+        },
+        {
+          "title": "Migration gate",
+          "caption": "Review and preserve compatibility.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Review",
+              "detail": "Migration diff"
+            },
+            {
+              "label": "Backup",
+              "detail": "Rehearse restore"
+            },
+            {
+              "label": "Apply",
+              "detail": "Controlled migration"
+            },
+            {
+              "label": "Verify",
+              "detail": "Schema and API"
+            },
+            {
+              "label": "Release",
+              "detail": "Monitor compatibility"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the operational decision and trace the steps. These are deterministic illustrations, not live infrastructure.",
+        "scenarios": [
+          {
+            "label": "Education — learner data",
+            "outcome": "Training must not connect to production learner records.",
+            "steps": [
+              {
+                "name": "Review",
+                "detail": "Isolation"
+              },
+              {
+                "name": "Replace",
+                "detail": "Generated local credentials"
+              },
+              {
+                "name": "Verify",
+                "detail": "Synthetic database"
+              }
+            ]
+          },
+          {
+            "label": "Retail — public catalogue",
+            "outcome": "A read-only endpoint should not use a DB superuser.",
+            "steps": [
+              {
+                "name": "Identify",
+                "detail": "SELECT only"
+              },
+              {
+                "name": "Grant",
+                "detail": "Separate role"
+              },
+              {
+                "name": "Test",
+                "detail": "Read only"
+              }
+            ]
+          },
+          {
+            "label": "Logistics — new track field",
+            "outcome": "Compatible staging protects older app instances.",
+            "steps": [
+              {
+                "name": "Add",
+                "detail": "Compatible field"
+              },
+              {
+                "name": "Deploy",
+                "detail": "Supporting code"
+              },
+              {
+                "name": "Retire",
+                "detail": "Remove obsolete fields after validation"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Audit deployment configuration",
+        "steps": [
+          "Inspect settings and Compose variable names without displaying values.",
+          "Map runtime and migration roles.",
+          "Run check_runtime_role and the HTTP probe.",
+          "Explain why .env edits are not database rotation and why rollback needs a migration plan."
+        ],
+        "expected": "Configuration map, privilege evidence and compatibility plan.",
+        "challenge": "Design least-privilege grants for a fictional authorized order-write API."
+      },
+      "questions": [
+        {
+          "prompt": "Where should secret values reside?",
+          "options": [
+            "Committed settings",
+            "Authorized runtime secret mechanism",
+            "Dockerfile"
+          ],
+          "answer": 1,
+          "explanation": "Do not embed secret values in source or images."
+        },
+        {
+          "prompt": "What role for a read-only API?",
+          "options": [
+            "Separate limited reader",
+            "Superuser",
+            "Unrestricted public"
+          ],
+          "answer": 0,
+          "explanation": "Use least privilege."
+        },
+        {
+          "prompt": "What does makemigrations --check --dry-run detect?",
+          "options": [
+            "All outages",
+            "All vulnerabilities",
+            "Unrepresented model changes"
+          ],
+          "answer": 2,
+          "explanation": "It detects migration drift without applying changes."
+        },
+        {
+          "prompt": "Does editing .env rotate an existing role password?",
+          "options": [
+            "Yes",
+            "No",
+            "Only after web restart"
+          ],
+          "answer": 1,
+          "explanation": "Actual database credential rotation is separate."
+        }
+      ],
+      "competency": [
+        "I can distinguish settings and secrets.",
+        "I can explain migration and runtime identities.",
+        "I can verify database privileges.",
+        "I can explain migration compatibility."
+      ],
+      "references": [
+        {
+          "label": "Django deployment checklist",
+          "url": "https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/"
+        },
+        {
+          "label": "Django migrations",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/migrations/"
+        },
+        {
+          "label": "PostgreSQL privileges",
+          "url": "https://www.postgresql.org/docs/17/ddl-priv.html"
+        },
+        {
+          "label": "PostgreSQL default privileges",
+          "url": "https://www.postgresql.org/docs/17/sql-alterdefaultprivileges.html"
+        }
+      ],
+      "visual_model": {
+        "title": "Role and configuration explorer",
+        "instruction": "Choose a configuration event.",
+        "cases": [
+          {
+            "label": "Missing key",
+            "input": "Signing key absent",
+            "headers": [
+              "Check",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Settings",
+                "Fail closed"
+              ],
+              [
+                "Action",
+                "Generate private key"
+              ]
+            ],
+            "result": "Do not start with weak fallback."
+          },
+          {
+            "label": "Reader query",
+            "input": "SELECT inventory",
+            "headers": [
+              "Permission",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "SELECT",
+                "Allowed"
+              ],
+              [
+                "Write",
+                "Denied"
+              ]
+            ],
+            "result": "Read-only API works."
+          },
+          {
+            "label": "Write privilege check",
+            "input": "Reader INSERT",
+            "headers": [
+              "Permission",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "INSERT",
+                "False"
+              ],
+              [
+                "Admin",
+                "False"
+              ]
+            ],
+            "result": "Reader is restricted."
+          },
+          {
+            "label": "Existing volume",
+            "input": "New password in .env only",
+            "headers": [
+              "Check",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "DB password",
+                "Unchanged"
+              ],
+              [
+                "Connection",
+                "May fail"
+              ]
+            ],
+            "result": "Use approved rotation; never delete data to reset credentials."
+          }
+        ]
+      }
+    },
+    {
+      "id": "08.04",
+      "title": "Containerization with Docker",
+      "slug": "docker-containerization",
+      "minutes": 180,
+      "objectives": [
+        "Distinguish images, containers, registries, networks and volumes.",
+        "Read a Dockerfile and explain its layers and runtime identity.",
+        "Use Compose readiness and successful migration conditions.",
+        "Build, restart and inspect a containerized API."
+      ],
+      "sections": [
+        {
+          "title": "Containers versus virtual machines",
+          "paragraphs": [
+            "An image packages files and execution metadata; a container is an instance of an image. Containers share the host kernel while isolating processes, network and filesystem views. A virtual machine has its own guest operating system/kernel. Containers do not replace host security. A registry stores images; tags can move, whereas a digest identifies content."
+          ]
+        },
+        {
+          "title": "Dockerfile and build context",
+          "paragraphs": [
+            "DeployLab starts from Python 3.13 slim, installs dependencies, copies required source and runs as non-root UID/GID 10001. The command starts Gunicorn with two workers. Existing build layers can be reused when unchanged; copying requirements before source can avoid repeated dependency installation. .dockerignore and explicit copies help exclude .env and local backups. This exercise uses maintained version ranges and tagged base images; actual releases need reviewed locked dependencies and verified digests."
+          ]
+        },
+        {
+          "title": "Compose topology",
+          "paragraphs": [
+            "Three services cooperate: db, migrate and web. PostgreSQL uses an internal network and named data volume. The migration container waits for DB TCP health, applies migrations and seeds missing rows. Web starts only after migration success and maps local host port 18080 to container port 8000. Startup dependency conditions are not a guarantee of continued availability; readiness checks must report later failures."
+          ]
+        },
+        {
+          "title": "Replaceable containers, durable data",
+          "paragraphs": [
+            "A container writable layer is not an appropriate durable database store. The named database volume persists across an ordinary web restart and docker compose down. Removing the volume destroys lab data including restore copies; a volume is not itself a backup. Understand stop, restart and remove commands; never remove actual system volumes as an exercise."
+          ]
+        },
+        {
+          "title": "Operational boundaries",
+          "paragraphs": [
+            "Use a trusted local Docker host, loopback publishing, a non-root app, read-only web root, no Docker socket mount, dropped capabilities, and restricted database networking. PostgreSQL requires its writable data volume. config --quiet validates without printing interpolated secrets. Production requires resource limits, reviewed images, dependency scanning, patching, TLS, and appropriate operational approval."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Build and restart web safely",
+        "description": "Follow the Module 08 DeployLab setup README in a dedicated local learning environment. Never run practice commands against actual customer, learner or production systems.",
+        "format": "Bash",
+        "code": "docker compose config --quiet\ndocker compose build web\ndocker compose up -d --no-build\npython scripts/probe.py\ndocker compose restart web\npython scripts/probe.py",
+        "expected_output": "Two healthy probes confirm identical three-item inventory; the named database volume persists.",
+        "explanation": "This tests app restart and durable data, not high availability or independent backups."
+      },
+      "visuals": [
+        {
+          "title": "Build-to-runtime path",
+          "caption": "Build creates an image, deployment starts it.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Dockerfile",
+              "detail": "Base, dependency, code"
+            },
+            {
+              "label": "Build",
+              "detail": "Local image"
+            },
+            {
+              "label": "db + migrate",
+              "detail": "Database and schema"
+            },
+            {
+              "label": "web",
+              "detail": "Gunicorn runtime"
+            },
+            {
+              "label": "Probe",
+              "detail": "Readiness and API"
+            }
+          ]
+        },
+        {
+          "title": "Resource lifecycle",
+          "caption": "The durable store is separate from runtime.",
+          "kind": "table",
+          "headers": [
+            "Object",
+            "Meaning",
+            "Lifecycle"
+          ],
+          "rows": [
+            [
+              "Image",
+              "App package",
+              "Build/promote"
+            ],
+            [
+              "Container",
+              "Runtime instance",
+              "Replaceable"
+            ],
+            [
+              "Volume",
+              "Database storage",
+              "Retained unless removed"
+            ],
+            [
+              "Backup",
+              "Data copy",
+              "Retain and verify"
+            ]
+          ]
+        },
+        {
+          "title": "Startup dependency",
+          "caption": "Gate app startup on real database and migration checks.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "db",
+              "detail": "TCP health"
+            },
+            {
+              "label": "migrate",
+              "detail": "Successful schema and seed"
+            },
+            {
+              "label": "web",
+              "detail": "Non-root server"
+            },
+            {
+              "label": "Probe",
+              "detail": "Read table"
+            },
+            {
+              "label": "Serve",
+              "detail": "Local traffic"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the operational decision and trace the steps. These are deterministic illustrations, not live infrastructure.",
+        "scenarios": [
+          {
+            "label": "Education — reproducible lab",
+            "outcome": "Share the same tested image, not passwords.",
+            "steps": [
+              {
+                "name": "Build",
+                "detail": "Same artifact"
+              },
+              {
+                "name": "Configure",
+                "detail": "Separate local values"
+              },
+              {
+                "name": "Verify",
+                "detail": "Contract"
+              }
+            ]
+          },
+          {
+            "label": "Retail — app restart",
+            "outcome": "Persist inventory outside web runtime.",
+            "steps": [
+              {
+                "name": "Store",
+                "detail": "DB volume"
+              },
+              {
+                "name": "Restart",
+                "detail": "Replace app container"
+              },
+              {
+                "name": "Verify",
+                "detail": "Same records"
+              }
+            ]
+          },
+          {
+            "label": "Logistics — startup race",
+            "outcome": "Readiness and migration success prevent premature traffic.",
+            "steps": [
+              {
+                "name": "Wait",
+                "detail": "DB healthy"
+              },
+              {
+                "name": "Migrate",
+                "detail": "Complete"
+              },
+              {
+                "name": "Start",
+                "detail": "Web only after success"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Complete container lifecycle exercise",
+        "steps": [
+          "Read Dockerfile, compose.yaml and .dockerignore.",
+          "Build and start services.",
+          "Restart web only and verify identical response.",
+          "Explain ports, volumes, startup dependency and stop semantics."
+        ],
+        "expected": "A working containerized API, duplicate successful probes and resource diagram.",
+        "challenge": "Design a staging topology using trusted immutable images, managed database and TLS gateway."
+      },
+      "questions": [
+        {
+          "prompt": "What is an image?",
+          "options": [
+            "A running process only",
+            "Packaged app runtime and metadata",
+            "Database backup"
+          ],
+          "answer": 1,
+          "explanation": "A container is an instance of an image."
+        },
+        {
+          "prompt": "What survives ordinary web restart?",
+          "options": [
+            "Named database volume",
+            "All ephemeral web files by guarantee",
+            "No data"
+          ],
+          "answer": 0,
+          "explanation": "Storage is distinct from app runtime."
+        },
+        {
+          "prompt": "What does service_completed_successfully do?",
+          "options": [
+            "Guarantees ongoing failover",
+            "Makes DB immortal",
+            "Waits for successful dependency completion before startup"
+          ],
+          "answer": 2,
+          "explanation": "A startup gate does not ensure future health."
+        },
+        {
+          "prompt": "Why bind the host port to loopback?",
+          "options": [
+            "To make public production TLS unnecessary",
+            "To restrict practice to local access",
+            "To make DB write-only"
+          ],
+          "answer": 1,
+          "explanation": "The lab is local-only."
+        }
+      ],
+      "competency": [
+        "I can distinguish images and containers.",
+        "I can explain a Dockerfile.",
+        "I can trace Compose startup.",
+        "I can verify persistence after app restart."
+      ],
+      "references": [
+        {
+          "label": "Docker build best practices",
+          "url": "https://docs.docker.com/build/building/best-practices/"
+        },
+        {
+          "label": "Compose startup order",
+          "url": "https://docs.docker.com/compose/how-tos/startup-order/"
+        },
+        {
+          "label": "Docker volumes",
+          "url": "https://docs.docker.com/engine/storage/volumes/"
+        }
+      ],
+      "visual_model": {
+        "title": "Container lifecycle explorer",
+        "instruction": "Choose a safe lab action.",
+        "cases": [
+          {
+            "label": "Build",
+            "input": "docker compose build web",
+            "headers": [
+              "Resource",
+              "State"
+            ],
+            "rows": [
+              [
+                "Image",
+                "Built"
+              ],
+              [
+                "Container",
+                "Not started by build"
+              ]
+            ],
+            "result": "Build is not deployment."
+          },
+          {
+            "label": "Start",
+            "input": "docker compose up -d --no-build",
+            "headers": [
+              "Resource",
+              "State"
+            ],
+            "rows": [
+              [
+                "Migration",
+                "Must finish"
+              ],
+              [
+                "Web",
+                "Starts after gates"
+              ]
+            ],
+            "result": "Verify readiness."
+          },
+          {
+            "label": "Restart app",
+            "input": "docker compose restart web",
+            "headers": [
+              "Resource",
+              "State"
+            ],
+            "rows": [
+              [
+                "DB volume",
+                "Retained"
+              ],
+              [
+                "Web",
+                "Restarted"
+              ]
+            ],
+            "result": "Check identical records."
+          },
+          {
+            "label": "Stop stack",
+            "input": "docker compose down without -v",
+            "headers": [
+              "Resource",
+              "State"
+            ],
+            "rows": [
+              [
+                "Containers",
+                "Removed"
+              ],
+              [
+                "Volume",
+                "Retained"
+              ]
+            ],
+            "result": "Separate backup still required."
+          }
+        ]
+      }
+    },
+    {
+      "id": "08.05",
+      "title": "CI/CD pipelines and cloud deployment",
+      "slug": "cicd-cloud-deployment",
+      "minutes": 180,
+      "objectives": [
+        "Distinguish CI, continuous delivery and continuous deployment.",
+        "Read a least-privilege release workflow.",
+        "Design staging promotion and a cloud topology.",
+        "Specify release gates and rollback evidence without provisioning cloud resources."
+      ],
+      "sections": [
+        {
+          "title": "Continuous integration and delivery",
+          "paragraphs": [
+            "Continuous integration combines small changes frequently and runs repeatable automated checks: lint, dependencies, migrations and tests. Continuous delivery prepares a deployable candidate with release gates, often manual approval; continuous deployment automatically promotes eligible changes if all configured protections permit it. A commit, passing CI, artifact and healthy deployment are distinct milestones."
+          ]
+        },
+        {
+          "title": "Pipeline evidence",
+          "paragraphs": [
+            "DeployLab's workflow generates disposable local credentials, checks dependency health, runs lint, Django checks and migration drift checks, builds an image and starts Compose. It executes HTTP probes, PostgreSQL role verification, a real DB stop/restart exercise, web restart and restore drill. The workflow takes place on disposable runners, not actual cloud production. Required steps must fail the job on errors."
+          ]
+        },
+        {
+          "title": "Least privilege and supply chain",
+          "paragraphs": [
+            "Use reviewable pull_request workflows, contents: read when sufficient, pinned reviewed third-party action SHAs, and no production secrets in untrusted PR jobs. Secure real cloud deployments with scoped short-lived credentials and protected release environments. Build once, record and promote the verified artifact identity; mutable tags or unreviewed rebuilds introduce drift. Logs and artifacts also need access and retention controls."
+          ]
+        },
+        {
+          "title": "Cloud deployment plan",
+          "paragraphs": [
+            "A managed container service or VM runs the application behind an HTTPS gateway, with approved PostgreSQL reachable over restricted networking. An image registry holds an approved release, runtime secret management injects credentials and a separate migration job applies a reviewed schema plan. Configure readiness, logging, monitoring and backup policy. Obtain approval for target project, region, cost, identity, networking and data before provisioning; do not copy the lab database or credentials to cloud."
+          ]
+        },
+        {
+          "title": "Release and rollback",
+          "paragraphs": [
+            "Use staged promotion, smoke checks, approved availability/latency/error targets and monitoring. If health regresses, pause rollout and select a compatible approved image rollback or forward fix. A schema change may prevent image rollback; restoring data can lose later writes, so use an authorized recovery and reconciliation plan. Record actual revision, artifact identity, approval, checks, health and remaining risks; a workflow exit code alone cannot establish production reliability."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Rehearse release gates",
+        "description": "Follow the Module 08 DeployLab setup README in a dedicated local learning environment. Never run practice commands against actual customer, learner or production systems.",
+        "format": "Bash",
+        "code": "python -m ruff check .\npython manage.py check\npython manage.py makemigrations --check --dry-run\npython manage.py test inventory --noinput\n# With the local Compose stack running:\npython scripts/probe.py\ndocker compose exec -T web python manage.py check_runtime_role",
+        "expected_output": "Local checks pass after configuring the development environment; the container API and database-role checks pass.",
+        "explanation": "The dedicated workflow also performs actual outage/recovery and backup restore on disposable infrastructure."
+      },
+      "visuals": [
+        {
+          "title": "CI/CD pipeline",
+          "caption": "Validate and rehearse before a separately approved deployment.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Commit/PR",
+              "detail": "Review"
+            },
+            {
+              "label": "CI",
+              "detail": "Lint, tests, migrations"
+            },
+            {
+              "label": "Build",
+              "detail": "Identify image"
+            },
+            {
+              "label": "Rehearse",
+              "detail": "Readiness and restore"
+            },
+            {
+              "label": "Approve",
+              "detail": "Protected release gate"
+            },
+            {
+              "label": "Deploy",
+              "detail": "Promote and monitor"
+            }
+          ]
+        },
+        {
+          "title": "Milestone evidence",
+          "caption": "CI scope is not live production evidence.",
+          "kind": "table",
+          "headers": [
+            "Milestone",
+            "Evidence",
+            "Not proven"
+          ],
+          "rows": [
+            [
+              "Commit",
+              "Source revision",
+              "Tests pass"
+            ],
+            [
+              "CI pass",
+              "Defined checks",
+              "Public deployment"
+            ],
+            [
+              "Staging pass",
+              "Scoped rehearsal",
+              "Production workload"
+            ],
+            [
+              "Release verified",
+              "Observed target health",
+              "Future reliability"
+            ]
+          ]
+        },
+        {
+          "title": "Cloud topology",
+          "caption": "Plan cloud resources and approvals before provisioning.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Registry",
+              "detail": "Approved image"
+            },
+            {
+              "label": "Gateway",
+              "detail": "HTTPS routing"
+            },
+            {
+              "label": "App service",
+              "detail": "Gunicorn + Django"
+            },
+            {
+              "label": "Managed DB",
+              "detail": "Restricted data path"
+            },
+            {
+              "label": "Monitoring",
+              "detail": "Health and alerts"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the operational decision and trace the steps. These are deterministic illustrations, not live infrastructure.",
+        "scenarios": [
+          {
+            "label": "Education — broken migration",
+            "outcome": "Block release when migration drift is detected.",
+            "steps": [
+              {
+                "name": "Detect",
+                "detail": "CI fails"
+              },
+              {
+                "name": "Repair",
+                "detail": "Reviewed migration"
+              },
+              {
+                "name": "Recheck",
+                "detail": "All gates"
+              }
+            ]
+          },
+          {
+            "label": "Retail — staging 503",
+            "outcome": "Do not promote unhealthy service.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "Readiness failure"
+              },
+              {
+                "name": "Diagnose",
+                "detail": "DB and roles"
+              },
+              {
+                "name": "Verify",
+                "detail": "Recovery before promotion"
+              }
+            ]
+          },
+          {
+            "label": "Logistics — rollback",
+            "outcome": "Previous image needs compatible schema.",
+            "steps": [
+              {
+                "name": "Compare",
+                "detail": "Schema and image"
+              },
+              {
+                "name": "Decide",
+                "detail": "Rollback or fix"
+              },
+              {
+                "name": "Verify",
+                "detail": "Smoke and monitor"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Develop a pipeline and cloud release plan",
+        "steps": [
+          "Read GitHub workflow permissions, triggers and gates.",
+          "Run local source checks and probe.",
+          "Draw registry, gateway, app, restricted DB and secret service.",
+          "Define approval, rollout, rollback and cost boundaries."
+        ],
+        "expected": "Reproducible local CI evidence and cloud deployment plan; no actual paid resources.",
+        "challenge": "Design immutable image promotion using a protected staging-to-production approval gate and separate migration check."
+      },
+      "questions": [
+        {
+          "prompt": "What does passing CI show?",
+          "options": [
+            "Every future incident prevented",
+            "Specified checks passed",
+            "A public service exists"
+          ],
+          "answer": 1,
+          "explanation": "CI evidence has scope."
+        },
+        {
+          "prompt": "What credential policy for untrusted PRs?",
+          "options": [
+            "No live secrets; least privilege",
+            "Full live database access",
+            "Commit secrets"
+          ],
+          "answer": 0,
+          "explanation": "Avoid giving untrusted code privileges."
+        },
+        {
+          "prompt": "Which identifies an immutable image?",
+          "options": [
+            "Unreviewed latest tag",
+            "File name",
+            "Verified digest"
+          ],
+          "answer": 2,
+          "explanation": "Digest identifies image content."
+        },
+        {
+          "prompt": "When provision a real cloud target?",
+          "options": [
+            "Whenever local tests pass",
+            "After authorization of project, costs, data and access",
+            "When any billing account is accessible"
+          ],
+          "answer": 1,
+          "explanation": "Cloud changes need explicit approval."
+        }
+      ],
+      "competency": [
+        "I can distinguish CI and release milestones.",
+        "I can interpret workflow evidence.",
+        "I can design an authorized cloud architecture.",
+        "I can plan safe promotion and rollback."
+      ],
+      "references": [
+        {
+          "label": "GitHub Actions secure use",
+          "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+        },
+        {
+          "label": "GitHub environments",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+        },
+        {
+          "label": "Docker image digests",
+          "url": "https://docs.docker.com/dhi/core-concepts/digests/"
+        },
+        {
+          "label": "Django deployment checklist",
+          "url": "https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/"
+        }
+      ],
+      "visual_model": {
+        "title": "Release gate explorer",
+        "instruction": "Choose a pipeline result.",
+        "cases": [
+          {
+            "label": "Lint failure",
+            "input": "Required check failed",
+            "headers": [
+              "Gate",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "CI",
+                "Failed"
+              ],
+              [
+                "Deploy",
+                "Blocked"
+              ]
+            ],
+            "result": "Repair and rerun."
+          },
+          {
+            "label": "Staging passes",
+            "input": "Candidate verified",
+            "headers": [
+              "Gate",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "Health",
+                "Pass"
+              ],
+              [
+                "Approval",
+                "Required"
+              ]
+            ],
+            "result": "Request approved promotion."
+          },
+          {
+            "label": "Image changed",
+            "input": "Moving tag",
+            "headers": [
+              "Gate",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "Identity",
+                "Unverified"
+              ],
+              [
+                "Release",
+                "Blocked"
+              ]
+            ],
+            "result": "Promote tested digest."
+          },
+          {
+            "label": "Release regression",
+            "input": "Error rate exceeds target",
+            "headers": [
+              "Gate",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "Traffic",
+                "Pause rollout"
+              ],
+              [
+                "Rollback",
+                "Check schema compatibility"
+              ]
+            ],
+            "result": "Use approved recovery plan."
+          }
+        ]
+      }
+    },
+    {
+      "id": "08.06",
+      "title": "Monitoring, backups, recovery and application maintenance",
+      "slug": "operations-backups-recovery",
+      "minutes": 180,
+      "objectives": [
+        "Explain monitoring, alerting, incidents and dependency readiness.",
+        "Distinguish backups, verified restores, RPO and RTO.",
+        "Perform a safe PostgreSQL logical restore into a separate database.",
+        "Document operational evidence and limitations."
+      ],
+      "sections": [
+        {
+          "title": "Signals and alerts",
+          "paragraphs": [
+            "Monitor request availability, latency, throughput, errors and saturation from Module 07, plus dependency readiness, database connections, disk usage, backup age and restore verification. Choose thresholds based on user requirements and measurement windows, assign owners, and alert on meaningful symptoms. Correlate safe logs, metrics and change events; do not store credentials or personal data in diagnostic output."
+          ]
+        },
+        {
+          "title": "Incident lifecycle",
+          "paragraphs": [
+            "Establish whether the app or a dependency is unavailable. DeployLab liveness remains 200 while the database is stopped; readiness and inventory return generic 503. Inspect service status and logs, restore the dependency and verify actual data access. Avoid blind repeated restart. In production coordinate ownership, communications and change control; document cause, recovery and corrective action."
+          ]
+        },
+        {
+          "title": "Backup and recoverability",
+          "paragraphs": [
+            "A backup is a retained copy, not proof of recovery. PostgreSQL pg_dump creates a logical snapshot; custom archives can be restored using pg_restore. Logical database dumps do not necessarily include cluster-wide roles and configuration. Secure backup access, encryption, retention and separately stored copies are important. Check integrity and restore into an isolated target; never overwrite a live database as a practice exercise."
+          ]
+        },
+        {
+          "title": "RPO and RTO",
+          "paragraphs": [
+            "Recovery point objective (RPO) is maximum tolerable recent data loss expressed as time. Recovery time objective (RTO) is target service recovery duration. If a backup snapshot was captured at 09:00 and failure occurred 09:30, relying solely on this snapshot can miss up to 30 minutes of later changes. If service returns at 10:00, elapsed recovery is 30 minutes. Actual loss depends on workload and recovery mechanisms. A tiny local drill is not a production RPO/RTO guarantee."
+          ]
+        },
+        {
+          "title": "Safe restore drill",
+          "paragraphs": [
+            "The script takes a private custom-format dump, computes a checksum, lists archive contents, creates a fresh uniquely named restore database, restores with exit-on-error and compares exact ordered synthetic records. It leaves the source untouched, and retains backup and restore copy for inspection. The privileged fixture owner performs the drill, not the reader role. Local data on one host does not supply disaster recovery; point-in-time recovery, off-site storage, roles and application-level validation need additional work."
+          ]
+        },
+        {
+          "title": "Maintenance and incident review",
+          "paragraphs": [
+            "Schedule dependency updates, image review, disk/backup monitoring, access reviews and repeated recovery drills. Test maintenance in staging, document change owners and approved rollback. Avoid destructive cleanup as routine operations. Separate observed facts from hypotheses in incident review; prioritize fixes and validation."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Simulate dependency failure and recover",
+        "description": "Follow the Module 08 DeployLab setup README in a dedicated local learning environment. Never run practice commands against actual customer, learner or production systems.",
+        "format": "Bash",
+        "code": "docker compose stop db\npython scripts/probe.py --mode unready\ndocker compose start db\npython scripts/probe.py\nbash scripts/recovery_drill.sh",
+        "expected_output": "During DB stop: live 200, ready 503, API 503. After restart: healthy contract. Backup checksum recorded, fresh restore database populated, exact inventory records compare equal.",
+        "explanation": "Only stop the disposable lab DB. Restore is into a new target; duration is actual local drill time, not a production RTO."
+      },
+      "visuals": [
+        {
+          "title": "Incident decision",
+          "caption": "Separate process and dependency failure.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Alert",
+              "detail": "Readiness 503"
+            },
+            {
+              "label": "Check",
+              "detail": "Liveness and logs"
+            },
+            {
+              "label": "Diagnose",
+              "detail": "DB unavailable"
+            },
+            {
+              "label": "Recover",
+              "detail": "Authorized dependency restoration"
+            },
+            {
+              "label": "Verify",
+              "detail": "Health and contract"
+            },
+            {
+              "label": "Review",
+              "detail": "Document and improve"
+            }
+          ]
+        },
+        {
+          "title": "Recovery objectives",
+          "caption": "Hypothetical timeline, not production performance.",
+          "kind": "table",
+          "headers": [
+            "Event",
+            "Time",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Snapshot",
+              "09:00",
+              "Recovery point"
+            ],
+            [
+              "Incident",
+              "09:30",
+              "Up to 30 min later writes"
+            ],
+            [
+              "Service restored",
+              "10:00",
+              "30 min recovery elapsed"
+            ]
+          ]
+        },
+        {
+          "title": "Restore rehearsal",
+          "caption": "Never overwrite the source DB.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Source",
+              "detail": "Synthetic database"
+            },
+            {
+              "label": "Dump",
+              "detail": "Custom archive + checksum"
+            },
+            {
+              "label": "Target",
+              "detail": "Create unique database"
+            },
+            {
+              "label": "Restore",
+              "detail": "Exit on error"
+            },
+            {
+              "label": "Compare",
+              "detail": "Exact synthetic rows"
+            },
+            {
+              "label": "Evidence",
+              "detail": "Scope and elapsed time"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the operational decision and trace the steps. These are deterministic illustrations, not live infrastructure.",
+        "scenarios": [
+          {
+            "label": "Education — registration outage",
+            "outcome": "Dependency recovery needs a real application check.",
+            "steps": [
+              {
+                "name": "Detect",
+                "detail": "Readiness failure"
+              },
+              {
+                "name": "Recover",
+                "detail": "DB connection"
+              },
+              {
+                "name": "Verify",
+                "detail": "Authorized synthetic flow"
+              }
+            ]
+          },
+          {
+            "label": "Retail — lost records",
+            "outcome": "Restore separately and reconcile before traffic switch.",
+            "steps": [
+              {
+                "name": "Assess",
+                "detail": "Backup point and later writes"
+              },
+              {
+                "name": "Restore",
+                "detail": "Separate target"
+              },
+              {
+                "name": "Verify",
+                "detail": "Records and reconciliation"
+              }
+            ]
+          },
+          {
+            "label": "Logistics — disk growth",
+            "outcome": "Monitor capacity before exhaustion.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "Disk and backup age"
+              },
+              {
+                "name": "Plan",
+                "detail": "Reviewed retention and capacity"
+              },
+              {
+                "name": "Verify",
+                "detail": "Maintenance and recovery drill"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Perform the local outage and recovery exercise",
+        "steps": [
+          "Run approved lab stop/start and record probes before, during and after.",
+          "Run recovery drill and record archive checksum and distinct target name without publishing backup.",
+          "Compare actual local duration with a fictional RTO and explain scope.",
+          "Write monitoring thresholds, maintenance schedule and RPO/RTO policy for a fictional API."
+        ],
+        "expected": "Verified dependency recovery and distinct restore with exact record comparison, plus operational plan.",
+        "challenge": "Design a separately authorized recovery rehearsal for active write traffic, including later-write reconciliation, off-site copies and role restoration."
+      },
+      "questions": [
+        {
+          "prompt": "What is RPO?",
+          "options": [
+            "Maximum tolerable recent data loss in time",
+            "Replica count",
+            "Log line count"
+          ],
+          "answer": 0,
+          "explanation": "RPO is a recovery-point target."
+        },
+        {
+          "prompt": "What is RTO?",
+          "options": [
+            "SQL count",
+            "Target recovery duration",
+            "Archive format"
+          ],
+          "answer": 1,
+          "explanation": "RTO defines recovery-time objective."
+        },
+        {
+          "prompt": "Where restore practice backups?",
+          "options": [
+            "Live DB",
+            "Overwrite source",
+            "Fresh disposable target"
+          ],
+          "answer": 2,
+          "explanation": "Never overwrite live/source during drill."
+        },
+        {
+          "prompt": "Does checksum alone establish recovery?",
+          "options": [
+            "Yes",
+            "No; restore and validate",
+            "Only with custom format"
+          ],
+          "answer": 1,
+          "explanation": "A valid archive needs a verified restore."
+        }
+      ],
+      "competency": [
+        "I can select meaningful monitoring signals.",
+        "I can triage dependency failure.",
+        "I can demonstrate a distinct verified restore.",
+        "I can explain RPO, RTO and maintenance."
+      ],
+      "references": [
+        {
+          "label": "PostgreSQL pg_dump",
+          "url": "https://www.postgresql.org/docs/17/app-pgdump.html"
+        },
+        {
+          "label": "PostgreSQL pg_restore",
+          "url": "https://www.postgresql.org/docs/17/app-pgrestore.html"
+        },
+        {
+          "label": "PostgreSQL continuous archiving",
+          "url": "https://www.postgresql.org/docs/17/continuous-archiving.html"
+        },
+        {
+          "label": "Google SRE monitoring",
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        }
+      ],
+      "visual_model": {
+        "title": "Recovery and monitoring explorer",
+        "instruction": "Choose an operational event.",
+        "cases": [
+          {
+            "label": "Dependency outage",
+            "input": "Live 200 / ready 503",
+            "headers": [
+              "Signal",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "App",
+                "Responds"
+              ],
+              [
+                "DB route",
+                "Unavailable"
+              ]
+            ],
+            "result": "Recover dependency then verify."
+          },
+          {
+            "label": "Backup exposure",
+            "input": "09:00 backup; 09:30 loss",
+            "headers": [
+              "Metric",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Potential missing period",
+                "30 min"
+              ],
+              [
+                "Actual data loss",
+                "Workload-dependent"
+              ]
+            ],
+            "result": "Compare with approved RPO."
+          },
+          {
+            "label": "Recovery elapsed",
+            "input": "09:30 incident; 10:00 service",
+            "headers": [
+              "Metric",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Elapsed",
+                "30 min"
+              ],
+              [
+                "RTO",
+                "Compare target"
+              ]
+            ],
+            "result": "Observed elapsed time is not guarantee."
+          },
+          {
+            "label": "Fresh restore",
+            "input": "Exact fixture rows match",
+            "headers": [
+              "Evidence",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Restore",
+                "Succeeded for fixture"
+              ],
+              [
+                "Production",
+                "Not proven"
+              ]
+            ],
+            "result": "Document and retain evidence securely."
+          }
+        ]
+      }
+    }
+  ],
+  "project": {
+    "title": "Deploy a containerized Django REST API",
+    "description": "Independently deploy a containerized fictional Django REST API in a dedicated local production-like environment. DeployLab is the runnable practice fixture, not the independent submission or an authorized public cloud deployment. Ungraded self-study.",
+    "deliverables": [
+      "Create an environment register and deployment diagram covering configuration, secret boundaries, networks, runtime identity, storage and security gaps.",
+      "Implement an isolated containerized Django REST API with Gunicorn, non-root runtime, PostgreSQL, documented role/migration plan and liveness/readiness routes.",
+      "Build and run the stack locally; record revision, tests, endpoint evidence, startup gates and web-restart durability.",
+      "Create least-privilege CI with dependency, lint, migration, tests, build, smoke and recovery gates; plan separately approved artifact promotion.",
+      "Simulate an authorized dependency outage, recover; dump and restore to a distinct database and verify exact synthetic records.",
+      "Write an operations runbook, RPO/RTO, monitoring, rollback and cloud architecture with explicit cost, access and data approval requirements."
+    ],
+    "review": [
+      "Confirm synthetic data and dedicated lab scope; no public exposure, production credentials, real customer data or paid cloud provisioning.",
+      "Inspect HTTP contract, runtime role, migration/readiness, persistence and actual CI evidence.",
+      "Inspect archive integrity, distinct restore target and data comparison; source remains unchanged and local duration is not a production SLA.",
+      "Review environment/promotion rationale, monitoring, schema compatibility and remaining TLS, lock/digest, off-site backup, real workload and production role gaps."
+    ]
+  }
+}
