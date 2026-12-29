@@ -1,0 +1,2158 @@
+{
+  "course": "BDE101",
+  "release": "1.8",
+  "module": "07",
+  "title": "Backend Architecture and Performance",
+  "minutes": 1080,
+  "description": "Build maintainable backend architecture and optimize real data-access behavior using visual walkthroughs and CatalogueLab. Six three-hour lessons cover architecture, query optimization, caching, persistent jobs and performance evidence.",
+  "lessons": [
+    {
+      "id": "07.01",
+      "title": "Monolithic, modular and microservice architectures",
+      "slug": "backend-architecture",
+      "minutes": 180,
+      "objectives": [
+        "Compare deployment units and boundaries in monoliths, modular monoliths and microservices.",
+        "Identify coupling, data ownership and operational costs.",
+        "Choose a justified architecture for a small product and a growing organization.",
+        "Explain CatalogueLab's single deployable modular design."
+      ],
+      "sections": [
+        {
+          "title": "Architecture is a decision about responsibilities",
+          "paragraphs": [
+            "Architecture describes how software components cooperate and are deployed. A monolith is one deployable application; it can still be well structured. A modular monolith is one deployable application organized into modules with explicit responsibilities and interfaces. A microservice architecture separates business capabilities into independently deployable services that communicate over a network. Multiple Django apps alone do not make microservices."
+          ]
+        },
+        {
+          "title": "Monolith and modular monolith",
+          "paragraphs": [
+            "A single deployment simplifies local transactions, integration tests, logging and operations. Poor boundaries can make change risky, but the architecture itself is not inherently poor. A modular monolith separates business responsibilities (for example catalogue, orders and reporting), keeps dependencies explicit and retains ordinary in-process calls. Establish boundaries around domain behavior rather than one module per database table."
+          ]
+        },
+        {
+          "title": "Microservices and distributed trade-offs",
+          "paragraphs": [
+            "A service can scale and release independently if its interface and data ownership are genuinely independent. In exchange, remote calls can fail or time out; transactions across service-owned data are harder, observability requires correlation, and compatible interfaces matter. Service discovery, authentication between services, deployment and operational ownership add overhead. A network call is not equivalent to a Python function call. Extract services only with evidence of independent scale, team ownership, availability or release needs."
+          ]
+        },
+        {
+          "title": "Choose architecture with constraints",
+          "paragraphs": [
+            "For a small campus catalogue with a small team, use a modular monolith until metrics or organizational boundaries justify separation. For a retailer with independent search and checkout workloads, a separately deployed search service may be justified, but maintain an explicit consistency and failure model. Before extraction, improve module cohesion, measure bottlenecks and document dependencies. Avoid duplicating shared database writes across supposedly independent services."
+          ]
+        },
+        {
+          "title": "CatalogueLab boundary",
+          "paragraphs": [
+            "The demo contains Django URL/view adapters, selectors, services and models in one application. The database stores catalogue and job state. Cache and manual job processing are infrastructure and process boundaries, not independently deployed domain services. The purpose is to preserve a stable HTTP contract while changing internals."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Inspect the modular catalogue",
+        "description": "Use the isolated Module 07 CatalogueLab companion after following its setup README. The data and environment are synthetic and local.",
+        "format": "Bash",
+        "code": "python manage.py check\npython manage.py test catalogue.tests.CatalogueTests.test_http_equivalence --noinput",
+        "expected_output": "System check passes; baseline and optimized HTTP responses are equivalent.",
+        "explanation": "The test locks down the externally visible response across an implementation change."
+      },
+      "visuals": [
+        {
+          "title": "Monolith request",
+          "caption": "One deployable application can still have modules.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Client",
+              "detail": "HTTP GET"
+            },
+            {
+              "label": "Django views",
+              "detail": "Request validation"
+            },
+            {
+              "label": "Catalogue module",
+              "detail": "Query/service boundaries"
+            },
+            {
+              "label": "Database",
+              "detail": "Persist and retrieve"
+            },
+            {
+              "label": "Response",
+              "detail": "JSON"
+            }
+          ]
+        },
+        {
+          "title": "Architecture trade-offs",
+          "caption": "Choose using requirements rather than fashion.",
+          "kind": "table",
+          "headers": [
+            "Architecture",
+            "Deployment",
+            "Trade-off"
+          ],
+          "rows": [
+            [
+              "Monolith",
+              "One",
+              "Simple operations; internal coupling risk"
+            ],
+            [
+              "Modular monolith",
+              "One",
+              "Explicit internal interfaces; coordinated releases"
+            ],
+            [
+              "Microservices",
+              "Many",
+              "Independent releases; remote failure and data consistency"
+            ]
+          ]
+        },
+        {
+          "title": "Service extraction decision",
+          "caption": "A bottleneck alone does not demand microservices.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Measure",
+              "detail": "Locate bottleneck"
+            },
+            {
+              "label": "Improve",
+              "detail": "Optimize query and module boundaries"
+            },
+            {
+              "label": "Evaluate",
+              "detail": "Independent scale and ownership?"
+            },
+            {
+              "label": "Decide",
+              "detail": "Keep module or extract service"
+            },
+            {
+              "label": "Validate",
+              "detail": "Measure cost and reliability again"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional industry scenario, predict the trade-off and trace the response. These are deterministic illustrations, not live production measurements.",
+        "scenarios": [
+          {
+            "label": "Education — course directory",
+            "outcome": "A modular monolith fits a small team and simple shared requirements.",
+            "steps": [
+              {
+                "name": "Define",
+                "detail": "Separate catalogue and enrolment responsibilities"
+              },
+              {
+                "name": "Evaluate",
+                "detail": "Single release and transactional needs"
+              },
+              {
+                "name": "Choose",
+                "detail": "Modules within one deployable app"
+              }
+            ]
+          },
+          {
+            "label": "Retail — product search",
+            "outcome": "Independent search scaling may justify a service after measurement.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "Search demand and checkout load differ"
+              },
+              {
+                "name": "Evaluate",
+                "detail": "Data freshness and remote failures"
+              },
+              {
+                "name": "Choose",
+                "detail": "Extract only with ownership and contract"
+              }
+            ]
+          },
+          {
+            "label": "Logistics — reporting",
+            "outcome": "Move reporting work out of the request before splitting the entire application.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "Reports are slow"
+              },
+              {
+                "name": "Refactor",
+                "detail": "Persist report tasks"
+              },
+              {
+                "name": "Evaluate",
+                "detail": "Measure queue and request latency"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Produce an architecture decision record",
+        "steps": [
+          "Sketch CatalogueLab deployment and distinguish process boundaries from logical modules.",
+          "Compare the three options for a fictional campus platform.",
+          "Document team size, data consistency, expected workload, failure risks and a decision.",
+          "Run the contract test and explain how the interface stays stable."
+        ],
+        "expected": "A decision record with trade-offs, one architecture diagram and reproducible contract evidence.",
+        "challenge": "Define measurable triggers that would justify extracting one module later."
+      },
+      "questions": [
+        {
+          "prompt": "What makes a microservice independent?",
+          "options": [
+            "A separate Python file",
+            "Independent deployment and explicit remote interface",
+            "A separate table"
+          ],
+          "answer": 1,
+          "explanation": "Deployment independence, ownership and a contract matter."
+        },
+        {
+          "prompt": "Which option retains a single deployment but separates responsibilities?",
+          "options": [
+            "Modular monolith",
+            "Microservices only",
+            "No architecture"
+          ],
+          "answer": 0,
+          "explanation": "Explicit modules can exist within one deployment."
+        },
+        {
+          "prompt": "What changes with remote service calls?",
+          "options": [
+            "They never fail",
+            "They guarantee atomic transactions",
+            "Latency, partial failure and consistency trade-offs"
+          ],
+          "answer": 2,
+          "explanation": "Network boundaries introduce failure and coordination costs."
+        },
+        {
+          "prompt": "Which decision is best for a small stable campus catalogue?",
+          "options": [
+            "Always use microservices",
+            "Start with evidence and simplest suitable design",
+            "Always share writes between independent services"
+          ],
+          "answer": 1,
+          "explanation": "Choose based on constraints, not fashion."
+        }
+      ],
+      "competency": [
+        "I can diagram three deployment architectures.",
+        "I can distinguish module and deployment boundaries.",
+        "I can identify distributed trade-offs.",
+        "I can defend an architecture choice with evidence."
+      ],
+      "references": [
+        {
+          "label": "Django applications",
+          "url": "https://docs.djangoproject.com/en/6.0/ref/applications/"
+        },
+        {
+          "label": "Martin Fowler — monolith first",
+          "url": "https://martinfowler.com/bliki/MonolithFirst.html"
+        },
+        {
+          "label": "Microsoft — microservice architecture style",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices"
+        }
+      ],
+      "visual_model": {
+        "title": "Architecture decision explorer",
+        "instruction": "Select a fictional constraint set and review the decision.",
+        "cases": [
+          {
+            "label": "Small campus",
+            "input": "One team, shared transactions",
+            "headers": [
+              "Factor",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "Deployment",
+                "One"
+              ],
+              [
+                "Boundaries",
+                "Catalogue and enrolment modules"
+              ]
+            ],
+            "result": "Modular monolith is a reasonable starting point."
+          },
+          {
+            "label": "Prototype",
+            "input": "One developer, evolving requirements",
+            "headers": [
+              "Factor",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "Deployment",
+                "One"
+              ],
+              [
+                "Design",
+                "Keep readable responsibilities"
+              ]
+            ],
+            "result": "Simple monolith, refactor boundaries as needs clarify."
+          },
+          {
+            "label": "Independent search",
+            "input": "Separate team; uneven traffic",
+            "headers": [
+              "Factor",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "Benefit",
+                "Scale or release independently"
+              ],
+              [
+                "Risk",
+                "Stale remote search index"
+              ]
+            ],
+            "result": "Consider service extraction with failure and ownership plan."
+          },
+          {
+            "label": "Slow list endpoint",
+            "input": "N+1 database queries",
+            "headers": [
+              "Factor",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "Cause",
+                "Repeated queries"
+              ],
+              [
+                "First action",
+                "Optimize query"
+              ]
+            ],
+            "result": "Avoid service extraction until measured need."
+          }
+        ]
+      }
+    },
+    {
+      "id": "07.02",
+      "title": "Separation of concerns and software design principles",
+      "slug": "separation-of-concerns",
+      "minutes": 180,
+      "objectives": [
+        "Separate HTTP presentation, domain logic, persistence and infrastructure.",
+        "Explain cohesion, coupling and dependency boundaries.",
+        "Use selectors and services to keep reusable logic testable.",
+        "Refactor while preserving contract and integrity."
+      ],
+      "sections": [
+        {
+          "title": "What is a concern?",
+          "paragraphs": [
+            "A concern is a distinct responsibility: receiving request data, deciding a business action, fetching records, formatting a response, or communicating with a cache. Separation of concerns places related work together and keeps unrelated details out. High cohesion means a module has a focused purpose; low coupling means changing one module requires fewer changes to other modules. Avoid confusing low coupling with no dependencies at all."
+          ]
+        },
+        {
+          "title": "Layers in CatalogueLab",
+          "paragraphs": [
+            "views.py validates query parameters and returns JsonResponse. selectors.py owns list queries and consistent serialization. services.py coordinates cached reads, renames and persistent report jobs. models.py represents stored entities and constraints. urls.py defines routes. Both baseline and optimized selectors use serialize_products so changes to loading behavior do not accidentally change the contract."
+          ]
+        },
+        {
+          "title": "Business rules, transactions and interfaces",
+          "paragraphs": [
+            "The service layer is a suitable place for cross-model operations, transactions and orchestration. A database constraint enforces invariants when many paths can write data. A view must not be the only place to enforce a business invariant. Explicit function inputs and outputs help tests avoid HTTP or infrastructure when irrelevant. The dependency inversion principle means high-level rules should not be needlessly tied to a concrete infrastructure implementation; introduce an interface when it supports actual substitution or isolation, not for every function."
+          ]
+        },
+        {
+          "title": "Manage duplication without overengineering",
+          "paragraphs": [
+            "The single responsibility principle is about coherent reasons to change. DRY discourages duplicating the same business knowledge, not every repeated line. A shared helper can preserve a response shape; separate concepts that look similar initially may evolve independently. Start with simple functions, use tests before refactoring and choose stable names that describe the domain. Extra layers that simply forward calls can make code harder to follow."
+          ]
+        },
+        {
+          "title": "Boundary and release review",
+          "paragraphs": [
+            "Keep an HTTP test for the public contract, a query-count integration test for data retrieval, and a service test for rollback or cache invalidation. Model-level constraints remain authoritative for uniqueness. Review imports: models should not import HTTP views; HTTP adapters should not contain all query and reporting logic. A refactor is successful only when required behavior remains correct and maintenance improves."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Run focused boundary tests",
+        "description": "Use the isolated Module 07 CatalogueLab companion after following its setup README. The data and environment are synthetic and local.",
+        "format": "Bash",
+        "code": "python manage.py test catalogue.tests.CatalogueTests.test_http_equivalence catalogue.tests.CatalogueTests.test_invalidate_after_commit --noinput",
+        "expected_output": "Two focused tests pass; the response stays equivalent and cache invalidation is deferred until the commit callback.",
+        "explanation": "Different tests verify separate responsibilities; captureOnCommitCallbacks exercises the callback, not a real production commit."
+      },
+      "visuals": [
+        {
+          "title": "Request-to-domain boundary",
+          "caption": "Each layer has an explicit job.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "URL",
+              "detail": "Route"
+            },
+            {
+              "label": "View",
+              "detail": "Validate HTTP limit"
+            },
+            {
+              "label": "Selector/service",
+              "detail": "Query or coordinate business action"
+            },
+            {
+              "label": "Models/cache",
+              "detail": "Persistence or optimization"
+            },
+            {
+              "label": "View",
+              "detail": "JSON response"
+            }
+          ]
+        },
+        {
+          "title": "Responsibilities",
+          "caption": "Organize by reasons to change.",
+          "kind": "table",
+          "headers": [
+            "File",
+            "Concern",
+            "Example"
+          ],
+          "rows": [
+            [
+              "views.py",
+              "HTTP interface",
+              "400 for invalid limit"
+            ],
+            [
+              "selectors.py",
+              "Read/data representation",
+              "Eager loading"
+            ],
+            [
+              "services.py",
+              "Workflow",
+              "Rename plus invalidation"
+            ],
+            [
+              "models.py",
+              "Data schema",
+              "Unique SKU"
+            ]
+          ]
+        },
+        {
+          "title": "Refactor safely",
+          "caption": "Preserve observable behavior.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Contract test",
+              "detail": "Record expected shape"
+            },
+            {
+              "label": "Extract",
+              "detail": "Move focused rule"
+            },
+            {
+              "label": "Run tests",
+              "detail": "Behavior and failure paths"
+            },
+            {
+              "label": "Review",
+              "detail": "Imports and responsibilities"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional industry scenario, predict the trade-off and trace the response. These are deterministic illustrations, not live production measurements.",
+        "scenarios": [
+          {
+            "label": "Retail — inventory list",
+            "outcome": "Shared serialization prevents inconsistent product responses.",
+            "steps": [
+              {
+                "name": "Identify",
+                "detail": "Two endpoints output the same fields"
+              },
+              {
+                "name": "Extract",
+                "detail": "Shared representation helper"
+              },
+              {
+                "name": "Verify",
+                "detail": "Assert equal JSON"
+              }
+            ]
+          },
+          {
+            "label": "Education — registration rules",
+            "outcome": "Centralize the invariant where all write paths respect it.",
+            "steps": [
+              {
+                "name": "Identify",
+                "detail": "Duplicate registration is invalid"
+              },
+              {
+                "name": "Enforce",
+                "detail": "Database uniqueness and service validation"
+              },
+              {
+                "name": "Verify",
+                "detail": "Duplicate rejected through alternate path"
+              }
+            ]
+          },
+          {
+            "label": "Finance — fictional fee calculation",
+            "outcome": "HTTP adapters should not own pricing formulas.",
+            "steps": [
+              {
+                "name": "Identify",
+                "detail": "API and batch use fee rule"
+              },
+              {
+                "name": "Extract",
+                "detail": "Pure calculation function"
+              },
+              {
+                "name": "Verify",
+                "detail": "Boundary tests and contract"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Refactor a disposable copy",
+        "steps": [
+          "Read views.py, selectors.py, services.py and models.py.",
+          "Map each public function to its responsibility and dependencies.",
+          "Run the contract and service tests before a small refactor.",
+          "Extract a pure display helper or improve a name without changing output, then rerun tests."
+        ],
+        "expected": "A dependency diagram, a small readable diff and before/after passing test evidence.",
+        "challenge": "Propose an explicit interface for a fake report storage adapter only if substitution improves a real test."
+      },
+      "questions": [
+        {
+          "prompt": "Where does HTTP limit validation belong?",
+          "options": [
+            "View boundary",
+            "Database migration only",
+            "Redis server"
+          ],
+          "answer": 0,
+          "explanation": "Request syntax belongs at the transport boundary; selector also enforces its own safe range."
+        },
+        {
+          "prompt": "What is high cohesion?",
+          "options": [
+            "Many unrelated jobs in one file",
+            "Focused related responsibilities",
+            "No dependencies"
+          ],
+          "answer": 1,
+          "explanation": "Related behavior changes together."
+        },
+        {
+          "prompt": "What should preserve a public API during refactoring?",
+          "options": [
+            "Only a new folder name",
+            "No tests",
+            "Contract tests and explicit output checks"
+          ],
+          "answer": 2,
+          "explanation": "A stable observable contract matters."
+        },
+        {
+          "prompt": "Why use an atomic service operation?",
+          "options": [
+            "Coordinate related database changes consistently",
+            "Avoid all database constraints",
+            "Guarantee every external call"
+          ],
+          "answer": 0,
+          "explanation": "Atomicity protects the database transaction, not arbitrary remote effects."
+        }
+      ],
+      "competency": [
+        "I can assign responsibilities to layers.",
+        "I can identify tight coupling.",
+        "I can refactor using behavior tests.",
+        "I can explain where data integrity rules belong."
+      ],
+      "references": [
+        {
+          "label": "Django model layer",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/db/models/"
+        },
+        {
+          "label": "Django views",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/http/views/"
+        },
+        {
+          "label": "Django database transactions",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/db/transactions/"
+        }
+      ],
+      "visual_model": {
+        "title": "Responsibility explorer",
+        "instruction": "Choose a change and identify the layer to inspect.",
+        "cases": [
+          {
+            "label": "Invalid limit",
+            "input": "limit=0",
+            "headers": [
+              "Concern",
+              "Location"
+            ],
+            "rows": [
+              [
+                "HTTP syntax",
+                "View"
+              ],
+              [
+                "Allowed bound",
+                "Selector"
+              ]
+            ],
+            "result": "Reject with 400; protect selector independently."
+          },
+          {
+            "label": "Response shape",
+            "input": "Include tag labels",
+            "headers": [
+              "Concern",
+              "Location"
+            ],
+            "rows": [
+              [
+                "Serialize",
+                "Selector helper"
+              ],
+              [
+                "Contract",
+                "HTTP test"
+              ]
+            ],
+            "result": "Centralize representation."
+          },
+          {
+            "label": "Product rename",
+            "input": "Update stored name",
+            "headers": [
+              "Concern",
+              "Location"
+            ],
+            "rows": [
+              [
+                "Write and invalidate",
+                "Service"
+              ],
+              [
+                "Fields",
+                "Model"
+              ]
+            ],
+            "result": "Invalidate after successful transaction."
+          },
+          {
+            "label": "Unique SKU",
+            "input": "Duplicate product",
+            "headers": [
+              "Concern",
+              "Location"
+            ],
+            "rows": [
+              [
+                "Invariant",
+                "Model/DB"
+              ],
+              [
+                "User feedback",
+                "Service/view"
+              ]
+            ],
+            "result": "Database must enforce uniqueness."
+          }
+        ]
+      }
+    },
+    {
+      "id": "07.03",
+      "title": "Database query optimization",
+      "slug": "database-query-optimization",
+      "minutes": 180,
+      "objectives": [
+        "Recognize N+1 query patterns and predict SQL query growth.",
+        "Select eager-loading methods for foreign keys and many-to-many relationships.",
+        "Compare query counts while preserving result shape.",
+        "Interpret query plans and discuss index and pagination trade-offs."
+      ],
+      "sections": [
+        {
+          "title": "Start by measuring",
+          "paragraphs": [
+            "Database time includes network round trips, execution, locking, data transfer and ORM object construction. Query count is only one signal. The baseline CatalogueLab list fetches products once and then retrieves each product's category and tags separately. With N returned products, that is 1 + 2N queries under this specific implementation. Five active rows therefore require 11 SQL statements, not eleven products."
+          ]
+        },
+        {
+          "title": "Eager loading",
+          "paragraphs": [
+            "Django select_related joins single-valued relationships such as a foreign key into the original query. prefetch_related separately retrieves many-valued relationships and matches them in Python. The optimized selector joins category and prefetches tags, giving two SQL queries for non-empty results with these relationships. This improves round trips but loads related rows into memory; avoid eager-loading every relation unnecessarily."
+          ]
+        },
+        {
+          "title": "Bound data and use query plans",
+          "paragraphs": [
+            "Use filters, deterministic ordering and bounded pages. CatalogueLab accepts 1–20 returned products; a real API may use cursor pagination for deep pages and stable ordering. QuerySet.explain shows a plan for the query; planner estimates differ from actual execution. An index on active and id can support filter/order patterns, but adds storage and write maintenance. Index benefit depends on selectivity, table size and engine; tiny datasets often use scans. Examine plans on representative data before adding indexes."
+          ]
+        },
+        {
+          "title": "Compare like with like",
+          "paragraphs": [
+            "Five rows: baseline 11 queries; optimized 2, reduction (11 − 2) / 11 × 100 = 81.8% fewer SQL queries. With three rows baseline 7 and optimized 2. This is a deterministic count for the fixture, not a measured latency improvement. Both versions use the same ordering, limit and serialization and produce equal items. A change that returns fewer required records is not equivalent optimization."
+          ]
+        },
+        {
+          "title": "Capture reproducible evidence",
+          "paragraphs": [
+            "Django CaptureQueriesContext and assertNumQueries count database statements for the selected operation. The benchmark uses perf_counter and reports measured local durations and SQL counts; avoid comparing cold and warm caches accidentally. Run the same data, database engine, code version and bounded scenario. Compare the plan, result, count, duration and memory trade-offs. Avoid production debug logging of SQL or personal values."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Measure the database query count",
+        "description": "Use the isolated Module 07 CatalogueLab companion after following its setup README. The data and environment are synthetic and local.",
+        "format": "Bash",
+        "code": "python manage.py seed_demo\npython manage.py benchmark_catalogue\npython manage.py test catalogue.tests.CatalogueTests.test_equivalent_results_and_query_counts catalogue.tests.CatalogueTests.test_query_growth --noinput",
+        "expected_output": "Five returned products: 11 baseline SQL queries; 2 optimized SQL queries. Three products: 7 vs 2. Actual timing is reported by your environment.",
+        "explanation": "Verify identical serialized results. The 81.8% reduction refers only to SQL query count."
+      },
+      "visuals": [
+        {
+          "title": "N+1 pattern",
+          "caption": "For each product, both category and tags are fetched again.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Products query",
+              "detail": "1"
+            },
+            {
+              "label": "For each product",
+              "detail": "1 category query"
+            },
+            {
+              "label": "For each product",
+              "detail": "1 tags query"
+            },
+            {
+              "label": "Return",
+              "detail": "1 + 2N SQL queries"
+            }
+          ]
+        },
+        {
+          "title": "Baseline versus optimized",
+          "caption": "Expected count for a non-empty fixture page.",
+          "kind": "table",
+          "headers": [
+            "Returned rows",
+            "Baseline",
+            "Optimized"
+          ],
+          "rows": [
+            [
+              "1",
+              "3",
+              "2"
+            ],
+            [
+              "3",
+              "7",
+              "2"
+            ],
+            [
+              "5",
+              "11",
+              "2"
+            ],
+            [
+              "7",
+              "15",
+              "2"
+            ]
+          ]
+        },
+        {
+          "title": "Index and plans",
+          "caption": "Use evidence instead of automatic indexing.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Query pattern",
+              "detail": "active filter + id ordering"
+            },
+            {
+              "label": "Inspect",
+              "detail": "QuerySet.explain()"
+            },
+            {
+              "label": "Evaluate",
+              "detail": "Scan or index; read/write cost"
+            },
+            {
+              "label": "Validate",
+              "detail": "Run identical query and compare"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional industry scenario, predict the trade-off and trace the response. These are deterministic illustrations, not live production measurements.",
+        "scenarios": [
+          {
+            "label": "Retail — product listings",
+            "outcome": "Eliminate repeated category and tag queries before redesigning infrastructure.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "Slow list as row count rises"
+              },
+              {
+                "name": "Measure",
+                "detail": "1 + 2N query pattern"
+              },
+              {
+                "name": "Optimize",
+                "detail": "Join FK, prefetch M2M"
+              }
+            ]
+          },
+          {
+            "label": "Logistics — shipment search",
+            "outcome": "Add an index only when a common selective query benefits.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "Slow filtered sort"
+              },
+              {
+                "name": "Inspect",
+                "detail": "Plan and representative data"
+              },
+              {
+                "name": "Compare",
+                "detail": "Read gain versus write cost"
+              }
+            ]
+          },
+          {
+            "label": "Education — course listing",
+            "outcome": "Bound response sizes and maintain stable ordering.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "Large catalogue payload"
+              },
+              {
+                "name": "Apply",
+                "detail": "Limit and pagination"
+              },
+              {
+                "name": "Verify",
+                "detail": "Correct stable pages and query count"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Produce a before/after optimization report",
+        "steps": [
+          "Seed the demo and run the benchmark.",
+          "Run the query-count tests and record exact SQL counts for 3 and 5 returned rows.",
+          "Inspect public_products(5).explain() using the command in README.",
+          "Compare response JSON from the baseline and optimized URLs and calculate count reduction."
+        ],
+        "expected": "Equivalent data, counts 11→2 at five rows, actual measured durations and a plan observation with limitations.",
+        "challenge": "Explain how a new many-valued relationship could increase memory or query count and design an appropriate regression test."
+      },
+      "questions": [
+        {
+          "prompt": "With five rows and two lazy relations per row, how many SQL queries?",
+          "options": [
+            "5",
+            "11",
+            "2"
+          ],
+          "answer": 1,
+          "explanation": "One list query plus two per row = 11."
+        },
+        {
+          "prompt": "Which method typically joins a foreign key?",
+          "options": [
+            "select_related",
+            "prefetch_related only",
+            "cache.clear"
+          ],
+          "answer": 0,
+          "explanation": "select_related follows single-valued relationships using joins."
+        },
+        {
+          "prompt": "Which is typical for many-to-many tags?",
+          "options": [
+            "select_related tags",
+            "One query per tag",
+            "prefetch_related"
+          ],
+          "answer": 2,
+          "explanation": "Prefetch retrieves related sets separately."
+        },
+        {
+          "prompt": "What does an 81.8% SQL query reduction prove?",
+          "options": [
+            "Exact same latency reduction",
+            "Fewer SQL statements under this fixture",
+            "Guaranteed production throughput"
+          ],
+          "answer": 1,
+          "explanation": "Latency and throughput must be measured separately."
+        }
+      ],
+      "competency": [
+        "I can identify N+1 queries.",
+        "I can choose eager-loading methods.",
+        "I can compare equivalent outputs and measured counts.",
+        "I can explain index costs and query plans."
+      ],
+      "references": [
+        {
+          "label": "Django database optimization",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/db/optimization/"
+        },
+        {
+          "label": "Django QuerySet reference",
+          "url": "https://docs.djangoproject.com/en/6.0/ref/models/querysets/"
+        },
+        {
+          "label": "PostgreSQL using EXPLAIN",
+          "url": "https://www.postgresql.org/docs/current/using-explain.html"
+        }
+      ],
+      "visual_model": {
+        "title": "Query count explorer",
+        "instruction": "Select the number of returned active products; the counts use CatalogueLab's specific query pattern, not live SQL.",
+        "cases": [
+          {
+            "label": "1 returned row",
+            "input": "N = 1",
+            "headers": [
+              "Metric",
+              "SQL queries"
+            ],
+            "rows": [
+              [
+                "Baseline",
+                "3"
+              ],
+              [
+                "Optimized",
+                "2"
+              ],
+              [
+                "Difference",
+                "1"
+              ]
+            ],
+            "result": "Expected 33.3% reduction in SQL query count."
+          },
+          {
+            "label": "3 returned rows",
+            "input": "N = 3",
+            "headers": [
+              "Metric",
+              "SQL queries"
+            ],
+            "rows": [
+              [
+                "Baseline",
+                "7"
+              ],
+              [
+                "Optimized",
+                "2"
+              ],
+              [
+                "Difference",
+                "5"
+              ]
+            ],
+            "result": "Expected 71.4% reduction in SQL query count."
+          },
+          {
+            "label": "5 returned rows",
+            "input": "N = 5",
+            "headers": [
+              "Metric",
+              "SQL queries"
+            ],
+            "rows": [
+              [
+                "Baseline",
+                "11"
+              ],
+              [
+                "Optimized",
+                "2"
+              ],
+              [
+                "Difference",
+                "9"
+              ]
+            ],
+            "result": "Expected 81.8% reduction in SQL query count."
+          },
+          {
+            "label": "7 returned rows",
+            "input": "N = 7",
+            "headers": [
+              "Metric",
+              "SQL queries"
+            ],
+            "rows": [
+              [
+                "Baseline",
+                "15"
+              ],
+              [
+                "Optimized",
+                "2"
+              ],
+              [
+                "Difference",
+                "13"
+              ]
+            ],
+            "result": "Expected 86.7% reduction in SQL query count."
+          }
+        ]
+      }
+    },
+    {
+      "id": "07.04",
+      "title": "Caching and Redis",
+      "slug": "caching-and-redis",
+      "minutes": 180,
+      "objectives": [
+        "Explain cache-aside, cache hits, misses and TTL.",
+        "Distinguish process-local cache from a shared Redis cache.",
+        "Design keys and invalidate public cached records after commit.",
+        "Test fallback, stale-data risks and cold versus warm query counts."
+      ],
+      "sections": [
+        {
+          "title": "Cache purpose and scope",
+          "paragraphs": [
+            "A cache stores a derived or frequently read representation to avoid repeated expensive work. It is not the authoritative database. A local memory cache belongs to one process and is not shared by other workers. Redis is an in-memory data store accessed over a network and can be shared by multiple application workers; it adds a dependency, memory limits and potential network failures. Both can accelerate eligible reads."
+          ]
+        },
+        {
+          "title": "Cache-aside read flow",
+          "paragraphs": [
+            "The application checks a versioned key. On a hit it returns the stored value; on a miss it reads the database and writes the result with a time-to-live (TTL). CatalogueLab caches only the fixed first five synthetic public items under public-catalogue-v1:first5 for 30 seconds. A cached empty list is still a hit, so None is the explicit miss sentinel. Cache key scope must include all representation-changing inputs; never use a shared public key for authorization-dependent or personalized content."
+          ]
+        },
+        {
+          "title": "Invalidation and consistency",
+          "paragraphs": [
+            "After a committed rename, the service deletes the exact key with transaction.on_commit. Invalidation before a transaction commits can trigger refill from old data. Rollback should not invalidate a still-valid representation. TTL bounds the retention of a cached entry but not every possible staleness scenario; a concurrent reader can fill an old result after invalidation, and simultaneous misses may stampede. Strong consistency needs stronger coordination or avoiding cache for sensitive reads. All mutation paths must follow the invalidation policy."
+          ]
+        },
+        {
+          "title": "Failure and measurement",
+          "paragraphs": [
+            "For a cache outage, this read-only fixture catches RedisError, logs a generic warning and reads the database instead. This maintains correctness while potentially raising database load. Cold cache is two SQL queries for the optimized five rows; warm cache uses zero SQL queries but may perform a Redis network operation. Monitor cache hit ratio, evictions, latency and database pressure. Hits/(hits + misses) is the fraction of cache reads that are hits; it says nothing by itself about correctness."
+          ]
+        },
+        {
+          "title": "Operate a safe practice cache",
+          "paragraphs": [
+            "The optional Redis configuration uses a dedicated loopback instance and logical DB 15, versioned key prefix and exact-key deletion. Do not use FLUSHALL, shared production Redis, or plaintext public networking. Run the same tests against the local memory and actual isolated Redis backends. The fixture has no private data, public writes, stampede protection or guarantee of instant consistency across workers."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Observe cold and warm cache evidence",
+        "description": "Use the isolated Module 07 CatalogueLab companion after following its setup README. The data and environment are synthetic and local.",
+        "format": "Bash",
+        "code": "python manage.py test catalogue.tests.CatalogueTests.test_cold_and_warm_cache catalogue.tests.CatalogueTests.test_empty_cache_is_a_hit catalogue.tests.CatalogueTests.test_invalidate_after_commit catalogue.tests.CatalogueTests.test_rollback_keeps_cache catalogue.tests.CatalogueTests.test_redis_error_falls_back --noinput",
+        "expected_output": "Cold: 2 SQL statements, hit=False. Warm: 0 SQL statements, hit=True. Invalidation, empty values, rollback and simulated Redis failure are tested.",
+        "explanation": "Run with the default cache and optionally the dedicated Redis settings. An injected RedisError is a fallback test, not a real outage drill."
+      },
+      "visuals": [
+        {
+          "title": "Cache-aside",
+          "caption": "A cache miss reads and refills from the database.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Request",
+              "detail": "Check exact key"
+            },
+            {
+              "label": "Hit",
+              "detail": "Return cached representation if present"
+            },
+            {
+              "label": "Miss",
+              "detail": "Read authoritative database"
+            },
+            {
+              "label": "Refill",
+              "detail": "Store with TTL"
+            },
+            {
+              "label": "Respond",
+              "detail": "Return data"
+            }
+          ]
+        },
+        {
+          "title": "Cache states",
+          "caption": "Expected SQL counts for fixed five products.",
+          "kind": "table",
+          "headers": [
+            "State",
+            "SQL",
+            "Outcome"
+          ],
+          "rows": [
+            [
+              "Cold",
+              "2",
+              "Database read + refill"
+            ],
+            [
+              "Warm",
+              "0",
+              "Cached representation"
+            ],
+            [
+              "Expired",
+              "2",
+              "Refill"
+            ],
+            [
+              "Redis error",
+              "2",
+              "Fallback database read"
+            ]
+          ]
+        },
+        {
+          "title": "Write invalidation",
+          "caption": "Delete cache only after successful commit.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Rename",
+              "detail": "Begin database transaction"
+            },
+            {
+              "label": "Commit",
+              "detail": "Persist new name"
+            },
+            {
+              "label": "Invalidate",
+              "detail": "Delete exact public key"
+            },
+            {
+              "label": "Next read",
+              "detail": "Refill from database"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional industry scenario, predict the trade-off and trace the response. These are deterministic illustrations, not live production measurements.",
+        "scenarios": [
+          {
+            "label": "Retail — homepage catalogue",
+            "outcome": "Cache shared public product previews, not personalized accounts.",
+            "steps": [
+              {
+                "name": "Select",
+                "detail": "Fixed public five items"
+              },
+              {
+                "name": "Set",
+                "detail": "Versioned key and TTL"
+              },
+              {
+                "name": "Invalidate",
+                "detail": "After accepted changes"
+              }
+            ]
+          },
+          {
+            "label": "Education — public course listing",
+            "outcome": "Separate public catalogue cache and private learning progress.",
+            "steps": [
+              {
+                "name": "Classify",
+                "detail": "Course catalogue public"
+              },
+              {
+                "name": "Separate",
+                "detail": "Do not share private progress key"
+              },
+              {
+                "name": "Verify",
+                "detail": "No private representation cached"
+              }
+            ]
+          },
+          {
+            "label": "Logistics — temporary cache outage",
+            "outcome": "Fallback protects availability but may increase database pressure.",
+            "steps": [
+              {
+                "name": "Detect",
+                "detail": "Redis errors and reduced hit ratio"
+              },
+              {
+                "name": "Fallback",
+                "detail": "Read database"
+              },
+              {
+                "name": "Monitor",
+                "detail": "Database latency and overload"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Verify cache behavior and freshness",
+        "steps": [
+          "Run the five cache tests and note query counts.",
+          "Start the local server and repeat GET /api/v1/catalogue/cached/ to see hit indicators.",
+          "Demonstrate the after-commit rename test and rollback case.",
+          "Optionally repeat using a disposable Redis instance, following the README."
+        ],
+        "expected": "A cold/warm observation, verified invalidation, negative test and clear limitations.",
+        "challenge": "For a fictional list with language and category filters, design a key contract and invalidation policy without mixing private data."
+      },
+      "questions": [
+        {
+          "prompt": "What is the authoritative data store in CatalogueLab?",
+          "options": [
+            "Redis cache",
+            "Database",
+            "HTTP response"
+          ],
+          "answer": 1,
+          "explanation": "The cache is derived and replaceable."
+        },
+        {
+          "prompt": "When should the rename invalidate the key?",
+          "options": [
+            "After successful commit",
+            "Before starting transaction",
+            "Never"
+          ],
+          "answer": 0,
+          "explanation": "After-commit invalidation avoids invalidating on rollback."
+        },
+        {
+          "prompt": "Warm cache uses zero SQL queries. What follows?",
+          "options": [
+            "No operations occur",
+            "Redis cannot fail",
+            "Cache reads may still have network cost"
+          ],
+          "answer": 2,
+          "explanation": "SQL count is not total work."
+        },
+        {
+          "prompt": "What does TTL provide?",
+          "options": [
+            "A storage lifetime, not complete consistency",
+            "Guaranteed instantaneous consistency",
+            "Authorization"
+          ],
+          "answer": 0,
+          "explanation": "TTL is expiry, not an access-control or distributed consistency guarantee."
+        }
+      ],
+      "competency": [
+        "I can trace cache-aside.",
+        "I can design scoped keys and TTL.",
+        "I can explain invalidation and stale races.",
+        "I can test cache fallback and distinguish SQL from Redis calls."
+      ],
+      "references": [
+        {
+          "label": "Django cache framework",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/cache/"
+        },
+        {
+          "label": "Redis cache-aside",
+          "url": "https://redis.io/docs/latest/develop/use-cases/cache-aside/"
+        },
+        {
+          "label": "Django on_commit",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/db/transactions/#performing-actions-after-commit"
+        }
+      ],
+      "visual_model": {
+        "title": "Cache lifecycle explorer",
+        "instruction": "Choose a fixed public-catalogue cache state.",
+        "cases": [
+          {
+            "label": "Cold miss",
+            "input": "Key absent",
+            "headers": [
+              "Action",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Database",
+                "2 SQL"
+              ],
+              [
+                "Cache",
+                "Set 30s TTL"
+              ]
+            ],
+            "result": "Return fresh items; hit=false."
+          },
+          {
+            "label": "Warm hit",
+            "input": "Key contains items",
+            "headers": [
+              "Action",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Database",
+                "0 SQL"
+              ],
+              [
+                "Cache",
+                "Read stored value"
+              ]
+            ],
+            "result": "Return cached items; hit=true."
+          },
+          {
+            "label": "Committed rename",
+            "input": "Previously warm",
+            "headers": [
+              "Action",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Commit callback",
+                "Delete exact key"
+              ],
+              [
+                "Next request",
+                "2 SQL, refill"
+              ]
+            ],
+            "result": "New value after refill, subject to concurrent race."
+          },
+          {
+            "label": "Cache error",
+            "input": "RedisError",
+            "headers": [
+              "Action",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Log",
+                "Generic warning"
+              ],
+              [
+                "Database",
+                "2 SQL"
+              ]
+            ],
+            "result": "Return database result; monitor dependency."
+          }
+        ]
+      }
+    },
+    {
+      "id": "07.05",
+      "title": "Background tasks and asynchronous processing",
+      "slug": "background-tasks-and-async",
+      "minutes": 180,
+      "objectives": [
+        "Distinguish background jobs from asynchronous request processing.",
+        "Model persistent job states and safe retry behavior.",
+        "Explain idempotence, transaction boundaries and worker responsibilities.",
+        "Process a local report job and demonstrate failure recovery."
+      ],
+      "sections": [
+        {
+          "title": "Why remove slow work from requests?",
+          "paragraphs": [
+            "A request may need to validate input and persist work before returning, but a lengthy report or notification need not hold the client connection open. A background job is a durable description of work to be processed by a worker separately from the request. An API that accepts work can return HTTP 202 with a status resource if the work is not yet completed, but CatalogueLab uses local commands rather than a public queue endpoint."
+          ]
+        },
+        {
+          "title": "Asynchronous processing versus queueing",
+          "paragraphs": [
+            "Async I/O allows a compatible event loop to switch between waiting operations; it does not automatically make CPU-heavy work faster or durable. Awaiting a remote operation still participates in the current request lifecycle. A durable queue separates submission and execution so jobs survive process restarts. Django 6 Tasks supplies an API/contract, but an execution backend and worker are required; it is not a built-in distributed worker. Use synchronous ORM transactions in this fixture."
+          ]
+        },
+        {
+          "title": "Persistent job lifecycle",
+          "paragraphs": [
+            "CatalogueLab ReportJob has unique key, state, result and completion timestamp. enqueue_report persists a queued row or returns an existing key. process_report locks and loads a job and returns existing completed work, otherwise computes the report and stores result, state and timestamp in one transaction. PostgreSQL select_for_update protects the selected row during the transaction; SQLite does not provide equivalent row-level locking. The learner invokes a separate command to process one job."
+          ]
+        },
+        {
+          "title": "Idempotence and retries",
+          "paragraphs": [
+            "Idempotence means repeating a defined operation with the same key does not create multiple intended effects. Here a completed database-only report is returned unchanged; duplicate enqueue keys map to one row. If computation raises, the transaction rolls back and the queued row can be manually retried. Actual distributed workers may retry after timeouts or crashes; external effects need separate deduplication and transactional coordination, and exactly-once delivery is not guaranteed. Avoid retry storms; cap retries, use backoff and observe failures."
+          ]
+        },
+        {
+          "title": "Operate a queue responsibly",
+          "paragraphs": [
+            "Production workers require lifecycle management, timeouts, retry policies, backlog monitoring and access control. A backlog grows when arrival rate exceeds processing capacity. Report status must not expose another user's work; the learning fixture has only a public synthetic report and no public write routes. The exercise demonstrates state and transactional idempotence, not distributed broker, worker concurrency or real message delivery."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Persist, process and repeat a report",
+        "description": "Use the isolated Module 07 CatalogueLab companion after following its setup README. The data and environment are synthetic and local.",
+        "format": "Bash",
+        "code": "python manage.py enqueue_report practice-report\npython manage.py process_report practice-report\npython manage.py process_report practice-report\npython manage.py test catalogue.tests.CatalogueTests.test_report_failure_rolls_back --noinput",
+        "expected_output": "Queued job becomes completed; results include accessories: 4 and stationery: 3 after seed_demo. Reprocessing returns the same stored result; injected failure leaves the job queued for manual retry.",
+        "explanation": "The local CLI stands in for a worker invocation. This is not a real distributed job runner."
+      },
+      "visuals": [
+        {
+          "title": "Job lifecycle",
+          "caption": "Submission and execution are distinct.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Enqueue",
+              "detail": "Unique key, queued"
+            },
+            {
+              "label": "Worker invocation",
+              "detail": "Lock and read"
+            },
+            {
+              "label": "Compute",
+              "detail": "Aggregate synthetic catalogue"
+            },
+            {
+              "label": "Commit",
+              "detail": "Store completed result"
+            },
+            {
+              "label": "Repeat",
+              "detail": "Return stored result"
+            }
+          ]
+        },
+        {
+          "title": "Compare processing models",
+          "caption": "Async does not guarantee persistence.",
+          "kind": "table",
+          "headers": [
+            "Model",
+            "Meaning",
+            "Constraint"
+          ],
+          "rows": [
+            [
+              "Synchronous request",
+              "Wait for completion",
+              "Client waits"
+            ],
+            [
+              "Async I/O",
+              "Switch while waiting",
+              "Still request-bound unless separated"
+            ],
+            [
+              "Background job",
+              "Persist work, execute separately",
+              "Needs actual worker/backend"
+            ]
+          ]
+        },
+        {
+          "title": "Retry states",
+          "caption": "Failed transaction leaves the demo queued.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Queued",
+              "detail": "Persisted job"
+            },
+            {
+              "label": "Process",
+              "detail": "Calculation raises"
+            },
+            {
+              "label": "Rollback",
+              "detail": "No completion or result"
+            },
+            {
+              "label": "Manual retry",
+              "detail": "Process same key"
+            },
+            {
+              "label": "Completed",
+              "detail": "One stored result"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional industry scenario, predict the trade-off and trace the response. These are deterministic illustrations, not live production measurements.",
+        "scenarios": [
+          {
+            "label": "Education — report cards",
+            "outcome": "Return submission quickly and process a durable report separately.",
+            "steps": [
+              {
+                "name": "Submit",
+                "detail": "Persist report request"
+              },
+              {
+                "name": "Process",
+                "detail": "Worker computes report"
+              },
+              {
+                "name": "Retrieve",
+                "detail": "Authorized status/result only"
+              }
+            ]
+          },
+          {
+            "label": "Retail — receipt notification",
+            "outcome": "External sends need deduplication beyond database status.",
+            "steps": [
+              {
+                "name": "Submit",
+                "detail": "Record event with unique key"
+              },
+              {
+                "name": "Process",
+                "detail": "Send via external service"
+              },
+              {
+                "name": "Handle",
+                "detail": "Retry with provider deduplication and reconciliation"
+              }
+            ]
+          },
+          {
+            "label": "Logistics — overnight summary",
+            "outcome": "Observe backlog before increasing workers.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "Jobs arrive faster than processed"
+              },
+              {
+                "name": "Measure",
+                "detail": "Queue age and throughput"
+              },
+              {
+                "name": "Respond",
+                "detail": "Tune work or add bounded capacity"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Practice durable job state",
+        "steps": [
+          "Run enqueue and process commands in separate invocations.",
+          "Process the same key again and compare results.",
+          "Run the duplicate enqueue and rollback tests.",
+          "Draw a state diagram distinguishing queued, processing conceptually, and completed; note that processing is not stored as a state in this fixture."
+        ],
+        "expected": "A repeatable completed report, persisted unique job, rollback evidence and an explanation of actual worker requirements.",
+        "challenge": "Design an idempotency and retry strategy for a fictional external notification, including a timeout with unknown delivery outcome."
+      },
+      "questions": [
+        {
+          "prompt": "What makes a background job durable?",
+          "options": [
+            "Using async def alone",
+            "Persisted work and an execution mechanism",
+            "A long HTTP request"
+          ],
+          "answer": 1,
+          "explanation": "Durability requires retained work and processing infrastructure."
+        },
+        {
+          "prompt": "What does Django Tasks provide?",
+          "options": [
+            "A contract/API requiring an execution backend",
+            "A built-in fully distributed worker",
+            "Automatic exactly-once delivery"
+          ],
+          "answer": 0,
+          "explanation": "The API is not itself a distributed execution engine."
+        },
+        {
+          "prompt": "Why process the same completed key unchanged?",
+          "options": [
+            "To repeat all side effects",
+            "To delete the prior job",
+            "To demonstrate idempotence for the stored report"
+          ],
+          "answer": 2,
+          "explanation": "The completed database result is reused."
+        },
+        {
+          "prompt": "What happens if the report calculation fails before commit?",
+          "options": [
+            "Completed without result",
+            "Transaction rolls back; job remains queued",
+            "All cache keys disappear"
+          ],
+          "answer": 1,
+          "explanation": "The fixture stores result and state atomically."
+        }
+      ],
+      "competency": [
+        "I can distinguish async I/O and durable queues.",
+        "I can model job states.",
+        "I can describe idempotence and retry limits.",
+        "I can demonstrate rollback and repeatable processing."
+      ],
+      "references": [
+        {
+          "label": "Django Tasks",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/tasks/"
+        },
+        {
+          "label": "Django asynchronous support",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/async/"
+        },
+        {
+          "label": "Django select_for_update",
+          "url": "https://docs.djangoproject.com/en/6.0/ref/models/querysets/#select-for-update"
+        }
+      ],
+      "visual_model": {
+        "title": "Job lifecycle explorer",
+        "instruction": "Choose a job event; these are deterministic descriptions of local job semantics.",
+        "cases": [
+          {
+            "label": "First submission",
+            "input": "New key demo",
+            "headers": [
+              "State",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Stored",
+                "queued"
+              ],
+              [
+                "Result",
+                "None"
+              ]
+            ],
+            "result": "Work is persisted, not yet executed."
+          },
+          {
+            "label": "Duplicate submission",
+            "input": "Same key",
+            "headers": [
+              "State",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Rows",
+                "1"
+              ],
+              [
+                "Behavior",
+                "Return existing job"
+              ]
+            ],
+            "result": "No duplicate row."
+          },
+          {
+            "label": "Processing failure",
+            "input": "Calculation raises",
+            "headers": [
+              "State",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Transaction",
+                "Rolled back"
+              ],
+              [
+                "Stored",
+                "queued"
+              ]
+            ],
+            "result": "Retry manually with same key."
+          },
+          {
+            "label": "Completed retry",
+            "input": "Same key already completed",
+            "headers": [
+              "State",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Stored",
+                "completed"
+              ],
+              [
+                "Result",
+                "Existing report"
+              ]
+            ],
+            "result": "No second stored completion."
+          }
+        ]
+      }
+    },
+    {
+      "id": "07.06",
+      "title": "Performance monitoring and scalability fundamentals",
+      "slug": "performance-monitoring-and-scalability",
+      "minutes": 180,
+      "objectives": [
+        "Interpret latency percentiles, throughput, error rate and saturation.",
+        "Design a fair, bounded before/after benchmark.",
+        "Compare vertical and horizontal scaling and infrastructure bottlenecks.",
+        "Propose monitoring and a scaling decision based on evidence."
+      ],
+      "sections": [
+        {
+          "title": "Measure user experience and resource pressure",
+          "paragraphs": [
+            "Latency is time per operation, throughput is successful operations per unit time (specify units), error rate is failures divided by attempts, and saturation describes demand approaching resource limits such as CPU, connections, memory or queue capacity. Observe these together; an application can have a low median yet slow tail latency. A measurement needs the workload, environment, observation window, units and sample count."
+          ]
+        },
+        {
+          "title": "Median and percentile",
+          "paragraphs": [
+            "For the hypothetical sorted latency samples 2, 4, 8, 16, 32 milliseconds, the median is 8 ms. The nearest-rank p95 is the value at ceil(0.95 × 5) = fifth rank, 32 ms. Many percentile implementations use different interpolation rules, so document yours. CatalogueLab uses median and nearest-rank p95; five samples illustrate the calculation but cannot estimate production tail latency reliably. A p95 of 32 ms under this convention means at least 95% of the sample is at or below 32 ms."
+          ]
+        },
+        {
+          "title": "Benchmark with controls",
+          "paragraphs": [
+            "CatalogueLab benchmark invokes the selector five times per mode and counts queries. Compare equal results, identical limits, sample counts, data and engine; separately measure a cold cache once and warm cache runs. Timing includes local query/serialization and instrumentation, not end-to-end HTTP under load. It reports measured wall-clock timing rather than a fictional speedup. Use a disposable environment and bounded runs; a production load test requires explicit authorization and planning."
+          ]
+        },
+        {
+          "title": "Scaling choices and constraints",
+          "paragraphs": [
+            "Vertical scaling increases resources on one node, useful when capacity is limited by CPU or memory but bounded by size and cost. Horizontal scaling adds instances behind a load balancer; it works best when application instances share durable state externally and are stateless between requests. More app instances can overload a constrained database or shared cache. Queue worker capacity, connection pools, replicas and caching need distinct analysis. Improve algorithm/query behavior before purchasing additional capacity."
+          ]
+        },
+        {
+          "title": "Monitor and act",
+          "paragraphs": [
+            "Use request duration distributions, throughput, error counts, resource saturation, cache hit ratio, database query durations and queue depth/age. Correlate metrics with structured safe logs and traces. Define an objective with a population and measurement window, such as 95% of successful catalogue requests under a chosen threshold during a representative authorized test; justify the threshold from user requirements, not the demo. Alert on sustained symptoms, diagnose the bottleneck and measure after changes."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Record actual local benchmark results",
+        "description": "Use the isolated Module 07 CatalogueLab companion after following its setup README. The data and environment are synthetic and local.",
+        "format": "Bash",
+        "code": "python manage.py benchmark_catalogue\npython manage.py test catalogue.tests.CatalogueTests.test_metrics --noinput",
+        "expected_output": "JSON records runs, sql_queries, median_ms and p95_ms for baseline, optimized, cold and warm cache modes; the exact timing varies. Optimized query count is 2 per run.",
+        "explanation": "Capture evidence rather than copying fabricated latency numbers. The test checks percentile calculation and query-count behavior."
+      },
+      "visuals": [
+        {
+          "title": "Monitoring signals",
+          "caption": "Choose metrics matched to the symptom.",
+          "kind": "table",
+          "headers": [
+            "Signal",
+            "Definition",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "Latency",
+              "Time per operation",
+              "median, p95 in ms"
+            ],
+            [
+              "Throughput",
+              "Successful operations / time",
+              "requests/s"
+            ],
+            [
+              "Errors",
+              "Failures / attempts",
+              "percentage"
+            ],
+            [
+              "Saturation",
+              "Resource constraint pressure",
+              "CPU, connection wait, queue age"
+            ]
+          ]
+        },
+        {
+          "title": "Percentile example",
+          "caption": "Five hypothetical samples; nearest-rank convention.",
+          "kind": "table",
+          "headers": [
+            "Rank",
+            "Latency (ms)",
+            "Marker"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              ""
+            ],
+            [
+              "2",
+              "4",
+              ""
+            ],
+            [
+              "3",
+              "8",
+              "Median"
+            ],
+            [
+              "4",
+              "16",
+              ""
+            ],
+            [
+              "5",
+              "32",
+              "p95"
+            ]
+          ]
+        },
+        {
+          "title": "Scaling decision loop",
+          "caption": "Measure and validate before expanding.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Observe",
+              "detail": "Latency, traffic, errors, saturation"
+            },
+            {
+              "label": "Diagnose",
+              "detail": "SQL, CPU, cache or queue"
+            },
+            {
+              "label": "Improve",
+              "detail": "Remove measured bottleneck"
+            },
+            {
+              "label": "Scale",
+              "detail": "Choose vertical or horizontal"
+            },
+            {
+              "label": "Verify",
+              "detail": "Same workload, compare evidence"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional industry scenario, predict the trade-off and trace the response. These are deterministic illustrations, not live production measurements.",
+        "scenarios": [
+          {
+            "label": "Retail — promotion demand",
+            "outcome": "More app replicas may not help a database bottleneck.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "Tail latency and DB connection waits rise"
+              },
+              {
+                "name": "Diagnose",
+                "detail": "Repeated SQL and connection saturation"
+              },
+              {
+                "name": "Improve",
+                "detail": "Optimize queries, then reassess capacity"
+              }
+            ]
+          },
+          {
+            "label": "Education — course release",
+            "outcome": "Monitor workload and cache correctness together.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "High repeated public reads"
+              },
+              {
+                "name": "Measure",
+                "detail": "Hit ratio, latency and errors"
+              },
+              {
+                "name": "Validate",
+                "detail": "Freshness after course publication"
+              }
+            ]
+          },
+          {
+            "label": "Logistics — growing report backlog",
+            "outcome": "Queue age is an actionable symptom.",
+            "steps": [
+              {
+                "name": "Observe",
+                "detail": "Jobs wait longer"
+              },
+              {
+                "name": "Diagnose",
+                "detail": "Worker throughput below arrivals"
+              },
+              {
+                "name": "Respond",
+                "detail": "Optimize reports, then adjust worker capacity"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Write a performance and scaling review",
+        "steps": [
+          "Record benchmark JSON, date, engine, cache backend and code revision.",
+          "Compute SQL-count reduction; report median and p95 with sample count and scope.",
+          "Describe one limitation of the tiny workload and one likely bottleneck.",
+          "Propose metrics, a justified threshold and a scaling decision with validation."
+        ],
+        "expected": "A reproducible performance report supported by actual local output, not a production SLA.",
+        "challenge": "Explain why adding four application replicas could worsen an overloaded database and propose a bounded follow-up measurement."
+      },
+      "questions": [
+        {
+          "prompt": "Which metric reveals tail latency better than the median?",
+          "options": [
+            "p95",
+            "Number of model files",
+            "Cache TTL alone"
+          ],
+          "answer": 0,
+          "explanation": "The percentile describes the slow end of observed durations."
+        },
+        {
+          "prompt": "What is the nearest-rank p95 of 2,4,8,16,32 ms?",
+          "options": [
+            "8 ms",
+            "32 ms",
+            "16 ms"
+          ],
+          "answer": 1,
+          "explanation": "ceil(0.95 × 5)=5, so the fifth value is 32."
+        },
+        {
+          "prompt": "Why must before/after output remain equivalent?",
+          "options": [
+            "To avoid measuring different work",
+            "To ensure all latency is zero",
+            "To avoid real tests"
+          ],
+          "answer": 0,
+          "explanation": "Comparing unequal work invalidates the optimization claim."
+        },
+        {
+          "prompt": "If a database is saturated, what should be done before adding app instances?",
+          "options": [
+            "Always add more app replicas",
+            "Ignore the database",
+            "Measure and address the bottleneck"
+          ],
+          "answer": 2,
+          "explanation": "Additional app instances can increase pressure on the DB."
+        }
+      ],
+      "competency": [
+        "I can calculate and interpret percentiles.",
+        "I can design a fair local benchmark.",
+        "I can recognize scaling trade-offs.",
+        "I can justify a performance decision using metrics."
+      ],
+      "references": [
+        {
+          "label": "Google SRE — monitoring distributed systems",
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        },
+        {
+          "label": "Python perf_counter",
+          "url": "https://docs.python.org/3/library/time.html#time.perf_counter"
+        },
+        {
+          "label": "Django database optimization",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/db/optimization/"
+        }
+      ],
+      "visual_model": {
+        "title": "Performance evidence explorer",
+        "instruction": "Select a measured symptom or a hypothetical sample set.",
+        "cases": [
+          {
+            "label": "Tail latency",
+            "input": "Samples 2,4,8,16,32 ms",
+            "headers": [
+              "Metric",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Median",
+                "8 ms"
+              ],
+              [
+                "Nearest-rank p95",
+                "32 ms"
+              ]
+            ],
+            "result": "Tiny sample illustrates calculation only."
+          },
+          {
+            "label": "SQL improvement",
+            "input": "Five items; 11 vs 2 SQL",
+            "headers": [
+              "Metric",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Reduction",
+                "9 statements"
+              ],
+              [
+                "Relative count",
+                "81.8% fewer"
+              ]
+            ],
+            "result": "Check actual timing and equivalent output."
+          },
+          {
+            "label": "Cache hit ratio",
+            "input": "80 hits, 20 misses",
+            "headers": [
+              "Metric",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Total",
+                "100 lookups"
+              ],
+              [
+                "Hit ratio",
+                "80%"
+              ]
+            ],
+            "result": "Monitor freshness, errors and database demand."
+          },
+          {
+            "label": "DB saturation",
+            "input": "High connection waits",
+            "headers": [
+              "Signal",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "Database",
+                "Likely bottleneck"
+              ],
+              [
+                "More app replicas",
+                "May worsen pressure"
+              ]
+            ],
+            "result": "Diagnose bottleneck before scaling."
+          }
+        ]
+      }
+    }
+  ],
+  "project": {
+    "title": "Performance optimization of an existing API",
+    "description": "Independently optimize a fictional local API while preserving its contract. CatalogueLab is a runnable teaching fixture, not the independent submission or production service. Ungraded self-study.",
+    "deliverables": [
+      "Write an architecture decision record and dependency diagram showing responsibilities, deployment boundaries and evidence for change.",
+      "Establish a reproducible baseline using equivalent API responses and bounded local workload; identify N+1 queries and inspect query plans.",
+      "Implement eager loading and justify any index with plan evidence; record actual query counts and local duration observations.",
+      "Implement a scoped cache-aside policy with TTL, commit-aware invalidation, cache fallback and tests for cold/warm and rollback behavior.",
+      "Persist and process a synthetic idempotent report job; demonstrate duplicate submission and rollback, distinguishing a manual invocation from a distributed worker.",
+      "Produce a performance report, metrics-based scaling proposal, reproducible tests and documentation of remaining limitations."
+    ],
+    "review": [
+      "Verify equivalent result shape, ordering and data with the same workload and meaningful tests.",
+      "Inspect measured SQL and duration evidence with units, sample size and environment; do not equate SQL reduction with latency improvement.",
+      "Check cache scope, invalidation, rollback, safe synthetic data, job idempotence and failure semantics.",
+      "Review architecture and scaling rationale; explicitly identify untested concurrency, distributed delivery, actual capacity and production operations."
+    ]
+  }
+}
