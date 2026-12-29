@@ -1,6 +1,8 @@
 # FED101 Phase 2 — Teaching Edition
 
-**Latest teaching edition 2.2.0 RC1:** [Simple English lessons and 44 additional visual aids](clarity.md) · [Synchronized catalogue](clarity.json). Start there; the original Phase 2 reference remains available below.
+**Latest teaching edition 2.3.0 RC1:** [Interactive lessons, CSS Studio and JavaScript Studio](studio-v23.md) · [Synchronized studio catalogue](studio-v23.json).
+
+**Simple English edition 2.2.0 RC1:** [Simple English lessons and 44 additional visual aids](clarity.md) · [Synchronized catalogue](clarity.json). The original Phase 2 reference remains available below.
 
 **HTML Studio update 2.1.0 RC1:** [18 practice-first HTML studio experiments](html-studio.md) · [Synchronized starter catalogue](html-studio.json).
 
