@@ -1,8 +1,8 @@
 # FED101 — Front-End Development Foundations
 
-**Beginner to intermediate · Teaching edition 2.0.0 RC1 · Assessment contract 1.0.0 RC1**
+**Beginner to intermediate · Teaching edition 2.2.0 RC1 · Assessment contract 1.0.0 RC1**
 
-**[HTML Studio: 18 interactive experiments](phase-2/html-studio.md)** · **[Read the expanded Phase 2 study notes and concept illustrations](phase-2/README.md).** The original V1 assessment contract and module links below remain available.
+**[Start with simple English and visual lessons](phase-2/clarity.md)** · **[HTML Studio: 18 interactive experiments](phase-2/html-studio.md)** · **[Read the technical reference and earlier concept illustrations](phase-2/README.md).** The original V1 assessment contract and module links below remain available.
 
 A standards-focused foundation before React, Angular or another framework. No prior programming experience required. Study in order; use the original BIH roadmaps for supplementary videos and practice.
 
