@@ -81,11 +81,13 @@ class CatalogueTests(TestCase):
 
     def test_rollback_keeps_cache(self):
         before, _ = cached_catalogue()
-        with self.captureOnCommitCallbacks(execute=True) as callbacks:
-            with self.assertRaises(RuntimeError):
-                with transaction.atomic():
-                    rename_product("DEMO-01", "Rolled back")
-                    raise RuntimeError("demo rollback")
+        with (
+            self.captureOnCommitCallbacks(execute=True) as callbacks,
+            self.assertRaises(RuntimeError),
+            transaction.atomic(),
+        ):
+            rename_product("DEMO-01", "Rolled back")
+            raise RuntimeError("demo rollback")
         self.assertEqual(callbacks, [])
         self.assertEqual(cached_catalogue(), (before, True))
 
@@ -113,9 +115,11 @@ class CatalogueTests(TestCase):
 
     def test_report_failure_rolls_back(self):
         enqueue_report("failed-report")
-        with patch("catalogue.services.category_counts", side_effect=RuntimeError("demo")):
-            with self.assertRaises(RuntimeError):
-                process_report("failed-report")
+        with (
+            patch("catalogue.services.category_counts", side_effect=RuntimeError("demo")),
+            self.assertRaises(RuntimeError),
+        ):
+            process_report("failed-report")
         job = ReportJob.objects.get(key="failed-report")
         self.assertEqual(job.state, "queued")
         self.assertIsNone(job.result)

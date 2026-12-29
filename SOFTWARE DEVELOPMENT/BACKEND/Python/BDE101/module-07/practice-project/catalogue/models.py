@@ -1,3 +1,5 @@
+from typing import ClassVar
+
 from django.db import models
 
 
@@ -11,7 +13,7 @@ class Tag(models.Model):
     name = models.CharField(max_length=80)
 
     class Meta:
-        ordering = ["name", "id"]
+        ordering: ClassVar[list[str]] = ["name", "id"]
 
 
 class Product(models.Model):
@@ -22,7 +24,7 @@ class Product(models.Model):
     active = models.BooleanField(default=True)
 
     class Meta:
-        indexes = [models.Index(fields=["active", "id"], name="catalog_active_id_idx")]
+        indexes: ClassVar[list[models.Index]] = [models.Index(fields=["active", "id"], name="catalog_active_id_idx")]
 
 
 class ReportJob(models.Model):
