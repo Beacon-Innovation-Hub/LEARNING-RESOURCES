@@ -1,0 +1,2213 @@
+{
+  "course": "BDE101",
+  "release": "1.7",
+  "module": "06",
+  "title": "Testing and Software Quality Assurance",
+  "minutes": 1200,
+  "description": "Verify backend functionality and maintain software quality through automated testing.",
+  "lessons": [
+    {
+      "id": "06.01",
+      "title": "Software testing principles",
+      "slug": "software-testing-principles",
+      "minutes": 180,
+      "objectives": [
+        "Distinguish verification, validation and software quality assurance.",
+        "Explain unit, integration, system and acceptance testing.",
+        "Design positive, negative, boundary and regression cases.",
+        "Translate backend requirements into reproducible test evidence."
+      ],
+      "sections": [
+        {
+          "title": "What software testing proves",
+          "paragraphs": [
+            "Testing checks a system's observable behavior against expected results under defined conditions. Verification asks whether implementation meets its specification; validation asks whether it meets the intended user's need. Quality assurance is broader than executing tests: it includes clear requirements, review, repeatable builds, defect tracking, risk assessment and release criteria. Passing tests support confidence but cannot prove that every defect is absent."
+          ]
+        },
+        {
+          "title": "Levels and scope of tests",
+          "paragraphs": [
+            "A unit test isolates a small behavior, such as a pricing function without a database. An integration test checks collaborating components, such as a service writing records through Django's ORM. System tests exercise a larger assembled application; acceptance tests assess business requirements from a stakeholder perspective. A useful suite combines many fast focused tests and fewer slower integrated tests where risk justifies them. Avoid treating the simplified testing pyramid as a mandatory numerical ratio."
+          ]
+        },
+        {
+          "title": "Test case design",
+          "paragraphs": [
+            "Each test identifies a requirement, preconditions, input or action, expected outcome and evidence. A positive case checks permitted valid behavior; a negative case checks rejection or safe handling. Equivalence partitioning groups similar input categories; boundary-value analysis checks where behavior changes. OrderLab accepts integer quantities 1–50 and discounts by 10% starting at 10. Representative boundaries are 0, 1, 9, 10, 11, 50 and 51. Use synthetic data and assert exact outputs, not just success flags."
+          ]
+        },
+        {
+          "title": "Regression and smoke testing",
+          "paragraphs": [
+            "A regression test checks a previously specified or repaired behavior so that later changes do not reintroduce a defect. A smoke check is a quick test of essential functionality before running a wider suite. Regression evidence must reproduce the actual issue: for a threshold error, assert the exact quantity where the discount begins. Keep tests deterministic and isolated; do not depend on wall-clock randomness, external networks or unrelated mutable data."
+          ]
+        },
+        {
+          "title": "Example quality contract",
+          "paragraphs": [
+            "OrderLab is a fictional order API: for unit price R25.00, quantity 9 gives R225.00 without discount and quantity 10 also gives R225.00 with the 10% discount. Quantity 11 gives R247.50. Identical totals at 9 and 10 are not a bug under the stated pricing rule. Quantity 0 and 51 are invalid. The API also protects owner-specific records and uses server-calculated prices. A quality plan includes data integrity, authorization failures, logging and rollback checks, not pricing alone."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Execute the threshold acceptance and regression tests",
+        "description": "Use the Module 06 OrderLab companion and its setup README in the isolated practice directory. All records and credentials are fictional; the test suite uses a separate disposable test database.",
+        "format": "Bash",
+        "code": "python -m unittest orders.tests.test_pricing.PricingTests.test_discount_starts_at_ten -v\npython -m unittest orders.tests.test_regression.RegressionTests.test_threshold_regression -v",
+        "expected_output": "Both tests: OK\nExpected total for 10 x R25.00 with 10% discount: R225.00.\nA changed threshold of 11 produces R250.00; regression test fails.",
+        "explanation": "The tests express a business rule as an exact assertion. The deliberately incorrect change is practised only in a disposable copy, not the committed implementation."
+      },
+      "visuals": [
+        {
+          "title": "From requirement to test",
+          "caption": "Evidence follows a clear requirement and reproducible inputs.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Requirement",
+              "detail": "10% discount at quantity 10+"
+            },
+            {
+              "label": "Test design",
+              "detail": "Check 9, 10, 11 and invalid bounds"
+            },
+            {
+              "label": "Execution",
+              "detail": "Run isolated function/API"
+            },
+            {
+              "label": "Compare",
+              "detail": "Expected versus actual"
+            },
+            {
+              "label": "Decision",
+              "detail": "Pass, investigate or block release"
+            }
+          ]
+        },
+        {
+          "title": "Test levels",
+          "caption": "Match scope to risk, not just the framework.",
+          "kind": "table",
+          "headers": [
+            "Level",
+            "Focus",
+            "OrderLab example"
+          ],
+          "rows": [
+            [
+              "Unit",
+              "One behavior",
+              "Decimal calculation"
+            ],
+            [
+              "Integration",
+              "Components together",
+              "Order and event transaction"
+            ],
+            [
+              "API/system",
+              "Interface behavior",
+              "Authenticated request and stored order"
+            ],
+            [
+              "Acceptance",
+              "Business outcome",
+              "Discount starts at exactly 10"
+            ]
+          ]
+        },
+        {
+          "title": "Boundary test matrix",
+          "caption": "Use exact values at transitions.",
+          "kind": "table",
+          "headers": [
+            "Qty",
+            "Expected at R25",
+            "Class"
+          ],
+          "rows": [
+            [
+              "0",
+              "Reject",
+              "Below min"
+            ],
+            [
+              "1",
+              "R25.00",
+              "Min"
+            ],
+            [
+              "9",
+              "R225.00",
+              "No discount"
+            ],
+            [
+              "10",
+              "R225.00",
+              "Discount starts"
+            ],
+            [
+              "11",
+              "R247.50",
+              "Discount"
+            ],
+            [
+              "50",
+              "R1125.00",
+              "Max"
+            ],
+            [
+              "51",
+              "Reject",
+              "Above max"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the expected result and trace the test. These are deterministic examples, not a live test runner.",
+        "scenarios": [
+          {
+            "label": "Retail — new bulk discount",
+            "outcome": "A precise boundary test prevents an expensive rule regression.",
+            "steps": [
+              {
+                "name": "Specify",
+                "detail": "10% begins at quantity 10"
+              },
+              {
+                "name": "Exercise",
+                "detail": "Check 9, 10 and 11"
+              },
+              {
+                "name": "Assert",
+                "detail": "Exact totals, not just status"
+              }
+            ]
+          },
+          {
+            "label": "Education — learner record release",
+            "outcome": "Acceptance evidence should include denied access.",
+            "steps": [
+              {
+                "name": "Specify",
+                "detail": "A learner sees own records only"
+              },
+              {
+                "name": "Exercise",
+                "detail": "Test two fictional owners"
+              },
+              {
+                "name": "Assert",
+                "detail": "Other record is absent or denied"
+              }
+            ]
+          },
+          {
+            "label": "Logistics — dispatch release",
+            "outcome": "A smoke test identifies basic breakage before costly integrated tests.",
+            "steps": [
+              {
+                "name": "Check",
+                "detail": "Run service and route checks"
+              },
+              {
+                "name": "Expand",
+                "detail": "Run full regression tests"
+              },
+              {
+                "name": "Decide",
+                "detail": "Block release on relevant failures"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Design a traceability matrix",
+        "steps": [
+          "Write five requirements for the fictional order API.",
+          "For each, record normal, invalid and boundary inputs as appropriate.",
+          "Run the two named tests.",
+          "Connect assertions to the requirement and record actual pass/fail evidence."
+        ],
+        "expected": "A requirement-to-test table with precise expected results and reproducible commands.",
+        "challenge": "Add two requirements for an imagined delivery quotation system, including a failure at a policy boundary."
+      },
+      "questions": [
+        {
+          "prompt": "What does verification ask?",
+          "options": [
+            "Does implementation meet its stated specification?",
+            "Is every risk eliminated?",
+            "Did the UI use a specific color?"
+          ],
+          "answer": 0,
+          "explanation": "Verification checks implementation against a defined specification."
+        },
+        {
+          "prompt": "Which quantities best test the discount transition?",
+          "options": [
+            "1, 2, 3",
+            "9, 10, 11",
+            "20, 21, 22"
+          ],
+          "answer": 1,
+          "explanation": "These lie immediately around the specified threshold."
+        },
+        {
+          "prompt": "Why include negative tests?",
+          "options": [
+            "They replace integration tests",
+            "They guarantee a defect-free system",
+            "They prove invalid actions are rejected safely"
+          ],
+          "answer": 2,
+          "explanation": "A robust service must handle invalid and denied requests."
+        },
+        {
+          "prompt": "What is regression testing?",
+          "options": [
+            "Checking previously specified or fixed behavior after changes",
+            "A test that must always fail",
+            "Deleting older tests"
+          ],
+          "answer": 0,
+          "explanation": "Regression tests detect reintroduced defects."
+        }
+      ],
+      "competency": [
+        "I can distinguish testing levels and QA.",
+        "I can design equivalence and boundary cases.",
+        "I can document expected and actual evidence.",
+        "I can choose regression and smoke checks."
+      ],
+      "references": [
+        {
+          "label": "Python unittest",
+          "url": "https://docs.python.org/3/library/unittest.html"
+        },
+        {
+          "label": "Django testing overview",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/testing/overview/"
+        },
+        {
+          "label": "DRF testing",
+          "url": "https://www.django-rest-framework.org/api-guide/testing/"
+        }
+      ],
+      "visual_model": {
+        "title": "Boundary test explorer",
+        "instruction": "Choose a fictional quantity and compare the expected decision.",
+        "cases": [
+          {
+            "label": "Below minimum",
+            "input": "Quantity 0",
+            "headers": [
+              "Check",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Range",
+                "Invalid"
+              ],
+              [
+                "Effect",
+                "No quote"
+              ]
+            ],
+            "result": "Reject with PricingError / API 400"
+          },
+          {
+            "label": "Just before threshold",
+            "input": "Quantity 9 × R25.00",
+            "headers": [
+              "Metric",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Subtotal",
+                "R225.00"
+              ],
+              [
+                "Discount",
+                "0%"
+              ],
+              [
+                "Total",
+                "R225.00"
+              ]
+            ],
+            "result": "Valid non-discount order"
+          },
+          {
+            "label": "Threshold",
+            "input": "Quantity 10 × R25.00",
+            "headers": [
+              "Metric",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Subtotal",
+                "R250.00"
+              ],
+              [
+                "Discount",
+                "10%"
+              ],
+              [
+                "Total",
+                "R225.00"
+              ]
+            ],
+            "result": "Valid first discounted order"
+          },
+          {
+            "label": "Above maximum",
+            "input": "Quantity 51",
+            "headers": [
+              "Check",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Range",
+                "Invalid"
+              ],
+              [
+                "Effect",
+                "No order"
+              ]
+            ],
+            "result": "Reject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06.02",
+      "title": "Unit testing with Python",
+      "slug": "unit-testing-with-python",
+      "minutes": 210,
+      "objectives": [
+        "Write focused unittest tests with Arrange–Act–Assert.",
+        "Use exact assertions, assertRaises and parameterized subtests.",
+        "Use mocks to isolate a controlled dependency without hiding behavior.",
+        "Create and repair a small reproducible regression."
+      ],
+      "sections": [
+        {
+          "title": "Unit tests and pure functions",
+          "paragraphs": [
+            "A unit test verifies a small behavior in isolation. OrderLab's quote_total accepts a Decimal unit price and integer quantity, computes subtotal and discount, and returns a Decimal rounded to cents. It has no database, network or clock dependency. Pure functions allow small, fast tests; a unit test can still use controlled collaborators for code that needs them."
+          ]
+        },
+        {
+          "title": "Arrange–Act–Assert",
+          "paragraphs": [
+            "Arrange the input and any preconditions, Act by calling the behavior under test, then Assert the exact outcome. Use TestCase.assertEqual for an exact Decimal amount and assertRaises for documented errors. Tests should fail with meaningful information. Avoid using the implementation itself to calculate the expected result: use independent calculations and specified business rules."
+          ]
+        },
+        {
+          "title": "Boundary and invalid data",
+          "paragraphs": [
+            "Use subTest to exercise multiple inputs while preserving case-specific failures. Test the threshold 9/10/11, quantity bounds 1 and 50, invalid 0/51, strings, booleans and floats. In Python bool is a subclass of int, so the fixture requires type(quantity) is int. Reject non-finite and out-of-bound Decimal prices. Financial examples use Decimal from strings, not binary floating-point; round once according to the declared rule."
+          ]
+        },
+        {
+          "title": "Mocks and test doubles",
+          "paragraphs": [
+            "A test double replaces a dependency with controlled behavior. A mock can record calls and return predefined responses; it proves interactions in the chosen boundary, not true external service behavior. Mock the collaborator at the location where the code under test looks it up, and use autospec when helpful to constrain its interface. Keep separate integration tests with real local dependencies. Do not mock the pricing function while trying to prove pricing correctness."
+          ]
+        },
+        {
+          "title": "Regression repair loop",
+          "paragraphs": [
+            "Write an assertion for the specified behavior; confirm it would fail for a representative defect; make the smallest correct change; rerun the focused test and then wider checks. OrderLab includes a regression test for quantity 10. In an expendable copy, changing >= 10 to >= 11 causes a failure of R250.00 vs R225.00. Restoring the rule passes. This is a small mutation check, not full mutation testing."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Write a focused pricing test",
+        "description": "Use the Module 06 OrderLab companion and its setup README in the isolated practice directory. All records and credentials are fictional; the test suite uses a separate disposable test database.",
+        "format": "Python",
+        "code": "from decimal import Decimal\nfrom unittest import TestCase\nfrom orders.pricing import quote_total\n\nclass ThresholdTests(TestCase):\n    def test_threshold(self):\n        self.assertEqual(\n            quote_total(Decimal(\"25.00\"), 10),\n            Decimal(\"225.00\"),\n        )\n\n# Run the supplied suite:\n# python -m unittest orders.tests.test_pricing -v",
+        "expected_output": "8 test methods pass (including multiple subtests).\nQuantity 10 → Decimal('225.00').\nInvalid quantity → PricingError.\nQuantity 11 at R0.05 → R0.50 after one half-up rounding.",
+        "explanation": "Arrange the Decimal and quantity, call the real function, assert independently expected output. The provided tests include rounding, invalid input and maximum quantity."
+      },
+      "visuals": [
+        {
+          "title": "Arrange–Act–Assert",
+          "caption": "Separate test setup, behavior and evidence.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Arrange",
+              "detail": "Decimal 25.00; quantity 10"
+            },
+            {
+              "label": "Act",
+              "detail": "quote_total(price, quantity)"
+            },
+            {
+              "label": "Assert",
+              "detail": "Exact Decimal 225.00"
+            },
+            {
+              "label": "Report",
+              "detail": "Failure names and observed value"
+            }
+          ]
+        },
+        {
+          "title": "Assertions",
+          "caption": "Select an assertion aligned to the contract.",
+          "kind": "table",
+          "headers": [
+            "Assertion",
+            "Example"
+          ],
+          "rows": [
+            [
+              "assertEqual",
+              "Exact money or record count"
+            ],
+            [
+              "assertRaises",
+              "PricingError for invalid input"
+            ],
+            [
+              "assertTrue",
+              "Expected condition exists"
+            ],
+            [
+              "assert_called_once_with",
+              "Mock collaborator received intended argument"
+            ]
+          ]
+        },
+        {
+          "title": "Rounding edge",
+          "caption": "Check the declared business rule independently.",
+          "kind": "table",
+          "headers": [
+            "Step",
+            "Amount"
+          ],
+          "rows": [
+            [
+              "0.05 × 11",
+              "0.55"
+            ],
+            [
+              "10% discount",
+              "0.055"
+            ],
+            [
+              "Unrounded due",
+              "0.495"
+            ],
+            [
+              "Round half up",
+              "0.50"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the expected result and trace the test. These are deterministic examples, not a live test runner.",
+        "scenarios": [
+          {
+            "label": "Retail — discount engine",
+            "outcome": "A test on the boundary prevents an off-by-one defect.",
+            "steps": [
+              {
+                "name": "Arrange",
+                "detail": "R25.00 and quantity 10"
+              },
+              {
+                "name": "Act",
+                "detail": "Calculate real quote"
+              },
+              {
+                "name": "Assert",
+                "detail": "R225.00"
+              }
+            ]
+          },
+          {
+            "label": "Finance — fictional cent rounding",
+            "outcome": "Small amounts can reveal a rounding policy error.",
+            "steps": [
+              {
+                "name": "Choose",
+                "detail": "11 units at R0.05"
+              },
+              {
+                "name": "Calculate",
+                "detail": "0.495 before rounding"
+              },
+              {
+                "name": "Assert",
+                "detail": "R0.50 using stated half-up rule"
+              }
+            ]
+          },
+          {
+            "label": "Product catalogue — dependency test",
+            "outcome": "Mocks control a collaborator while real core logic remains under test.",
+            "steps": [
+              {
+                "name": "Arrange",
+                "detail": "Mock price lookup returns R25.00"
+              },
+              {
+                "name": "Act",
+                "detail": "Lookup then calculate"
+              },
+              {
+                "name": "Assert",
+                "detail": "Call and real total"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Run and break a regression safely",
+        "steps": [
+          "Run the eight pricing unit tests and the two pure regression tests.",
+          "In a separate temporary copy only, change the discount threshold to 11.",
+          "Run the threshold regression test and record expected versus actual.",
+          "Restore the copied implementation and rerun the targeted and full pure suites."
+        ],
+        "expected": "Fail-before/pass-after evidence, with the original tracked implementation unchanged.",
+        "challenge": "Add independent subtests for a new fictional quantity/price rule and justify expected values."
+      },
+      "questions": [
+        {
+          "prompt": "Which structure separates inputs, behavior and evidence?",
+          "options": [
+            "Read–write–delete",
+            "Arrange–Act–Assert",
+            "Hash–sign–verify"
+          ],
+          "answer": 1,
+          "explanation": "Arrange prepares; Act executes; Assert evaluates."
+        },
+        {
+          "prompt": "Why use Decimal from a string for currency?",
+          "options": [
+            "It avoids binary float representation errors for decimal quantities",
+            "It prevents all fraud",
+            "It guarantees no rounding needed"
+          ],
+          "answer": 0,
+          "explanation": "Exact decimal representation supports explicit rounding."
+        },
+        {
+          "prompt": "What does assertRaises verify?",
+          "options": [
+            "A necessary exception is raised",
+            "The API always returns 200",
+            "The output is a string"
+          ],
+          "answer": 0,
+          "explanation": "It checks failure behavior as specified."
+        },
+        {
+          "prompt": "What does a mock prove?",
+          "options": [
+            "Real third-party uptime",
+            "All integration behavior",
+            "Controlled behavior/interactions inside a chosen test boundary"
+          ],
+          "answer": 2,
+          "explanation": "It is not proof of real external connectivity."
+        }
+      ],
+      "competency": [
+        "I can write and run focused unittest tests.",
+        "I can use boundary subtests and exception assertions.",
+        "I can explain mocks versus integration tests.",
+        "I can reproduce and verify a regression repair."
+      ],
+      "references": [
+        {
+          "label": "Python unittest",
+          "url": "https://docs.python.org/3/library/unittest.html"
+        },
+        {
+          "label": "Python mock",
+          "url": "https://docs.python.org/3/library/unittest.mock.html"
+        },
+        {
+          "label": "Python Decimal",
+          "url": "https://docs.python.org/3/library/decimal.html"
+        }
+      ],
+      "visual_model": {
+        "title": "Unit test result explorer",
+        "instruction": "Choose a test case and predict its assertion.",
+        "cases": [
+          {
+            "label": "Correct amount",
+            "input": "Expected 225.00; actual 225.00",
+            "headers": [
+              "Stage",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Arrange",
+                "25.00, 10"
+              ],
+              [
+                "Act",
+                "225.00"
+              ],
+              [
+                "Assert",
+                "Equal"
+              ]
+            ],
+            "result": "PASS"
+          },
+          {
+            "label": "Broken threshold",
+            "input": "Expected 225.00; actual 250.00",
+            "headers": [
+              "Stage",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Act",
+                "250.00"
+              ],
+              [
+                "Assert",
+                "Not equal"
+              ]
+            ],
+            "result": "FAIL — inspect boundary rule"
+          },
+          {
+            "label": "Invalid input",
+            "input": "Quantity True",
+            "headers": [
+              "Stage",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Validation",
+                "Not exact int"
+              ],
+              [
+                "Expected",
+                "PricingError"
+              ]
+            ],
+            "result": "PASS if exception is raised"
+          },
+          {
+            "label": "Rounding",
+            "input": "Price 0.05, qty 11",
+            "headers": [
+              "Stage",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Unrounded",
+                "0.495"
+              ],
+              [
+                "Expected",
+                "0.50"
+              ]
+            ],
+            "result": "PASS if exact Decimal 0.50"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06.03",
+      "title": "Django integration and database testing",
+      "slug": "django-integration-database-testing",
+      "minutes": 210,
+      "objectives": [
+        "Explain Django test database isolation and fixtures.",
+        "Verify database constraints and model relationships.",
+        "Test atomic writes, rollback and on-commit behavior.",
+        "Distinguish TestCase and TransactionTestCase."
+      ],
+      "sections": [
+        {
+          "title": "Test database isolation",
+          "paragraphs": [
+            "Django creates a separate database for tests and applies migrations so integration tests have a clean schema. SQLite commonly uses memory for the test database; PostgreSQL requires an authorized disposable database and role able to create the dedicated test database. Never point exercise settings at production. TestCase isolates ordinary tests using transaction wrapping and rollback; setUpTestData builds class-level deterministic records that are available to each test."
+          ]
+        },
+        {
+          "title": "Database constraints and state assertions",
+          "paragraphs": [
+            "Validation provides helpful feedback, but the database is an additional integrity boundary. OrderLab enforces unique product SKU, positive price, bounded order quantity and nonnegative total. Test constraints with assertRaises(IntegrityError) inside a nested transaction.atomic block so the outer test transaction remains usable. Then assert state: an invalid row was not stored. Check model relationships, price snapshots and row counts as well as raised exceptions."
+          ]
+        },
+        {
+          "title": "Atomic business operations",
+          "paragraphs": [
+            "The order and order creation event must be saved together. OrderLab wraps place_order in transaction.atomic. If event insertion fails after the order insert, the entire unit of work rolls back. The integration test patches only the event creation call to raise a controlled exception, then checks both tables have no new records. This is a simulated dependency failure within real local transaction behavior, not a remote service failure."
+          ]
+        },
+        {
+          "title": "Commit callbacks",
+          "paragraphs": [
+            "When notification or audit evidence must follow successful persistence, transaction.on_commit registers a callback. Ordinary TestCase outer transactions roll back, so they do not perform actual commits. captureOnCommitCallbacks(execute=True) lets a test observe and emulate callbacks. TransactionTestCase can exercise actual commit and rollback but flushes tables between tests and is generally slower. OrderLab includes both callback capture and real commit evidence."
+          ]
+        },
+        {
+          "title": "Run on more than one database",
+          "paragraphs": [
+            "SQLite is useful for fast, low-resource local learning; PostgreSQL differs in types, locking and SQL behavior. The isolated CI suite runs on both, with migration checks before tests. Passing both does not demonstrate concurrency, performance or all production database settings. Write tests for critical database behavior and explicitly document any database-specific conditions."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Test rollback and real commit",
+        "description": "Use the Module 06 OrderLab companion and its setup README in the isolated practice directory. All records and credentials are fictional; the test suite uses a separate disposable test database.",
+        "format": "Bash",
+        "code": "python manage.py test orders.tests.test_database.OrderDatabaseTests.test_event_failure_rolls_back_order --noinput -v 2\npython manage.py test orders.tests.test_database.CommittedOrderTests --noinput -v 2",
+        "expected_output": "Simulated event creation fails.\nOrder count after rollback: 0.\nEvent count after rollback: 0.\nSeparate actual commit test: order and creation event persist; audit callback runs.\nBoth tests pass.",
+        "explanation": "The transaction test checks state after failure, not just whether an exception was raised. The real commit test uses TransactionTestCase."
+      },
+      "visuals": [
+        {
+          "title": "Test database lifecycle",
+          "caption": "Keep integration tests independent and disposable.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Start runner",
+              "detail": "Choose isolated database backend"
+            },
+            {
+              "label": "Create schema",
+              "detail": "Apply migrations"
+            },
+            {
+              "label": "Arrange",
+              "detail": "Synthetic records"
+            },
+            {
+              "label": "Execute",
+              "detail": "ORM and service assertions"
+            },
+            {
+              "label": "Clean up",
+              "detail": "Rollback/flush; destroy test DB"
+            }
+          ]
+        },
+        {
+          "title": "Atomic outcome",
+          "caption": "Order and event are one unit of work.",
+          "kind": "table",
+          "headers": [
+            "Event outcome",
+            "Order rows added",
+            "Event rows added"
+          ],
+          "rows": [
+            [
+              "Success + commit",
+              "1",
+              "1"
+            ],
+            [
+              "Event failure",
+              "0",
+              "0"
+            ],
+            [
+              "Outer transaction rollback",
+              "0",
+              "0"
+            ]
+          ]
+        },
+        {
+          "title": "TestCase versus TransactionTestCase",
+          "caption": "Select according to observable transaction behavior.",
+          "kind": "table",
+          "headers": [
+            "Class",
+            "Isolation",
+            "Use"
+          ],
+          "rows": [
+            [
+              "TestCase",
+              "Outer transaction rollback",
+              "Most ORM integration tests"
+            ],
+            [
+              "TestCase + capture",
+              "Emulate callbacks",
+              "Inspect on-commit registration"
+            ],
+            [
+              "TransactionTestCase",
+              "Flush between tests",
+              "Actual commit behavior"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the expected result and trace the test. These are deterministic examples, not a live test runner.",
+        "scenarios": [
+          {
+            "label": "E-commerce — paired order/event",
+            "outcome": "Incomplete orders must not survive a failed related insert.",
+            "steps": [
+              {
+                "name": "Insert",
+                "detail": "Create order"
+              },
+              {
+                "name": "Simulate",
+                "detail": "Event insert raises"
+              },
+              {
+                "name": "Verify",
+                "detail": "Both tables unchanged"
+              }
+            ]
+          },
+          {
+            "label": "University — unique registration",
+            "outcome": "Duplicate identifiers should be rejected at the database layer.",
+            "steps": [
+              {
+                "name": "Arrange",
+                "detail": "Insert existing identifier"
+              },
+              {
+                "name": "Try",
+                "detail": "Duplicate in nested transaction"
+              },
+              {
+                "name": "Assert",
+                "detail": "IntegrityError and one row"
+              }
+            ]
+          },
+          {
+            "label": "Audit operations — committed events",
+            "outcome": "Audit evidence must not claim a rolled-back action occurred.",
+            "steps": [
+              {
+                "name": "Register",
+                "detail": "Callback after commit"
+              },
+              {
+                "name": "Rollback",
+                "detail": "Discard transaction"
+              },
+              {
+                "name": "Verify",
+                "detail": "No callback and no new records"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Run database integration tests",
+        "steps": [
+          "Read models.py and identify each constraint.",
+          "Run python manage.py test orders.tests.test_database --noinput -v 2.",
+          "Trace rollback and price snapshot assertions.",
+          "Compare callback capture with the actual TransactionTestCase result; optionally repeat in the documented disposable PostgreSQL environment."
+        ],
+        "expected": "Ten database test methods with evidence for constraint, snapshot, rollback and commit behavior.",
+        "challenge": "Design a fictional enrollment operation that creates a registration and one event atomically; specify its failure test before implementation."
+      },
+      "questions": [
+        {
+          "prompt": "Why use a disposable test database?",
+          "options": [
+            "Performance is always identical",
+            "To avoid modifying real records and provide repeatable state",
+            "To skip database constraints"
+          ],
+          "answer": 1,
+          "explanation": "Isolation protects real data and makes evidence reproducible."
+        },
+        {
+          "prompt": "Why wrap an expected IntegrityError in nested atomic?",
+          "options": [
+            "To recover outer test transaction after the failure",
+            "To ignore duplicates permanently",
+            "To disable ORM"
+          ],
+          "answer": 0,
+          "explanation": "The nested savepoint can roll back the failed operation."
+        },
+        {
+          "prompt": "Which class supports a real commit in the fixture?",
+          "options": [
+            "Only plain unittest",
+            "TestCase with no callback",
+            "TransactionTestCase"
+          ],
+          "answer": 2,
+          "explanation": "It permits real transaction commit behavior."
+        },
+        {
+          "prompt": "What should remain after an atomic event failure?",
+          "options": [
+            "Only order",
+            "Neither new order nor event",
+            "Only event"
+          ],
+          "answer": 1,
+          "explanation": "Atomicity rolls back both writes."
+        }
+      ],
+      "competency": [
+        "I can explain isolated migrations and fixture lifecycle.",
+        "I can test database constraints and relationships.",
+        "I can prove multi-write rollback using state assertions.",
+        "I can distinguish simulated callback capture from actual commit."
+      ],
+      "references": [
+        {
+          "label": "Django testing overview",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/testing/overview/"
+        },
+        {
+          "label": "Django testing tools",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/testing/tools/"
+        },
+        {
+          "label": "Database transactions",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/db/transactions/"
+        }
+      ],
+      "visual_model": {
+        "title": "Transaction outcome explorer",
+        "instruction": "Choose a fictional order operation and inspect expected stored state.",
+        "cases": [
+          {
+            "label": "Successful commit",
+            "input": "Order and event both written",
+            "headers": [
+              "Record",
+              "New rows"
+            ],
+            "rows": [
+              [
+                "Order",
+                "1"
+              ],
+              [
+                "Event",
+                "1"
+              ],
+              [
+                "Audit",
+                "After commit"
+              ]
+            ],
+            "result": "Commit"
+          },
+          {
+            "label": "Event failure",
+            "input": "Controlled failure during second write",
+            "headers": [
+              "Record",
+              "New rows"
+            ],
+            "rows": [
+              [
+                "Order",
+                "0"
+              ],
+              [
+                "Event",
+                "0"
+              ],
+              [
+                "Audit",
+                "None"
+              ]
+            ],
+            "result": "Rollback"
+          },
+          {
+            "label": "Outer rollback",
+            "input": "Service succeeds inside outer transaction, outer fails",
+            "headers": [
+              "Record",
+              "New rows"
+            ],
+            "rows": [
+              [
+                "Order",
+                "0"
+              ],
+              [
+                "Event",
+                "0"
+              ],
+              [
+                "Audit",
+                "None"
+              ]
+            ],
+            "result": "Rollback discards callback"
+          },
+          {
+            "label": "Duplicate SKU",
+            "input": "Unique constraint violated",
+            "headers": [
+              "Check",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Database",
+                "IntegrityError"
+              ],
+              [
+                "Existing rows",
+                "1 remains"
+              ]
+            ],
+            "result": "No duplicate persisted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06.04",
+      "title": "Automated REST API testing",
+      "slug": "automated-rest-api-testing",
+      "minutes": 210,
+      "objectives": [
+        "Test status, representation and database effects with DRF APIClient.",
+        "Verify authenticated and denied requests with separate synthetic users.",
+        "Exercise input validation, boundaries and unsupported methods.",
+        "Distinguish forced authentication from actual credential and CSRF verification."
+      ],
+      "sections": [
+        {
+          "title": "Test the API contract, not just success",
+          "paragraphs": [
+            "An API contract declares method, URL, accepted input, response status, response representation and state effects. For POST /api/v1/orders/, the request contains only SKU and integer quantity. A successful response is 201 with id, sku, quantity, unit_price, total and created_at. Validate exact monetary strings and persisted owner/order/event state. Invalid data returns 400, absent authentication 401, an out-of-scope detail 404 and unsupported mutations 405 in this fixture."
+          ]
+        },
+        {
+          "title": "APIClient and APITestCase",
+          "paragraphs": [
+            "Django REST Framework provides APIClient for in-process request tests and APITestCase for database-backed fixtures. reverse resolves named URL routes rather than hard-coding paths. format='json' sends JSON content; response.json() returns the parsed object. Test the actual view/serializer/service/ORM integration using disposable records rather than relying on a real remote server. APIClient does not reproduce browser networking, performance or production transport."
+          ]
+        },
+        {
+          "title": "Authorization and authentication are distinct tests",
+          "paragraphs": [
+            "Prepare at least two synthetic owners. A caller should receive only their own list and own details; fetching another owner's ID returns 404 in OrderLab because the queryset is owner-scoped. force_authenticate is useful for testing the view policy with a known user, but bypasses credential verification. A separate local test sends a generated disposable Basic credential and verifies acceptance/rejection. Basic authentication here is for in-process or loopback teaching only; production credentials require HTTPS and an approved identity design."
+          ]
+        },
+        {
+          "title": "Request validity and CSRF",
+          "paragraphs": [
+            "Test valid and invalid quantity values, absent fields, unexpected server-managed input, malformed JSON and unavailable product. The API rejects client-supplied owner and price fields and derives these from authenticated identity and stored product data. For session-authenticated unsafe requests, enable enforce_csrf_checks=True explicitly in APIClient; the default client does not enforce CSRF. OrderLab verifies that a session POST without CSRF receives 403. Module 05 covers complete session flows."
+          ]
+        },
+        {
+          "title": "Contract and side-effect assertions",
+          "paragraphs": [
+            "An HTTP status alone can conceal a wrong amount, wrong shape or unexpected database change. Assert response field names and types, key values, record counts, persisted owner and event relationships. Negative cases must prove no new rows or changes. Use stable synthetic fixtures, independent expected results and clear failure names. Keep separate system tests for browser integration, CORS behavior and network conditions when needed."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Check exact API result and state",
+        "description": "Use the Module 06 OrderLab companion and its setup README in the isolated practice directory. All records and credentials are fictional; the test suite uses a separate disposable test database.",
+        "format": "Python",
+        "code": "# orders/tests/test_api.py (excerpt)\nself.client.force_authenticate(user=self.owner)\nresponse = self.client.post(\n    self.url, {\"sku\": \"P001\", \"quantity\": 10},\n    format=\"json\",\n)\nself.assertEqual(response.status_code, 201)\nself.assertEqual(response.json()[\"total\"], \"225.00\")\norder = Order.objects.get(pk=response.json()[\"id\"])\nself.assertEqual(order.owner_id, self.owner.pk)\n# The complete test also checks event creation and count.",
+        "expected_output": "201 Created\ntotal = \"225.00\"\nNew order owner matches authenticated fixture.\nCreation event exists.\nNegative cases: 400/401/403/404/405 as specified.",
+        "explanation": "This excerpt is inside OrderAPITests. Run python manage.py test orders.tests.test_api --noinput -v 2. Forced authentication establishes test identity, not credential verification."
+      },
+      "visuals": [
+        {
+          "title": "API test journey",
+          "caption": "Check the contract and persisted data.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Arrange",
+              "detail": "Two users and fictional product"
+            },
+            {
+              "label": "Request",
+              "detail": "APIClient posts valid JSON"
+            },
+            {
+              "label": "Response",
+              "detail": "Assert 201 + amount + fields"
+            },
+            {
+              "label": "Database",
+              "detail": "Assert owner and event"
+            },
+            {
+              "label": "Negative test",
+              "detail": "Denied/invalid → no new row"
+            }
+          ]
+        },
+        {
+          "title": "HTTP contract matrix",
+          "caption": "Match status with outcome.",
+          "kind": "table",
+          "headers": [
+            "Case",
+            "Expected",
+            "Data effect"
+          ],
+          "rows": [
+            [
+              "Valid owner POST",
+              "201",
+              "Create + event"
+            ],
+            [
+              "Invalid quantity",
+              "400",
+              "No new row"
+            ],
+            [
+              "Unauthenticated GET",
+              "401",
+              "No private data"
+            ],
+            [
+              "Session write without CSRF",
+              "403",
+              "No new row"
+            ],
+            [
+              "Other owner's detail",
+              "404",
+              "No private data"
+            ],
+            [
+              "Unsupported PATCH",
+              "405",
+              "No change"
+            ]
+          ]
+        },
+        {
+          "title": "Test authentication choices",
+          "caption": "Understand what each test does and does not verify.",
+          "kind": "table",
+          "headers": [
+            "Method",
+            "Verifies",
+            "Limitation"
+          ],
+          "rows": [
+            [
+              "force_authenticate",
+              "View and access policy",
+              "Bypasses credential validation"
+            ],
+            [
+              "Generated local Basic",
+              "Actual authentication path",
+              "Not production TLS"
+            ],
+            [
+              "enforce_csrf_checks=True",
+              "Session CSRF checks",
+              "Not full browser/network test"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the expected result and trace the test. These are deterministic examples, not a live test runner.",
+        "scenarios": [
+          {
+            "label": "Retail — order creation",
+            "outcome": "An apparently successful status does not prove correct pricing.",
+            "steps": [
+              {
+                "name": "Send",
+                "detail": "10 units of P001"
+              },
+              {
+                "name": "Inspect",
+                "detail": "201 and exact total"
+              },
+              {
+                "name": "Persist",
+                "detail": "Owner and event evidence"
+              }
+            ]
+          },
+          {
+            "label": "Service desk — private request",
+            "outcome": "Authorization regression must not reveal another record.",
+            "steps": [
+              {
+                "name": "Arrange",
+                "detail": "Two different synthetic owners"
+              },
+              {
+                "name": "Request",
+                "detail": "Other owner's detail"
+              },
+              {
+                "name": "Assert",
+                "detail": "404 and no private representation"
+              }
+            ]
+          },
+          {
+            "label": "Mobile client — invalid JSON",
+            "outcome": "Malformed or unexpected input must fail without side effects.",
+            "steps": [
+              {
+                "name": "Submit",
+                "detail": "Invalid fictional request"
+              },
+              {
+                "name": "Check",
+                "detail": "400 and safe response"
+              },
+              {
+                "name": "Assert",
+                "detail": "Order count unchanged"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Exercise the API contract",
+        "steps": [
+          "Run python manage.py test orders.tests.test_api --noinput -v 2.",
+          "List the 13 test methods and the behavior each verifies.",
+          "Compare forced authentication with the real Basic test and explicit session CSRF check.",
+          "Record representative status, response-shape and database assertions."
+        ],
+        "expected": "A response/status/state test matrix covering allowed, denied and invalid cases.",
+        "challenge": "Specify API tests for a fictional booking service, including customer isolation, duplicate booking and an unsupported action."
+      },
+      "questions": [
+        {
+          "prompt": "Which extra check is essential after expecting 201?",
+          "options": [
+            "Only response time",
+            "Persisted owner and exact business values",
+            "Number of test files"
+          ],
+          "answer": 1,
+          "explanation": "Status alone does not establish business correctness."
+        },
+        {
+          "prompt": "Does force_authenticate prove password verification?",
+          "options": [
+            "Yes",
+            "Only on PostgreSQL",
+            "No"
+          ],
+          "answer": 2,
+          "explanation": "It bypasses the actual authentication mechanism."
+        },
+        {
+          "prompt": "Why use enforce_csrf_checks=True for the session test?",
+          "options": [
+            "The default APIClient disables CSRF checking",
+            "It grants write permission",
+            "It sets the quantity"
+          ],
+          "answer": 0,
+          "explanation": "Explicitly enable checks to validate CSRF behavior."
+        },
+        {
+          "prompt": "Other owner's detail in this fixture returns?",
+          "options": [
+            "200",
+            "404",
+            "201"
+          ],
+          "answer": 1,
+          "explanation": "The record is outside the owner-scoped queryset."
+        }
+      ],
+      "competency": [
+        "I can construct APIClient request tests.",
+        "I can verify status, shape and persisted effects.",
+        "I can distinguish policy tests from credential tests.",
+        "I can prove invalid requests do not mutate state."
+      ],
+      "references": [
+        {
+          "label": "DRF testing tools",
+          "url": "https://www.django-rest-framework.org/api-guide/testing/"
+        },
+        {
+          "label": "DRF status codes",
+          "url": "https://www.django-rest-framework.org/api-guide/status-codes/"
+        },
+        {
+          "label": "Django testing tools",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/testing/tools/"
+        }
+      ],
+      "visual_model": {
+        "title": "API contract explorer",
+        "instruction": "Choose a fictional request and check both response and side effect.",
+        "cases": [
+          {
+            "label": "Valid create",
+            "input": "Authenticated; SKU P001, quantity 10",
+            "headers": [
+              "Check",
+              "Expected"
+            ],
+            "rows": [
+              [
+                "Status",
+                "201"
+              ],
+              [
+                "Total",
+                "225.00"
+              ],
+              [
+                "Rows",
+                "Order + event"
+              ]
+            ],
+            "result": "PASS if both contract and state match"
+          },
+          {
+            "label": "Invalid quantity",
+            "input": "Authenticated; quantity 51",
+            "headers": [
+              "Check",
+              "Expected"
+            ],
+            "rows": [
+              [
+                "Status",
+                "400"
+              ],
+              [
+                "Rows",
+                "No additions"
+              ]
+            ],
+            "result": "PASS on rejection"
+          },
+          {
+            "label": "Private detail",
+            "input": "Owner A requests owner B record",
+            "headers": [
+              "Check",
+              "Expected"
+            ],
+            "rows": [
+              [
+                "Status",
+                "404"
+              ],
+              [
+                "Exposure",
+                "No private data"
+              ]
+            ],
+            "result": "PASS on isolation"
+          },
+          {
+            "label": "Missing identity",
+            "input": "Anonymous order list",
+            "headers": [
+              "Check",
+              "Expected"
+            ],
+            "rows": [
+              [
+                "Status",
+                "401"
+              ],
+              [
+                "Exposure",
+                "No list"
+              ]
+            ],
+            "result": "PASS on denied access"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06.05",
+      "title": "Logging, debugging and error handling",
+      "slug": "logging-debugging-error-handling",
+      "minutes": 180,
+      "objectives": [
+        "Distinguish expected domain failures from unexpected errors.",
+        "Use logging levels and minimal safe diagnostic context.",
+        "Reproduce, isolate and repair a defect using test evidence.",
+        "Test logs, generic error responses and failure recovery."
+      ],
+      "sections": [
+        {
+          "title": "Error handling as part of the contract",
+          "paragraphs": [
+            "Expected failures deserve clear safe responses: invalid values or unavailable products map to 400, absent identity to 401, forbidden requests to 403 or scoped 404 as appropriate. Unexpected errors should return a generic 500 response without internal stack traces, sensitive configuration or credentials. Do not report success when an operation failed. OrderLab's exception handler delegates recognized DRF exceptions to the framework, then records only a safe exception type for unexpected errors."
+          ]
+        },
+        {
+          "title": "Logging versus debugging",
+          "paragraphs": [
+            "Logs record events and outcomes; debugging investigates behavior to discover why an incorrect outcome occurred. Logging levels commonly include DEBUG for detailed development diagnostics, INFO for normal events, WARNING for abnormal conditions, ERROR for failed operations and CRITICAL for severe failures. Use meaningful event names, timestamp/correlation context in an approved collector and minimal necessary metadata. Never commit or expose secrets, authorization headers, customer data or raw request bodies in examples. The fixture has console-only minimal logging, not a production audit or observability service."
+          ]
+        },
+        {
+          "title": "Reproduce, isolate, hypothesize, repair",
+          "paragraphs": [
+            "Record expected and actual results, reproduce on a disposable fixture and narrow the failure to a component. Use a debugger or temporary safe diagnostics in a local environment, inspect relevant values and form a hypothesis. Write a regression assertion before changing the rule. Apply the smallest justified repair; rerun targeted and broader tests, and document the evidence. Remove temporary debugging statements and never disable security or tests to obtain a passing release."
+          ]
+        },
+        {
+          "title": "Failure handling, rollback and post-commit evidence",
+          "paragraphs": [
+            "OrderLab's service persists the order and creation event atomically, then emits a minimal order_created event only after commit. If a dependency fails before commit, state is rolled back and the callback is discarded. The mock in the database rollback test causes a controlled exception after the first insert. The API error test substitutes a failing service and verifies a generic 500 without secret details. These are distinct tests: a safe response is not by itself proof of rollback."
+          ]
+        },
+        {
+          "title": "Test diagnostic behavior",
+          "paragraphs": [
+            "Use assertLogs to capture a named logger in an isolated test, then assert expected event metadata and absence of synthetic confidential markers. Do not assert complete unstable log lines or print secrets to inspect them. Production would need structured event timestamps, tracing, access-controlled sanitized diagnostics, metrics, alerting, retention and incident review. The local tests do not establish any of those operations or prove real service reliability."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Reproduce a failure and assert safe diagnostics",
+        "description": "Use the Module 06 OrderLab companion and its setup README in the isolated practice directory. All records and credentials are fictional; the test suite uses a separate disposable test database.",
+        "format": "Bash",
+        "code": "python manage.py test orders.tests.test_api.OrderAPITests.test_unexpected_error_returns_safe_json_and_evidence --noinput -v 2\npython manage.py test orders.tests.test_database.OrderDatabaseTests.test_rollback_does_not_schedule_audit --noinput -v 2",
+        "expected_output": "Unexpected error: HTTP 500\n{\"detail\": \"Unexpected server error.\"}\nLog: unexpected_api_error type=RuntimeError\nNo synthetic private error text.\nRollback: no new order/event or commit callback.",
+        "explanation": "A mock causes a repeatable local failure. Tests verify safe response, minimal evidence and absence of unwanted writes; real deployment diagnostics require separate controls."
+      },
+      "visuals": [
+        {
+          "title": "Debugging feedback loop",
+          "caption": "Investigate root cause before changing code.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Reproduce",
+              "detail": "Expected vs actual"
+            },
+            {
+              "label": "Isolate",
+              "detail": "Find failing component"
+            },
+            {
+              "label": "Hypothesize",
+              "detail": "Identify rule or dependency"
+            },
+            {
+              "label": "Repair",
+              "detail": "Small correct change"
+            },
+            {
+              "label": "Verify",
+              "detail": "Regression and wider tests"
+            }
+          ]
+        },
+        {
+          "title": "Error and log mapping",
+          "caption": "Do not confuse an expected rejection with a server failure.",
+          "kind": "table",
+          "headers": [
+            "Outcome",
+            "Client response",
+            "Evidence"
+          ],
+          "rows": [
+            [
+              "Invalid quantity",
+              "400",
+              "Validation result"
+            ],
+            [
+              "Unavailable product",
+              "400",
+              "No new order"
+            ],
+            [
+              "Unexpected exception",
+              "500 generic",
+              "Error type, safe context"
+            ],
+            [
+              "Committed order",
+              "201",
+              "Post-commit event"
+            ]
+          ]
+        },
+        {
+          "title": "Safe log fields",
+          "caption": "Keep evidence proportional to the learning goal.",
+          "kind": "table",
+          "headers": [
+            "Include",
+            "Exclude"
+          ],
+          "rows": [
+            [
+              "Event name",
+              "Passwords and tokens"
+            ],
+            [
+              "Exception type",
+              "Private exception message"
+            ],
+            [
+              "Synthetic order ID",
+              "Customer content"
+            ],
+            [
+              "Outcome; collector time in production",
+              "Raw body or authorization header"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the expected result and trace the test. These are deterministic examples, not a live test runner.",
+        "scenarios": [
+          {
+            "label": "Online retail — pricing defect",
+            "outcome": "A tiny boundary bug can produce incorrect billing.",
+            "steps": [
+              {
+                "name": "Reproduce",
+                "detail": "R250 observed for quantity 10"
+              },
+              {
+                "name": "Isolate",
+                "detail": "Threshold implemented incorrectly"
+              },
+              {
+                "name": "Repair",
+                "detail": "Restore rule; run regression"
+              }
+            ]
+          },
+          {
+            "label": "Support API — dependency failure",
+            "outcome": "A client needs a safe error while operators need restricted evidence.",
+            "steps": [
+              {
+                "name": "Fail",
+                "detail": "Controlled mock exception"
+              },
+              {
+                "name": "Respond",
+                "detail": "Generic 500"
+              },
+              {
+                "name": "Check",
+                "detail": "Log type and lack of private message"
+              }
+            ]
+          },
+          {
+            "label": "Database operations — audit integrity",
+            "outcome": "Do not claim a transaction succeeded when it rolled back.",
+            "steps": [
+              {
+                "name": "Schedule",
+                "detail": "On-commit callback"
+              },
+              {
+                "name": "Rollback",
+                "detail": "Force controlled outer failure"
+              },
+              {
+                "name": "Verify",
+                "detail": "No rows and no callback"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Trace a local incident",
+        "steps": [
+          "Run the two named diagnostic tests.",
+          "Read errors.py and services.py to identify the response and audit paths.",
+          "Use the disposable threshold regression exercise to record expected and observed output.",
+          "Write a short defect report with reproduction, root cause, repair and test evidence."
+        ],
+        "expected": "A minimal issue report and redacted test/log excerpts.",
+        "challenge": "Design an alerting and sanitized diagnostic plan for a fictional API with 500-rate monitoring and no personal payload logs."
+      },
+      "questions": [
+        {
+          "prompt": "What should an unexpected server failure return?",
+          "options": [
+            "Raw exception and credentials",
+            "Generic 500 with safe detail",
+            "Always 200"
+          ],
+          "answer": 1,
+          "explanation": "Do not disclose internal errors to callers."
+        },
+        {
+          "prompt": "What is the first useful debugging step?",
+          "options": [
+            "Randomly change code",
+            "Disable tests",
+            "Reproduce expected versus actual behavior"
+          ],
+          "answer": 2,
+          "explanation": "A reproducible failure supports diagnosis."
+        },
+        {
+          "prompt": "When does the fixture log successful order creation?",
+          "options": [
+            "Before validation",
+            "After successful commit",
+            "After any attempted POST"
+          ],
+          "answer": 1,
+          "explanation": "on_commit prevents false success evidence after rollback."
+        },
+        {
+          "prompt": "Which item should never appear in shared diagnostic logs?",
+          "options": [
+            "Safe event name",
+            "Status code",
+            "Raw token or password"
+          ],
+          "answer": 2,
+          "explanation": "Credentials must be excluded."
+        }
+      ],
+      "competency": [
+        "I can classify failures and appropriate responses.",
+        "I can reproduce and isolate a defect.",
+        "I can test safe diagnostic evidence.",
+        "I can explain rollback and post-commit logging."
+      ],
+      "references": [
+        {
+          "label": "Python logging",
+          "url": "https://docs.python.org/3/library/logging.html"
+        },
+        {
+          "label": "Python mock",
+          "url": "https://docs.python.org/3/library/unittest.mock.html"
+        },
+        {
+          "label": "DRF exception handling",
+          "url": "https://www.django-rest-framework.org/api-guide/exceptions/"
+        },
+        {
+          "label": "Django transactions",
+          "url": "https://docs.djangoproject.com/en/6.0/topics/db/transactions/"
+        }
+      ],
+      "visual_model": {
+        "title": "Diagnostic evidence explorer",
+        "instruction": "Choose an observed outcome and inspect safe response/evidence.",
+        "cases": [
+          {
+            "label": "Validation reject",
+            "input": "Quantity outside range",
+            "headers": [
+              "Check",
+              "Expected"
+            ],
+            "rows": [
+              [
+                "Response",
+                "400"
+              ],
+              [
+                "Data",
+                "No new order"
+              ]
+            ],
+            "result": "Expected rejection"
+          },
+          {
+            "label": "Unexpected failure",
+            "input": "Mock service raises RuntimeError",
+            "headers": [
+              "Check",
+              "Expected"
+            ],
+            "rows": [
+              [
+                "Response",
+                "500 generic"
+              ],
+              [
+                "Log",
+                "Exception type only"
+              ]
+            ],
+            "result": "Investigate safely"
+          },
+          {
+            "label": "Rollback",
+            "input": "Outer transaction aborted",
+            "headers": [
+              "Check",
+              "Expected"
+            ],
+            "rows": [
+              [
+                "Rows",
+                "No persisted additions"
+              ],
+              [
+                "Callback",
+                "Discarded"
+              ]
+            ],
+            "result": "No success log"
+          },
+          {
+            "label": "Commit",
+            "input": "Valid order persisted",
+            "headers": [
+              "Check",
+              "Expected"
+            ],
+            "rows": [
+              [
+                "Response",
+                "201"
+              ],
+              [
+                "Log",
+                "order_created + synthetic ID"
+              ]
+            ],
+            "result": "Post-commit evidence"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06.06",
+      "title": "Code quality, GitHub workflows and continuous integration",
+      "slug": "code-quality-github-workflows-ci",
+      "minutes": 210,
+      "objectives": [
+        "Explain linting, test coverage and CI gates.",
+        "Run migration, dependency, test and branch-coverage checks.",
+        "Interpret workflow jobs, results and quality thresholds.",
+        "Design a safe merge policy and regression response."
+      ],
+      "sections": [
+        {
+          "title": "Quality is more than formatting",
+          "paragraphs": [
+            "Readable code uses meaningful names, separate concerns, predictable error handling and consistent contracts. Static analysis checks selected rules without executing business behavior; type checking and formatting are separate tools. Ruff check in OrderLab uses error and undefined/unused import-related rules (E4, E7, E9 and F). A clean lint run does not establish correctness or security. Peer review should examine requirements, architecture, failure behavior and test quality."
+          ]
+        },
+        {
+          "title": "Coverage measures exercised code",
+          "paragraphs": [
+            "Coverage.py records executed statements and (with branch=true) possible branch destinations that were exercised. A combined report summarizes covered statement and branch opportunities; missing paths identify useful candidates for additional tests. Coverage is not the percentage of requirements tested, nor a probability that code is correct. The fixture configures branch measurement and an 85% combined gate for orders application code excluding tests and migrations. A lower result fails the report command. Do not raise coverage by deleting meaningful code or asserting nothing."
+          ]
+        },
+        {
+          "title": "Continuous integration",
+          "paragraphs": [
+            "CI automatically checks repository changes in a clean environment. A GitHub Actions workflow defines triggers, jobs, runner, setup and ordered steps. The dedicated V1.7 practice workflow runs on changes to the isolated fixture or workflow, with pinned checkout/setup-python actions, restricted contents: read permissions, timeout, dependency install, pip check, Ruff, Django configuration/migration checks, pure tests and coverage-backed full tests. It tests SQLite and ephemeral PostgreSQL 17; it does not deploy the teaching API."
+          ]
+        },
+        {
+          "title": "Read results and protect the release",
+          "paragraphs": [
+            "A job passing means its steps completed successfully on that configuration. A failed lint, migration, assertion or coverage gate requires investigation, not bypass. Read the failed step and relevant evidence, reproduce locally with the same configuration, fix and retest. Use a pull request and review, required checks on main where organizational policy permits, least-privilege workflow permissions, safe dependency updates and a separate deployment verification. Commit test and implementation changes together."
+          ]
+        },
+        {
+          "title": "Professional evidence and limitations",
+          "paragraphs": [
+            "A release report should record commit, environment, commands, test counts, branch and statement metric scope, errors and limits. Passing a test suite does not establish concurrency, load, production security or actual payment processing. OrderLab intentionally contains no payments, distributed concurrency/load test or production deployment. The independent project requires a new synthetic API, requirement-to-test matrix, a reproducible failing-and-fixed case, test/coverage evidence, CI workflow and review checklist."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Run the local quality gate",
+        "description": "Use the Module 06 OrderLab companion and its setup README in the isolated practice directory. All records and credentials are fictional; the test suite uses a separate disposable test database.",
+        "format": "Bash",
+        "code": "python -m pip check\nruff check .\npython manage.py check\npython manage.py makemigrations --check --dry-run\ncoverage run manage.py test orders --noinput\ncoverage report",
+        "expected_output": "No broken requirements.\nRuff checks pass.\nDjango checks and migration consistency pass.\nAll 33 test methods pass in supported isolated environments.\nCoverage report must meet the configured gate: at least 85%.",
+        "explanation": "The 85% is the configured minimum for combined statement/branch opportunities, not an invented measured value. The CI logs provide actual coverage evidence."
+      },
+      "visuals": [
+        {
+          "title": "CI workflow",
+          "caption": "Each stage checks a different failure category.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Pull request",
+              "detail": "Trigger on fixture changes"
+            },
+            {
+              "label": "Setup",
+              "detail": "Isolated Python and DB"
+            },
+            {
+              "label": "Static/checks",
+              "detail": "pip check, Ruff, migrations"
+            },
+            {
+              "label": "Tests + coverage",
+              "detail": "SQLite and PostgreSQL"
+            },
+            {
+              "label": "Review/merge",
+              "detail": "Only after required evidence"
+            }
+          ]
+        },
+        {
+          "title": "Coverage interpretation",
+          "caption": "Illustrative arithmetic, not measured results.",
+          "kind": "table",
+          "headers": [
+            "Covered opportunities",
+            "Total opportunities",
+            "Result at 85% gate"
+          ],
+          "rows": [
+            [
+              "82",
+              "100",
+              "82%; fail"
+            ],
+            [
+              "85",
+              "100",
+              "85%; pass"
+            ],
+            [
+              "96",
+              "100",
+              "96%; pass, not proof of correctness"
+            ]
+          ]
+        },
+        {
+          "title": "Quality evidence matrix",
+          "caption": "Use distinct checks and preserve scope.",
+          "kind": "table",
+          "headers": [
+            "Check",
+            "Detects"
+          ],
+          "rows": [
+            [
+              "Ruff",
+              "Selected static issues"
+            ],
+            [
+              "Migration check",
+              "Model/schema drift"
+            ],
+            [
+              "Unit tests",
+              "Specified isolated behavior"
+            ],
+            [
+              "DB/API tests",
+              "Integration and state effects"
+            ],
+            [
+              "Coverage",
+              "Unexercised code paths"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional scenario, predict the expected result and trace the test. These are deterministic examples, not a live test runner.",
+        "scenarios": [
+          {
+            "label": "Backend team — pull request",
+            "outcome": "A failing test prevents a risky change from merging.",
+            "steps": [
+              {
+                "name": "Trigger",
+                "detail": "PR updates pricing rule"
+              },
+              {
+                "name": "Run",
+                "detail": "CI tests on isolated databases"
+              },
+              {
+                "name": "Decide",
+                "detail": "Fix defect before merge"
+              }
+            ]
+          },
+          {
+            "label": "Operations — migration mismatch",
+            "outcome": "A test database must reflect the tracked model schema.",
+            "steps": [
+              {
+                "name": "Check",
+                "detail": "makemigrations --check --dry-run"
+              },
+              {
+                "name": "Detect",
+                "detail": "Missing migration"
+              },
+              {
+                "name": "Repair",
+                "detail": "Create and review correct migration"
+              }
+            ]
+          },
+          {
+            "label": "Fintech — coverage review",
+            "outcome": "A high percentage is not proof all critical rules are verified.",
+            "steps": [
+              {
+                "name": "Inspect",
+                "detail": "Missing branches and requirements"
+              },
+              {
+                "name": "Add",
+                "detail": "Meaningful denied/edge-case tests"
+              },
+              {
+                "name": "Review",
+                "detail": "Actual behavior and limitations"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Build a local CI-quality report",
+        "steps": [
+          "Activate the isolated environment and run pip check, Ruff and Django checks.",
+          "Run coverage-backed full test suite, then coverage report.",
+          "Record actual test counts and measured coverage; compare with the 85% gate.",
+          "Read the dedicated GitHub workflow to explain triggers, matrix, permissions and fail policy."
+        ],
+        "expected": "A quality-gate evidence report with measured coverage and clear limitations.",
+        "challenge": "Add a meaningful regression test to a new synthetic API, create a PR workflow with a reviewable quality gate, and explain why coverage is not a correctness guarantee."
+      },
+      "questions": [
+        {
+          "prompt": "What does Ruff check in the fixture?",
+          "options": [
+            "Selected static code rules",
+            "Real transaction correctness",
+            "All business requirements"
+          ],
+          "answer": 0,
+          "explanation": "Static analysis complements execution tests."
+        },
+        {
+          "prompt": "How is coverage best interpreted?",
+          "options": [
+            "Probability of no bugs",
+            "Portion of chosen code opportunities exercised",
+            "Percentage of users satisfied"
+          ],
+          "answer": 1,
+          "explanation": "It measures execution, not assertion quality."
+        },
+        {
+          "prompt": "What happens below the configured coverage gate?",
+          "options": [
+            "Automatic release",
+            "The test report is ignored",
+            "The coverage report exits nonzero and CI fails"
+          ],
+          "answer": 2,
+          "explanation": "A quality gate makes insufficient coverage visible."
+        },
+        {
+          "prompt": "When a workflow fails, what should developers do?",
+          "options": [
+            "Disable the failed check",
+            "Inspect, reproduce, fix and rerun",
+            "Merge without review"
+          ],
+          "answer": 1,
+          "explanation": "Diagnose the cause rather than bypassing the check."
+        }
+      ],
+      "competency": [
+        "I can run lint, migration, test and coverage checks.",
+        "I can explain CI jobs and triggers.",
+        "I can interpret measured coverage and limitations.",
+        "I can prepare release evidence and explain a merge gate."
+      ],
+      "references": [
+        {
+          "label": "Ruff linter",
+          "url": "https://docs.astral.sh/ruff/linter/"
+        },
+        {
+          "label": "Coverage.py reporting",
+          "url": "https://coverage.readthedocs.io/en/latest/commands/cmd_reporting.html"
+        },
+        {
+          "label": "GitHub Actions: Python testing",
+          "url": "https://docs.github.com/en/actions/tutorials/build-and-test-code/python"
+        },
+        {
+          "label": "GitHub Actions: PostgreSQL services",
+          "url": "https://docs.github.com/en/actions/tutorials/use-containerized-services/create-postgresql-service-containers"
+        }
+      ],
+      "visual_model": {
+        "title": "CI gate explorer",
+        "instruction": "Select illustrative check results; the final decision depends on all gates.",
+        "cases": [
+          {
+            "label": "All pass",
+            "input": "Lint, migrations, tests and coverage 91%",
+            "headers": [
+              "Gate",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "Static/migrations",
+                "Pass"
+              ],
+              [
+                "Tests",
+                "Pass"
+              ],
+              [
+                "Coverage",
+                "Pass"
+              ]
+            ],
+            "result": "Ready for review, not automatic production safety"
+          },
+          {
+            "label": "Regression failure",
+            "input": "Lint pass; pricing test fails",
+            "headers": [
+              "Gate",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "Static",
+                "Pass"
+              ],
+              [
+                "Tests",
+                "Fail"
+              ]
+            ],
+            "result": "Block merge; reproduce and fix"
+          },
+          {
+            "label": "Coverage below threshold",
+            "input": "Tests pass; coverage 82%",
+            "headers": [
+              "Gate",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "Tests",
+                "Pass"
+              ],
+              [
+                "Coverage",
+                "Fail (85% minimum)"
+              ]
+            ],
+            "result": "Inspect missing paths; add meaningful tests"
+          },
+          {
+            "label": "Migration drift",
+            "input": "Model change without migration",
+            "headers": [
+              "Gate",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "Migration check",
+                "Fail"
+              ],
+              [
+                "Release",
+                "Blocked"
+              ]
+            ],
+            "result": "Review/create correct migration"
+          }
+        ]
+      }
+    }
+  ],
+  "project": {
+    "title": "Automated test suite for a REST API",
+    "description": "Build an independent automated QA suite for a new fictional REST API using a locally authorized disposable environment. OrderLab is the runnable practice fixture and starting point, not the independent submission or production service. This readiness project is ungraded self-study.",
+    "deliverables": [
+      "Document the REST API requirements, response contracts, data effects and a traceability matrix linking expected outcomes to tests.",
+      "Write pure unittest cases for business rules with positive, negative, boundary and regression assertions; use a mock only at a clearly defined dependency boundary.",
+      "Implement Django database integration tests for integrity constraints, related records, atomicity and rollback; distinguish captured callbacks from actual commit evidence.",
+      "Implement DRF APIClient tests for response status, shape, amounts, persisted state, user isolation and malformed inputs; separately test real credential handling or CSRF where applicable.",
+      "Reproduce a defect in a disposable copy, capture fail-before/pass-after evidence, and test safe logging and generic error handling.",
+      "Create a least-privilege CI workflow with dependency, lint, migration, automated test and coverage checks. Record the actual results, scope, gate and remaining limitations; use SQLite and authorized disposable PostgreSQL where appropriate."
+    ],
+    "review": [
+      "Confirm no real user, payment, production database or external service data was used.",
+      "Check traceability from requirements to positive, negative, denied and boundary outcomes; inspect assertions rather than test counts alone.",
+      "Verify error cases leave records consistent and diagnostic evidence is safe to share.",
+      "Review actual workflow and coverage evidence, distinguishing exercised code from proven behavior and naming remaining concurrency, load, deployment and security checks."
+    ]
+  }
+}

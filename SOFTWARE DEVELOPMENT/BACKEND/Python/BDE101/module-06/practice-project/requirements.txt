@@ -1,0 +1,5 @@
+Django>=6.0.8,<6.1
+djangorestframework>=3.17.2,<3.18
+psycopg[binary]>=3.2,<4
+coverage>=7.10,<8
+ruff>=0.14,<1

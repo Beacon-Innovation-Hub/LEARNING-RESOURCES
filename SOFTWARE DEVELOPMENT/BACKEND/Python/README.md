@@ -2,7 +2,7 @@
 
 ## Formal course curriculum
 
-**[BDE101 — Backend Development Foundations (Curriculum V1.0)](BDE101/README.md)** — 10 modules, 69 lessons, 232 estimated learning hours and 10 competency projects. Teaching release V1.6 now provides [Module 00 study materials](BDE101/module-00/README.md), [Module 01 Python study materials](BDE101/module-01/README.md), [Module 02 database and SQL study materials](BDE101/module-02/README.md), [Module 03 Django study materials](BDE101/module-03/README.md), [Module 04 REST API study materials](BDE101/module-04/README.md) and [Module 05 security study materials](BDE101/module-05/README.md). Formal laboratories and later modules remain in development. This is separate from the five-level self-study pathway below.
+**[BDE101 — Backend Development Foundations (Curriculum V1.0)](BDE101/README.md)** — 10 modules, 69 lessons, 232 estimated learning hours and 10 competency projects. Teaching release V1.7 now provides [Module 00 study materials](BDE101/module-00/README.md), [Module 01 Python study materials](BDE101/module-01/README.md), [Module 02 database and SQL study materials](BDE101/module-02/README.md), [Module 03 Django study materials](BDE101/module-03/README.md), [Module 04 REST API study materials](BDE101/module-04/README.md), [Module 05 security study materials](BDE101/module-05/README.md) and [Module 06 testing and QA study materials](BDE101/module-06/README.md). Formal laboratories and later modules remain in development. This is separate from the five-level self-study pathway below.
 
 > A structured Beacon Innovation Hub learning pathway for progressing from Python programming foundations to production-ready backend development.
 
