@@ -1,0 +1,2680 @@
+{
+  "course": "BDE101",
+  "release": "1.5",
+  "module": "04",
+  "title": "REST API Development",
+  "minutes": 1800,
+  "description": "Design, implement, test and document RESTful APIs using Django REST Framework.",
+  "lessons": [
+    {
+      "id": "04.01",
+      "title": "API architecture and REST principles",
+      "slug": "api-architecture-rest-principles",
+      "minutes": 180,
+      "objectives": [
+        "Distinguish API, endpoint, resource and representation.",
+        "Explain REST architectural constraints and the client-server boundary.",
+        "Design a resource-oriented contract from a business requirement."
+      ],
+      "sections": [
+        {
+          "title": "What an API does",
+          "paragraphs": [
+            "An application programming interface defines how software components communicate. A web API exposes an agreed HTTP contract: paths, methods, request fields, response shape, status codes and authentication requirements. The client uses the contract rather than directly accessing database tables. APIs can return JSON, HTML, files or other representations; JSON is common, not mandatory."
+          ]
+        },
+        {
+          "title": "REST as an architectural style",
+          "paragraphs": [
+            "Representational State Transfer (REST) describes constraints such as client-server separation, stateless interaction, cacheability, a uniform interface and layered architecture, with optional code on demand. REST is not simply JSON sent over HTTP. Requests should carry the information needed to process them; statelessness does not mean the underlying database cannot persist state."
+          ]
+        },
+        {
+          "title": "Resources and representations",
+          "paragraphs": [
+            "A resource is a concept with an identifier, such as a product or order. The representation describes the resource at a given time. Use nouns to describe collections and individual resources: /api/v1/products/ and /api/v1/products/42/. Methods express the requested interaction. A resource URI need not expose its database implementation. Links and a consistent interface help clients navigate available operations."
+          ]
+        },
+        {
+          "title": "Contract and boundaries",
+          "paragraphs": [
+            "Define which fields are returned or accepted, what errors mean, who can perform operations and how changes are versioned. A public catalogue may return product names, but actual stock counts, internal costs and customer data can be sensitive. The companion's data is fictional; its deliberately public reads are not a recommendation for private inventory."
+          ]
+        },
+        {
+          "title": "Industry applications",
+          "paragraphs": [
+            "A marketplace consumes product and order resources; a logistics app queries shipment state; a learning platform requests courses. Keep clients independent from internal database changes where possible. Separate representation, business validation and persistence, and test contract behavior before relying on it."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked resource request",
+        "description": "Use the supplied Module 04 inventory API practice project and its README. Run commands against the fictional loopback development server only; code excerpts refer to the named project files.",
+        "format": "Text",
+        "code": "GET /api/v1/health/ HTTP/1.1\nHost: 127.0.0.1:8000\nAccept: application/json",
+        "expected_output": "HTTP 200 OK\n{\"status\":\"ready\"}",
+        "explanation": "Use curl -i http://127.0.0.1:8000/api/v1/health/ after local setup. The endpoint demonstrates a resource representation; this simple health response does not verify all external dependencies."
+      },
+      "visuals": [
+        {
+          "title": "Resource-oriented request flow",
+          "caption": "The client does not access the database directly.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Client",
+              "detail": "Requests a resource URI"
+            },
+            {
+              "label": "API",
+              "detail": "Route, authenticate and apply contract"
+            },
+            {
+              "label": "Application",
+              "detail": "Validate and implement business rules"
+            },
+            {
+              "label": "Database",
+              "detail": "Read or write authorized records"
+            },
+            {
+              "label": "Response",
+              "detail": "HTTP status and representation"
+            }
+          ]
+        },
+        {
+          "title": "REST constraints",
+          "caption": "Constraints organize the architecture, rather than naming a specific framework.",
+          "kind": "table",
+          "headers": [
+            "Constraint",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Client-server",
+              "Separate UI and data concerns"
+            ],
+            [
+              "Stateless",
+              "Each request supplies required context"
+            ],
+            [
+              "Cacheable",
+              "Responses declare whether reusable"
+            ],
+            [
+              "Uniform interface",
+              "Consistent resource interaction"
+            ],
+            [
+              "Layered",
+              "Client need not know intermediate layers"
+            ]
+          ]
+        },
+        {
+          "title": "Resource map",
+          "caption": "Use a collection and stable member URIs.",
+          "kind": "table",
+          "headers": [
+            "Resource",
+            "Example URI"
+          ],
+          "rows": [
+            [
+              "Product collection",
+              "/api/v1/products/"
+            ],
+            [
+              "Product member",
+              "/api/v1/products/42/"
+            ],
+            [
+              "Health",
+              "/api/v1/health/"
+            ],
+            [
+              "Schema",
+              "/api/schema/"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional business case. Predict the response and trace the steps. These are deterministic illustrations, not a live API.",
+        "scenarios": [
+          {
+            "label": "Retail — public product listing",
+            "outcome": "A client receives a stable JSON contract, not direct table access.",
+            "steps": [
+              {
+                "name": "Request",
+                "detail": "Mobile app requests products."
+              },
+              {
+                "name": "Process",
+                "detail": "API applies visibility and serializes allowed fields."
+              },
+              {
+                "name": "Respond",
+                "detail": "Return a paginated representation."
+              }
+            ]
+          },
+          {
+            "label": "Logistics — shipment lookup",
+            "outcome": "The API returns only an authorized shipment representation.",
+            "steps": [
+              {
+                "name": "Request",
+                "detail": "Dispatcher requests a shipment resource."
+              },
+              {
+                "name": "Check",
+                "detail": "Verify access to that shipment."
+              },
+              {
+                "name": "Respond",
+                "detail": "Return the permitted representation or appropriate error."
+              }
+            ]
+          },
+          {
+            "label": "Education — new app client",
+            "outcome": "The same API contract can serve a website and mobile client.",
+            "steps": [
+              {
+                "name": "Design",
+                "detail": "Define a stable course resource."
+              },
+              {
+                "name": "Implement",
+                "detail": "Keep persistence behind API boundary."
+              },
+              {
+                "name": "Integrate",
+                "detail": "Each client consumes the contract."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Design a resource contract",
+        "steps": [
+          "Choose an inventory, courier or course system.",
+          "Identify two collections and member URIs.",
+          "Define required input/output fields and access rules.",
+          "Trace one HTTP request through the application."
+        ],
+        "expected": "Resource map, request diagram and explicit data boundary.",
+        "challenge": "Explain how an internal table rename can occur without breaking a stable API contract."
+      },
+      "questions": [
+        {
+          "prompt": "What describes a resource?",
+          "options": [
+            "An identifiable domain concept",
+            "Only a database password",
+            "Only HTML"
+          ],
+          "answer": 0,
+          "explanation": "A resource identifies an application concept."
+        },
+        {
+          "prompt": "Is REST identical to JSON?",
+          "options": [
+            "Yes",
+            "No",
+            "Only with Django"
+          ],
+          "answer": 1,
+          "explanation": "REST is an architectural style."
+        },
+        {
+          "prompt": "Does stateless mean no persistent database?",
+          "options": [
+            "Always",
+            "Only in HTTP",
+            "No"
+          ],
+          "answer": 2,
+          "explanation": "Persistent resource state and stateless requests are different."
+        },
+        {
+          "prompt": "Why define a contract?",
+          "options": [
+            "To bypass validation",
+            "To make client expectations explicit",
+            "To expose private tables"
+          ],
+          "answer": 1,
+          "explanation": "Contracts make client-server expectations clear."
+        }
+      ],
+      "competency": [
+        "Identify API resources.",
+        "Explain REST constraints.",
+        "Design stable paths and representations.",
+        "Define access boundaries."
+      ],
+      "references": [
+        {
+          "label": "DRF overview",
+          "url": "https://www.django-rest-framework.org/"
+        },
+        {
+          "label": "DRF requests",
+          "url": "https://www.django-rest-framework.org/api-guide/requests/"
+        },
+        {
+          "label": "REST architectural style",
+          "url": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm"
+        }
+      ]
+    },
+    {
+      "id": "04.02",
+      "title": "HTTP methods, headers and status codes",
+      "slug": "api-http-methods-headers-status-codes",
+      "minutes": 210,
+      "objectives": [
+        "Select HTTP methods based on semantics.",
+        "Interpret request and response headers and status classes.",
+        "Distinguish safe, idempotent and non-idempotent behavior."
+      ],
+      "sections": [
+        {
+          "title": "Methods and intent",
+          "paragraphs": [
+            "GET retrieves a representation; HEAD retrieves metadata without a response body; POST submits a request for processing, commonly creating a resource; PUT replaces a representation according to the contract; PATCH applies partial modifications; DELETE removes a resource according to its declared semantics. OPTIONS describes communication options. GET and HEAD are safe: users must not trigger destructive actions through them."
+          ]
+        },
+        {
+          "title": "Idempotency",
+          "paragraphs": [
+            "Repeating an idempotent request with the same intent should have the same intended server effect as one request, though responses can differ. GET, PUT and DELETE have idempotent semantics; POST is not generally idempotent and PATCH may or may not be. Retrying a non-idempotent order creation without an appropriate idempotency strategy can create duplicate business effects."
+          ]
+        },
+        {
+          "title": "Headers and representations",
+          "paragraphs": [
+            "Content-Type identifies the representation in a request or response; Accept expresses preferred response formats; Authorization carries credentials according to the authentication scheme; Cache-Control describes caching directives; Location can communicate a created resource URI where implemented. Do not log authorization values or send secrets in URLs. The local demo permits Basic authentication only over loopback; use HTTPS and appropriate authentication for production."
+          ]
+        },
+        {
+          "title": "Status codes",
+          "paragraphs": [
+            "2xx indicates success; 3xx redirection; 4xx request/client-related errors; 5xx server errors. Classic API responses include 200 OK, 201 Created, 204 No Content, 400 Bad Request, 401 Unauthorized (authentication required), 403 Forbidden (not permitted), 404 Not Found, 405 Method Not Allowed, 409 Conflict, 415 Unsupported Media Type and 429 Too Many Requests. A 204 response has no body. Exact status depends on the API policy and framework."
+          ]
+        },
+        {
+          "title": "Industry reliability",
+          "paragraphs": [
+            "A failed payment request is not proof that no payment was processed: a network timeout can occur after the operation. Clients should follow the API's retry contract and verify state. Do not automatically retry non-idempotent writes. Error responses should be actionable without exposing internal exceptions or private details."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked HTTP response inspection",
+        "description": "Use the supplied Module 04 inventory API practice project and its README. Run commands against the fictional loopback development server only; code excerpts refer to the named project files.",
+        "format": "Bash",
+        "code": "curl -i http://127.0.0.1:8000/api/v1/health/\ncurl -i -X POST http://127.0.0.1:8000/api/v1/health/",
+        "expected_output": "GET → HTTP 200 + JSON {\"status\":\"ready\"}\nPOST → HTTP 405 + error representation",
+        "explanation": "Read the status line, Allow and Content-Type headers. The health view exposes GET, HEAD and OPTIONS as supported by the framework; POST is not defined."
+      },
+      "visuals": [
+        {
+          "title": "HTTP method map",
+          "caption": "The method communicates the requested operation.",
+          "kind": "table",
+          "headers": [
+            "Method",
+            "Illustrative intent",
+            "Safe / idempotent"
+          ],
+          "rows": [
+            [
+              "GET",
+              "Retrieve",
+              "Yes / yes"
+            ],
+            [
+              "POST",
+              "Create",
+              "No / not generally"
+            ],
+            [
+              "PUT",
+              "Replace",
+              "No / yes"
+            ],
+            [
+              "PATCH",
+              "Partial modification",
+              "No / depends"
+            ],
+            [
+              "DELETE",
+              "Remove",
+              "No / yes"
+            ]
+          ]
+        },
+        {
+          "title": "Header anatomy",
+          "caption": "Metadata accompanies the operation.",
+          "kind": "table",
+          "headers": [
+            "Header",
+            "Example / role"
+          ],
+          "rows": [
+            [
+              "Content-Type",
+              "application/json"
+            ],
+            [
+              "Accept",
+              "application/json"
+            ],
+            [
+              "Authorization",
+              "Credential scheme; never log value"
+            ],
+            [
+              "Allow",
+              "Supported methods"
+            ],
+            [
+              "Cache-Control",
+              "Caching policy"
+            ]
+          ]
+        },
+        {
+          "title": "Status decision flow",
+          "caption": "A status describes the outcome, not simply success/failure.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Request received",
+              "detail": "Inspect method and representation"
+            },
+            {
+              "label": "Authentication / access",
+              "detail": "Check request policy"
+            },
+            {
+              "label": "Validation",
+              "detail": "Validate inputs and resource"
+            },
+            {
+              "label": "Business operation",
+              "detail": "Read or commit intended effect"
+            },
+            {
+              "label": "Response",
+              "detail": "Accurate status and safe body"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional business case. Predict the response and trace the steps. These are deterministic illustrations, not a live API.",
+        "scenarios": [
+          {
+            "label": "Retail — duplicate order retry",
+            "outcome": "Do not blindly repeat a timed-out POST.",
+            "steps": [
+              {
+                "name": "Submit",
+                "detail": "Client sends order creation."
+              },
+              {
+                "name": "Timeout",
+                "detail": "Response is lost; outcome unknown."
+              },
+              {
+                "name": "Resolve",
+                "detail": "Follow documented idempotency or status lookup before retry."
+              }
+            ]
+          },
+          {
+            "label": "Logistics — missing shipment",
+            "outcome": "Return 404 for missing permitted resource.",
+            "steps": [
+              {
+                "name": "Request",
+                "detail": "GET an unknown shipment."
+              },
+              {
+                "name": "Check",
+                "detail": "Resolve route and scoped lookup."
+              },
+              {
+                "name": "Respond",
+                "detail": "404, no fabricated status."
+              }
+            ]
+          },
+          {
+            "label": "Education — forbidden write",
+            "outcome": "A signed-in reader is not automatically an editor.",
+            "steps": [
+              {
+                "name": "Submit",
+                "detail": "Reader attempts a management operation."
+              },
+              {
+                "name": "Check",
+                "detail": "Authorization rejects the action."
+              },
+              {
+                "name": "Respond",
+                "detail": "403, no state change."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Inspect HTTP behavior",
+        "steps": [
+          "Run the two health commands.",
+          "Capture status and Content-Type headers.",
+          "Explain why DELETE can return 204 once and 404 on repeat.",
+          "Map five application outcomes to suitable status codes."
+        ],
+        "expected": "HTTP transcript with correct classifications.",
+        "challenge": "Design a safe retry strategy for order creation, separating transport failure from business outcome."
+      },
+      "questions": [
+        {
+          "prompt": "Which method is safe?",
+          "options": [
+            "GET",
+            "POST",
+            "DELETE"
+          ],
+          "answer": 0,
+          "explanation": "GET should not request a state change."
+        },
+        {
+          "prompt": "Which status commonly means successful creation?",
+          "options": [
+            "400",
+            "201",
+            "404"
+          ],
+          "answer": 1,
+          "explanation": "201 Created signals creation."
+        },
+        {
+          "prompt": "Does 204 contain a response body?",
+          "options": [
+            "Always JSON",
+            "Only for GET",
+            "No"
+          ],
+          "answer": 2,
+          "explanation": "204 has no content."
+        },
+        {
+          "prompt": "Which status indicates authenticated but forbidden access?",
+          "options": [
+            "201",
+            "403",
+            "500"
+          ],
+          "answer": 1,
+          "explanation": "403 denotes forbidden access."
+        }
+      ],
+      "competency": [
+        "Choose methods deliberately.",
+        "Read headers and status codes.",
+        "Explain retry semantics.",
+        "Distinguish authentication and forbidden outcomes."
+      ],
+      "references": [
+        {
+          "label": "DRF status codes",
+          "url": "https://www.django-rest-framework.org/api-guide/status-codes/"
+        },
+        {
+          "label": "HTTP semantics (RFC 9110)",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110"
+        }
+      ],
+      "visual_model": {
+        "title": "HTTP response explorer",
+        "instruction": "Choose a request outcome from the fictional companion contract.",
+        "cases": [
+          {
+            "label": "Successful read",
+            "input": "GET /api/v1/health/",
+            "headers": [
+              "Method",
+              "Status",
+              "Body"
+            ],
+            "rows": [
+              [
+                "GET",
+                "200",
+                "status: ready"
+              ]
+            ],
+            "result": "Successful representation."
+          },
+          {
+            "label": "Disallowed method",
+            "input": "POST /api/v1/health/",
+            "headers": [
+              "Method",
+              "Status",
+              "Effect"
+            ],
+            "rows": [
+              [
+                "POST",
+                "405",
+                "No mutation"
+              ]
+            ],
+            "result": "Method not allowed."
+          },
+          {
+            "label": "Missing product",
+            "input": "GET /api/v1/products/999999/",
+            "headers": [
+              "Method",
+              "Status",
+              "Body"
+            ],
+            "rows": [
+              [
+                "GET",
+                "404",
+                "Not found"
+              ]
+            ],
+            "result": "No resource found."
+          },
+          {
+            "label": "Successful deletion",
+            "input": "DELETE existing disposable product as staff",
+            "headers": [
+              "Method",
+              "Status",
+              "Body"
+            ],
+            "rows": [
+              [
+                "DELETE",
+                "204",
+                "No content"
+              ]
+            ],
+            "result": "Member removed; do not parse an empty body as JSON."
+          }
+        ]
+      }
+    },
+    {
+      "id": "04.03",
+      "title": "Introduction to Django REST Framework",
+      "slug": "introduction-django-rest-framework",
+      "minutes": 210,
+      "objectives": [
+        "Install and configure DRF in a dedicated Django project.",
+        "Explain APIView, Request, Response, parsers and renderers.",
+        "Use an isolated local API and verify its endpoints."
+      ],
+      "sections": [
+        {
+          "title": "Django REST Framework",
+          "paragraphs": [
+            "DRF extends Django with API-specific request parsing, response rendering, serializers, views, viewsets, routers, authentication, permissions, pagination and testing utilities. It uses Django's models and ORM; it does not replace Django or PostgreSQL. This module uses Django 6.0 with DRF 3.17 in a separate practice project."
+          ]
+        },
+        {
+          "title": "Installation and configuration",
+          "paragraphs": [
+            "Create and activate a virtual environment, install the supplied requirements, and register rest_framework in INSTALLED_APPS. The companion also registers drf_spectacular for OpenAPI. Keep the API's dependencies separate from the BIH production application. Use Python 3.12–3.14 for the Django 6.0 series. The local fixture uses SQLite; the independent project uses dedicated PostgreSQL."
+          ]
+        },
+        {
+          "title": "Request and Response",
+          "paragraphs": [
+            "DRF's Request exposes parsed body data through request.data and query strings through request.query_params. A parser interprets incoming representation (JSON, for example). Response accepts primitive Python values that renderers convert into an output representation. Content negotiation selects a supported response format, often JSON. Invalid or unsupported content should yield an appropriate error."
+          ]
+        },
+        {
+          "title": "APIView and policy",
+          "paragraphs": [
+            "APIView dispatches HTTP methods to methods such as get and post and applies DRF authentication, permissions, throttling and exception handling. A configured permission policy is essential. The companion's simple health endpoint is deliberately public; its writes elsewhere require a staff account. The example is loopback-only and not production-ready."
+          ]
+        },
+        {
+          "title": "Local workflow",
+          "paragraphs": [
+            "Run check, migrate, seed_demo, test inventory and runserver bound to 127.0.0.1. Inspect the response using curl or a local client. Document environment and test commands. Do not use the development server for production, and never submit real inventory or credentials to practice endpoints."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked DRF APIView",
+        "description": "Use the supplied Module 04 inventory API practice project and its README. Run commands against the fictional loopback development server only; code excerpts refer to the named project files.",
+        "format": "Python",
+        "code": "# inventory/views.py (excerpt)\nfrom rest_framework.views import APIView\nfrom rest_framework.response import Response\nfrom rest_framework.permissions import AllowAny\n\nclass HealthView(APIView):\n    permission_classes = [AllowAny]\n\n    def get(self, request):\n        return Response({\"status\": \"ready\"})",
+        "expected_output": "GET /api/v1/health/ → 200\n{\"status\":\"ready\"}",
+        "explanation": "The complete companion includes the OpenAPI annotation and root URL mapping. Run python manage.py test inventory and inspect the health test."
+      },
+      "visuals": [
+        {
+          "title": "DRF request lifecycle",
+          "caption": "DRF augments Django's core request dispatch.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "HTTP request",
+              "detail": "URL + headers + body"
+            },
+            {
+              "label": "APIView",
+              "detail": "Authentication and permission checks"
+            },
+            {
+              "label": "Parser / handler",
+              "detail": "Read request.data when needed"
+            },
+            {
+              "label": "Response",
+              "detail": "Python representation + status"
+            },
+            {
+              "label": "Renderer",
+              "detail": "Negotiated output, e.g. JSON"
+            }
+          ]
+        },
+        {
+          "title": "Component comparison",
+          "caption": "DRF reuses Django and adds API abstractions.",
+          "kind": "table",
+          "headers": [
+            "Django",
+            "DRF extension"
+          ],
+          "rows": [
+            [
+              "HttpRequest",
+              "Request"
+            ],
+            [
+              "HttpResponse",
+              "Response"
+            ],
+            [
+              "Function/class view",
+              "APIView / ViewSet"
+            ],
+            [
+              "Model + forms",
+              "Serializer"
+            ],
+            [
+              "Django test client",
+              "APIClient / APITestCase"
+            ]
+          ]
+        },
+        {
+          "title": "Practice startup",
+          "caption": "Use a disposable local service.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Environment",
+              "detail": "Create virtual environment"
+            },
+            {
+              "label": "Dependencies",
+              "detail": "Install pinned-compatible requirements"
+            },
+            {
+              "label": "Database",
+              "detail": "Migrate and seed fictional data"
+            },
+            {
+              "label": "Test",
+              "detail": "Run API tests and schema checks"
+            },
+            {
+              "label": "Run",
+              "detail": "Bind server to loopback"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional business case. Predict the response and trace the steps. These are deterministic illustrations, not a live API.",
+        "scenarios": [
+          {
+            "label": "Agency — reproducible API onboarding",
+            "outcome": "The project installs independently of production.",
+            "steps": [
+              {
+                "name": "Prepare",
+                "detail": "Use a fresh virtual environment."
+              },
+              {
+                "name": "Install",
+                "detail": "Install requirements and check dependencies."
+              },
+              {
+                "name": "Run",
+                "detail": "Migrate, seed and execute tests before local use."
+              }
+            ]
+          },
+          {
+            "label": "Retail — JSON parsing",
+            "outcome": "Malformed JSON is rejected before saving.",
+            "steps": [
+              {
+                "name": "Send",
+                "detail": "Submit invalid JSON to an authorized write route."
+              },
+              {
+                "name": "Parse",
+                "detail": "Parser detects malformed content."
+              },
+              {
+                "name": "Respond",
+                "detail": "400; no product added."
+              }
+            ]
+          },
+          {
+            "label": "Logistics — multiple clients",
+            "outcome": "Response rendering keeps clients decoupled from ORM objects.",
+            "steps": [
+              {
+                "name": "Request",
+                "detail": "Different clients request an allowed representation."
+              },
+              {
+                "name": "Handle",
+                "detail": "View produces serialized primitive data."
+              },
+              {
+                "name": "Render",
+                "detail": "Return negotiated representation."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Run the companion API",
+        "steps": [
+          "Create and activate a virtual environment.",
+          "Install requirements, migrate and seed.",
+          "Run check and test inventory.",
+          "Launch local server and inspect health and products endpoints.",
+          "Compare Python dict output and JSON representation."
+        ],
+        "expected": "Reproducible local startup and request evidence.",
+        "challenge": "Create an additional read-only APIView with a documented response shape."
+      },
+      "questions": [
+        {
+          "prompt": "What extends Django with API abstractions?",
+          "options": [
+            "DRF",
+            "PostgreSQL",
+            "CSS"
+          ],
+          "answer": 0,
+          "explanation": "DRF provides web API tools."
+        },
+        {
+          "prompt": "Which property contains parsed body data?",
+          "options": [
+            "request.GET only",
+            "request.data",
+            "response.status_code"
+          ],
+          "answer": 1,
+          "explanation": "DRF Request provides parsed data."
+        },
+        {
+          "prompt": "Does Response itself require JSON only?",
+          "options": [
+            "Yes",
+            "Only on HTTP",
+            "No"
+          ],
+          "answer": 2,
+          "explanation": "Rendering and content negotiation determine representation."
+        },
+        {
+          "prompt": "Where should the development server bind?",
+          "options": [
+            "Public internet by default",
+            "Loopback for practice",
+            "Any production IP"
+          ],
+          "answer": 1,
+          "explanation": "The example is a local service only."
+        }
+      ],
+      "competency": [
+        "Configure DRF.",
+        "Trace parsing and rendering.",
+        "Run local endpoints.",
+        "Verify API tests."
+      ],
+      "references": [
+        {
+          "label": "DRF installation",
+          "url": "https://www.django-rest-framework.org/"
+        },
+        {
+          "label": "APIView",
+          "url": "https://www.django-rest-framework.org/api-guide/views/"
+        },
+        {
+          "label": "Parsers",
+          "url": "https://www.django-rest-framework.org/api-guide/parsers/"
+        },
+        {
+          "label": "Responses",
+          "url": "https://www.django-rest-framework.org/api-guide/responses/"
+        }
+      ]
+    },
+    {
+      "id": "04.04",
+      "title": "Serializers and data validation",
+      "slug": "api-serializers-data-validation",
+      "minutes": 240,
+      "objectives": [
+        "Serialize model instances to an API representation.",
+        "Validate and deserialize incoming data with explicit fields.",
+        "Explain serializer validation and database constraints."
+      ],
+      "sections": [
+        {
+          "title": "Serialization and deserialization",
+          "paragraphs": [
+            "A serializer defines the contract between complex Python objects and primitive representations. Serializing a Product produces values such as sku, name and price; deserializing validates incoming primitives and prepares data for persistence. A serializer is not a renderer: it defines data, while the renderer produces JSON or another representation."
+          ]
+        },
+        {
+          "title": "Serializer and ModelSerializer",
+          "paragraphs": [
+            "Serializer declares fields and behavior explicitly; ModelSerializer can infer fields and common validators from a model. Explicitly enumerate fields to avoid exposing internal attributes. read_only_fields prevents clients writing a field such as the generated numeric id. A DecimalField is appropriate for currency; by default DRF commonly renders decimal values as strings to preserve precision."
+          ]
+        },
+        {
+          "title": "Validation lifecycle",
+          "paragraphs": [
+            "Instantiate with data=request.data for incoming input and invoke is_valid(raise_exception=True) or inspect errors. After validation, validated_data contains converted values. save() invokes create or update as appropriate. Field validation checks required values and ranges; custom validate_<field> or validate() can enforce field and multi-field rules. Invalid inputs return structured errors; do not return secrets or raw stack traces."
+          ]
+        },
+        {
+          "title": "Integrity and authorization",
+          "paragraphs": [
+            "A valid serializer does not authorize a write. Permissions and ownership rules are separate. Database uniqueness and CHECK constraints protect data even when a writer bypasses the API or when concurrent requests race. Never assume form or serializer validation alone guarantees database integrity."
+          ]
+        },
+        {
+          "title": "Industry scenarios",
+          "paragraphs": [
+            "Retail stock must not be negative; a logistics weight must be within an accepted range; course enrolments may have required unique identifiers and cross-field rules. Define the meaning of values and error messages carefully. Accept only the fields the client may change, validate against the domain and return a predictable response."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Worked inventory serializer",
+        "description": "Use the supplied Module 04 inventory API practice project and its README. Run commands against the fictional loopback development server only; code excerpts refer to the named project files.",
+        "format": "Python",
+        "code": "from decimal import Decimal\nfrom rest_framework import serializers\nfrom .models import Product\n\nclass HealthSerializer(serializers.Serializer):\n    status = serializers.CharField()\n\nclass ProductSerializer(serializers.ModelSerializer):\n    quantity = serializers.IntegerField(min_value=0)\n    price = serializers.DecimalField(max_digits=10, decimal_places=2, min_value=Decimal(\"0.00\"))\n\n    class Meta:\n        model = Product\n        fields = [\"id\", \"sku\", \"name\", \"category\", \"quantity\", \"price\"]\n        read_only_fields = [\"id\"]\n",
+        "expected_output": "Valid: quantity 7, price \"12.50\" → validated values\nInvalid: quantity -1 → HTTP 400, field error\nDuplicate SKU → HTTP 400, no write",
+        "explanation": "The serializer is explicitly scoped to the Product model and generates a uniqueness validator for sku. The database provides additional invariant checks."
+      },
+      "visuals": [
+        {
+          "title": "Serializer lifecycle",
+          "caption": "Validation and persistence are distinct stages.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Input",
+              "detail": "JSON product payload"
+            },
+            {
+              "label": "Serializer",
+              "detail": "Fields and conversion"
+            },
+            {
+              "label": "Validate",
+              "detail": "Required values, range, uniqueness"
+            },
+            {
+              "label": "Save",
+              "detail": "Only after permission and validity"
+            },
+            {
+              "label": "Representation",
+              "detail": "Return permitted fields"
+            }
+          ]
+        },
+        {
+          "title": "Field contract",
+          "caption": "Explicit types prevent accidental exposure.",
+          "kind": "table",
+          "headers": [
+            "Field",
+            "Type",
+            "Rule"
+          ],
+          "rows": [
+            [
+              "id",
+              "Integer",
+              "Read-only"
+            ],
+            [
+              "sku",
+              "Slug",
+              "Unique"
+            ],
+            [
+              "name",
+              "Text",
+              "Required"
+            ],
+            [
+              "quantity",
+              "Integer",
+              "At least zero"
+            ],
+            [
+              "price",
+              "Decimal",
+              "At least 0.00"
+            ]
+          ]
+        },
+        {
+          "title": "Input/result comparison",
+          "caption": "Validation does not silently repair invalid numbers.",
+          "kind": "table",
+          "headers": [
+            "Input",
+            "Outcome"
+          ],
+          "rows": [
+            [
+              "quantity: 7",
+              "Accept"
+            ],
+            [
+              "quantity: -1",
+              "Field validation error"
+            ],
+            [
+              "price: -1.00",
+              "Field validation error"
+            ],
+            [
+              "duplicate P001",
+              "Uniqueness error"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional business case. Predict the response and trace the steps. These are deterministic illustrations, not a live API.",
+        "scenarios": [
+          {
+            "label": "Retail — negative inventory",
+            "outcome": "No product row is created.",
+            "steps": [
+              {
+                "name": "Input",
+                "detail": "Quantity -1."
+              },
+              {
+                "name": "Validate",
+                "detail": "IntegerField min_value=0 rejects input."
+              },
+              {
+                "name": "Respond",
+                "detail": "400 with quantity error."
+              }
+            ]
+          },
+          {
+            "label": "Logistics — invalid numeric dimension",
+            "outcome": "Do not persist undefined or invalid weight.",
+            "steps": [
+              {
+                "name": "Input",
+                "detail": "Client sends invalid weight."
+              },
+              {
+                "name": "Validate",
+                "detail": "Numeric type and domain checks fail."
+              },
+              {
+                "name": "Respond",
+                "detail": "Explain invalid field without leaking internals."
+              }
+            ]
+          },
+          {
+            "label": "Education — duplicate course code",
+            "outcome": "The original record remains.",
+            "steps": [
+              {
+                "name": "Input",
+                "detail": "Client submits an existing unique code."
+              },
+              {
+                "name": "Validate",
+                "detail": "Serializer identifies duplicate; constraint protects concurrent writes."
+              },
+              {
+                "name": "Respond",
+                "detail": "Return appropriate validation or conflict response."
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Build serializer validation",
+        "steps": [
+          "Inspect ProductSerializer and model rules.",
+          "Submit valid data via the local authorized API.",
+          "Submit negative quantity, negative price and duplicate SKU separately.",
+          "Compare errors and verify no invalid row exists.",
+          "Explain why id is read-only."
+        ],
+        "expected": "Valid and invalid API transcripts plus tests.",
+        "challenge": "Add a meaningful cross-field validation rule in a disposable copy and test normal and rejected input."
+      },
+      "questions": [
+        {
+          "prompt": "What converts input to validated Python values?",
+          "options": [
+            "Serializer",
+            "URL path",
+            "CSS"
+          ],
+          "answer": 0,
+          "explanation": "A serializer handles representation and validation."
+        },
+        {
+          "prompt": "What must be called before using validated_data?",
+          "options": [
+            "render()",
+            "is_valid()",
+            "migrate"
+          ],
+          "answer": 1,
+          "explanation": "Validation prepares cleaned values."
+        },
+        {
+          "prompt": "Does validation automatically authorize a write?",
+          "options": [
+            "Yes",
+            "Only for staff",
+            "No"
+          ],
+          "answer": 2,
+          "explanation": "Authorization is a separate control."
+        },
+        {
+          "prompt": "Why keep DB constraints?",
+          "options": [
+            "To remove tests",
+            "To enforce invariants beyond one API request",
+            "To expose secrets"
+          ],
+          "answer": 1,
+          "explanation": "Database constraints protect persisted state."
+        }
+      ],
+      "competency": [
+        "Define explicit serializer fields.",
+        "Validate incoming payloads.",
+        "Protect read-only fields.",
+        "Explain application and DB validation."
+      ],
+      "references": [
+        {
+          "label": "Serializers",
+          "url": "https://www.django-rest-framework.org/api-guide/serializers/"
+        },
+        {
+          "label": "Serializer fields",
+          "url": "https://www.django-rest-framework.org/api-guide/fields/"
+        },
+        {
+          "label": "Validators",
+          "url": "https://www.django-rest-framework.org/api-guide/validators/"
+        }
+      ],
+      "visual_model": {
+        "title": "Serializer validation explorer",
+        "instruction": "Choose an independent sample payload from the same synthetic inventory state.",
+        "cases": [
+          {
+            "label": "Valid record",
+            "input": "P004, Marker, quantity 7, price 12.50",
+            "headers": [
+              "Check",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Required fields",
+                "Pass"
+              ],
+              [
+                "Quantity / price",
+                "Pass"
+              ],
+              [
+                "Unique sku",
+                "Pass"
+              ],
+              [
+                "Authorized write",
+                "201"
+              ]
+            ],
+            "result": "Valid staff submission creates one product."
+          },
+          {
+            "label": "Negative quantity",
+            "input": "P004, Marker, quantity -1",
+            "headers": [
+              "Check",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Quantity",
+                "Reject"
+              ],
+              [
+                "Persistence",
+                "No write"
+              ],
+              [
+                "Status",
+                "400"
+              ]
+            ],
+            "result": "Field validation error."
+          },
+          {
+            "label": "Duplicate SKU",
+            "input": "P001 already exists",
+            "headers": [
+              "Check",
+              "Result"
+            ],
+            "rows": [
+              [
+                "SKU",
+                "Reject duplicate"
+              ],
+              [
+                "Persistence",
+                "No write"
+              ],
+              [
+                "Status",
+                "400"
+              ]
+            ],
+            "result": "Existing record is preserved."
+          },
+          {
+            "label": "Read-only id",
+            "input": "Client includes id=999 on valid creation",
+            "headers": [
+              "Check",
+              "Result"
+            ],
+            "rows": [
+              [
+                "id",
+                "Ignored as read-only"
+              ],
+              [
+                "Server",
+                "Allocates identifier"
+              ],
+              [
+                "Status",
+                "201 if other fields valid and authorized"
+              ]
+            ],
+            "result": "Client does not control generated id."
+          }
+        ]
+      }
+    },
+    {
+      "id": "04.05",
+      "title": "API views, ViewSets and routers",
+      "slug": "api-views-viewsets-routers",
+      "minutes": 240,
+      "objectives": [
+        "Distinguish APIView, generic views and ViewSets.",
+        "Map requests to actions.",
+        "Register a resource router.",
+        "Trace authorization and serialization."
+      ],
+      "sections": [
+        {
+          "title": "Choose the right view",
+          "paragraphs": [
+            "APIView lets you implement explicit get/post methods, such as a health check. Generic views implement conventional individual endpoints. ModelViewSet groups list, retrieve, create, update, partial_update and destroy actions."
+          ]
+        },
+        {
+          "title": "Routes connect HTTP to actions",
+          "paragraphs": [
+            "A SimpleRouter registered with products creates collection and detail routes. GET /api/v1/products/ lists products; GET /api/v1/products/1/ retrieves one. POST is a collection action; PUT, PATCH and DELETE act on a detail route."
+          ]
+        },
+        {
+          "title": "Keep layers separate",
+          "paragraphs": [
+            "The queryset selects records, the serializer validates and represents data, and permission classes enforce access rules. A router only connects routes to actions. Private resources require scoped querysets and object-level authorization."
+          ]
+        },
+        {
+          "title": "Avoid excessive exposure",
+          "paragraphs": [
+            "Use an APIView for custom health responses, a generic view for a single endpoint, and a ViewSet for consistent resource CRUD. Restrict actions to those needed; a read-only resource should not expose write operations."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Register the inventory API router",
+        "description": "Use the supplied Module 04 inventory API practice project and its README. Run commands against the fictional loopback development server only; code excerpts refer to the named project files.",
+        "format": "Python",
+        "code": "from rest_framework.routers import SimpleRouter\nfrom .views import ProductViewSet\n\nrouter = SimpleRouter()\nrouter.register(\"products\", ProductViewSet, basename=\"product\")\nurlpatterns = router.urls",
+        "expected_output": "GET /api/v1/health/ → 200\nGET /api/v1/products/ → 200\nGET /api/v1/products/1/ → 200 if record exists\nPOST /api/v1/products/ → staff only",
+        "explanation": "The root URL configuration mounts these routes under api/v1/. The router dispatches to actions."
+      },
+      "visuals": [
+        {
+          "title": "Routing pipeline",
+          "caption": "The URL and method select the action.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Request",
+              "detail": "URL + method"
+            },
+            {
+              "label": "Router",
+              "detail": "Collection or detail"
+            },
+            {
+              "label": "ViewSet",
+              "detail": "Permission, serializer and queryset"
+            },
+            {
+              "label": "Response",
+              "detail": "Status and representation"
+            }
+          ]
+        },
+        {
+          "title": "View types",
+          "caption": "Choose the appropriate abstraction.",
+          "kind": "table",
+          "headers": [
+            "Type",
+            "Use"
+          ],
+          "rows": [
+            [
+              "APIView",
+              "Custom health response"
+            ],
+            [
+              "Generic view",
+              "One conventional endpoint"
+            ],
+            [
+              "ModelViewSet",
+              "Resource CRUD"
+            ]
+          ]
+        },
+        {
+          "title": "Action map",
+          "caption": "Collection and detail routes differ.",
+          "kind": "table",
+          "headers": [
+            "Route",
+            "Method",
+            "Action"
+          ],
+          "rows": [
+            [
+              "/products/",
+              "GET / POST",
+              "list / create"
+            ],
+            [
+              "/products/{id}/",
+              "GET",
+              "retrieve"
+            ],
+            [
+              "/products/{id}/",
+              "PUT / PATCH / DELETE",
+              "update / partial_update / destroy"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional business case. Predict the response and trace the steps. These are deterministic illustrations, not a live API.",
+        "scenarios": [
+          {
+            "label": "Warehouse catalogue",
+            "outcome": "Consistent resource endpoints serve the catalogue.",
+            "steps": [
+              {
+                "name": "Register",
+                "detail": "Products ViewSet"
+              },
+              {
+                "name": "Authorize",
+                "detail": "Public synthetic reads; staff writes"
+              },
+              {
+                "name": "Respond",
+                "detail": "Paginated collection or a single record"
+              }
+            ]
+          },
+          {
+            "label": "System monitor",
+            "outcome": "Custom health uses an APIView.",
+            "steps": [
+              {
+                "name": "Route",
+                "detail": "Health endpoint"
+              },
+              {
+                "name": "Check",
+                "detail": "Fictional readiness"
+              },
+              {
+                "name": "Respond",
+                "detail": "200 with status ready"
+              }
+            ]
+          },
+          {
+            "label": "Private suppliers",
+            "outcome": "Do not expose a global queryset.",
+            "steps": [
+              {
+                "name": "Scope",
+                "detail": "Authorized organization"
+              },
+              {
+                "name": "Authorize",
+                "detail": "Object access"
+              },
+              {
+                "name": "Respond",
+                "detail": "Only permitted records"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Route inspection",
+        "steps": [
+          "Locate the router registration.",
+          "Inspect collection and detail routes.",
+          "Run GET on health and products.",
+          "Try DELETE on the collection with staff credentials."
+        ],
+        "expected": "A route/action table and 405 for collection DELETE.",
+        "challenge": "Explain how to restrict a ViewSet to read-only operations."
+      },
+      "questions": [
+        {
+          "prompt": "What does a router do?",
+          "options": [
+            "Maps URLs and methods to views",
+            "Stores data",
+            "Validates business rules"
+          ],
+          "answer": 0,
+          "explanation": "It connects URLs to actions."
+        },
+        {
+          "prompt": "What action handles detail PATCH?",
+          "options": [
+            "list",
+            "partial_update",
+            "create"
+          ],
+          "answer": 1,
+          "explanation": "PATCH is a partial update."
+        },
+        {
+          "prompt": "Which abstraction fits a custom health endpoint?",
+          "options": [
+            "APIView",
+            "Migration",
+            "Serializer only"
+          ],
+          "answer": 0,
+          "explanation": "APIView supports explicit custom behavior."
+        },
+        {
+          "prompt": "What does a router not guarantee?",
+          "options": [
+            "Route matching",
+            "URL naming",
+            "Object authorization"
+          ],
+          "answer": 2,
+          "explanation": "Authorization is separate."
+        }
+      ],
+      "competency": [
+        "I can choose a view abstraction.",
+        "I can register a router.",
+        "I can identify collection and detail actions.",
+        "I can trace queryset and permissions."
+      ],
+      "references": [
+        {
+          "label": "Views",
+          "url": "https://www.django-rest-framework.org/api-guide/views/"
+        },
+        {
+          "label": "ViewSets",
+          "url": "https://www.django-rest-framework.org/api-guide/viewsets/"
+        },
+        {
+          "label": "Routers",
+          "url": "https://www.django-rest-framework.org/api-guide/routers/"
+        }
+      ],
+      "visual_model": {
+        "title": "Route-to-action explorer",
+        "instruction": "Predict the routed action.",
+        "cases": [
+          {
+            "label": "List",
+            "input": "GET /api/v1/products/",
+            "headers": [
+              "Stage",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Route",
+                "Collection"
+              ],
+              [
+                "Action",
+                "list"
+              ],
+              [
+                "Access",
+                "Public synthetic read"
+              ]
+            ],
+            "result": "200 paginated records"
+          },
+          {
+            "label": "Create",
+            "input": "POST /api/v1/products/",
+            "headers": [
+              "Stage",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Route",
+                "Collection"
+              ],
+              [
+                "Action",
+                "create"
+              ],
+              [
+                "Access",
+                "Staff only"
+              ]
+            ],
+            "result": "201 if valid"
+          },
+          {
+            "label": "Patch",
+            "input": "PATCH /api/v1/products/1/",
+            "headers": [
+              "Stage",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Route",
+                "Detail"
+              ],
+              [
+                "Action",
+                "partial_update"
+              ]
+            ],
+            "result": "200 if authorized and valid"
+          },
+          {
+            "label": "Collection delete",
+            "input": "DELETE /api/v1/products/",
+            "headers": [
+              "Stage",
+              "Result"
+            ],
+            "rows": [
+              [
+                "Route",
+                "Collection"
+              ],
+              [
+                "Action",
+                "Not supported"
+              ]
+            ],
+            "result": "405 for authorized staff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04.06",
+      "title": "CRUD API endpoints and error handling",
+      "slug": "api-crud-endpoints-error-handling",
+      "minutes": 240,
+      "objectives": [
+        "Exercise CRUD operations.",
+        "Distinguish PUT from PATCH.",
+        "Explain validation, access and conflict errors.",
+        "Test errors without leaking internals."
+      ],
+      "sections": [
+        {
+          "title": "CRUD lifecycle",
+          "paragraphs": [
+            "POST creates and normally returns 201; GET retrieves with 200. PUT replaces the writable representation; PATCH changes selected fields. DELETE normally returns 204 with no response body."
+          ]
+        },
+        {
+          "title": "Error contracts",
+          "paragraphs": [
+            "400 indicates malformed or invalid data; in this demo Basic authentication first gives 401 for unauthenticated writes and 403 for authenticated non-staff writes. 404 means missing resource, 405 unsupported method, 409 database conflict, and 415 unsupported media type."
+          ]
+        },
+        {
+          "title": "Constraints and concurrency",
+          "paragraphs": [
+            "Serializer validation improves feedback, but concurrent writes can still violate a unique database constraint. The fixture uses transaction.atomic() and maps IntegrityError to generic 409, without leaking SQL or tracebacks. Real stock reservations need additional concurrency design."
+          ]
+        },
+        {
+          "title": "Retries",
+          "paragraphs": [
+            "GET is safe and idempotent. PUT and DELETE are idempotent in intended effect, not necessarily response status. POST is not inherently idempotent. After a timeout inspect the resource; never assume a write failed merely because a response did not arrive."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Create, modify and delete a disposable record",
+        "description": "Use the supplied Module 04 inventory API practice project and its README. Run commands against the fictional loopback development server only; code excerpts refer to the named project files.",
+        "format": "Bash",
+        "code": "curl -i -u YOUR_LOCAL_USERNAME -H 'Content-Type: application/json' \\\n  -d '{\"sku\":\"P004\",\"name\":\"Marker\",\"category\":\"stationery\",\"quantity\":7,\"price\":\"12.50\"}' \\\n  http://127.0.0.1:8000/api/v1/products/\n# Substitute returned numeric id for ID.\ncurl -i -u YOUR_LOCAL_USERNAME -X PATCH \\\n  -H 'Content-Type: application/json' -d '{\"quantity\":9}' \\\n  http://127.0.0.1:8000/api/v1/products/ID/\ncurl -i -u YOUR_LOCAL_USERNAME -X DELETE \\\n  http://127.0.0.1:8000/api/v1/products/ID/",
+        "expected_output": "201 Created (quantity 7)\n200 OK (quantity 9)\n204 No Content",
+        "explanation": "Use only a local staff account and a disposable synthetic record; enter the password at curl's prompt."
+      },
+      "visuals": [
+        {
+          "title": "Resource lifecycle",
+          "caption": "Each action has a success response.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Create",
+              "detail": "POST → 201"
+            },
+            {
+              "label": "Retrieve",
+              "detail": "GET → 200"
+            },
+            {
+              "label": "Modify",
+              "detail": "PATCH/PUT → 200"
+            },
+            {
+              "label": "Remove",
+              "detail": "DELETE → 204"
+            }
+          ]
+        },
+        {
+          "title": "Error categories",
+          "caption": "Different problems require different responses.",
+          "kind": "table",
+          "headers": [
+            "Status",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "400",
+              "Invalid input"
+            ],
+            [
+              "401 / 403",
+              "Authentication / authorization"
+            ],
+            [
+              "404 / 405",
+              "Missing / unsupported method"
+            ],
+            [
+              "409 / 415",
+              "Conflict / unsupported media"
+            ]
+          ]
+        },
+        {
+          "title": "Atomic write",
+          "caption": "Database constraints protect consistency.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Serializer",
+              "detail": "Validate"
+            },
+            {
+              "label": "Transaction",
+              "detail": "Save or roll back"
+            },
+            {
+              "label": "Conflict",
+              "detail": "Return generic 409"
+            },
+            {
+              "label": "Client",
+              "detail": "Inspect and resolve"
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional business case. Predict the response and trace the steps. These are deterministic illustrations, not a live API.",
+        "scenarios": [
+          {
+            "label": "Retail inventory intake",
+            "outcome": "A valid SKU is created.",
+            "steps": [
+              {
+                "name": "Validate",
+                "detail": "SKU and numeric fields"
+              },
+              {
+                "name": "Persist",
+                "detail": "Atomic save"
+              },
+              {
+                "name": "Respond",
+                "detail": "201 with product"
+              }
+            ]
+          },
+          {
+            "label": "Clerical correction",
+            "outcome": "Staff updates only the quantity.",
+            "steps": [
+              {
+                "name": "Authorize",
+                "detail": "Staff"
+              },
+              {
+                "name": "Patch",
+                "detail": "Selected field"
+              },
+              {
+                "name": "Respond",
+                "detail": "200"
+              }
+            ]
+          },
+          {
+            "label": "Concurrent duplicate",
+            "outcome": "Two requests may pass validation before a constraint rejects one.",
+            "steps": [
+              {
+                "name": "Validate",
+                "detail": "Initial checks pass"
+              },
+              {
+                "name": "Persist",
+                "detail": "Database rejects conflict"
+              },
+              {
+                "name": "Respond",
+                "detail": "Generic 409"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "CRUD verification",
+        "steps": [
+          "Create a disposable product.",
+          "GET it and PATCH quantity.",
+          "Attempt negative quantity and verify 400.",
+          "Delete that disposable product and verify subsequent GET 404."
+        ],
+        "expected": "Recorded success and failure outcomes with no secrets.",
+        "challenge": "Compare unauthenticated 401 with non-staff 403."
+      },
+      "questions": [
+        {
+          "prompt": "Successful DELETE returns?",
+          "options": [
+            "201",
+            "204",
+            "400"
+          ],
+          "answer": 1,
+          "explanation": "204 has no body."
+        },
+        {
+          "prompt": "Which method changes selected fields?",
+          "options": [
+            "GET",
+            "PUT",
+            "PATCH"
+          ],
+          "answer": 2,
+          "explanation": "PATCH is partial update."
+        },
+        {
+          "prompt": "Why retain database constraints?",
+          "options": [
+            "Concurrent requests can race",
+            "Tests are unnecessary",
+            "Expose SQL"
+          ],
+          "answer": 0,
+          "explanation": "Constraints protect persisted data."
+        },
+        {
+          "prompt": "What follows a POST timeout?",
+          "options": [
+            "Blindly retry",
+            "Inspect state before retry",
+            "Assume failure"
+          ],
+          "answer": 1,
+          "explanation": "The write may have succeeded."
+        }
+      ],
+      "competency": [
+        "I can exercise CRUD.",
+        "I can distinguish input and access errors.",
+        "I can explain conflict handling.",
+        "I can reason about safe retries."
+      ],
+      "references": [
+        {
+          "label": "Exceptions",
+          "url": "https://www.django-rest-framework.org/api-guide/exceptions/"
+        },
+        {
+          "label": "Status codes",
+          "url": "https://www.django-rest-framework.org/api-guide/status-codes/"
+        },
+        {
+          "label": "HTTP semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110"
+        }
+      ],
+      "visual_model": {
+        "title": "CRUD outcome explorer",
+        "instruction": "Inspect simulated outcomes.",
+        "cases": [
+          {
+            "label": "Create",
+            "input": "Staff POST new SKU",
+            "headers": [
+              "Check",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Permission",
+                "Allowed"
+              ],
+              [
+                "Validation",
+                "Valid"
+              ],
+              [
+                "Save",
+                "Created"
+              ]
+            ],
+            "result": "201 Created"
+          },
+          {
+            "label": "Invalid quantity",
+            "input": "Staff PATCH quantity=-2",
+            "headers": [
+              "Check",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Validation",
+                "Rejected"
+              ]
+            ],
+            "result": "400 Bad Request"
+          },
+          {
+            "label": "Non-staff write",
+            "input": "Authenticated non-staff PATCH",
+            "headers": [
+              "Check",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Authentication",
+                "Valid"
+              ],
+              [
+                "Permission",
+                "Denied"
+              ]
+            ],
+            "result": "403 Forbidden"
+          },
+          {
+            "label": "Concurrent conflict",
+            "input": "Staff POST; constraint conflict",
+            "headers": [
+              "Check",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "Validation",
+                "Passed"
+              ],
+              [
+                "Atomic save",
+                "Rolled back"
+              ]
+            ],
+            "result": "409 Conflict"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04.07",
+      "title": "Filtering, searching, pagination and API versioning",
+      "slug": "api-filtering-search-pagination-versioning",
+      "minutes": 240,
+      "objectives": [
+        "Distinguish filtering, searching and ordering.",
+        "Configure bounded pagination.",
+        "Interpret paging metadata.",
+        "Plan API compatibility and versioning."
+      ],
+      "sections": [
+        {
+          "title": "Select relevant records",
+          "paragraphs": [
+            "Exact category=stationery filters the list. SearchFilter searches named SKU, name and category fields. OrderingFilter permits approved fields, such as ordering=-quantity,sku for descending quantity with SKU tie-breaker."
+          ]
+        },
+        {
+          "title": "Bound the response",
+          "paragraphs": [
+            "The fixture uses PageNumberPagination with default size 2 and maximum 20. Responses contain count, next, previous and results. Follow next until null; stable sorting helps, although changes between requests can still shift page contents."
+          ]
+        },
+        {
+          "title": "Version the contract",
+          "paragraphs": [
+            "The fixture explicitly mounts /api/v1/; this is not DRF automatic versioning. No v2 route exists. Backward-compatible additions may remain in v1; a breaking change requires a version migration and support policy."
+          ]
+        },
+        {
+          "title": "Efficiency and access",
+          "paragraphs": [
+            "Scope querysets to authorized users before exposing records. Bound page size and allowlist ordering fields. Measure workload before adding database indexes. Pagination is not access control."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Query the fresh sample dataset",
+        "description": "Use the supplied Module 04 inventory API practice project and its README. Run commands against the fictional loopback development server only; code excerpts refer to the named project files.",
+        "format": "Bash",
+        "code": "curl -s 'http://127.0.0.1:8000/api/v1/products/?category=stationery&ordering=-quantity,sku'\ncurl -s 'http://127.0.0.1:8000/api/v1/products/?search=USB'\ncurl -s 'http://127.0.0.1:8000/api/v1/products/?page=2&page_size=2'",
+        "expected_output": "Fresh seed:\ncategory=stationery → count 2, P001, P002\nsearch=USB → count 1, P003\npage=2 → P003, next=null, previous=page 1",
+        "explanation": "These outputs assume the original three seeded products. Responses include pagination metadata."
+      },
+      "visuals": [
+        {
+          "title": "Query pipeline",
+          "caption": "Filtering and ordering precede pagination.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Query",
+              "detail": "category, search, ordering"
+            },
+            {
+              "label": "Queryset",
+              "detail": "Scope and filter"
+            },
+            {
+              "label": "Sort",
+              "detail": "Stable order"
+            },
+            {
+              "label": "Page",
+              "detail": "Bounded result"
+            },
+            {
+              "label": "Serialize",
+              "detail": "Records and links"
+            }
+          ]
+        },
+        {
+          "title": "Seed catalogue",
+          "caption": "Trace outputs from synthetic records.",
+          "kind": "table",
+          "headers": [
+            "SKU",
+            "Name",
+            "Category",
+            "Quantity"
+          ],
+          "rows": [
+            [
+              "P001",
+              "Notebook",
+              "stationery",
+              "12"
+            ],
+            [
+              "P002",
+              "Pen",
+              "stationery",
+              "5"
+            ],
+            [
+              "P003",
+              "USB Cable",
+              "electronics",
+              "0"
+            ]
+          ]
+        },
+        {
+          "title": "Version paths",
+          "caption": "A future version requires a new contract.",
+          "kind": "table",
+          "headers": [
+            "Path",
+            "Status"
+          ],
+          "rows": [
+            [
+              "/api/v1/products/",
+              "Available"
+            ],
+            [
+              "/api/v2/products/",
+              "Not implemented"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional business case. Predict the response and trace the steps. These are deterministic illustrations, not a live API.",
+        "scenarios": [
+          {
+            "label": "Mobile retail catalogue",
+            "outcome": "Show only relevant records.",
+            "steps": [
+              {
+                "name": "Filter",
+                "detail": "stationery"
+              },
+              {
+                "name": "Sort",
+                "detail": "Descending quantity with SKU tie-break"
+              },
+              {
+                "name": "Render",
+                "detail": "Two records"
+              }
+            ]
+          },
+          {
+            "label": "Stock assistant",
+            "outcome": "Find a named item.",
+            "steps": [
+              {
+                "name": "Search",
+                "detail": "USB"
+              },
+              {
+                "name": "Match",
+                "detail": "P003"
+              },
+              {
+                "name": "Render",
+                "detail": "One result"
+              }
+            ]
+          },
+          {
+            "label": "Partner migration",
+            "outcome": "A breaking change needs compatibility planning.",
+            "steps": [
+              {
+                "name": "Retain",
+                "detail": "v1 clients"
+              },
+              {
+                "name": "Plan",
+                "detail": "v2 contract"
+              },
+              {
+                "name": "Verify",
+                "detail": "Client migration"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Query investigation",
+        "steps": [
+          "Seed a fresh disposable database.",
+          "Filter stationery products.",
+          "Search USB and record count.",
+          "Request pages one and two with page_size=2."
+        ],
+        "expected": "A query matrix with expected SKU, count and links.",
+        "challenge": "Describe one additive and one breaking contract change."
+      },
+      "questions": [
+        {
+          "prompt": "Exact filtering does what?",
+          "options": [
+            "Selects matching category",
+            "Deletes records",
+            "Creates users"
+          ],
+          "answer": 0,
+          "explanation": "It narrows the queryset."
+        },
+        {
+          "prompt": "Three records, page size two: page two has?",
+          "options": [
+            "0",
+            "1",
+            "3"
+          ],
+          "answer": 1,
+          "explanation": "One record remains."
+        },
+        {
+          "prompt": "Why use a tie-breaker?",
+          "options": [
+            "Predictable equal-value ordering",
+            "Bypass permissions",
+            "Disable count"
+          ],
+          "answer": 0,
+          "explanation": "Stable ordering helps pagination."
+        },
+        {
+          "prompt": "Is v2 implemented?",
+          "options": [
+            "Yes automatically",
+            "Yes by SQLite",
+            "No"
+          ],
+          "answer": 2,
+          "explanation": "Only v1 is mounted."
+        }
+      ],
+      "competency": [
+        "I can filter, search and order.",
+        "I can interpret paging links.",
+        "I can explain page limits.",
+        "I can plan version changes."
+      ],
+      "references": [
+        {
+          "label": "Filtering",
+          "url": "https://www.django-rest-framework.org/api-guide/filtering/"
+        },
+        {
+          "label": "Pagination",
+          "url": "https://www.django-rest-framework.org/api-guide/pagination/"
+        },
+        {
+          "label": "Versioning",
+          "url": "https://www.django-rest-framework.org/api-guide/versioning/"
+        }
+      ],
+      "visual_model": {
+        "title": "Inventory query explorer",
+        "instruction": "Trace queries using the fresh synthetic dataset.",
+        "cases": [
+          {
+            "label": "Page 1",
+            "input": "GET /products/?page=1",
+            "headers": [
+              "SKU",
+              "Name",
+              "Quantity"
+            ],
+            "rows": [
+              [
+                "P001",
+                "Notebook",
+                "12"
+              ],
+              [
+                "P002",
+                "Pen",
+                "5"
+              ]
+            ],
+            "result": "count=3; next=page 2"
+          },
+          {
+            "label": "Page 2",
+            "input": "GET /products/?page=2",
+            "headers": [
+              "SKU",
+              "Name",
+              "Quantity"
+            ],
+            "rows": [
+              [
+                "P003",
+                "USB Cable",
+                "0"
+              ]
+            ],
+            "result": "count=3; next=null"
+          },
+          {
+            "label": "Category",
+            "input": "category=stationery&ordering=-quantity,sku",
+            "headers": [
+              "SKU",
+              "Name",
+              "Quantity"
+            ],
+            "rows": [
+              [
+                "P001",
+                "Notebook",
+                "12"
+              ],
+              [
+                "P002",
+                "Pen",
+                "5"
+              ]
+            ],
+            "result": "count=2; next=null"
+          },
+          {
+            "label": "Search",
+            "input": "search=USB",
+            "headers": [
+              "SKU",
+              "Name",
+              "Quantity"
+            ],
+            "rows": [
+              [
+                "P003",
+                "USB Cable",
+                "0"
+              ]
+            ],
+            "result": "count=1; next=null"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04.08",
+      "title": "OpenAPI documentation and API clients",
+      "slug": "api-openapi-documentation-clients",
+      "minutes": 240,
+      "objectives": [
+        "Read an OpenAPI contract.",
+        "Generate and validate the schema.",
+        "Use API clients to inspect outcomes.",
+        "Verify documented behavior with tests."
+      ],
+      "sections": [
+        {
+          "title": "Documentation is a contract",
+          "paragraphs": [
+            "OpenAPI describes paths, operations, parameters, request bodies, responses and security requirements. It helps integrations and change reviews but does not prove correct runtime behavior."
+          ]
+        },
+        {
+          "title": "Generate from code",
+          "paragraphs": [
+            "DRF's built-in schema generation is deprecated in favor of third-party packages such as drf-spectacular. The fixture configures its schema class, serves /api/schema/ and annotates category and health operations. The spectacular command produces and validates schema.yaml."
+          ]
+        },
+        {
+          "title": "Clients handle outcomes",
+          "paragraphs": [
+            "Use curl to inspect requests and responses and DRF APIClient for automated checks. Real clients must set network timeouts, handle unexpected status codes and avoid logging passwords or authorization headers."
+          ]
+        },
+        {
+          "title": "Verify the contract",
+          "paragraphs": [
+            "Schema validation checks the document, not every business rule, authorization policy or network failure. Pair it with integration tests and review breaking changes, versioning and client migration."
+          ]
+        }
+      ],
+      "example": {
+        "title": "Generate the contract and verify the API",
+        "description": "Use the supplied Module 04 inventory API practice project and its README. Run commands against the fictional loopback development server only; code excerpts refer to the named project files.",
+        "format": "Bash",
+        "code": "python manage.py spectacular --file schema.yaml --validate\ncurl -i http://127.0.0.1:8000/api/v1/health/\ncurl -H 'Accept: application/vnd.oai.openapi+json' \\\n  http://127.0.0.1:8000/api/schema/\npython manage.py test inventory",
+        "expected_output": "schema.yaml generated and validated\nGET health → 200 {\"status\":\"ready\"}\nGET schema → OpenAPI JSON with inventory paths\nTest runner checks actual behavior",
+        "explanation": "Read the schema alongside runtime tests; valid OpenAPI alone does not prove correct permissions."
+      },
+      "visuals": [
+        {
+          "title": "Contract lifecycle",
+          "caption": "Code, schema, clients and tests evolve together.",
+          "kind": "flow",
+          "nodes": [
+            {
+              "label": "Implementation",
+              "detail": "Views, serializers, routes"
+            },
+            {
+              "label": "Generate",
+              "detail": "OpenAPI document"
+            },
+            {
+              "label": "Client",
+              "detail": "Read operations"
+            },
+            {
+              "label": "Tests",
+              "detail": "Verify behavior"
+            },
+            {
+              "label": "Review",
+              "detail": "Update contract"
+            }
+          ]
+        },
+        {
+          "title": "OpenAPI parts",
+          "caption": "Each section answers a client question.",
+          "kind": "table",
+          "headers": [
+            "Part",
+            "Question"
+          ],
+          "rows": [
+            [
+              "paths",
+              "Which URL and method?"
+            ],
+            [
+              "parameters",
+              "Which query or path input?"
+            ],
+            [
+              "requestBody",
+              "Which payload?"
+            ],
+            [
+              "responses",
+              "Which status and shape?"
+            ],
+            [
+              "security",
+              "Which credentials?"
+            ]
+          ]
+        },
+        {
+          "title": "Verification layers",
+          "caption": "Different checks catch different problems.",
+          "kind": "table",
+          "headers": [
+            "Check",
+            "Detects"
+          ],
+          "rows": [
+            [
+              "Schema validator",
+              "Invalid schema structure"
+            ],
+            [
+              "API tests",
+              "Wrong behavior"
+            ],
+            [
+              "Permission tests",
+              "Access-policy failures"
+            ],
+            [
+              "Client integration",
+              "Parsing and client assumptions"
+            ]
+          ]
+        }
+      ],
+      "simulation": {
+        "title": "Industry scenario walkthroughs",
+        "instruction": "Choose a fictional business case. Predict the response and trace the steps. These are deterministic illustrations, not a live API.",
+        "scenarios": [
+          {
+            "label": "Warehouse mobile app",
+            "outcome": "Client developer reads the contract.",
+            "steps": [
+              {
+                "name": "Inspect",
+                "detail": "List and detail paths"
+              },
+              {
+                "name": "Implement",
+                "detail": "Pagination handling"
+              },
+              {
+                "name": "Verify",
+                "detail": "Run against sample"
+              }
+            ]
+          },
+          {
+            "label": "Supplier dashboard handover",
+            "outcome": "Team shares verified documentation.",
+            "steps": [
+              {
+                "name": "Generate",
+                "detail": "schema.yaml"
+              },
+              {
+                "name": "Review",
+                "detail": "Inputs and outputs"
+              },
+              {
+                "name": "Test",
+                "detail": "Protected writes"
+              }
+            ]
+          },
+          {
+            "label": "Release compatibility review",
+            "outcome": "A changed field may break a client.",
+            "steps": [
+              {
+                "name": "Compare",
+                "detail": "Old and new schema"
+              },
+              {
+                "name": "Assess",
+                "detail": "Additive or breaking"
+              },
+              {
+                "name": "Communicate",
+                "detail": "Migration and test plan"
+              }
+            ]
+          }
+        ]
+      },
+      "practice": {
+        "title": "Contract acceptance",
+        "steps": [
+          "Generate and validate the schema.",
+          "Identify product GET and POST operations.",
+          "Use curl to inspect a paginated response.",
+          "Run the API tests and explain one behavior schema validity cannot prove."
+        ],
+        "expected": "Validated schema, sample response and test evidence.",
+        "challenge": "Write an acceptance test for anonymous GET and rejected non-staff writes."
+      },
+      "questions": [
+        {
+          "prompt": "What does OpenAPI describe?",
+          "options": [
+            "Paths, inputs and responses",
+            "Actual stock only",
+            "Database backup"
+          ],
+          "answer": 0,
+          "explanation": "It describes the interface."
+        },
+        {
+          "prompt": "Which command generates the sample schema?",
+          "options": [
+            "collectstatic",
+            "spectacular --file schema.yaml --validate",
+            "seed_demo"
+          ],
+          "answer": 1,
+          "explanation": "Spectacular generates the document."
+        },
+        {
+          "prompt": "What is not guaranteed by a valid schema?",
+          "options": [
+            "Structural validity",
+            "All authorization rules",
+            "Documented paths"
+          ],
+          "answer": 1,
+          "explanation": "Runtime behavior needs tests."
+        },
+        {
+          "prompt": "How should clients handle timeouts?",
+          "options": [
+            "Assume failure",
+            "Log secrets and retry blindly",
+            "Use safe retry and state checks"
+          ],
+          "answer": 2,
+          "explanation": "A write may complete before the response arrives."
+        }
+      ],
+      "competency": [
+        "I can read and validate OpenAPI.",
+        "I can use curl and APIClient.",
+        "I can differentiate schema and runtime tests.",
+        "I can document compatibility changes."
+      ],
+      "references": [
+        {
+          "label": "Schemas",
+          "url": "https://www.django-rest-framework.org/api-guide/schemas/"
+        },
+        {
+          "label": "Testing",
+          "url": "https://www.django-rest-framework.org/api-guide/testing/"
+        },
+        {
+          "label": "drf-spectacular",
+          "url": "https://drf-spectacular.readthedocs.io/en/latest/"
+        },
+        {
+          "label": "OpenAPI",
+          "url": "https://spec.openapis.org/oas/latest.html"
+        }
+      ],
+      "visual_model": {
+        "title": "Contract verification explorer",
+        "instruction": "Choose the evidence for a contract claim.",
+        "cases": [
+          {
+            "label": "Schema validity",
+            "input": "Generate and validate OpenAPI",
+            "headers": [
+              "Evidence",
+              "Expected"
+            ],
+            "rows": [
+              [
+                "Schema",
+                "Structurally valid"
+              ],
+              [
+                "Limit",
+                "Does not prove authorization"
+              ]
+            ],
+            "result": "Run schema validator"
+          },
+          {
+            "label": "Anonymous GET",
+            "input": "GET /api/v1/products/",
+            "headers": [
+              "Evidence",
+              "Expected"
+            ],
+            "rows": [
+              [
+                "Access",
+                "Public synthetic read"
+              ],
+              [
+                "Response",
+                "Paginated data"
+              ]
+            ],
+            "result": "API test expects 200"
+          },
+          {
+            "label": "Non-staff write",
+            "input": "Authenticated non-staff POST",
+            "headers": [
+              "Evidence",
+              "Expected"
+            ],
+            "rows": [
+              [
+                "Access",
+                "Denied"
+              ],
+              [
+                "Response",
+                "No product created"
+              ]
+            ],
+            "result": "API test expects 403"
+          },
+          {
+            "label": "Malformed input",
+            "input": "Staff POST invalid JSON",
+            "headers": [
+              "Evidence",
+              "Expected"
+            ],
+            "rows": [
+              [
+                "Parsing",
+                "Rejected"
+              ],
+              [
+                "Response",
+                "No product created"
+              ]
+            ],
+            "result": "API test expects 400"
+          }
+        ]
+      }
+    }
+  ],
+  "project": {
+    "title": "Inventory management REST API",
+    "description": "Build an independent inventory API with fictional data using an authorized local PostgreSQL database. The supplied isolated SQLite practice project is a guided starting point, not the independent submission. The project is self-study, not a graded assessment.",
+    "deliverables": [
+      "Design a product and supplier schema, relate them with a foreign key and apply migrations and database constraints.",
+      "Implement explicit serializers, validation and CRUD endpoints under /api/v1/; protect writes and scope any private data.",
+      "Implement searchable, filterable, ordered and bounded paginated product collections.",
+      "Return appropriate status codes for invalid input, permission failures, missing resources and conflicts; do not expose internal exception details.",
+      "Generate and validate an OpenAPI document and provide representative client requests and responses.",
+      "Provide repeatable seed data, automated tests for positive and negative cases, a README and setup instructions without secrets."
+    ],
+    "review": [
+      "Verify the API uses fictional records and a disposable authorized local database rather than live BIH systems.",
+      "Check CRUD behavior, validation, constraints, permissions, pagination and status codes using automated tests.",
+      "Validate OpenAPI and compare it with real client responses.",
+      "Explain a breaking contract change, transaction limitations and the next security improvements."
+    ]
+  }
+}
