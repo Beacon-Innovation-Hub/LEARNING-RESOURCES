@@ -1,8 +1,10 @@
 # FED101 Phase 2 — Teaching Edition
 
+**Latest teaching edition 2.2.0 RC1:** [Simple English lessons and 44 additional visual aids](clarity.md) · [Synchronized catalogue](clarity.json). Start there; the original Phase 2 reference remains available below.
+
 **HTML Studio update 2.1.0 RC1:** [18 practice-first HTML studio experiments](html-studio.md) · [Synchronized starter catalogue](html-studio.json).
 
-**Version: 2.0.0 RC1** · Beginner to intermediate
+**Technical reference: 2.0.0 RC1** · Beginner to intermediate
 
 This is the full public teaching edition for the 22 existing FED101 units. The original V1 assessment contract remains unchanged: lesson identifiers, lab briefs, marking standard and practice bank continue to use the original revision. These notes add concept explanations, worked reasoning, visual models, debugging guidance, practical applications and ungraded recall.
 
